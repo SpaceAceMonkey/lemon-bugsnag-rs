@@ -43,9 +43,13 @@ impl BsBackendBuilderTrait for BsClientBuilderReqwestError {
             ).collect::<HeaderMap>())
             .build()?;
 
+        let payload = crate::bs_event::bs_payload_error
+            ::BsPayloadError::default();
+
         Ok(Box::new(BsClientReqwestError {
             url,
             client,
+            payload
         }))
     }
 }

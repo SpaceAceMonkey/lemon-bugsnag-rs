@@ -1,5 +1,6 @@
-use super::bs_event_stack_trace_code::BsEventStackTraceCode;
+use super::{bs_event_stack_trace_code::BsEventStackTraceCode, bs_event_stack_trace_builder::BsEventStackTraceBuilder};
 
+#[derive(Default)]
 pub struct BsEventStackTrace {
     pub file: String,
     // Is there a scenario where the user might want this number to
@@ -9,7 +10,7 @@ pub struct BsEventStackTrace {
     pub line_number: i64,
     pub column_number: Option<i64>,
     pub method: String,
-    pub in_project: bool,
+    pub in_project: Option<bool>,
     pub code: Option<BsEventStackTraceCode>,
     pub frame_address: Option<String>,
     pub load_address: Option<String>,
@@ -21,4 +22,10 @@ pub struct BsEventStackTrace {
     pub macho_uuid: Option<String>,
     pub macho_vm_address: Option<String>,
     pub code_identifier: Option<String>
+}
+
+impl BsEventStackTrace {
+    pub fn builder() -> BsEventStackTraceBuilder {
+        BsEventStackTraceBuilder::default()
+    }
 }
