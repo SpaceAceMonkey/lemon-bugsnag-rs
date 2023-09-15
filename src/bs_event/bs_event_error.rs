@@ -12,7 +12,7 @@ pub struct BsEventError {
     pub threads: Option<Vec<BsEventThread>>,
     pub context: Option<String>,
     pub grouping_hash: Option<String>,
-    pub unhandled: Option<String>,
+    pub unhandled: Option<bool>,
     pub severity: Option<BsEnumEventSeverity>,
     pub severity_reason: Option<BsEventSeverityReason>,
     pub project_packages: Option<Vec<String>>,
@@ -21,7 +21,7 @@ pub struct BsEventError {
     pub device: Option<BsEventErrorDevice>,
     pub session: Option<BsEventErrorSession>,
     pub feature_flags: Option<Vec<BsEventErrorFeatureFlag>>,
-    pub metadata: Option<HashMap<String, String>>
+    pub meta_data: Option<HashMap<String, String>>
 }
 
 impl BsEventError {

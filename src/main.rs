@@ -1,5 +1,6 @@
 use std::collections::HashMap;
 
+use bs_builder::{bs_client_builder::BsClientBuilder, bs_client_builder_trait::BsClientBuilderTrait};
 use bs_client::{bs_error_client::BsErrorClient, bs_client_trait::BsClientTrait};
 use reqwest::Url;
 
@@ -12,6 +13,10 @@ mod bs_event;
 mod bs_common;
 
 pub fn main() {
+    let client  =
+        BsClientBuilder::error().reqwest().build().unwrap();
+
+    // let v: Vec<String> = [String::default()].into();
     // let e = bs_event::bs_enum_event_severity_reason_type::BsEnumEventSeverityReasonType::CallbackErrorIntercept;
     // println!("type: {}", e);
 

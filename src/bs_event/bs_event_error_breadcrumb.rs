@@ -1,10 +1,22 @@
 use std::collections::HashMap;
 
-use super::bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType;
+use super::{bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_event_error_breadcrumb_builder::BsEventErrorBreadcrumbBuilder};
 
 pub struct BsEventErrorBreadcrumb {
     pub timestamp: String,
     pub name: String,
     pub breadcrumb_type: BsEnumEventErrorBreadcrumbType,
     pub metadata: Option<HashMap<String, String>>
+}
+
+impl BsEventErrorBreadcrumb {
+    pub fn builder() -> BsEventErrorBreadcrumbBuilder {
+        BsEventErrorBreadcrumbBuilder::default()
+    }
+}
+
+impl Into<Vec<BsEventErrorBreadcrumb>> for BsEventErrorBreadcrumb {
+    fn into(self) -> Vec<BsEventErrorBreadcrumb> {
+        [self].into()
+    }
 }

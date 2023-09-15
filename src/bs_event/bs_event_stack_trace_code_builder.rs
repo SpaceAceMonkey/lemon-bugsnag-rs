@@ -2,6 +2,8 @@ use std::collections::HashMap;
 
 use serde::{Serialize, Deserialize};
 
+use crate::bs_error::bs_builder_error::BsBuilderError;
+
 use super::bs_event_stack_trace_code::BsEventStackTraceCode;
 
 #[derive(Serialize, Deserialize, Default, Debug)]
@@ -26,40 +28,44 @@ impl BsEventStackTraceCodeBuilder {
     // a3: code
     // ToDo: Does this match the order that BugSnag expects? The documentation
     // on this is unclear.
-    pub fn b1(&mut self, line_number: usize, code: String) -> &Self {
+    pub fn set_b1(&mut self, line_number: usize, code: String) -> &Self {
         self.code.lines_before[0] = Some((line_number, code));
 
         self
     }
 
-    pub fn b2(&mut self, line_number: usize, code: String) -> &Self {
+    pub fn set_b2(&mut self, line_number: usize, code: String) -> &Self {
         self.code.lines_before[1] = Some((line_number, code));
 
         self
     }
 
-    pub fn b3(&mut self, line_number: usize, code: String) -> &Self {
+    pub fn set_b3(&mut self, line_number: usize, code: String) -> &Self {
         self.code.lines_before[2] = Some((line_number, code));
 
         self
     }
 
-    pub fn a1(&mut self, line_number: usize, code: String) -> &Self {
+    pub fn set_a1(&mut self, line_number: usize, code: String) -> &Self {
         self.code.lines_after[0] = Some((line_number, code));
 
         self
     }
 
-    pub fn a2(&mut self, line_number: usize, code: String) -> &Self {
+    pub fn set_a2(&mut self, line_number: usize, code: String) -> &Self {
         self.code.lines_after[1] = Some((line_number, code));
 
         self
     }
 
-    pub fn a3(&mut self, line_number: usize, code: String) -> &Self {
+    pub fn set_a3(&mut self, line_number: usize, code: String) -> &Self {
         self.code.lines_after[2] = Some((line_number, code));
 
         self
+    }
+
+    pub fn build(self) -> BsEventStackTraceCode {
+        self.code
     }
 }
 

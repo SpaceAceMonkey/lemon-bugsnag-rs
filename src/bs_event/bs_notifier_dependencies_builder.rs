@@ -43,14 +43,13 @@ impl BsNotifierDependenciesBuilder {
         // documentation, and these fields are required for API calls, and
         // thus making them Option<String>s would break parity between our
         // structs and the API requirements. What do?
-        let empty_string: String = "".into();
-        if self.dependencies.name == empty_string {
+        if self.dependencies.name == String::default() {
             missing_fields.push("name".into());
         }
-        if self.dependencies.version == empty_string {
+        if self.dependencies.version == String::default() {
             missing_fields.push("version".into());
         }
-        if self.dependencies.url == empty_string {
+        if self.dependencies.url == String::default() {
             missing_fields.push("url".into());
         }
 

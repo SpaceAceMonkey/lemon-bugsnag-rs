@@ -39,14 +39,13 @@ impl BsNotifierBuilder {
         // ToDo: See notes on BsNotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
-        let empty_string: String = "".into();
-        if self.notifier.name == empty_string {
+        if self.notifier.name == String::default() {
             missing_fields.push("name".into());
         }
-        if self.notifier.version == empty_string {
+        if self.notifier.version == String::default() {
             missing_fields.push("version".into());
         }
-        if self.notifier.url == empty_string {
+        if self.notifier.url == String::default() {
             missing_fields.push("url".into());
         }
 

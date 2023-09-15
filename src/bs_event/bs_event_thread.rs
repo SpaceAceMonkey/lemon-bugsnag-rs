@@ -1,5 +1,6 @@
-use super::{bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType};
+use super::{bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_thread_builder::BsEventThreadBuilder};
 
+#[derive(Default)]
 pub struct BsEventThread {
     pub id: Option<String>,
     pub name: Option<String>,
@@ -9,3 +10,14 @@ pub struct BsEventThread {
     pub runtime_type: Option<BsEnumEventRuntimeType>
 }
 
+impl BsEventThread {
+    pub fn builder() -> BsEventThreadBuilder {
+        BsEventThreadBuilder::default()
+    }
+}
+
+impl Into<Vec<BsEventThread>> for BsEventThread {
+    fn into(self) -> Vec<BsEventThread> {
+        [self].into()
+    }
+}

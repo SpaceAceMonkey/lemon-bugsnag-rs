@@ -1,4 +1,6 @@
-use super::{bs_event_stack_trace::BsEventStackTrace, bs_event_stack_trace_code::BsEventStackTraceCode};
+use crate::bs_error::bs_builder_error::BsBuilderError;
+
+use super::{bs_event_stack_trace::BsEventStackTrace, bs_event_stack_trace_code::BsEventStackTraceCode, bs_event_error_builder::BsEventErrorBuilder};
 
 #[derive(Default)]
 pub struct BsEventStackTraceBuilder {
@@ -48,5 +50,120 @@ impl BsEventStackTraceBuilder {
         self.bs_event_stack_trace.code = Some(code.into());
 
         self
+    }
+
+    pub fn set_frame_address(
+        &mut self,
+        frame_address: impl Into<String>
+    ) -> &mut Self {
+        self.bs_event_stack_trace.frame_address = Some(frame_address.into());
+
+        self
+    }
+
+    pub fn set_load_address(
+        &mut self,
+        load_address: impl Into<String>
+    ) -> &mut Self {
+        self.bs_event_stack_trace.load_address = Some(load_address.into());
+
+        self
+    }
+
+    pub fn set_is_lr(
+        &mut self,
+        is_lr: bool
+    ) -> &mut Self {
+        self.bs_event_stack_trace.is_lr = Some(is_lr);
+
+        self
+    }
+
+    pub fn set_is_pc(
+        &mut self,
+        is_pc: bool
+    ) -> &mut Self {
+        self.bs_event_stack_trace.is_pc = Some(is_pc);
+
+        self
+    }
+
+    pub fn set_symbol_address(
+        &mut self,
+        symbol_address: impl Into<String>
+    ) -> &mut Self {
+        self.bs_event_stack_trace.symbol_address = Some(symbol_address.into());
+
+        self
+    }
+
+    pub fn set_macho_file(
+        &mut self,
+        macho_file: impl Into<String>
+    ) -> &mut Self {
+        self.bs_event_stack_trace.macho_file = Some(macho_file.into());
+
+        self
+    }
+
+    pub fn set_macho_load_address(
+        &mut self,
+        macho_load_address: impl Into<String>
+    ) -> &mut Self {
+        self.bs_event_stack_trace.macho_load_address = Some(macho_load_address.into());
+
+        self
+    }
+
+    pub fn set_macho_uuid(
+        &mut self,
+        macho_uuid: impl Into<String>
+    ) -> &mut Self {
+        self.bs_event_stack_trace.macho_uuid = Some(macho_uuid.into());
+
+        self
+    }
+
+    pub fn set_macho_vm_address(
+        &mut self,
+        macho_vm_address: impl Into<String>
+    ) -> &mut Self {
+        self.bs_event_stack_trace.macho_vm_address = Some(macho_vm_address.into());
+
+        self
+    }
+
+    pub fn set_code_identifier(
+        &mut self,
+        code_identifier: impl Into<String>
+    ) -> &mut Self {
+        self.bs_event_stack_trace.code_identifier = Some(code_identifier.into());
+
+        self
+    }
+
+    pub fn build(mut self) -> Result<BsEventStackTrace, BsBuilderError> {
+        // ToDo: See notes on BsNotifierDependenciesBuilder build() function.
+        let mut missing_fields: Vec<String> = Vec::new();
+
+        if self.file.is_none() {
+            missing_fields.push("file".into());
+        }
+        if self.line_number.is_none() {
+            missing_fields.push("line_number".into());
+        }
+        if self.method.is_none() {
+            missing_fields.push("method".into());
+        }
+        
+        if missing_fields.len() > 0 {
+            Err(BsBuilderError::MissingField(missing_fields))
+        } else {
+            self.bs_event_stack_trace.file = self.file.unwrap();
+            self.bs_event_stack_trace.line_number = self.line_number.unwrap();
+            self.bs_event_stack_trace.method = self.method.unwrap();
+    
+            Ok(self.bs_event_stack_trace)
+        }
     }
 }

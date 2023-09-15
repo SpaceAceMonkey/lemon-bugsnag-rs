@@ -29,3 +29,9 @@ impl BsEventStackTrace {
         BsEventStackTraceBuilder::default()
     }
 }
+
+impl Into<Vec<BsEventStackTrace>> for BsEventStackTrace {
+    fn into(self) -> Vec<BsEventStackTrace> {
+        [self].into()
+    }
+}

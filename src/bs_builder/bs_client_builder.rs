@@ -8,7 +8,7 @@ use super::{bs_client_builder_internal::BsClientBuilderInternal, bs_client_build
 pub struct BsClientBuilder;
 
 impl BsClientBuilder {
-    pub fn error(self) -> BsClientBuilderInternal {
+    pub fn error() -> BsClientBuilderInternal {
         let mut headers: HashMap<String, String> = HashMap::new();
         headers.insert("Bugsnag-Payload-Version".into(), "5".into());
 
