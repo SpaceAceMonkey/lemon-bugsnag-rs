@@ -24,7 +24,7 @@ impl BsSessionClient {
 }
 
 impl BsClientTrait for BsSessionClient{
-    fn send(self) -> Result<(),()> {
+    fn send(&mut self) -> Result<(),()> {
         todo!()
     }
 }

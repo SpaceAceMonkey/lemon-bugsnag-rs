@@ -3,7 +3,8 @@ use crate::{bs_client::bs_client_trait::BsClientTrait, bs_error::bs_error::BsErr
 use super::bs_client_builder_options::BsClientBuilderOptions;
 
 pub trait BsBackendBuilderTrait {
-    fn build(self) -> Result<Box<dyn BsClientTrait>, BsError>;
+    // fn client_builder(&mut self) -> T;
+    fn build(&mut self) -> Result<Box<dyn BsClientTrait>, BsError>;
     fn cobble(options: &mut BsClientBuilderOptions) -> String where Self: Sized {
         // Build URL, etc.
         match &options.url {

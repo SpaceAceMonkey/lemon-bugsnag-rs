@@ -11,7 +11,7 @@ pub struct BsClientReqwestError {
 }
 
 impl BsClientTrait for BsClientReqwestError {
-    fn send(self) -> Result<(),()> {
+    fn send(&mut self) -> Result<(),()> {
         todo!()
     }
 }

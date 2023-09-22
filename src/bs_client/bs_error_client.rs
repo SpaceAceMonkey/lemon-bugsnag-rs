@@ -24,7 +24,7 @@ impl BsErrorClient {
 }
 
 impl BsClientTrait for BsErrorClient{
-    fn send(self) -> Result<(),()> {
+    fn send(&mut self) -> Result<(),()> {
         todo!()
     }
 }

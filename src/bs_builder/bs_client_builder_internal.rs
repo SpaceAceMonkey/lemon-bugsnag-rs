@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use reqwest::Url;
+use reqwest::{Url, ClientBuilder};
 
 use crate::bs_client::bs_client_type::BsClientType;
 
@@ -17,7 +17,6 @@ impl BsClientBuilderInternal {
     // ToDo: Support proxies?
     // ToDo: Support timeout?
     
-
     pub fn scheme(&self) -> Option<&String> {
         self.options.scheme.as_ref()
     }
@@ -117,7 +116,10 @@ impl BsClientBuilderTrait for BsClientBuilderInternal {
         // ToDo: Think about ownership here, and transferring ownership of the options
         // struct while matching on one of its elements.
         match self.options.client_type {
-            BsClientType::Error => Box::new(BsClientBuilderReqwestError { options: self.options }),
+            BsClientType::Error => Box::new(BsClientBuilderReqwestError {
+                client_builder: ClientBuilder::default(),
+                options: self.options
+            }),
             BsClientType::Session => Box::new(BsClientBuilderReqwestSession { options: self.options }),
         }
     }

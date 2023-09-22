@@ -16,6 +16,8 @@ pub fn main() {
     let client  =
         BsClientBuilder::error().reqwest().build().unwrap();
 
+    // client.send();
+
     // let v: Vec<String> = [String::default()].into();
     // let e = bs_event::bs_enum_event_severity_reason_type::BsEnumEventSeverityReasonType::CallbackErrorIntercept;
     // println!("type: {}", e);
