@@ -1,9 +1,9 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, cell::RefCell, rc::Rc};
 use reqwest::{Url, ClientBuilder};
 
 use crate::bs_client::bs_client_type::BsClientType;
 
-use super::{bs_client_builder_options::BsClientBuilderOptions, bs_client_builder_trait::BsClientBuilderTrait, bs_client_builder_reqwest_error::BsClientBuilderReqwestError, bs_client_builder_reqwest_session::BsClientBuilderReqwestSession};
+use super::{bs_client_builder_options::BsClientBuilderOptions, bs_client_builder_reqwest_error::BsClientBuilderReqwestError};
 
 // ToDo: Consider making this internal or private to hide
 // it from the end user.
@@ -14,9 +14,6 @@ pub struct BsClientBuilderInternal {
 // ToDo: Do we want to return references, or should we
 // return owned values?
 impl BsClientBuilderInternal {
-    // ToDo: Support proxies?
-    // ToDo: Support timeout?
-    
     pub fn scheme(&self) -> Option<&String> {
         self.options.scheme.as_ref()
     }
@@ -111,16 +108,32 @@ impl BsClientBuilderInternal {
     }
 }
 
-impl BsClientBuilderTrait for BsClientBuilderInternal {
-    fn reqwest(self) -> Box<dyn super::bs_backend_builder_trait::BsBackendBuilderTrait> {
-        // ToDo: Think about ownership here, and transferring ownership of the options
-        // struct while matching on one of its elements.
-        match self.options.client_type {
-            BsClientType::Error => Box::new(BsClientBuilderReqwestError {
-                client_builder: ClientBuilder::default(),
-                options: self.options
-            }),
-            BsClientType::Session => Box::new(BsClientBuilderReqwestSession { options: self.options }),
+pub struct BsClientErrorBuilderInternal {
+    pub builder_internal: BsClientBuilderInternal
+}
+
+impl BsClientErrorBuilderInternal {
+    pub fn reqwest(self) -> BsClientBuilderReqwestError {
+        BsClientBuilderReqwestError {
+            client_or_builder: Rc::new(RefCell::new(ClientBuilder::default())),
+            options: self.builder_internal.options,
+            cb: Rc::default()
         }
     }
 }
+pub struct BsClientSessionBuilderInternal {
+    pub builder_internal: BsClientBuilderInternal
+}
+
+// impl BsClientSessionBuilderInternal {
+//     pub fn reqwest(self) -> BsClientBuilderReqwestSession {
+//         BsClientBuilderReqwestSession {
+//             client_or_builder: ClientBuilder::default(),
+//             options: self.builder_internal.options
+//         }
+//     }
+// }
+
+// pub trait BsClientBuilderInternalTrait {
+//     fn reqwest(self) -> ;
+// }

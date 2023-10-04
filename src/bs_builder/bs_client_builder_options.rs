@@ -2,6 +2,7 @@ use std::collections::HashMap;
 use reqwest::Url;
 use crate::bs_client::bs_client_type::BsClientType;
 
+#[derive(Debug)]
 pub struct BsClientBuilderOptions {
     pub client_type: BsClientType,
     pub scheme: Option<String>,

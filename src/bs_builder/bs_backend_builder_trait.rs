@@ -2,9 +2,14 @@ use crate::{bs_client::bs_client_trait::BsClientTrait, bs_error::bs_error::BsErr
 
 use super::bs_client_builder_options::BsClientBuilderOptions;
 
-pub trait BsBackendBuilderTrait {
-    // fn client_builder(&mut self) -> T;
-    fn build(&mut self) -> Result<Box<dyn BsClientTrait>, BsError>;
+pub trait BsBackendBuilderTrait<T, E> {
+    /// Return the underlying client or builder to allow callers to set
+    /// options that are not supported by BsClientBuilderInternal.
+    /// This function moves self because the builder or client may
+    /// have functions that also move self, and therefore cannot
+    /// be behind references.
+    fn client_or_builder(&self) -> E;
+    fn build(self) -> Result<T, BsError>;
     fn cobble(options: &mut BsClientBuilderOptions) -> String where Self: Sized {
         // Build URL, etc.
         match &options.url {
