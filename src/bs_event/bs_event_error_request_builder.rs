@@ -53,7 +53,7 @@ impl BsEventErrorRequestBuilder {
         self
     }
 
-    pub fn build(self) -> BsEventErrorRequest {
-        self.request
+    pub fn build(&self) -> BsEventErrorRequest {
+        self.request.clone()
     }
 }

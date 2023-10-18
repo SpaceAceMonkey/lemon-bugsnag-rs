@@ -8,6 +8,8 @@ pub trait BsBackendBuilderTrait<T, E> {
     /// This function moves self because the builder or client may
     /// have functions that also move self, and therefore cannot
     /// be behind references.
+    /// ToDo: Should we just do away with this, and allow implementors
+    /// to expose internal builders and clients as they see fit?
     fn client_or_builder(&self) -> E;
     fn build(self) -> Result<T, BsError>;
     fn cobble(options: &mut BsClientBuilderOptions) -> String where Self: Sized {

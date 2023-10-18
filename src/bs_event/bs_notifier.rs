@@ -1,6 +1,6 @@
 use super::{bs_notifier_dependencies::BsNotifierDependencies, bs_notifier_builder::BsNotifierBuilder};
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 pub struct BsNotifier {
     pub name: String,
     pub version: String,

@@ -1,12 +1,13 @@
 use std::collections::HashMap;
 
-use crate::bs_common::{bs_user::BsUser, bs_session::BsSession};
+use crate::{bs_common::{bs_user::BsUser, bs_session::BsSession}, bs_error::bs_enum_builder_error::BsEnumBuilderError};
 
 use super::{bs_event_error_exception::BsEventErrorException, bs_event_error::BsEventError, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_event_error_request::BsEventErrorRequest, bs_event_thread::BsEventThread, bs_enum_event_severity::BsEnumEventSeverity, bs_event_severity_reason::BsEventSeverityReason, bs_app::BsApp, bs_event_error_app::BsEventErrorApp, bs_event_error_device::BsEventErrorDevice, bs_event_error_session::BsEventErrorSession, bs_event_error_feature_flag::BsEventErrorFeatureFlag};
 
 #[derive(Default)]
 pub struct BsEventErrorBuilder {
-    error_event: BsEventError
+    error_event: BsEventError,
+    exceptions: Option<Vec<BsEventErrorException>>
 }
 
 impl BsEventErrorBuilder {
@@ -14,7 +15,7 @@ impl BsEventErrorBuilder {
         &mut self,
         exceptions: Vec<BsEventErrorException>
     ) -> &mut Self {
-        self.error_event.exceptions = exceptions;
+        self.exceptions = exceptions.into();
 
         self
     }
@@ -152,5 +153,21 @@ impl BsEventErrorBuilder {
         self.error_event.meta_data = Some(meta_data);
 
         self
+    }
+
+    pub fn build(&self) -> Result<BsEventError, BsEnumBuilderError> {
+        let mut missing_fields: Vec<String> = Vec::new();
+
+        if self.exceptions.is_none() {
+            missing_fields.push("exceptions".into());
+        }
+
+        if missing_fields.len() > 0 {
+            Err(BsEnumBuilderError::MissingField(missing_fields))
+        } else {
+            self.error_event.exceptions = self.exceptions.unwrap();
+
+            Ok(self.error_event.clone())
+        }
     }
 }

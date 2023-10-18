@@ -1,5 +1,6 @@
 use super::bs_enum_event_error_binary_arch::BsEnumEventErrorBinaryArch;
 
+#[derive(Clone)]
 pub struct BsEventErrorApp {
     pub id: Option<String>,
     pub version: Option<String>,

@@ -14,6 +14,10 @@ pub struct BsClientBuilderInternal {
 // ToDo: Do we want to return references, or should we
 // return owned values?
 impl BsClientBuilderInternal {
+    pub fn client_type(&self) -> &BsClientType {
+        &self.options.client_type
+    }
+
     pub fn scheme(&self) -> Option<&String> {
         self.options.scheme.as_ref()
     }
@@ -115,9 +119,8 @@ pub struct BsClientErrorBuilderInternal {
 impl BsClientErrorBuilderInternal {
     pub fn reqwest(self) -> BsClientBuilderReqwestError {
         BsClientBuilderReqwestError {
-            client_or_builder: Rc::new(RefCell::new(ClientBuilder::default())),
-            options: self.builder_internal.options,
-            cb: Rc::default()
+            client_or_builder: ClientBuilder::default(),
+            options: self.builder_internal.options
         }
     }
 }

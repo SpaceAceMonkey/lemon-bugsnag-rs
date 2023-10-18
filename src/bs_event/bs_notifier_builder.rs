@@ -1,27 +1,30 @@
-use crate::bs_error::bs_builder_error::BsBuilderError;
+use crate::bs_error::bs_enum_builder_error::BsEnumBuilderError;
 
 use super::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies};
 
 #[derive(Default)]
 pub struct BsNotifierBuilder {
-    notifier: BsNotifier
+    notifier: BsNotifier,
+    name: Option<String>,
+    version: Option<String>,
+    url: Option<String>
 }
 
 impl BsNotifierBuilder {
     pub fn set_name(&mut self, name: impl Into<String>) -> &mut Self {
-        self.notifier.name = name.into();
+        self.name = name.into().into();
 
         self
     }
 
     pub fn set_version(&mut self, version: impl Into<String>) -> &mut Self {
-        self.notifier.version = version.into();
+        self.version = version.into().into();
 
         self
     }
 
     pub fn set_url(&mut self, url: impl Into<String>) -> &mut Self {
-        self.notifier.url = url.into();
+        self.url = url.into().into();
 
         self
     }
@@ -35,24 +38,28 @@ impl BsNotifierBuilder {
         self
     }
 
-    pub fn build(self) -> Result<BsNotifier, BsBuilderError> {
+    pub fn build(&self) -> Result<BsNotifier, BsEnumBuilderError> {
         // ToDo: See notes on BsNotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
-        if self.notifier.name == String::default() {
+        if self.name == None {
             missing_fields.push("name".into());
         }
-        if self.notifier.version == String::default() {
+        if self.version == None {
             missing_fields.push("version".into());
         }
-        if self.notifier.url == String::default() {
+        if self.url == None {
             missing_fields.push("url".into());
         }
 
         if missing_fields.len() > 0 {
-            Err(BsBuilderError::MissingField(missing_fields))
+            Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
-            Ok(self.notifier)
+            self.notifier.name = self.name.unwrap();
+            self.notifier.version = self.version.unwrap();
+            self.notifier.url = self.url.unwrap();
+            
+            Ok(self.notifier.clone())
         }
     }
 }

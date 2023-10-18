@@ -1,32 +1,35 @@
-use crate::bs_error::bs_builder_error::BsBuilderError;
+use crate::bs_error::bs_enum_builder_error::BsEnumBuilderError;
 
 use super::bs_notifier_dependencies::BsNotifierDependencies;
 
 #[derive(Default)]
 pub struct BsNotifierDependenciesBuilder {
-    dependencies: BsNotifierDependencies
+    dependencies: BsNotifierDependencies,
+    name: Option<String>,
+    version: Option<String>,
+    url: Option<String>
 }
 
 impl BsNotifierDependenciesBuilder {
     pub fn set_name(&mut self, name: impl Into<String>) -> &mut Self {
-        self.dependencies.name = name.into();
+        self.name = name.into().into();
 
         self
     }
 
     pub fn set_version(&mut self, version: impl Into<String>) -> &mut Self {
-        self.dependencies.version = version.into();
+        self.version = version.into().into();
 
         self
     }
 
     pub fn set_url(&mut self, url: impl Into<String>) -> &mut Self {
-        self.dependencies.url = url.into();
+        self.url = url.into().into();
 
         self
     }
 
-    pub fn build(self) -> Result<BsNotifierDependencies, BsBuilderError> {
+    pub fn build(&self) -> Result<BsNotifierDependencies, BsEnumBuilderError> {
         // ToDo: Is it worth worrying about needlessly calling Vec::new(),
         // here? We will only use this vector if one or more fields on the
         // dependencies struct have no value.
@@ -43,20 +46,24 @@ impl BsNotifierDependenciesBuilder {
         // documentation, and these fields are required for API calls, and
         // thus making them Option<String>s would break parity between our
         // structs and the API requirements. What do?
-        if self.dependencies.name == String::default() {
+        if self.name.is_none() {
             missing_fields.push("name".into());
         }
-        if self.dependencies.version == String::default() {
+        if self.version.is_none() {
             missing_fields.push("version".into());
         }
-        if self.dependencies.url == String::default() {
+        if self.url.is_none() {
             missing_fields.push("url".into());
         }
 
         if missing_fields.len() > 0 {
-            Err(BsBuilderError::MissingField(missing_fields))
+            Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
-            Ok(self.dependencies)
+            self.dependencies.name = self.name.unwrap();
+            self.dependencies.version = self.version.unwrap();
+            self.dependencies.url = self.url.unwrap();
+
+            Ok(self.dependencies.clone())
         }
     }
 }

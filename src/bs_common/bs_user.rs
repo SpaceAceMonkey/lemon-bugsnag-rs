@@ -1,3 +1,4 @@
+#[derive(Clone)]
 pub struct BsUser {
     pub id: Option<String>,
     pub name: Option<String>,

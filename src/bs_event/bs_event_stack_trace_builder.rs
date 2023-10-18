@@ -1,4 +1,4 @@
-use crate::bs_error::bs_builder_error::BsBuilderError;
+use crate::bs_error::bs_enum_builder_error::BsEnumBuilderError;
 
 use super::{bs_event_stack_trace::BsEventStackTrace, bs_event_stack_trace_code::BsEventStackTraceCode, bs_event_error_builder::BsEventErrorBuilder};
 
@@ -142,7 +142,7 @@ impl BsEventStackTraceBuilder {
         self
     }
 
-    pub fn build(mut self) -> Result<BsEventStackTrace, BsBuilderError> {
+    pub fn build(&self) -> Result<BsEventStackTrace, BsEnumBuilderError> {
         // ToDo: See notes on BsNotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
@@ -157,13 +157,13 @@ impl BsEventStackTraceBuilder {
         }
         
         if missing_fields.len() > 0 {
-            Err(BsBuilderError::MissingField(missing_fields))
+            Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
             self.bs_event_stack_trace.file = self.file.unwrap();
             self.bs_event_stack_trace.line_number = self.line_number.unwrap();
             self.bs_event_stack_trace.method = self.method.unwrap();
     
-            Ok(self.bs_event_stack_trace)
+            Ok(self.bs_event_stack_trace.clone())
         }
     }
 }

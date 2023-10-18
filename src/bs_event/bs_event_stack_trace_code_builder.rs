@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use serde::{Serialize, Deserialize};
 
-use crate::bs_error::bs_builder_error::BsBuilderError;
+use crate::bs_error::bs_enum_builder_error::BsEnumBuilderError;
 
 use super::bs_event_stack_trace_code::BsEventStackTraceCode;
 

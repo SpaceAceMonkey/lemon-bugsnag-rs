@@ -1,3 +1,4 @@
+#[derive(Clone)]
 pub struct BsRuntimeVersion {
     pub android_api_level: Option<String>,
     pub bottle: Option<String>,

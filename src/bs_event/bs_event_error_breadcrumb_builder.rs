@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::bs_error::bs_builder_error::BsBuilderError;
+use crate::bs_error::bs_enum_builder_error::BsEnumBuilderError;
 
 use super::{bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb};
 
@@ -57,7 +57,7 @@ impl BsEventErrorBreadcrumbBuilder {
         self
     }
 
-    pub fn build(self) -> Result<BsEventErrorBreadcrumb, BsBuilderError> {
+    pub fn build(self) -> Result<BsEventErrorBreadcrumb, BsEnumBuilderError> {
         // ToDo: See notes on BsNotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
@@ -72,7 +72,7 @@ impl BsEventErrorBreadcrumbBuilder {
         }
 
         if missing_fields.len() > 0 {
-            Err(BsBuilderError::MissingField(missing_fields))
+            Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
             Ok(
                 BsEventErrorBreadcrumb {

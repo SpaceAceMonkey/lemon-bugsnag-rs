@@ -1,3 +1,4 @@
+#[derive(Clone)]
 pub struct BsEventSeverityReasonAttribute {
     error_type: Option<String>,
     level: Option<String>,

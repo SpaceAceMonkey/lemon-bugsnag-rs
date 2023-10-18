@@ -51,7 +51,7 @@ impl BsEventThreadBuilder {
         self
     }
 
-    pub fn build(self) -> BsEventThread {
-        self.thread
+    pub fn build(&self) -> BsEventThread {
+        self.thread.clone()
     }
 }

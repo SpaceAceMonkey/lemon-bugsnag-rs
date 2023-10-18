@@ -1,6 +1,6 @@
 use super::{bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_thread_builder::BsEventThreadBuilder};
 
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct BsEventThread {
     pub id: Option<String>,
     pub name: Option<String>,

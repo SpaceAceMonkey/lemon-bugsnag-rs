@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use serde::{Serialize, Deserialize};
 
-#[derive(Serialize, Deserialize, Default, Debug)]
+#[derive(Clone, Default, Debug, Deserialize, Serialize)]
 pub struct BsEventStackTraceCode {
     pub lines_after: [Option<(usize, String)>; 3],
     pub lines_before: [Option<(usize, String)>; 3]

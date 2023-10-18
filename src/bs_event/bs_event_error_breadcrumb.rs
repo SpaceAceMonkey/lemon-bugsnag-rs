@@ -2,6 +2,7 @@ use std::collections::HashMap;
 
 use super::{bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_event_error_breadcrumb_builder::BsEventErrorBreadcrumbBuilder};
 
+#[derive(Clone)]
 pub struct BsEventErrorBreadcrumb {
     pub timestamp: String,
     pub name: String,

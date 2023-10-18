@@ -1,6 +1,6 @@
 use std::fmt;
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub enum BsEnumEventSeverityReasonType {
     UnhandledException,
     UnhandledError,
