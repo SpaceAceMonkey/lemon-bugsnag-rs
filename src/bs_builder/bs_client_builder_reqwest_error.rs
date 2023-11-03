@@ -2,14 +2,16 @@ use std::{rc::Rc, cell::RefCell, borrow::BorrowMut};
 
 use reqwest::{ClientBuilder, header::{HeaderValue, HeaderMap, HeaderName}, Client};
 
-use crate::{bs_client::{bs_client_trait::BsClientTrait, bs_client_reqwest_error::BsClientReqwestError}, bs_error::bs_error::BsError};
+use crate::{bs_client::{bs_client_trait::BsClientTrait, bs_client_reqwest_error::BsClientReqwestError}, bs_error::bs_error::BsError, bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError}};
 
 use super::{bs_backend_builder_trait::BsBackendBuilderTrait, bs_client_builder_options::BsClientBuilderOptions};
 
-#[derive(Debug)]
 pub struct BsClientBuilderReqwestError {
     pub client_or_builder: ClientBuilder,
-    pub options: BsClientBuilderOptions
+    pub options: BsClientBuilderOptions,
+    pub payload_version: Option<String>,
+    pub notifier: Option<BsNotifier>,
+    pub events: Option<Vec<BsEventError>>
 }
 
 impl BsClientBuilderReqwestError {

@@ -9,9 +9,6 @@ pub struct BsClientBuilder;
 
 impl BsClientBuilder {
     pub fn error() -> BsClientErrorBuilderInternal {
-        let mut headers: HashMap<String, String> = HashMap::new();
-        headers.insert("Bugsnag-Payload-Version".into(), "5".into());
-
         BsClientErrorBuilderInternal {
             builder_internal: BsClientBuilderInternal {
                 options: BsClientBuilderOptions {
@@ -25,10 +22,12 @@ impl BsClientBuilder {
                     port: None,
                     endpoint: None,
                     api_key: None,
-                    // Note: In any future clients, headers needs to always be
-                    // initialized. A simple HashMap::new() is sufficient.
-                    headers: Some(headers)
-                }
+                    headers: Some(HashMap::new())
+                },
+                payload_version: Some("5".into()),
+                notifier: None,
+                events: None,
+                
             }
         }
     }

@@ -57,7 +57,7 @@ impl BsEventErrorBreadcrumbBuilder {
         self
     }
 
-    pub fn build(self) -> Result<BsEventErrorBreadcrumb, BsEnumBuilderError> {
+    pub fn build(&mut self) -> Result<BsEventErrorBreadcrumb, BsEnumBuilderError> {
         // ToDo: See notes on BsNotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
@@ -76,10 +76,10 @@ impl BsEventErrorBreadcrumbBuilder {
         } else {
             Ok(
                 BsEventErrorBreadcrumb {
-                    timestamp: self.timestamp,
-                    name: self.name,
-                    breadcrumb_type: self.breadcrumb_type.unwrap(),
-                    metadata: self.metadata,
+                    timestamp: self.timestamp.clone(),
+                    name: self.name.clone(),
+                    breadcrumb_type: self.breadcrumb_type.clone().unwrap(),
+                    metadata: self.metadata.clone(),
                 }
             )
         }

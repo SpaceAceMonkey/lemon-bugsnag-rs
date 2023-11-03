@@ -155,7 +155,7 @@ impl BsEventErrorBuilder {
         self
     }
 
-    pub fn build(&self) -> Result<BsEventError, BsEnumBuilderError> {
+    pub fn build(&mut self) -> Result<BsEventError, BsEnumBuilderError> {
         let mut missing_fields: Vec<String> = Vec::new();
 
         if self.exceptions.is_none() {
@@ -165,7 +165,7 @@ impl BsEventErrorBuilder {
         if missing_fields.len() > 0 {
             Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
-            self.error_event.exceptions = self.exceptions.unwrap();
+            self.error_event.exceptions = self.exceptions.clone().unwrap();
 
             Ok(self.error_event.clone())
         }

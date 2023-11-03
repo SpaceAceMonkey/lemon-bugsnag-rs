@@ -142,7 +142,7 @@ impl BsEventStackTraceBuilder {
         self
     }
 
-    pub fn build(&self) -> Result<BsEventStackTrace, BsEnumBuilderError> {
+    pub fn build(&mut self) -> Result<BsEventStackTrace, BsEnumBuilderError> {
         // ToDo: See notes on BsNotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
@@ -159,9 +159,9 @@ impl BsEventStackTraceBuilder {
         if missing_fields.len() > 0 {
             Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
-            self.bs_event_stack_trace.file = self.file.unwrap();
-            self.bs_event_stack_trace.line_number = self.line_number.unwrap();
-            self.bs_event_stack_trace.method = self.method.unwrap();
+            self.bs_event_stack_trace.file = self.file.clone().unwrap();
+            self.bs_event_stack_trace.line_number = self.line_number.clone().unwrap();
+            self.bs_event_stack_trace.method = self.method.clone().unwrap();
     
             Ok(self.bs_event_stack_trace.clone())
         }

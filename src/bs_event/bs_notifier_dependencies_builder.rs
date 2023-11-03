@@ -29,7 +29,7 @@ impl BsNotifierDependenciesBuilder {
         self
     }
 
-    pub fn build(&self) -> Result<BsNotifierDependencies, BsEnumBuilderError> {
+    pub fn build(&mut self) -> Result<BsNotifierDependencies, BsEnumBuilderError> {
         // ToDo: Is it worth worrying about needlessly calling Vec::new(),
         // here? We will only use this vector if one or more fields on the
         // dependencies struct have no value.
@@ -59,9 +59,9 @@ impl BsNotifierDependenciesBuilder {
         if missing_fields.len() > 0 {
             Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
-            self.dependencies.name = self.name.unwrap();
-            self.dependencies.version = self.version.unwrap();
-            self.dependencies.url = self.url.unwrap();
+            self.dependencies.name = self.name.clone().unwrap();
+            self.dependencies.version = self.version.clone().unwrap();
+            self.dependencies.url = self.url.clone().unwrap();
 
             Ok(self.dependencies.clone())
         }

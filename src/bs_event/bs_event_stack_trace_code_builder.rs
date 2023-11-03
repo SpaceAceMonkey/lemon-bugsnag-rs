@@ -64,15 +64,11 @@ impl BsEventStackTraceCodeBuilder {
         self
     }
 
-    pub fn build(self) -> BsEventStackTraceCode {
-        self.code
+    pub fn build(&mut self) -> BsEventStackTraceCode {
+        self.code.clone()
     }
 }
 
-// Where I left off: I added builders for notifier, and notifier dependencies.
-// Created a BsEventStackTraceCodeBuilder (this file), and moved a1-b3
-// functions out of BsEventStackTraceCode and into this file. See code, above.
-// Next steps: Finish this builder, possibly renaming the functions, above,
-// to match the set_xx() pattern the other builders use for their setter
-// function names. After that, back up one level to the stack trace field on
-// the exceptions struct, and finish the BsEventStackTraceBuilder.
+#[cfg(test)]
+pub fn test() {
+}

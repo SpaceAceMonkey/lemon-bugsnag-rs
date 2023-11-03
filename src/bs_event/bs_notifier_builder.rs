@@ -38,7 +38,7 @@ impl BsNotifierBuilder {
         self
     }
 
-    pub fn build(&self) -> Result<BsNotifier, BsEnumBuilderError> {
+    pub fn build(&mut self) -> Result<BsNotifier, BsEnumBuilderError> {
         // ToDo: See notes on BsNotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
@@ -55,9 +55,9 @@ impl BsNotifierBuilder {
         if missing_fields.len() > 0 {
             Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
-            self.notifier.name = self.name.unwrap();
-            self.notifier.version = self.version.unwrap();
-            self.notifier.url = self.url.unwrap();
+            self.notifier.name = self.name.clone().unwrap();
+            self.notifier.version = self.version.clone().unwrap();
+            self.notifier.url = self.url.clone().unwrap();
             
             Ok(self.notifier.clone())
         }

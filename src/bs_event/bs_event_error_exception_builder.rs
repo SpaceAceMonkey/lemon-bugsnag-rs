@@ -10,32 +10,32 @@ pub struct BsEventErrorExceptionBuilder {
 }
 
 impl BsEventErrorExceptionBuilder {
-    pub fn set_error_class(&self, error_class: String) -> &Self {
+    pub fn set_error_class(&mut self, error_class: String) -> &mut Self {
         self.error_class = Some(error_class);
 
         self
     }
 
-    pub fn set_message(&self, message: String) -> &Self {
+    pub fn set_message(&mut self, message: String) -> &mut Self {
         self.exception.message = Some(message);
 
         self
     }
 
-    pub fn set_stack_trace(&self, stack_traces: Vec<BsEventStackTrace>) -> &Self {
+    pub fn set_stack_trace(&mut self, stack_traces: Vec<BsEventStackTrace>) -> &mut Self {
         self.stack_traces = Some(stack_traces);
 
         self
     }
 
-    pub fn set_runtime_type(&self, runtime_type: BsEnumEventRuntimeType) -> &Self {
+    pub fn set_runtime_type(&mut self, runtime_type: BsEnumEventRuntimeType) -> &mut Self {
         self.exception.runtime_type = Some(runtime_type);
 
         self
     }
 
     // ToDo: Change other builders to use non-consuming build() functions?
-    pub fn build(&self) -> Result<BsEventErrorException, BsEnumBuilderError> {
+    pub fn build(&mut self) -> Result<BsEventErrorException, BsEnumBuilderError> {
         let mut missing_fields: Vec<String> = Vec::new();
 
         if self.error_class.is_none() {
@@ -49,8 +49,8 @@ impl BsEventErrorExceptionBuilder {
         if missing_fields.len() > 0 {
             Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
-            self.exception.error_class = self.error_class.unwrap();
-            self.exception.stack_traces = self.stack_traces.unwrap();
+            self.exception.error_class = self.error_class.clone().unwrap();
+            self.exception.stack_traces = self.stack_traces.clone().unwrap();
 
             Ok(self.exception.clone())
         }

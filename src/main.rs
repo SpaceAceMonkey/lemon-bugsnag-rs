@@ -15,7 +15,8 @@ mod bs_event;
 mod bs_common;
 
 pub fn main() {
-    let mut client_builder = BsClientBuilder::error().reqwest();
+    // client_builder.
+
     // client_builder.
     let mut notifier = BsNotifierBuilder::default();
     notifier.set_name("market-information-api-rust").set_url("http://our.url").set_version("1.0.0");
@@ -30,13 +31,93 @@ pub fn main() {
 //     left + right
 // }
 
-// #[cfg(test)]
-// mod tests {
-//     use super::*;
+#[cfg(test)]
+mod tests {
+    use crate::bs_event::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies, bs_event_error::BsEventError, bs_event_error_exception::BsEventErrorException, bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType};
 
-//     #[test]
-//     fn it_works() {
-//         let result = add(2, 2);
-//         assert_eq!(result, 4);
-//     }
-// }
+    use super::*;
+
+    // #[test]
+
+    #[test]
+    pub fn test_request() {
+        let mut cb = BsClientBuilder::error();
+        cb.set_api_key("API_KEY".into())
+        .set_notifier(
+            BsNotifier::builder()
+                .set_name("Our client test")
+                .set_version("2.0")
+                .set_url(Url::parse("https://dev.null/").unwrap())
+                .set_dependencies(
+                    Some([
+                        BsNotifierDependencies::builder()
+                        .set_name("Dependency name")
+                        .set_version("Dependency version")
+                        .set_url(Url::parse("http://dependency.dev").unwrap())
+                        .build().unwrap()
+                    ].into())
+                )
+                .build().unwrap()
+        )
+        .set_events(
+            [
+                BsEventError::builder()
+                    .set_exceptions(
+                        [
+                            BsEventErrorException::builder()
+                            .set_error_class("Exception name goes here".into())
+                            .set_message("This is an error message".into())
+                            .set_stack_trace(
+                                [
+                                    BsEventStackTrace::builder()
+                                        .set_file("this is the file the error occurred in")
+                                        .set_line_number(42)
+                                        .set_column_number(128)
+                                        .set_method("method_name()")
+                                        .set_in_project(true)
+                                        .set_code(
+                                            BsEventStackTraceCode::from(
+                                                &[
+                                                    None,
+                                                    None,
+                                                    Some((2, "This is the code on line 2".to_string())),
+                                                    Some((2, "This is the code on line 4".to_string())),
+                                                    None,
+                                                    None
+                                                ][..]
+                                            )
+                                        )
+                                        .set_frame_address("0x00BFD60000")
+                                        .set_load_address ("0x0000000000")
+                                        .set_is_lr(false)
+                                        .set_is_pc(false)
+                                        .set_symbol_address("0x00bb00bbdd")
+                                        .set_macho_file("we don't have this nosnense")
+                                        .set_macho_load_address("0x00ffff00dd")
+                                        .set_macho_uuid("asdffdsaqwerrewq")
+                                        .set_macho_vm_address("Come on, now")
+                                        .set_code_identifier("this is probably going to be a hash of the binary or something")
+                                        .build().unwrap()
+                                ].into()
+                            )
+                            .set_runtime_type(BsEnumEventRuntimeType::Go)
+                            .build().unwrap()
+                        ].into()
+                    )
+                    .set_breadcrumbs(
+                        [
+                            BsEventErrorBreadcrumb::builder()
+                                .set_timestamp("Right now")
+                                .set_name("This is the name of a breadcrumb")
+                                .set_breadcrumb_type(BsEnumEventErrorBreadcrumbType::Navigation)
+                                .set_metadata(Some(HashMap::new()))
+                                .build().unwrap()
+                        ]
+                    )
+                    .build().unwrap()
+            ].into()
+        );
+
+        let r = cb.reqwest().build().unwrap();
+    }
+}
