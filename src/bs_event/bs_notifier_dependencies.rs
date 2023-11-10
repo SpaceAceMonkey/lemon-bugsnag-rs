@@ -1,6 +1,8 @@
+use serde::Serialize;
+
 use super::bs_notifier_dependencies_builder::BsNotifierDependenciesBuilder;
 
-#[derive(Default, Clone)]
+#[derive(Default, Clone, Serialize)]
 pub struct BsNotifierDependencies {
     pub name: String,
     pub version: String,

@@ -1,8 +1,10 @@
 use std::collections::HashMap;
 
+use serde::Serialize;
+
 use super::bs_event_error_request_builder::BsEventErrorRequestBuilder;
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, Serialize)]
 pub struct BsEventErrorRequest {
     pub client_ip: Option<String>,
     // ToDo: Auto-fill this from the headers set in the BsClientBuilderOptions

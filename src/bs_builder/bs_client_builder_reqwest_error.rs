@@ -1,50 +1,48 @@
 use std::{rc::Rc, cell::RefCell, borrow::BorrowMut};
 
-use reqwest::{ClientBuilder, header::{HeaderValue, HeaderMap, HeaderName}, Client};
+use reqwest::{ClientBuilder, header::{HeaderValue, HeaderMap, HeaderName}, Client, Error};
 
-use crate::{bs_client::{bs_client_trait::BsClientTrait, bs_client_reqwest_error::BsClientReqwestError}, bs_error::bs_error::BsError, bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError}};
+use crate::{bs_client::{bs_client_trait::BsClientTrait, bs_client_reqwest_error::BsClientReqwestError}, bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError}};
 
 use super::{bs_backend_builder_trait::BsBackendBuilderTrait, bs_client_builder_options::BsClientBuilderOptions};
 
 pub struct BsClientBuilderReqwestError {
-    pub client_or_builder: ClientBuilder,
+    pub client_builder: ClientBuilder,
     pub options: BsClientBuilderOptions,
-    pub payload_version: Option<String>,
+    pub api_key: Option<String>,
+    pub payload_version: String,
     pub notifier: Option<BsNotifier>,
     pub events: Option<Vec<BsEventError>>
 }
 
 impl BsClientBuilderReqwestError {
-    ///
-    /// ToDo: Not really necessary if we leave client_or_builder as a
-    /// pub member of BsClientBuilderReqwestError.
-    /// Do we want to make client_or_builder private?
-    /// 
-    pub fn set_client_or_builder(&mut self, client_or_builder: ClientBuilder) {
-        self.client_or_builder = client_or_builder;
+    pub fn client_builder(&mut self, client_builder: ClientBuilder) {
+        self.client_builder = client_builder;
     }
 }
 
-impl BsBackendBuilderTrait<BsClientReqwestError, Option<()>> for BsClientBuilderReqwestError {
-    fn client_or_builder(&self) -> Option<()> {
-        None
-    }
-
+impl BsBackendBuilderTrait<BsClientReqwestError, Error> for BsClientBuilderReqwestError {
     fn build(mut self) -> 
-        Result<BsClientReqwestError, BsError> {
+        Result<BsClientReqwestError, Error> {
         let url = Self::cobble(&mut self.options);
 
-        if self.options.api_key.is_some() {
+        let mut payload = crate::bs_event::bs_payload_error
+            ::BsPayloadError::default();
+
+        if self.api_key.is_some() {
             let headers = self.options.headers.as_mut().unwrap();
             headers.insert(
                 "Bugsnag-Api-Key".to_string(),
-                self.options.api_key.clone().unwrap()
+                self.api_key.clone().unwrap()
             );
-            
-            // self.options.headers = Some(*headers);
+
+            payload.api_key = self.api_key.clone();
         }
+
+        payload.payload_version = self.payload_version.clone();
+        
         let client =
-            self.client_or_builder
+            self.client_builder
             // ToDo: I'm not sure I like relying on headers always being
             // initialized. See comment in error() in
             // bs_client_builder.rs for details. Perhaps we should not
@@ -61,10 +59,7 @@ impl BsBackendBuilderTrait<BsClientReqwestError, Option<()>> for BsClientBuilder
                     )
                 }
             ).collect::<HeaderMap>())
-            .build()?;
-
-        let payload = crate::bs_event::bs_payload_error
-            ::BsPayloadError::default();
+            .build()?;        
 
         Ok(BsClientReqwestError {
             url,

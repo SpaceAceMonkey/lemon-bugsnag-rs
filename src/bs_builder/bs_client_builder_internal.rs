@@ -9,7 +9,8 @@ use super::{bs_client_builder_options::BsClientBuilderOptions, bs_client_builder
 // it from the end user.
 pub struct BsClientBuilderInternal {
     pub(crate) options: BsClientBuilderOptions,
-    pub(crate) payload_version: Option<String>,
+    pub(crate) api_key: Option<String>,
+    pub(crate) payload_version: String,
     pub(crate) notifier: Option<BsNotifier>,
     pub(crate) events: Option<Vec<BsEventError>>
 }
@@ -17,7 +18,8 @@ pub struct BsClientBuilderInternal {
 // ToDo: Do we want to return references, or should we
 // return owned values?
 impl BsClientBuilderInternal {
-
+    // ToDo: Support multiple verbs, such as POST, PATCH, etc?
+    
     // ToDo: Do we want to force the user to specify an API key by,
     // for example, adding another intermediate builder struct,
     // such as BsApiKeyConfigured which would provide the error()
@@ -29,11 +31,11 @@ impl BsClientBuilderInternal {
     // 8/8/2023 while working alone. Remember to talk it over with
     // the other Rusty Rebels.
     pub fn api_key(&self) -> Option<String> {
-        self.options.api_key.clone()
+        self.api_key.clone()
     }
 
     pub fn set_api_key(&mut self, key: &str) -> &mut Self {
-        self.options.api_key = Some(key.into());
+        self.api_key = Some(key.into());
 
         self
     }
@@ -110,12 +112,12 @@ impl BsClientBuilderInternal {
         self
     }
 
-    pub fn payload_version(&self) -> Option<String> {
+    pub fn payload_version(&self) -> String {
         self.payload_version.clone()
     }
 
     pub fn set_payload_version(&mut self, payload_version: String) -> &mut Self {
-        self.payload_version = Some(payload_version);
+        self.payload_version = payload_version;
 
         self
     }
@@ -161,9 +163,10 @@ pub struct BsClientErrorBuilderInternal {
 impl BsClientErrorBuilderInternal {
     pub fn reqwest(self) -> BsClientBuilderReqwestError {
         BsClientBuilderReqwestError {
-            client_or_builder: ClientBuilder::default(),
-            options: self.builder_internal.options,
-            payload_version: None,
+            client_builder: ClientBuilder::default(),
+            options: self.builder_internal.options.clone(),
+            api_key: self.api_key.clone(),
+            payload_version: self.payload_version.clone(),
             notifier: None,
             events: None
         }
@@ -201,10 +204,10 @@ mod test {
                 host: None,
                 port: None,
                 endpoint: None,
-                api_key: None,
                 headers: None
             },
-            payload_version: Some("ver_error".into()),
+            api_key: None,
+            payload_version: "ver_error".into(),
             notifier: None,
             events: None
         }
@@ -219,10 +222,10 @@ mod test {
                 host: None,
                 port: None,
                 endpoint: None,
-                api_key: None,
                 headers: None
             },
-            payload_version: Some("ver_session".into()),
+            api_key: None,
+            payload_version: "ver_session".into(),
             notifier: None,
             events: None
         }
@@ -233,7 +236,7 @@ mod test {
         let builder = create_error_client_builder();
 
         assert_eq!(builder.client_type(), BsClientType::Error);
-        assert_eq!(builder.payload_version(), Some("ver_error".into()));
+        assert_eq!(builder.payload_version(), "ver_error".to_string());
     }
 
     #[test]
@@ -241,6 +244,6 @@ mod test {
         let builder = create_session_client_builder();
 
         assert_eq!(builder.client_type(), BsClientType::Session);
-        assert_eq!(builder.payload_version(), Some("ver_session".into()));
+        assert_eq!(builder.payload_version(), "ver_session".to_string());
     }
 }

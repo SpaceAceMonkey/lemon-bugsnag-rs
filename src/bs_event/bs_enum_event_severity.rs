@@ -1,6 +1,8 @@
 use std::fmt;
 
-#[derive(Clone, Debug)]
+use serde::Serialize;
+
+#[derive(Clone, Debug, Serialize)]
 pub enum BsEnumEventSeverity {
     Info,
     Warning,

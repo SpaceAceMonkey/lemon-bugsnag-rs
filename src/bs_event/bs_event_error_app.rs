@@ -1,6 +1,8 @@
+use serde::Serialize;
+
 use super::bs_enum_event_error_binary_arch::BsEnumEventErrorBinaryArch;
 
-#[derive(Clone)]
+#[derive(Clone, Serialize)]
 pub struct BsEventErrorApp {
     pub id: Option<String>,
     pub version: Option<String>,

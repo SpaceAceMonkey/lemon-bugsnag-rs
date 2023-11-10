@@ -1,4 +1,6 @@
-#[derive(Clone)]
+use serde::Serialize;
+
+#[derive(Clone, Serialize)]
 pub struct BsEventErrorFeatureFlag {
     pub feature_flag: String,
     pub variant: Option<String>

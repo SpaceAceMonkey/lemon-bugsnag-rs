@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use reqwest::Url;
+use url::Url;
 
 use crate::bs_client::bs_client_type::BsClientType;
 
@@ -21,10 +21,10 @@ impl BsClientBuilder {
                     host: None,
                     port: None,
                     endpoint: None,
-                    api_key: None,
                     headers: Some(HashMap::new())
                 },
-                payload_version: Some("5".into()),
+                api_key: None,
+                payload_version: "5".into(),
                 notifier: None,
                 events: None,
                 

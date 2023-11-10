@@ -1,8 +1,10 @@
 use std::collections::HashMap;
 
+use serde::Serialize;
+
 use super::{bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_event_error_breadcrumb_builder::BsEventErrorBreadcrumbBuilder};
 
-#[derive(Clone)]
+#[derive(Clone, Serialize)]
 pub struct BsEventErrorBreadcrumb {
     pub timestamp: String,
     pub name: String,

@@ -1,20 +1,25 @@
-use crate::{bs_client::bs_client_trait::BsClientTrait, bs_error::bs_error::BsError};
+use url::Url;
+
+use crate::{bs_client::bs_client_trait::BsClientTrait};
 
 use super::bs_client_builder_options::BsClientBuilderOptions;
 
 pub trait BsBackendBuilderTrait<T, E> {
-    /// Return the underlying client or builder to allow callers to set
-    /// options that are not supported by BsClientBuilderInternal.
-    /// This function moves self because the builder or client may
-    /// have functions that also move self, and therefore cannot
-    /// be behind references.
-    /// ToDo: Should we just do away with this, and allow implementors
-    /// to expose internal builders and clients as they see fit?
-    fn client_or_builder(&self) -> E;
-    fn build(self) -> Result<T, BsError>;
-    fn cobble(options: &mut BsClientBuilderOptions) -> String where Self: Sized {
+    // ToDo: Should this be a consuming builder?
+    fn build(self) -> Result<T, E>;
+    fn cobble(options: &mut BsClientBuilderOptions) -> String {
+        // ToDo: Consider having this function return a Url.
         // Build URL, etc.
         match &options.url {
+            // ToDo: Document what happens when both a URL and individual
+            // URL pieces are specified on the options struct. At the
+            // moment, individual options take precedence over the URL,
+            // so if you have both a URL and an options.host, the
+            // options.host will not by overwritten by the URL. Later
+            // code uses options.*, and not the URL. The URL exists
+            // only as a convenient way for the user to specify the
+            // entire URL without filling out all of the options.*
+            // fields.
             Some(url) => {
                 if options.scheme.is_none() {
                     options.scheme = Some(url.scheme().into());
@@ -31,28 +36,20 @@ pub trait BsBackendBuilderTrait<T, E> {
                 }
 
                 if options.endpoint.is_none() {
-                    options.endpoint = Some(url.scheme().into());
+                    options.endpoint = Some(url.path().into());
                 }
             },
             None => (),
         }
 
-        if options.api_key.is_some() {
-            let mut headers = options.headers.clone().unwrap();
-            headers.insert(
-                "Bugsnag-Api-Key".into()
-                , options.api_key.clone().unwrap()
-            );
-        }
-
         let mut cobbled: String = String::new();
         match &options.scheme {
             Some(scheme) => {
+                cobbled.push_str(&scheme);
+
                 if !scheme.ends_with("://") {
                     cobbled.push_str(&"://");
                 }
-
-                cobbled.push_str(&scheme);
             },
             None => (),
         }
@@ -73,7 +70,6 @@ pub trait BsBackendBuilderTrait<T, E> {
             Some(endpoint) => {
                 if !endpoint.starts_with("/") {
                     cobbled.push_str(&"/".to_string());
-                    cobbled.push_str(&endpoint);
                 }
 
                 cobbled.push_str(&endpoint);

@@ -1,6 +1,8 @@
+use serde::Serialize;
+
 use super::{bs_event_stack_trace_code::BsEventStackTraceCode, bs_event_stack_trace_builder::BsEventStackTraceBuilder};
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, Serialize)]
 pub struct BsEventStackTrace {
     pub file: String,
     // Is there a scenario where the user might want this number to

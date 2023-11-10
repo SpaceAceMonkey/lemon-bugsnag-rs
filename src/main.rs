@@ -1,7 +1,7 @@
 use std::{collections::HashMap, rc::Rc, borrow::BorrowMut};
 
 use bs_builder::{bs_client_builder::BsClientBuilder, bs_backend_builder_trait::BsBackendBuilderTrait};
-use bs_client::{bs_error_client::BsErrorClient, bs_client_trait::BsClientTrait};
+use bs_client::{bs_client_trait::BsClientTrait};
 use bs_event::{bs_notifier_builder::BsNotifierBuilder, bs_event_error_exception_builder::BsEventErrorExceptionBuilder};
 use reqwest::Url;
 use rustls::client;
@@ -118,6 +118,7 @@ mod tests {
             ].into()
         );
 
-        let r = cb.reqwest().build().unwrap();
+        let r = cb.reqwest().build().unwrap().send();
+        println!("{:?}", r);
     }
 }

@@ -1,6 +1,8 @@
+use serde::Serialize;
+
 use super::{bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_thread_builder::BsEventThreadBuilder};
 
-#[derive(Clone, Default)]
+#[derive(Clone, Default, Serialize)]
 pub struct BsEventThread {
     pub id: Option<String>,
     pub name: Option<String>,

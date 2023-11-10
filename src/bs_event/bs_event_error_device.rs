@@ -1,7 +1,9 @@
+use serde::Serialize;
+
 use crate::bs_common::bs_runtime_version::BsRuntimeVersion;
 
 
-#[derive(Clone)]
+#[derive(Clone, Serialize)]
 pub struct BsEventErrorDevice {
     pub hostname: Option<String>,
     pub id: Option<String>,

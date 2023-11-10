@@ -1,5 +1,9 @@
 use std::collections::HashMap;
 
+use reqwest::{Response, Error};
+
+use crate::bs_error::bs_error::BsError;
+
 use super::{bs_client_type::BsClientType, bs_client_trait::BsClientTrait};
 
 #[derive(Debug)]
@@ -23,8 +27,8 @@ impl BsSessionClient {
     }
 }
 
-impl BsClientTrait for BsSessionClient{
-    fn send(&mut self) -> Result<(),()> {
+impl BsClientTrait<Response> for BsSessionClient{
+    fn send(&mut self) -> Result<Response, BsError> {
         todo!()
     }
 }
