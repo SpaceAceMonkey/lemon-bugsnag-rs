@@ -25,6 +25,7 @@ impl BsClientBuilder {
                 },
                 api_key: None,
                 payload_version: "5".into(),
+                payload_version_override: None,
                 notifier: None,
                 events: None,
                 

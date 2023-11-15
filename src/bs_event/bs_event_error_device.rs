@@ -4,6 +4,7 @@ use crate::bs_common::bs_runtime_version::BsRuntimeVersion;
 
 
 #[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct BsEventErrorDevice {
     pub hostname: Option<String>,
     pub id: Option<String>,

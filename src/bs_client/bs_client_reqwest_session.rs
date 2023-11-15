@@ -27,8 +27,8 @@ impl BsSessionClient {
     }
 }
 
-impl BsClientTrait<Response> for BsSessionClient{
-    fn send(&mut self) -> Result<Response, BsError> {
-        todo!()
-    }
-}
+// impl BsClientTrait<Response> for BsSessionClient{
+//     fn send(&mut self) -> Result<Response, BsError> {
+//         todo!()
+//     }
+// }

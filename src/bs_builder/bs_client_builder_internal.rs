@@ -11,6 +11,7 @@ pub struct BsClientBuilderInternal {
     pub(crate) options: BsClientBuilderOptions,
     pub(crate) api_key: Option<String>,
     pub(crate) payload_version: String,
+    pub(crate) payload_version_override: Option<String>,
     pub(crate) notifier: Option<BsNotifier>,
     pub(crate) events: Option<Vec<BsEventError>>
 }
@@ -19,7 +20,7 @@ pub struct BsClientBuilderInternal {
 // return owned values?
 impl BsClientBuilderInternal {
     // ToDo: Support multiple verbs, such as POST, PATCH, etc?
-    
+
     // ToDo: Do we want to force the user to specify an API key by,
     // for example, adding another intermediate builder struct,
     // such as BsApiKeyConfigured which would provide the error()
@@ -113,11 +114,15 @@ impl BsClientBuilderInternal {
     }
 
     pub fn payload_version(&self) -> String {
-        self.payload_version.clone()
+        if self.payload_version_override.is_some() {
+            self.payload_version_override.clone().unwrap()
+        } else {
+            self.payload_version.clone()
+        }
     }
 
     pub fn set_payload_version(&mut self, payload_version: String) -> &mut Self {
-        self.payload_version = payload_version;
+        self.payload_version_override = Some(payload_version);
 
         self
     }
@@ -166,9 +171,11 @@ impl BsClientErrorBuilderInternal {
             client_builder: ClientBuilder::default(),
             options: self.builder_internal.options.clone(),
             api_key: self.api_key.clone(),
-            payload_version: self.payload_version.clone(),
-            notifier: None,
-            events: None
+            payload_version: self.payload_version_override.clone().unwrap_or(
+                self.payload_version.clone()
+            ),
+            notifier: self.notifier.clone(),
+            events: self.events.clone()
         }
     }
 }
@@ -207,7 +214,9 @@ mod test {
                 headers: None
             },
             api_key: None,
+            payload_version_override: None,
             payload_version: "ver_error".into(),
+
             notifier: None,
             events: None
         }
@@ -225,6 +234,7 @@ mod test {
                 headers: None
             },
             api_key: None,
+            payload_version_override: None,
             payload_version: "ver_session".into(),
             notifier: None,
             events: None

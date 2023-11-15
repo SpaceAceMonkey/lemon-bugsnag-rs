@@ -1,6 +1,7 @@
 use serde::Serialize;
 
 #[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct BsEventErrorFeatureFlag {
     pub feature_flag: String,
     pub variant: Option<String>

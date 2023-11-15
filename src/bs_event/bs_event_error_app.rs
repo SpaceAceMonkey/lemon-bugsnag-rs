@@ -3,6 +3,7 @@ use serde::Serialize;
 use super::bs_enum_event_error_binary_arch::BsEnumEventErrorBinaryArch;
 
 #[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct BsEventErrorApp {
     pub id: Option<String>,
     pub version: Option<String>,
@@ -13,6 +14,7 @@ pub struct BsEventErrorApp {
     pub code_bundle_id: Option<String>,
     pub build_uuid: Option<String>,
     pub release_stage: Option<String>,
+    #[serde(rename(serialize = "type"))]
     pub bs_app_type: Option<String>,
     pub dsym_uuids: Option<Vec<String>>,
     // ToDo: Counts milliseconds. Use a smaller

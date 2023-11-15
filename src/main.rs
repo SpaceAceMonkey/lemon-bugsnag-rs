@@ -41,7 +41,22 @@ mod tests {
 
     #[test]
     pub fn test_request() {
+
+        // let mut api = bugsnag::Bugsnag::new("API_KEY", "2.2.2");
+        // api.set_app_info(Some("4.4.4"),
+        //              Some("development"),
+        //              Some("rust"));
+        // api.notify("some other target", "This is another message from the rust bugsnag api.")
+        //     .severity(bugsnag::Severity::Error);
+    
+
+        /*
+         * API keys
+         * API_KEY - MerchantAccess
+         * API_KEY - market-information-api-rust
+         */
         let mut cb = BsClientBuilder::error();
+        cb.set_host("notify.bugsnag.com".into()).set_scheme("https".into());
         cb.set_api_key("API_KEY".into())
         .set_notifier(
             BsNotifier::builder()
@@ -118,7 +133,12 @@ mod tests {
             ].into()
         );
 
-        let r = cb.reqwest().build().unwrap().send();
-        println!("{:?}", r);
+        let mut rq = cb.reqwest().build().unwrap();
+println!("Payload: {:?}", serde_json::to_string(&rq.payload));
+let result = rq.send_sync();
+println!("Send result = {:?}", result);
+        // let r = cb.reqwest().build().unwrap().send();
+        // let r = cb.reqwest().build().unwrap().send_sync().unwrap();
+        // println!("{:?}", r);
     }
 }

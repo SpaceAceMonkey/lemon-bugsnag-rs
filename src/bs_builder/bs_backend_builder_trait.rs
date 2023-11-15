@@ -1,82 +1,83 @@
 use url::Url;
 
-use crate::{bs_client::bs_client_trait::BsClientTrait};
+use crate::{bs_client::bs_client_trait::BsClientTrait, bs_error::bs_error::{BsError, BsErrorType}};
 
 use super::bs_client_builder_options::BsClientBuilderOptions;
 
 pub trait BsBackendBuilderTrait<T, E> {
     // ToDo: Should this be a consuming builder?
     fn build(self) -> Result<T, E>;
-    fn cobble(options: &mut BsClientBuilderOptions) -> String {
+    fn cobble(options: BsClientBuilderOptions) -> Result<String, crate::bs_error::bs_error::BsError> {
         // ToDo: Consider having this function return a Url.
         // Build URL, etc.
-        match &options.url {
-            // ToDo: Document what happens when both a URL and individual
-            // URL pieces are specified on the options struct. At the
-            // moment, individual options take precedence over the URL,
-            // so if you have both a URL and an options.host, the
-            // options.host will not by overwritten by the URL. Later
-            // code uses options.*, and not the URL. The URL exists
-            // only as a convenient way for the user to specify the
-            // entire URL without filling out all of the options.*
-            // fields.
-            Some(url) => {
-                if options.scheme.is_none() {
-                    options.scheme = Some(url.scheme().into());
+        let url = if options.url.is_some() {
+            let mut url = options.url.clone().unwrap();
+            if options.scheme.is_some() {
+                if url.set_scheme(options.scheme.clone().unwrap().as_str()).is_err() {
+                    return Err(BsError::new(
+                        BsErrorType::Unknown,
+                        "Error setting URL scheme".to_string(),
+                        None
+                    ))
                 }
+            }
 
-                if options.host.is_none() {
-                    // If some goofball tries to use a mailto:
-                    // or file: address, this will be None.
-                    options.host = Some(url.host_str().unwrap().into());
+            if options.host.is_some() {
+                url.set_host(options.host.clone().as_deref())?;
+            }
+
+            if options.port.is_some() {
+                if url.set_port(options.port.clone()).is_err() {
+                    return Err(BsError::new(
+                        BsErrorType::Unknown,
+                        "Error setting URL port".to_string(),
+                        None
+                    ))
                 }
+            }
 
-                if options.port.is_none() && url.port().is_some() {
-                    options.port = Some(url.port().unwrap().into());
-                }
+            if options.endpoint.is_some() {
+                url.set_path(options.endpoint.clone().as_deref().unwrap());
+            }
 
-                if options.endpoint.is_none() {
-                    options.endpoint = Some(url.path().into());
-                }
-            },
-            None => (),
-        }
+            url
+        } else {
+            let mut cobbled: String = String::new();
+            match &options.scheme {
+                Some(scheme) => {
+                    cobbled.push_str(&scheme);
+    
+                    if !scheme.ends_with("://") {
+                        cobbled.push_str(&"://");
+                    }
+                },
+                None => (),
+            }
 
-        let mut cobbled: String = String::new();
-        match &options.scheme {
-            Some(scheme) => {
-                cobbled.push_str(&scheme);
+            match &options.host {
+                Some(host) => cobbled.push_str(&host),
+                None => (),
+            }
+    
+            match options.port {
+                Some(port) => cobbled.push_str(&format!(":{}", port)),
+                None => (),
+            }
+    
+            match &options.endpoint {
+                Some(endpoint) => {
+                    if !endpoint.starts_with("/") {
+                        cobbled.push_str(&"/".to_string());
+                    }
+    
+                    cobbled.push_str(&endpoint);
+                },
+                None => todo!(),
+            }
 
-                if !scheme.ends_with("://") {
-                    cobbled.push_str(&"://");
-                }
-            },
-            None => (),
-        }
+            Url::parse(&cobbled)?
+        };
 
-        // ToDo: Support HTTP basic auth?
-
-        match &options.host {
-            Some(host) => cobbled.push_str(&host),
-            None => (),
-        }
-
-        match options.port {
-            Some(port) => cobbled.push_str(&format!(":{}", port)),
-            None => (),
-        }
-
-        match &options.endpoint {
-            Some(endpoint) => {
-                if !endpoint.starts_with("/") {
-                    cobbled.push_str(&"/".to_string());
-                }
-
-                cobbled.push_str(&endpoint);
-            },
-            None => todo!(),
-        }
-
-        cobbled
+        Ok(url.to_string())
     }
 }

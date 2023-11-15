@@ -6,6 +6,9 @@ use crate::bs_error::bs_error::BsError;
 // will consume the client, or allow the
 // client to stick around to be re-used.
 pub trait BsClientTrait<T> {
+    #[cfg(feature = "async")]
     fn send(&mut self) -> Result<T, BsError>;
+    #[cfg(feature = "sync")]
+    fn send_sync(&mut self) -> Result<T, BsError>;
 }
 

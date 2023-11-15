@@ -6,7 +6,7 @@ use super::{bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type:
 pub struct BsEventErrorExceptionBuilder {
     exception: BsEventErrorException,
     pub error_class: Option<String>,
-    pub stack_traces: Option<Vec<BsEventStackTrace>>
+    pub stack_trace: Option<Vec<BsEventStackTrace>>
 }
 
 impl BsEventErrorExceptionBuilder {
@@ -22,8 +22,8 @@ impl BsEventErrorExceptionBuilder {
         self
     }
 
-    pub fn set_stack_trace(&mut self, stack_traces: Vec<BsEventStackTrace>) -> &mut Self {
-        self.stack_traces = Some(stack_traces);
+    pub fn set_stack_trace(&mut self, stack_trace: Vec<BsEventStackTrace>) -> &mut Self {
+        self.stack_trace = Some(stack_trace);
 
         self
     }
@@ -42,7 +42,7 @@ impl BsEventErrorExceptionBuilder {
             missing_fields.push("error_class".into());
         }
 
-        if self.stack_traces.is_none() {
+        if self.stack_trace.is_none() {
             missing_fields.push("stacK_trace".into());
         }
 
@@ -50,7 +50,7 @@ impl BsEventErrorExceptionBuilder {
             Err(BsEnumBuilderError::MissingField(missing_fields))
         } else {
             self.exception.error_class = self.error_class.clone().unwrap();
-            self.exception.stack_traces = self.stack_traces.clone().unwrap();
+            self.exception.stack_trace = self.stack_trace.clone().unwrap();
 
             Ok(self.exception.clone())
         }
