@@ -53,7 +53,6 @@ impl BsBackendBuilderTrait<BsClientReqwestError, BsError> for BsClientBuilderReq
 
 
         // Self::configure_client(&self.options, &mut self.client_builder);
-
         if missing_fields.len() == 0 {
             let client =
                 self.client_builder

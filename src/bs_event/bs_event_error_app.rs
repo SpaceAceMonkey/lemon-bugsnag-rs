@@ -2,7 +2,7 @@ use serde::Serialize;
 
 use super::bs_enum_event_error_binary_arch::BsEnumEventErrorBinaryArch;
 
-#[derive(Clone, Serialize)]
+#[derive(Clone, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BsEventErrorApp {
     pub id: Option<String>,

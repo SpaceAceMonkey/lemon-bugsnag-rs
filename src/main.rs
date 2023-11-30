@@ -33,7 +33,7 @@ pub fn main() {
 
 #[cfg(test)]
 mod tests {
-    use crate::bs_event::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies, bs_event_error::BsEventError, bs_event_error_exception::BsEventErrorException, bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType};
+    use crate::bs_event::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies, bs_event_error::BsEventError, bs_event_error_exception::BsEventErrorException, bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_app::BsApp, bs_event_error_app::BsEventErrorApp};
 
     use super::*;
 
@@ -54,6 +54,7 @@ mod tests {
          * API keys
          * API_KEY - MerchantAccess
          * API_KEY - market-information-api-rust
+         * API_KEY - lemon-bugsnag-rs, created specifically for this project
          */
         let mut cb = BsClientBuilder::error();
         cb.set_host("notify.bugsnag.com".into()).set_scheme("https".into());
@@ -77,6 +78,9 @@ mod tests {
         .set_events(
             [
                 BsEventError::builder()
+                    .set_app(
+                        BsEventErrorApp::default()
+                    )
                     .set_exceptions(
                         [
                             BsEventErrorException::builder()
@@ -93,12 +97,12 @@ mod tests {
                                         .set_code(
                                             BsEventStackTraceCode::from(
                                                 &[
-                                                    None,
-                                                    None,
-                                                    Some((2, "This is the code on line 2".to_string())),
-                                                    Some((2, "This is the code on line 4".to_string())),
-                                                    None,
-                                                    None
+                                                    (2, "This is the code on line 2"),
+                                                    (4, "This is the code on line 4"),
+                                                    (6, "This is the code on line 2"),
+                                                    (8, "This is the code on line 4"),
+                                                    (10, "This is the code on line 2"),
+                                                    (12, "This is the code on line 4"),
                                                 ][..]
                                             )
                                         )
@@ -136,7 +140,7 @@ mod tests {
         let mut rq = cb.reqwest().build().unwrap();
 println!("Payload: {:?}", serde_json::to_string(&rq.payload));
 let result = rq.send_sync();
-println!("Send result = {:?}", result);
+// println!("Send result = {:?}", result);
         // let r = cb.reqwest().build().unwrap().send();
         // let r = cb.reqwest().build().unwrap().send_sync().unwrap();
         // println!("{:?}", r);

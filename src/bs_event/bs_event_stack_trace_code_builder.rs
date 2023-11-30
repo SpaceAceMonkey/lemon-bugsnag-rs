@@ -6,66 +6,28 @@ use crate::bs_error::bs_enum_builder_error::BsEnumBuilderError;
 
 use super::bs_event_stack_trace_code::BsEventStackTraceCode;
 
-#[derive(Serialize, Deserialize, Default, Debug)]
+#[derive(Debug)]
 pub struct BsEventStackTraceCodeBuilder {
-    code: BsEventStackTraceCode
+    pub(crate) code: HashMap<usize, String>
 }
 
 impl BsEventStackTraceCodeBuilder {
-    // BugSnag allows the user to document the line number and code from up to
-    // three lines of code on either side of the line that caused the
-    // exception. Here, b1() allows you to set the first line number and
-    // string of code from before the exception, a3() allows you to set the    
-    // third line number and string after the exception, and so on.
-    // Although it is not enforced, the intended order of these additional code
-    // lines is as follows:
-    // b3: code
-    // b2: code
-    // b1: code
-    // Source line where the exception occurred
-    // a1: code
-    // a2: code
-    // a3: code
-    // ToDo: Does this match the order that BugSnag expects? The documentation
-    // on this is unclear.
-    pub fn set_b1(&mut self, line_number: usize, code: String) -> &Self {
-        self.code.lines_before[0] = Some((line_number, code));
+    pub fn add(&mut self, line_number: usize, code: String) -> &mut Self {
+        self.code.insert(line_number, code);
 
         self
     }
 
-    pub fn set_b2(&mut self, line_number: usize, code: String) -> &Self {
-        self.code.lines_before[1] = Some((line_number, code));
+    pub fn remove(&mut self, line_number: usize) -> &mut Self {
+        self.code.remove(&line_number);
 
         self
     }
 
-    pub fn set_b3(&mut self, line_number: usize, code: String) -> &Self {
-        self.code.lines_before[2] = Some((line_number, code));
-
-        self
-    }
-
-    pub fn set_a1(&mut self, line_number: usize, code: String) -> &Self {
-        self.code.lines_after[0] = Some((line_number, code));
-
-        self
-    }
-
-    pub fn set_a2(&mut self, line_number: usize, code: String) -> &Self {
-        self.code.lines_after[1] = Some((line_number, code));
-
-        self
-    }
-
-    pub fn set_a3(&mut self, line_number: usize, code: String) -> &Self {
-        self.code.lines_after[2] = Some((line_number, code));
-
-        self
-    }
-
-    pub fn build(&mut self) -> BsEventStackTraceCode {
-        self.code.clone()
+    pub fn build(&self) -> BsEventStackTraceCode {
+        BsEventStackTraceCode {
+            code: self.code.clone(),
+        }
     }
 }
 

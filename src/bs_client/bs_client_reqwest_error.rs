@@ -4,6 +4,8 @@ use crate::{bs_builder::bs_backend_builder_trait::BsBackendBuilderTrait, bs_even
 use super::{bs_client_trait::BsClientTrait, bs_client_type::BsClientType};
 
 
+// ToDo: Abstract into a struct that can be shared
+// between the sync and async clients?
 pub struct BsClientReqwestError {
     pub url: String,
     pub client: Client,
