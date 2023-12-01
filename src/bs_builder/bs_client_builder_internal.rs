@@ -1,5 +1,5 @@
 use std::{collections::HashMap, cell::RefCell, rc::Rc, hash::Hash, ops::{Deref, DerefMut}};
-use reqwest::{Url, ClientBuilder};
+use reqwest::{Url, ClientBuilder as ReqwestClientBuilder, blocking::ClientBuilder as ReqwestClientBuilderSync};
 
 use crate::{bs_client::bs_client_type::BsClientType, bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError}};
 
@@ -168,7 +168,7 @@ pub struct BsClientErrorBuilderInternal {
 impl BsClientErrorBuilderInternal {
     pub fn reqwest(self) -> BsClientBuilderReqwestError {
         BsClientBuilderReqwestError {
-            client_builder: ClientBuilder::default(),
+            client_builder: ReqwestClientBuilder::default(),
             options: self.builder_internal.options.clone(),
             api_key: self.api_key.clone(),
             payload_version: self.payload_version_override.clone().unwrap_or(

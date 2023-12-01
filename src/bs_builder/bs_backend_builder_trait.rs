@@ -5,7 +5,9 @@ use crate::{bs_client::bs_client_trait::BsClientTrait, bs_error::bs_error::{BsEr
 use super::bs_client_builder_options::BsClientBuilderOptions;
 
 pub trait BsBackendBuilderTrait<T, E> {
-    // ToDo: Should this be a consuming builder?
+    // ToDo: Should this be a consuming builder? I think it has to be, in case the implementation
+    // needs to do something that requires ownership of self. For instance, this build() calls
+    // build() on one of its members, and that second build() consumes self.
     fn build(self) -> Result<T, E>;
     fn cobble(options: BsClientBuilderOptions) -> Result<String, crate::bs_error::bs_error::BsError> {
         // ToDo: Consider having this function return a Url.

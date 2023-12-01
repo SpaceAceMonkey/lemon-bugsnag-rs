@@ -4,7 +4,7 @@ use reqwest::{ClientBuilder, header::{HeaderValue, HeaderMap, HeaderName}, Clien
 
 use crate::{bs_client::{bs_client_trait::BsClientTrait, bs_client_reqwest_error::BsClientReqwestError}, bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError, bs_payload_error::BsPayloadError}, bs_error::{bs_error::{BsError, BsErrorType}, bs_enum_builder_error::BsEnumBuilderError}};
 
-use super::{bs_backend_builder_trait::BsBackendBuilderTrait, bs_client_builder_options::BsClientBuilderOptions};
+use super::{bs_backend_builder_trait::BsBackendBuilderTrait, bs_client_builder_options::BsClientBuilderOptions, bs_client_builder_reqwest_error_sync::BsClientBuilderReqwestErrorSync};
 
 pub struct BsClientBuilderReqwestError {
     pub client_builder: ClientBuilder,
@@ -18,6 +18,17 @@ pub struct BsClientBuilderReqwestError {
 impl BsClientBuilderReqwestError {
     pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
         self.client_builder = client_builder;
+    }
+
+    pub fn sync(self) -> BsClientBuilderReqwestErrorSync {
+        BsClientBuilderReqwestErrorSync {
+            client_builder: reqwest::blocking::ClientBuilder::from(self.client_builder),
+            options: self.options,
+            api_key: self.api_key,
+            payload_version: self.payload_version,
+            notifier: self.notifier,
+            events: self.events,
+        }
     }
 }
 

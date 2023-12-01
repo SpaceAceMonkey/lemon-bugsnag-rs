@@ -33,15 +33,13 @@ pub fn main() {
 
 #[cfg(test)]
 mod tests {
-    use crate::bs_event::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies, bs_event_error::BsEventError, bs_event_error_exception::BsEventErrorException, bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_app::BsApp, bs_event_error_app::BsEventErrorApp};
+    use crate::{bs_event::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies, bs_event_error::BsEventError, bs_event_error_exception::BsEventErrorException, bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_app::BsApp, bs_event_error_app::BsEventErrorApp}, bs_builder::bs_client_builder_internal::BsClientErrorBuilderInternal};
 
     use super::*;
 
     // #[test]
 
-    #[test]
-    pub fn test_request() {
-
+    fn get_error_client_builder() -> BsClientErrorBuilderInternal {
         // let mut api = bugsnag::Bugsnag::new("API_KEY", "2.2.2");
         // api.set_app_info(Some("4.4.4"),
         //              Some("development"),
@@ -136,13 +134,41 @@ mod tests {
                     .build().unwrap()
             ].into()
         );
+        
+        cb
+    }
+    
+    #[test]
+    pub fn test_request_sync() {
+        let mut rq = get_error_client_builder().reqwest().sync().build().unwrap();
+        // println!("Payload: {:?}", serde_json::to_string(&rq.payload));
+        let result = rq.send();
 
-        let mut rq = cb.reqwest().build().unwrap();
-println!("Payload: {:?}", serde_json::to_string(&rq.payload));
-let result = rq.send_sync();
-// println!("Send result = {:?}", result);
-        // let r = cb.reqwest().build().unwrap().send();
-        // let r = cb.reqwest().build().unwrap().send_sync().unwrap();
-        // println!("{:?}", r);
+        match result {
+            Ok(_) => {
+                println!("Payload sent successfully.");
+            },
+            Err(error) => {
+                println!("Encountered error type {}", error);
+            },
+        }
+    }
+
+    #[cfg(feature="async")]
+    #[tokio::test]
+    async fn test_request_async() {
+        let mut rq = get_error_client_builder().reqwest().build().unwrap();
+        // println!("Payload: {:?}", serde_json::to_string(&rq.payload));
+        // let result = rq.send();
+        let result = rq.send_async();
+
+        match result.await {
+            Ok(_) => {
+                println!("Async payload sent successfully.");
+            },
+            Err(error) => {
+                println!("Encountered error type {}", error);
+            },
+        }
     }
 }
