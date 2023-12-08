@@ -8,7 +8,7 @@ use super::bs_event_error_request_builder::BsEventErrorRequestBuilder;
 #[serde(rename_all = "camelCase")]
 pub struct BsEventErrorRequest {
     pub client_ip: Option<String>,
-    // ToDo: Auto-fill this from the headers set in the BsClientBuilderOptions
+    // ToDo: Auto-fill this from the headers set in the BuilderOptions
     // struct on the client builder? Maybe provide a .auto_headers() function
     // that will do that if the user wishes it?
     pub headers: Option<HashMap<String, String>>,

@@ -1,6 +1,8 @@
-pub mod bs_client_trait;
-pub mod bs_client_reqwest_session;
+pub mod backend_builder_trait;
+pub mod client;
+pub mod reqwest_session;
 pub mod bs_client_type;
-pub mod bs_client_reqwest_error;
-pub mod bs_client_reqwest_error_sync;
+pub mod reqwest_error_async;
+pub mod builder_options;
+pub mod reqwest_error_sync;
 //pub mod bs_client_builder;

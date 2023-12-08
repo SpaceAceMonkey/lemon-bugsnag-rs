@@ -2,26 +2,26 @@ use std::{rc::Rc, cell::RefCell, borrow::BorrowMut};
 
 use reqwest::{ClientBuilder, header::{HeaderValue, HeaderMap, HeaderName}, Client, Error};
 
-use crate::{bs_client::{bs_client_trait::BsClientTrait, bs_client_reqwest_error::BsClientReqwestError}, bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError, bs_payload_error::BsPayloadError}, bs_error::{bs_error::{BsError, BsErrorType}, bs_enum_builder_error::BsEnumBuilderError}};
+use crate::{bs_client::{client::ClientTrait, reqwest_error_async::ReqwestErrorAsync, builder_options::BuilderOptions, backend_builder_trait::BackendBuilderTrait}, bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError, bs_payload_error::BsPayloadError}, bs_error::{bs_error::{BsError, BsErrorType}, bs_enum_builder_error::BsEnumBuilderError}};
 
-use super::{bs_backend_builder_trait::BsBackendBuilderTrait, bs_client_builder_options::BsClientBuilderOptions, bs_client_builder_reqwest_error_sync::BsClientBuilderReqwestErrorSync};
+use super::{bs_client_builder_reqwest_error_sync::ClientBuilderReqwestErrorSync};
 
-pub struct BsClientBuilderReqwestError {
+pub struct ClientBuilderReqwestError {
     pub client_builder: ClientBuilder,
-    pub options: BsClientBuilderOptions,
+    pub options: BuilderOptions,
     pub api_key: Option<String>,
     pub payload_version: String,
     pub notifier: Option<BsNotifier>,
     pub events: Option<Vec<BsEventError>>
 }
 
-impl BsClientBuilderReqwestError {
+impl ClientBuilderReqwestError {
     pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
         self.client_builder = client_builder;
     }
 
-    pub fn sync(self) -> BsClientBuilderReqwestErrorSync {
-        BsClientBuilderReqwestErrorSync {
+    pub fn sync(self) -> ClientBuilderReqwestErrorSync {
+        ClientBuilderReqwestErrorSync {
             client_builder: self.client_builder,
             options: self.options,
             api_key: self.api_key,
@@ -32,9 +32,9 @@ impl BsClientBuilderReqwestError {
     }
 }
 
-impl BsBackendBuilderTrait<BsClientReqwestError, BsError> for BsClientBuilderReqwestError {
+impl BackendBuilderTrait<ReqwestErrorAsync, BsError> for ClientBuilderReqwestError {
     fn build(mut self) -> 
-        Result<BsClientReqwestError, BsError> {
+        Result<ReqwestErrorAsync, BsError> {
         let mut missing_fields: Vec<String> = Vec::new();
 
         let headers = self.options.headers.as_mut().unwrap();
@@ -97,7 +97,7 @@ impl BsBackendBuilderTrait<BsClientReqwestError, BsError> for BsClientBuilderReq
             // See 11/14/2023 comments in todo file.
             let url = Self::cobble(self.options)?;
 
-            Ok(BsClientReqwestError {
+            Ok(ReqwestErrorAsync {
                 url,
                 client,
                 payload
@@ -108,8 +108,8 @@ impl BsBackendBuilderTrait<BsClientReqwestError, BsError> for BsClientBuilderReq
     }
 }
 
-// impl BsClientBuilderReqwestError {
-//     fn configure_client(options: &BsClientBuilderOptions, client_builder: &mut ClientBuilder) {
+// impl ClientBuilderReqwestError {
+//     fn configure_client(options: &BuilderOptions, client_builder: &mut ClientBuilder) {
 //         client_builder.
 //     }
 // }

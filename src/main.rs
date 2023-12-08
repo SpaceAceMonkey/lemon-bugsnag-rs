@@ -1,12 +1,10 @@
 use std::{collections::HashMap, rc::Rc, borrow::BorrowMut};
-
-use bs_builder::{bs_client_builder::BsClientBuilder, bs_backend_builder_trait::BsBackendBuilderTrait};
-use bs_client::{bs_client_trait::BsClientTrait};
+use bs_client::{client::ClientTrait};
 use bs_event::{bs_notifier_builder::BsNotifierBuilder, bs_event_error_exception_builder::BsEventErrorExceptionBuilder};
 use reqwest::Url;
 use rustls::client;
-
-use crate::{bs_client::bs_client_type::BsClientType, bs_builder::bs_client_builder_options::BsClientBuilderOptions, bs_event::{bs_event_stack_trace_builder::BsEventStackTraceBuilder, bs_event_stack_trace_code::BsEventStackTraceCode}};
+use bs_client::backend_builder_trait::BackendBuilderTrait;
+use crate::{bs_event::{bs_event_stack_trace_builder::BsEventStackTraceBuilder, bs_event_stack_trace_code::BsEventStackTraceCode}};
 
 mod bs_client;
 mod bs_builder;
@@ -38,13 +36,13 @@ pub async fn test_async() -> Option<i32> {
 
 #[cfg(test)]
 mod tests {
-    use crate::{bs_event::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies, bs_event_error::BsEventError, bs_event_error_exception::BsEventErrorException, bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_app::BsApp, bs_event_error_app::BsEventErrorApp}, bs_builder::bs_client_builder_internal::BsClientErrorBuilderInternal};
+    use crate::{bs_event::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies, bs_event_error::BsEventError, bs_event_error_exception::BsEventErrorException, bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_app::BsApp, bs_event_error_app::BsEventErrorApp}, bs_builder::bs_client_builder_internal::ErrorClientBuilderInternal};
 
     use super::*;
 
     // #[test]
 
-    fn get_error_client_builder() -> BsClientErrorBuilderInternal {
+    fn get_error_client_builder() -> ErrorClientBuilderInternal {
         // let mut api = bugsnag::Bugsnag::new("API_KEY", "2.2.2");
         // api.set_app_info(Some("4.4.4"),
         //              Some("development"),
@@ -59,7 +57,7 @@ mod tests {
          * API_KEY - market-information-api-rust
          * API_KEY - lemon-bugsnag-rs, created specifically for this project
          */
-        let mut cb = BsClientBuilder::error();
+        let mut cb = bs_client::client::ClientBuilder::error();
         cb.set_host("notify.bugsnag.com".into()).set_scheme("https".into());
         cb.set_api_key("API_KEY".into())
         .set_notifier(
@@ -143,7 +141,7 @@ mod tests {
         cb
     }
     
-    use bs_client::bs_client_trait::BsClientTraitSync;
+    use bs_client::client::BsClientTraitSync;
     #[test]
     pub fn test_request_sync() {
         let mut rq = get_error_client_builder().reqwest().sync().build().unwrap();
@@ -176,8 +174,7 @@ mod tests {
         ee.exceptions.insert(0, x);
         e.insert(0, ee);
         builder.set_events(e);
-        // println!("Payload: {:?}", serde_json::to_string(&rq.payload));
-        // let result = rq.send();
+
         let mut rq = builder.reqwest().build().unwrap();
         let result = rq.send_async();
 

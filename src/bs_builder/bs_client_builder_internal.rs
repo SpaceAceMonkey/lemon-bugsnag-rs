@@ -1,14 +1,13 @@
 use std::{collections::HashMap, cell::RefCell, rc::Rc, hash::Hash, ops::{Deref, DerefMut}};
 use reqwest::{Url, ClientBuilder as ReqwestClientBuilder, blocking::ClientBuilder as ReqwestClientBuilderSync};
 
-use crate::{bs_client::bs_client_type::BsClientType, bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError}};
-
-use super::{bs_client_builder_options::BsClientBuilderOptions, bs_client_builder_reqwest_error::BsClientBuilderReqwestError};
+use crate::{bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError}, bs_client::{builder_options::BuilderOptions, client::ClientType}};
+use super::{bs_client_builder_reqwest_error::ClientBuilderReqwestError};
 
 // ToDo: Consider making this internal or private to hide
 // it from the end user.
 pub struct BsClientBuilderInternal {
-    pub(crate) options: BsClientBuilderOptions,
+    pub(crate) options: BuilderOptions,
     pub(crate) api_key: Option<String>,
     pub(crate) payload_version: String,
     pub(crate) payload_version_override: Option<String>,
@@ -50,7 +49,7 @@ impl BsClientBuilderInternal {
     }
 
     // Getter only. This is set immutably by BsClientBuilder.
-    pub fn client_type(&self) -> BsClientType {
+    pub fn client_type(&self) -> ClientType {
         self.options.client_type
     }
 
@@ -169,13 +168,13 @@ impl BsClientBuilderInternal {
     }
 }
 
-pub struct BsClientErrorBuilderInternal {
+pub struct ErrorClientBuilderInternal {
     pub builder_internal: BsClientBuilderInternal
 }
 
-impl BsClientErrorBuilderInternal {
-    pub fn reqwest(self) -> BsClientBuilderReqwestError {
-        BsClientBuilderReqwestError {
+impl ErrorClientBuilderInternal {
+    pub fn reqwest(self) -> ClientBuilderReqwestError {
+        ClientBuilderReqwestError {
             client_builder: ReqwestClientBuilder::default(),
             options: self.builder_internal.options.clone(),
             api_key: self.api_key.clone(),
@@ -188,7 +187,7 @@ impl BsClientErrorBuilderInternal {
     }
 }
 
-impl Deref for BsClientErrorBuilderInternal {
+impl Deref for ErrorClientBuilderInternal {
     type Target = BsClientBuilderInternal;
 
     fn deref(&self) -> &Self::Target {
@@ -196,13 +195,13 @@ impl Deref for BsClientErrorBuilderInternal {
     }
 }
 
-impl DerefMut for BsClientErrorBuilderInternal {
+impl DerefMut for ErrorClientBuilderInternal {
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.builder_internal
     }
 }
 
-pub struct BsClientSessionBuilderInternal {
+pub struct SessionClientBuilderInternal {
     pub builder_internal: BsClientBuilderInternal
 }
 
@@ -212,8 +211,8 @@ mod test {
 
     fn create_error_client_builder() -> BsClientBuilderInternal {
         BsClientBuilderInternal {
-            options: BsClientBuilderOptions {
-                client_type: BsClientType::Error,
+            options: BuilderOptions {
+                client_type: ClientType::Error,
                 scheme: None,
                 url: None,
                 host: None,
@@ -232,8 +231,8 @@ mod test {
 
     fn create_session_client_builder() -> BsClientBuilderInternal {
         BsClientBuilderInternal {
-            options: BsClientBuilderOptions {
-                client_type: BsClientType::Session,
+            options: BuilderOptions {
+                client_type: ClientType::Session,
                 scheme: None,
                 url: None,
                 host: None,
@@ -253,7 +252,7 @@ mod test {
     pub fn test_create_error_client_builder() {
         let builder = create_error_client_builder();
 
-        assert_eq!(builder.client_type(), BsClientType::Error);
+        assert_eq!(builder.client_type(), ClientType::Error);
         assert_eq!(builder.payload_version(), "ver_error".to_string());
     }
 
@@ -261,7 +260,7 @@ mod test {
     pub fn test_create_session_client_builder() {
         let builder = create_session_client_builder();
 
-        assert_eq!(builder.client_type(), BsClientType::Session);
+        assert_eq!(builder.client_type(), ClientType::Session);
         assert_eq!(builder.payload_version(), "ver_session".to_string());
     }
 }

@@ -94,7 +94,7 @@ impl From<JsonError> for BsError {
 }
 
 /*
-Part of the cobble() experiment. See BsBackendBuilderTrait for details.
+Part of the cobble() experiment. See BackendBuilderTrait for details.
 ToDo: Remove this if we don't go with this solution.
 */
 impl From<url::ParseError> for BsError {
