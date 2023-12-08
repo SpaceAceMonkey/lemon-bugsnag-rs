@@ -31,6 +31,14 @@ impl BsClientBuilderInternal {
     // the user from himself or herself. I made this update on
     // 8/8/2023 while working alone. Remember to talk it over with
     // the other Rusty Rebels.
+    //
+    // ToDo: Should all of the setters take Option<Thing>, after
+    // all? I feel like we decided to take Thing over Option<Thing>
+    // because it is convenient for the caller, but it also means
+    // the caller can't turn Thing back into None if he wants to.
+    // Once you've called set_events(), for example, you can never
+    // turn self.events back into None. The best you can do is set
+    // it again with an empty Vec.
     pub fn api_key(&self) -> Option<String> {
         self.api_key.clone()
     }

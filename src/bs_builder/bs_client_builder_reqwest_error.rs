@@ -22,7 +22,7 @@ impl BsClientBuilderReqwestError {
 
     pub fn sync(self) -> BsClientBuilderReqwestErrorSync {
         BsClientBuilderReqwestErrorSync {
-            client_builder: reqwest::blocking::ClientBuilder::from(self.client_builder),
+            client_builder: self.client_builder,
             options: self.options,
             api_key: self.api_key,
             payload_version: self.payload_version,

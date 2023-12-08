@@ -25,6 +25,11 @@ pub fn main() {
     let mut exception = BsEventErrorExceptionBuilder::default();
     // exception.
 
+    let b = test_async();
+}
+
+pub async fn test_async() -> Option<i32> {
+    Some(128)
 }
 
 // pub fn add(left: usize, right: usize) -> usize {
@@ -138,6 +143,7 @@ mod tests {
         cb
     }
     
+    use bs_client::bs_client_trait::BsClientTraitSync;
     #[test]
     pub fn test_request_sync() {
         let mut rq = get_error_client_builder().reqwest().sync().build().unwrap();
@@ -157,9 +163,20 @@ mod tests {
     #[cfg(feature="async")]
     #[tokio::test]
     async fn test_request_async() {
-        let mut rq = get_error_client_builder().reqwest().build().unwrap();
+        let mut builder = get_error_client_builder();
+        // let b = get_error_client_builder().notifier().unwrap().name = "asdf".into();
+        // let mut b = builder.notifier().unwrap().clone();
+        // b.name = "Test Exception Async".into();
+        // builder.set_notifier(b);
+        let mut e = builder.events().clone().unwrap();
+        let mut ee = e.get(0).unwrap();
+        let x = ee.exceptions.get(0).unwrap().to_owned();
+        x.message = Some("Looks like we made it.".into());
+        x.error_class = "Exception from async test".into();
+        e.
         // println!("Payload: {:?}", serde_json::to_string(&rq.payload));
         // let result = rq.send();
+        let mut rq = builder.reqwest().build().unwrap();
         let result = rq.send_async();
 
         match result.await {

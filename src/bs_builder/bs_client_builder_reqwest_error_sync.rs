@@ -1,6 +1,6 @@
-use reqwest::{blocking::ClientBuilder, header::{HeaderName, HeaderValue, HeaderMap}};
+use reqwest::{ClientBuilder, blocking::ClientBuilder as ClientBuilderSync, header::{HeaderName, HeaderValue, HeaderMap}};
 use crate::{bs_event::{bs_notifier::BsNotifier, bs_event_error::BsEventError, bs_payload_error::BsPayloadError}, bs_client::{bs_client_reqwest_error::BsClientReqwestError, bs_client_reqwest_error_sync::BsClientReqwestErrorSync}, bs_error::{bs_enum_builder_error::BsEnumBuilderError, bs_error::BsError}};
-use super::{bs_client_builder_options::BsClientBuilderOptions, bs_backend_builder_trait::BsBackendBuilderTrait};
+use super::{bs_client_builder_options::BsClientBuilderOptions, bs_backend_builder_trait::BsBackendBuilderTrait, bs_client_builder_reqwest_error::BsClientBuilderReqwestError};
 
 pub struct BsClientBuilderReqwestErrorSync {
     pub client_builder: ClientBuilder,
@@ -15,11 +15,23 @@ impl BsClientBuilderReqwestErrorSync {
     pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
         self.client_builder = client_builder;
     }
+
+    pub fn non_blocking(self) -> BsClientBuilderReqwestError {
+        BsClientBuilderReqwestError {
+            client_builder: reqwest::ClientBuilder::from(self.client_builder),
+            options: self.options,
+            api_key: self.api_key,
+            payload_version: self.payload_version,
+            notifier: self.notifier,
+            events: self.events,
+        }
+    }
 }
 
 impl BsBackendBuilderTrait<BsClientReqwestErrorSync, BsError> for BsClientBuilderReqwestErrorSync {
     fn build(mut self) -> 
-        Result<BsClientReqwestErrorSync, BsError> {
+        Result<BsClientReqwestErrorSync, BsError>
+    {
         let mut missing_fields: Vec<String> = Vec::new();
 
         let headers = self.options.headers.as_mut().unwrap();
@@ -51,7 +63,7 @@ impl BsBackendBuilderTrait<BsClientReqwestErrorSync, BsError> for BsClientBuilde
         // Self::configure_client(&self.options, &mut self.client_builder);
         if missing_fields.len() == 0 {
             let client =
-                self.client_builder
+                ClientBuilderSync::from(self.client_builder)
                 // ToDo: I'm not sure I like relying on headers always being
                 // initialized. See comment in error() in
                 // bs_client_builder.rs for details. Perhaps we should not
