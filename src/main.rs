@@ -169,11 +169,13 @@ mod tests {
         // b.name = "Test Exception Async".into();
         // builder.set_notifier(b);
         let mut e = builder.events().clone().unwrap();
-        let mut ee = e.get(0).unwrap();
-        let x = ee.exceptions.get(0).unwrap().to_owned();
+        let mut ee = e.get(0).unwrap().to_owned();
+        let mut x = ee.exceptions.get(0).unwrap().to_owned();
         x.message = Some("Looks like we made it.".into());
         x.error_class = "Exception from async test".into();
-        e.
+        ee.exceptions.insert(0, x);
+        e.insert(0, ee);
+        builder.set_events(e);
         // println!("Payload: {:?}", serde_json::to_string(&rq.payload));
         // let result = rq.send();
         let mut rq = builder.reqwest().build().unwrap();
