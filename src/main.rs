@@ -1,26 +1,28 @@
-use std::{collections::HashMap, rc::Rc, borrow::BorrowMut};
-use bs_client::{client::ClientTrait};
-use bs_event::{bs_notifier_builder::BsNotifierBuilder, bs_event_error_exception_builder::BsEventErrorExceptionBuilder};
-use reqwest::Url;
-use rustls::client;
-use bs_client::backend_builder_trait::BackendBuilderTrait;
-use crate::{bs_event::{bs_event_stack_trace_builder::BsEventStackTraceBuilder, bs_event_stack_trace_code::BsEventStackTraceCode}};
+mod client;
+mod error;
+mod event;
 
-mod bs_client;
-mod bs_builder;
-mod bs_error;
-mod bs_event;
-mod bs_common;
+use crate::event::{
+    stack_trace_code::StackTraceCode,
+};
+use client::builder::BackendBuilderTrait;
+use client::ClientTrait;
+use event::{
+    error_payload::exception::ExceptionBuilder, notifier::NotifierBuilder
+};
+use reqwest::Url;
+use rustls::client as tls_client;
+use std::{borrow::BorrowMut, collections::HashMap, rc::Rc};
 
 pub fn main() {
-    // client_builder.
-
-    // client_builder.
-    let mut notifier = BsNotifierBuilder::default();
-    notifier.set_name("market-information-api-rust").set_url("http://our.url").set_version("1.0.0");
+    let mut notifier = NotifierBuilder::default();
+    notifier
+        .set_name("market-information-api-rust")
+        .set_url("http://our.url")
+        .set_version("1.0.0");
     let notifier = notifier.build().unwrap();
 
-    let mut exception = BsEventErrorExceptionBuilder::default();
+    let mut exception = ExceptionBuilder::default();
     // exception.
 
     let b = test_async();
@@ -36,7 +38,13 @@ pub async fn test_async() -> Option<i32> {
 
 #[cfg(test)]
 mod tests {
-    use crate::{bs_event::{bs_notifier::BsNotifier, bs_notifier_dependencies::BsNotifierDependencies, bs_event_error::BsEventError, bs_event_error_exception::BsEventErrorException, bs_event_stack_trace::BsEventStackTrace, bs_enum_event_runtime_type::BsEnumEventRuntimeType, bs_event_error_breadcrumb::BsEventErrorBreadcrumb, bs_enum_event_error_breadcrumb_type::BsEnumEventErrorBreadcrumbType, bs_app::BsApp, bs_event_error_app::BsEventErrorApp}, bs_builder::bs_client_builder_internal::ErrorClientBuilderInternal};
+    use crate::{
+        client::{builder::{ClientBuilder, ErrorClientBuilderInternal}},
+        event::{
+            stack_trace::StackTrace, notifier::Notifier,
+            notifier_dependencies::NotifierDependencies, error_payload::{enums::breadcrumb_type::BreadcrumbType, error::Event, app::App, exception::Exception, breadcrumb::Breadcrumb}, enums::runtime_type::RuntimeType,
+        },
+    };
 
     use super::*;
 
@@ -49,7 +57,6 @@ mod tests {
         //              Some("rust"));
         // api.notify("some other target", "This is another message from the rust bugsnag api.")
         //     .severity(bugsnag::Severity::Error);
-    
 
         /*
          * API keys
@@ -57,17 +64,18 @@ mod tests {
          * API_KEY - market-information-api-rust
          * API_KEY - lemon-bugsnag-rs, created specifically for this project
          */
-        let mut cb = bs_client::client::ClientBuilder::error();
-        cb.set_host("notify.bugsnag.com".into()).set_scheme("https".into());
+        let mut cb = ClientBuilder::error();
+        cb.set_host("notify.bugsnag.com".into())
+            .set_scheme("https".into());
         cb.set_api_key("API_KEY".into())
         .set_notifier(
-            BsNotifier::builder()
+            Notifier::builder()
                 .set_name("Our client test")
                 .set_version("2.0")
                 .set_url(Url::parse("https://dev.null/").unwrap())
                 .set_dependencies(
                     Some([
-                        BsNotifierDependencies::builder()
+                        NotifierDependencies::builder()
                         .set_name("Dependency name")
                         .set_version("Dependency version")
                         .set_url(Url::parse("http://dependency.dev").unwrap())
@@ -78,25 +86,25 @@ mod tests {
         )
         .set_events(
             [
-                BsEventError::builder()
+                Event::builder()
                     .set_app(
-                        BsEventErrorApp::default()
+                        App::default()
                     )
                     .set_exceptions(
                         [
-                            BsEventErrorException::builder()
+                            Exception::builder()
                             .set_error_class("Exception name goes here".into())
                             .set_message("This is an error message".into())
                             .set_stack_trace(
                                 [
-                                    BsEventStackTrace::builder()
+                                    StackTrace::builder()
                                         .set_file("this is the file the error occurred in")
                                         .set_line_number(42)
                                         .set_column_number(128)
                                         .set_method("method_name()")
                                         .set_in_project(true)
                                         .set_code(
-                                            BsEventStackTraceCode::from(
+                                            StackTraceCode::from(
                                                 &[
                                                     (2, "This is the code on line 2"),
                                                     (4, "This is the code on line 4"),
@@ -120,16 +128,16 @@ mod tests {
                                         .build().unwrap()
                                 ].into()
                             )
-                            .set_runtime_type(BsEnumEventRuntimeType::Go)
+                            .set_runtime_type(RuntimeType::Go)
                             .build().unwrap()
                         ].into()
                     )
                     .set_breadcrumbs(
                         [
-                            BsEventErrorBreadcrumb::builder()
+                            Breadcrumb::builder()
                                 .set_timestamp("Right now")
                                 .set_name("This is the name of a breadcrumb")
-                                .set_breadcrumb_type(BsEnumEventErrorBreadcrumbType::Navigation)
+                                .set_breadcrumb_type(BreadcrumbType::Navigation)
                                 .set_metadata(Some(HashMap::new()))
                                 .build().unwrap()
                         ]
@@ -137,11 +145,11 @@ mod tests {
                     .build().unwrap()
             ].into()
         );
-        
+
         cb
     }
-    
-    use bs_client::client::BsClientTraitSync;
+
+    use client::ClientTraitSync;
     #[test]
     pub fn test_request_sync() {
         let mut rq = get_error_client_builder().reqwest().sync().build().unwrap();
@@ -151,14 +159,14 @@ mod tests {
         match result {
             Ok(_) => {
                 println!("Payload sent successfully.");
-            },
+            }
             Err(error) => {
                 println!("Encountered error type {}", error);
-            },
+            }
         }
     }
 
-    #[cfg(feature="async")]
+    #[cfg(feature = "async")]
     #[tokio::test]
     async fn test_request_async() {
         let mut builder = get_error_client_builder();
@@ -181,10 +189,10 @@ mod tests {
         match result.await {
             Ok(_) => {
                 println!("Async payload sent successfully.");
-            },
+            }
             Err(error) => {
                 println!("Encountered error type {}", error);
-            },
+            }
         }
     }
 }
