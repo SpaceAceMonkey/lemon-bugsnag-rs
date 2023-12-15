@@ -131,6 +131,7 @@ mod tests {
                                 .build().unwrap()
                         ]
                     )
+                    .set_meta_data(HashMap::from([("key".into(), "value".into())]))
                     .build().unwrap()
             ].into()
         );
@@ -160,18 +161,19 @@ mod tests {
     #[tokio::test]
     async fn test_request_async() {
         let mut builder = get_error_client_builder();
-        // let b = get_error_client_builder().notifier().unwrap().name = "asdf".into();
-        // let mut b = builder.notifier().unwrap().clone();
-        // b.name = "Test Exception Async".into();
-        // builder.set_notifier(b);
-        let mut e = builder.events().clone().unwrap();
-        let mut ee = e.pop().unwrap().to_owned();
-        let mut x = ee.exceptions.pop().unwrap().to_owned();
-        x.message = Some("Looks like we made it.".into());
-        x.error_class = "Exception from async test".into();
-        ee.exceptions.insert(0, x);
-        e.insert(0, ee);
-        builder.set_events(e);
+
+        match builder.events_mut() {
+            Some(events) => {
+                events.iter_mut().for_each(|event| {
+                    event.exceptions.iter_mut().for_each(|exception| {
+                        if exception.error_class == "Exception name goes here" {
+                            exception.error_class = "Updated error class".into();
+                        }
+                    })
+                });
+            },
+            None => ()
+        }
 
         let mut rq = builder.reqwest().build().unwrap();
         let result = rq.send();
@@ -184,5 +186,24 @@ mod tests {
                 println!("Encountered error type {}", error);
             }
         }
+    }
+
+    #[test]
+    pub fn test_stacktrace_code_builder() {
+        let mut builder = StackTraceCode::builder();
+        builder.add(10, "PRINT HELLO".into())
+        .add(20, "PRINT WORLD".into())
+        .add(30, "GOTO 10".into());
+
+        assert_eq!(builder.code.len(), 3);
+        assert_eq!("PRINT HELLO", builder.code[&10]);
+        assert_eq!("PRINT WORLD", builder.code[&20]);
+        assert_eq!("GOTO 10", builder.code[&30]);
+
+        builder.add(30, "The end".into());
+        assert_eq!(builder.code.len(), 3);
+        assert_eq!("PRINT HELLO", builder.code[&10]);
+        assert_eq!("PRINT WORLD", builder.code[&20]);
+        assert_eq!("The end`", builder.code[&30]);
     }
 }
