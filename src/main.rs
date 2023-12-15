@@ -23,18 +23,7 @@ pub fn main() {
     let notifier = notifier.build().unwrap();
 
     let mut exception = ExceptionBuilder::default();
-    // exception.
-
-    let b = test_async();
 }
-
-pub async fn test_async() -> Option<i32> {
-    Some(128)
-}
-
-// pub fn add(left: usize, right: usize) -> usize {
-//     left + right
-// }
 
 #[cfg(test)]
 mod tests {
@@ -167,6 +156,7 @@ mod tests {
     }
 
     #[cfg(feature = "async")]
+    use client::ClientTraitAsync;
     #[tokio::test]
     async fn test_request_async() {
         let mut builder = get_error_client_builder();
@@ -175,8 +165,8 @@ mod tests {
         // b.name = "Test Exception Async".into();
         // builder.set_notifier(b);
         let mut e = builder.events().clone().unwrap();
-        let mut ee = e.get(0).unwrap().to_owned();
-        let mut x = ee.exceptions.get(0).unwrap().to_owned();
+        let mut ee = e.pop().unwrap().to_owned();
+        let mut x = ee.exceptions.pop().unwrap().to_owned();
         x.message = Some("Looks like we made it.".into());
         x.error_class = "Exception from async test".into();
         ee.exceptions.insert(0, x);
@@ -184,7 +174,7 @@ mod tests {
         builder.set_events(e);
 
         let mut rq = builder.reqwest().build().unwrap();
-        let result = rq.send_async();
+        let result = rq.send();
 
         match result.await {
             Ok(_) => {
