@@ -4,9 +4,10 @@ version = "0.1.0"
 edition = "2021"
 
 [features]
-default = ["sync", "async"]
+default = ["sync", "async", "mutable-getters"]
 async = ["dep:tokio", "dep:async-trait"]
 sync = []
+mutable-getters = []
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 

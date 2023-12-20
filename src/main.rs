@@ -54,8 +54,8 @@ mod tests {
          * API_KEY - lemon-bugsnag-rs, created specifically for this project
          */
         let mut cb = ClientBuilder::error();
-        cb.set_host("notify.bugsnag.com".into())
-            .set_scheme("https".into());
+        cb.set_host("notify.bugsnag.com")
+            .set_scheme("https");
         cb.set_api_key("API_KEY".into())
         .set_notifier(
             Notifier::builder()
@@ -82,8 +82,8 @@ mod tests {
                     .set_exceptions(
                         [
                             Exception::builder()
-                            .set_error_class("Exception name goes here".into())
-                            .set_message("This is an error message".into())
+                            .set_error_class("Exception name goes here")
+                            .set_message("This is an error message")
                             .set_stack_trace(
                                 [
                                     StackTrace::builder()
@@ -191,19 +191,84 @@ mod tests {
     #[test]
     pub fn test_stacktrace_code_builder() {
         let mut builder = StackTraceCode::builder();
-        builder.add(10, "PRINT HELLO".into())
-        .add(20, "PRINT WORLD".into())
-        .add(30, "GOTO 10".into());
+        builder.add(10, "PRINT HELLO")
+        .add(20, "PRINT WORLD")
+        .add(30, "GOTO 10");
 
-        assert_eq!(builder.code.len(), 3);
-        assert_eq!("PRINT HELLO", builder.code[&10]);
-        assert_eq!("PRINT WORLD", builder.code[&20]);
-        assert_eq!("GOTO 10", builder.code[&30]);
+        assert_eq!(builder.code().len(), 3);
+        assert_eq!("PRINT HELLO", builder.get(10).unwrap());
+        assert_eq!("PRINT WORLD", builder.get(20).unwrap());
+        assert_eq!("GOTO 10", builder.get(30).unwrap());
 
-        builder.add(30, "The end".into());
-        assert_eq!(builder.code.len(), 3);
-        assert_eq!("PRINT HELLO", builder.code[&10]);
-        assert_eq!("PRINT WORLD", builder.code[&20]);
-        assert_eq!("The end`", builder.code[&30]);
+        builder.add(30, "The end");
+        assert_eq!(builder.code().len(), 3);
+        assert_eq!("PRINT HELLO", builder.get(10).unwrap());
+        assert_eq!("PRINT WORLD", builder.get(20).unwrap());
+        assert_eq!("The end`", builder.get(30).unwrap());
+    }
+
+    #[test]
+    pub fn test_old_bugsnag() {
+        let mut api = bugsnag::Bugsnag::new("API_KEY", env!("CARGO_MANIFEST_DIR"));
+        api.set_app_info(Some(env!("CARGO_PKG_VERSION")),
+                     Some("development"),
+                     Some("rust"));
+        api.notify("OLD_BUGSNAG", "This is another message from the rust bugsnag api.")
+            .severity(bugsnag::Severity::Error);
+    }
+
+    #[test]
+    pub fn test_mutable_getters() {
+        let mut builder = get_error_client_builder();
+        let from_some = "test_mutable_getters() from some".to_string();
+        let from_none = "test_mutable_getters() from none".to_string();
+
+        assert_ne!(builder.api_key(), None);
+        match builder.api_key_mut() {
+            Some(api_key) => *api_key = from_some.clone(),
+            None => (),
+        }
+
+        match builder.endpoint_mut() {
+            Some(endpoint) => *endpoint = from_some.clone(),
+            None => {builder.set_endpoint(from_none.clone());},
+        }
+        assert_eq!(builder.endpoint(), Some(from_none.clone()));
+
+        match builder.endpoint_mut() {
+            Some(endpoint) => *endpoint = from_some.clone(),
+            None => {builder.set_endpoint(from_none.clone());},
+        }
+        assert_eq!(builder.endpoint(), Some(from_some.clone()));
+
+        // This is not intended to be an exhaustive test. We just want to show
+        // that you can mutate pieces of the returned struct.
+        assert_ne!(builder.events(), None);
+        let exception_error_class = "test_mutable_getters() error class".to_string();
+        let event_context = "test_mutable_getters() event context".to_string();
+        let stack_trace_file = "test_mutable_getters() stack trace file".to_string();
+        let stack_trace_line_number = 128;
+        let stack_trace_method = "test_mutable_getters() stack trace method".to_string();
+        let test_events: Vec<Event> = [Event::builder().set_exceptions(
+            [Exception::builder()
+            .set_error_class(exception_error_class)
+            .set_stack_trace([
+                StackTrace::builder()
+                .set_file(stack_trace_file)
+                .set_line_number(stack_trace_line_number)
+                .set_method(stack_trace_method).build().unwrap()
+            ].into())
+            .build().unwrap()].into()
+        )
+        .set_context(event_context)
+        .build().unwrap()].into();
+
+        match builder.events_mut() {
+            Some(events) => {
+                *events = test_events.clone();
+            },
+            None => assert_eq!(true, false, "Unexpected None in events_mut().")
+        }
+        assert_eq!(builder.events(), Some(test_events))
     }
 }
