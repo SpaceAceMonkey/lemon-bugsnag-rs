@@ -27,6 +27,8 @@ pub fn main() {
 
 #[cfg(test)]
 mod tests {
+    use std::{ffi::CStr, ptr, os::raw::c_void};
+
     use crate::{
         client::{builder::{ClientBuilder, ErrorClientBuilderInternal}},
         event::{
@@ -139,6 +141,7 @@ mod tests {
         cb
     }
 
+    use backtrace::Backtrace;
     use client::ClientTraitSync;
     #[test]
     pub fn test_request_sync() {
@@ -174,6 +177,9 @@ mod tests {
             },
             None => ()
         }
+
+        builder.events_mut().unwrap().get_mut(0).unwrap().exceptions.get_mut(0)
+            .unwrap().stack_trace.extend(StackTrace::grab());
 
         let mut rq = builder.reqwest().build().unwrap();
         let result = rq.send();
@@ -270,5 +276,34 @@ mod tests {
             None => assert_eq!(true, false, "Unexpected None in events_mut().")
         }
         assert_eq!(builder.events(), Some(test_events))
+    }
+
+    #[test]
+    pub fn test_backtrace() {
+        // println!("{:?}", backtrace::Backtrace::new());
+        // backtrace::trace(|frame| {
+        //     println!("{:x?}", frame.ip() as isize);
+        //     backtrace::resolve(frame.ip(), |symbol| {
+        //         symbol.addr().map(|a| {
+        //             println!("{:x?}", a as isize)
+        //         });
+        //         // println!("{:x?}", symbol.addr().unwrap_or(ptr::null_mut()) as isize);
+        //         // println!("{:x?}", ptr::null_mut::<*mut c_void>());
+        //         // let addr = symbol.addr().unwrap();
+        //         // let b = unsafe {
+        //         //      CStr::from_ptr(addr as *const _)
+        //         // };
+
+        //         // // let d = addr as *const u32;
+        //         // println!("{:?}", b);
+        //         // let b: Option<u32> = None;
+        //         // b.map(|z| {});
+        //     });
+
+        //     true
+        // });
+
+        // let s = StackTrace::grab();
+        // println!("{:?}", s);
     }
 }

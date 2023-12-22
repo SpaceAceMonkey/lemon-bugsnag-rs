@@ -1,6 +1,7 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, path::Path};
 
-use serde::Serialize;
+use backtrace::{Symbol, SymbolName};
+use serde::{Serialize, de::IntoDeserializer};
 
 use crate::error::BuilderError;
 
@@ -43,6 +44,59 @@ impl Into<Vec<StackTrace>> for StackTrace {
         [self].into()
     }
 }
+
+impl StackTrace {
+    pub fn grab() -> Vec<StackTrace> {
+        let mut frames: Vec<StackTrace> = Vec::new();
+        backtrace::trace(|frame| {
+            let instruction_pointer = frame.ip();
+
+            backtrace::resolve_frame(frame, |symbol| {
+                let mut stack_trace = StackTrace::from(symbol);
+                stack_trace.frame_address = 
+                    Some(format!("{:x?}", instruction_pointer as isize));
+
+                frames.push(stack_trace);
+            });
+
+            true
+        });
+
+        frames
+    }
+}
+
+/// Creates a StackTrace struct from a backtrace::Symbol struct. If the caller
+/// wants to set values for anything not provided by the Symbol, he or she
+/// will have to further process the frame.
+impl From<&Symbol> for StackTrace {
+    fn from(symbol: &Symbol) -> Self {
+        StackTrace {
+            file: symbol.filename().unwrap_or(
+                Path::new("Unknown")
+            ).to_string_lossy().to_string(),
+            line_number: symbol.lineno().unwrap_or(0).into(),
+            column_number: Some(symbol.colno().unwrap_or(0).into()),
+            method: symbol.name().unwrap_or(
+                SymbolName::new("Unknown".as_bytes())
+            ).to_string(),
+            in_project: None,
+            code: None,
+            frame_address: None,
+            load_address: None,
+            is_lr: None,
+            is_pc: None,
+            symbol_address: symbol.addr().map(|a| format!("{:x?}", a as isize)),
+            macho_file: None,
+            macho_load_address: None,
+            macho_uuid: None,
+            macho_vm_address: None,
+            code_identifier: None,
+        }
+    }
+}
+
+
 
 #[derive(Default)]
 pub struct StackTraceBuilder {

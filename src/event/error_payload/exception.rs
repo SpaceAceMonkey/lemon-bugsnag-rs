@@ -46,6 +46,24 @@ impl ExceptionBuilder {
         self
     }
 
+    /// Append one or more StackTrace structs to the current vector of
+    /// StackTraces.
+    pub fn push_stack_trace(&mut self, stack_trace: impl Into<Vec<StackTrace>>) -> &mut Self {
+        self.prep_stack_trace();
+
+        self.stack_trace.as_mut().unwrap().extend(stack_trace.into());
+
+        self
+    }
+
+    fn prep_stack_trace(&mut self) -> &mut Self {
+        if self.stack_trace.is_none() {
+            self.stack_trace = Some(Vec::new());
+        }
+
+        self
+    }
+
     pub fn set_runtime_type(&mut self, runtime_type: RuntimeType) -> &mut Self {
         self.exception.runtime_type = Some(runtime_type);
 
