@@ -15,7 +15,7 @@ pub struct App {
     pub build_uuid: Option<String>,
     pub release_stage: Option<String>,
     #[serde(rename(serialize = "type"))]
-    pub bs_app_type: Option<String>,
+    pub app_type: Option<String>,
     pub dsym_uuids: Option<Vec<String>>,
     // ToDo: Counts milliseconds. Use a smaller
     // number type?

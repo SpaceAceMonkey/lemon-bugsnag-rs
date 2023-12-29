@@ -4,7 +4,7 @@ use crate::error::BuilderError;
 
 use super::{notifier_dependencies::NotifierDependencies};
 
-#[derive(Default, Clone, Serialize)]
+#[derive(Debug, Default, Clone, Serialize)]
 pub struct Notifier {
     pub name: String,
     pub version: String,

@@ -1,5 +1,4 @@
 use std::collections::HashMap;
-use reqwest::{Response, Error};
 use super::{client::{ClientTrait, ClientType}};
 
 #[derive(Debug)]

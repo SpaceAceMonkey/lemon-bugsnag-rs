@@ -5,6 +5,7 @@ use super::{client::{ClientTrait, ClientTraitAsync}};
 
 // ToDo: Abstract into a struct that can be shared
 // between the sync and async clients?
+#[derive(Debug)]
 pub struct ReqwestErrorAsync {
     pub url: String,
     pub client: Client,

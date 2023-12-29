@@ -1,8 +1,12 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
+use bugsnag::Severity;
 use url::Url;
-use crate::{client::{client::ClientTrait, ClientType}, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::error::Event}};
+use crate::{client::{client::ClientTrait, ClientType}, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
+
+#[cfg(feature = "reqwest")]
 use reqwest::ClientBuilder as ReqwestClientBuilder;
 
+#[cfg(all(feature = "reqwest", feature = "async"))]
 use super::reqwest::error_async::ClientBuilderReqwestErrorAsync;
 
 /// Options struct common to all BugSnag client builders in this library.
@@ -223,6 +227,96 @@ impl ClientBuilderInternal {
         self.options.client_type
     }
 
+    /// Creates a valid error payload with backtrace from a minimal
+    /// configuration.
+    pub fn configure(
+        &mut self,
+        api_key: impl Into<String>,
+        error_class: impl Into<String>,
+        error_message: impl Into<String>,
+        severity: EventSeverity,
+        name: impl Into<String>,
+        version: impl Into<String>,
+        url: impl Into<String>,
+        app_type: Option<String>,
+        release_stage: Option<String>,
+        // Not currently used. Reserved for future implementation of
+        // including/excluding paths from stack traces.
+        source_directory: Option<String>
+    ) -> &mut Self {
+        let (name, version, url)
+            : (String, String, String)
+            = (name.into(), version.into(), url.into());
+            
+        self.api_key = Some(api_key.into());
+
+        self.notifier = Some(
+            Notifier {
+                name: name.clone(),
+                version: version.clone(),
+                url: url.clone(),
+                dependencies: None
+            }
+        );
+
+        let events: Vec<Event> = [Event {
+            exceptions: [
+                Exception {
+                    error_class: error_class.into(),
+                    message: Some(error_message.into()),
+                    stack_trace: StackTrace::grab(),
+                    runtime_type: None,
+                }
+            ].into(),
+            breadcrumbs: None,
+            request: None,
+            threads: None,
+            context: None,
+            grouping_hash: None,
+            unhandled: None,
+            severity: Some(severity),
+            severity_reason: None,
+            project_packages: None,
+            user: None,
+            app: {
+                if app_type.is_some() || release_stage.is_some() {
+                    Some(App {
+                        id: Some(name),
+                        version: Some(version),
+                        version_code: None,
+                        bundle_version: None,
+                        code_bundle_id: None,
+                        build_uuid: None,
+                        release_stage: release_stage,
+                        app_type: app_type,
+                        dsym_uuids: None,
+                        duration: None,
+                        duration_in_foreground: None,
+                        in_foreground: None,
+                        is_launching: None,
+                        binary_arch: None,
+                        running_on_rosetta: None,
+                    })
+                } else {
+                    None
+                }
+            },
+            device: None,
+            session: None,
+            feature_flags: None,
+            meta_data: None,
+        }].into();
+
+        match self.events.as_mut() {
+            Some(current_events) => current_events.extend(events),
+            None => {
+                self.events = Some(events.into())
+            },
+        }
+
+        self
+    }
+
     pub fn endpoint(&self) -> Option<String> {
         self.options.endpoint.clone()
     }
@@ -303,7 +397,7 @@ impl ClientBuilderInternal {
     pub fn port(&self) -> Option<u16> {
         self.options.port
     }
-
+    
     pub fn set_port(&mut self, port: u16) -> &mut Self {
         self.options.port = Some(port);
 
@@ -417,6 +511,7 @@ pub struct ErrorClientBuilderInternal {
 }
 
 impl ErrorClientBuilderInternal {
+    #[cfg(all(feature = "reqwest", feature = "async"))]
     pub fn reqwest(self) -> ClientBuilderReqwestErrorAsync {
         ClientBuilderReqwestErrorAsync {
             client_builder: ReqwestClientBuilder::default(),

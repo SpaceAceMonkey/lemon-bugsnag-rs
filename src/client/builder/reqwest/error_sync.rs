@@ -1,8 +1,17 @@
-use reqwest::{ClientBuilder, blocking::ClientBuilder as ClientBuilderSync, header::{HeaderName, HeaderValue, HeaderMap}};
-use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}}, error::{Error, BuilderError}, client::{builder::builder::{BuilderOptions, BackendBuilderTrait}, reqwest_error_sync::ReqwestErrorSync}};
-
+#[cfg(feature = "reqwest")]
+use reqwest::header::{HeaderName, HeaderValue, HeaderMap};
+#[cfg(all(feature = "reqwest", feature = "async"))]
+use reqwest::{ClientBuilder};
+#[cfg(all(feature = "reqwest", feature = "sync"))]
+use reqwest::{blocking::ClientBuilder as ClientBuilderSync};
+#[cfg(all(feature = "reqwest", feature = "async"))]
+use crate::client::reqwest_error_sync::ReqwestErrorSync;
+#[cfg(all(feature = "reqwest", feature = "async"))]
 use super::error_async::ClientBuilderReqwestErrorAsync;
+use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}}, error::{Error, BuilderError}, client::{builder::builder::{BuilderOptions, BackendBuilderTrait}}};
 
+
+#[cfg(all(feature = "reqwest", feature = "async"))]
 pub struct ClientBuilderReqwestErrorSync {
     pub client_builder: ClientBuilder,
     pub(crate) options: BuilderOptions,
@@ -12,11 +21,13 @@ pub struct ClientBuilderReqwestErrorSync {
     pub(crate) events: Option<Vec<Event>>
 }
 
+#[cfg(all(feature = "reqwest", feature = "sync"))]
 impl ClientBuilderReqwestErrorSync {
     pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
         self.client_builder = client_builder;
     }
 
+    #[cfg(feature = "async")]
     pub fn non_blocking(self) -> ClientBuilderReqwestErrorAsync {
         ClientBuilderReqwestErrorAsync {
             client_builder: reqwest::ClientBuilder::from(self.client_builder),
@@ -29,6 +40,7 @@ impl ClientBuilderReqwestErrorSync {
     }
 }
 
+#[cfg(all(feature = "reqwest", feature = "sync"))]
 impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
     fn build(mut self) -> 
         Result<ReqwestErrorSync, Error>

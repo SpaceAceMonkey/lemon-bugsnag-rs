@@ -2,7 +2,7 @@ use serde::Serialize;
 
 use crate::error::BuilderError;
 
-#[derive(Default, Clone, Serialize)]
+#[derive(Debug, Default, Clone, Serialize)]
 pub struct NotifierDependencies {
     pub name: String,
     pub version: String,

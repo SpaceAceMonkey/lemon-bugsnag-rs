@@ -1,6 +1,8 @@
 use std::{error::Error as StdError, fmt::Display};
 
+#[cfg(feature = "reqwest")]
 use reqwest::Error as ReqwestError;
+
 use serde_json::Error as JsonError;
 
 // #[derive(Debug)]
@@ -71,6 +73,7 @@ impl From<BuilderError> for Error {
     }
 }
 
+#[cfg(feature = "reqwest")]
 impl From<ReqwestError> for Error {
     fn from(error: ReqwestError) -> Self {
         if error.is_builder() {
