@@ -13,7 +13,7 @@ use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}},
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
 pub struct ClientBuilderReqwestErrorSync {
-    pub client_builder: ClientBuilder,
+    pub client_builder: ClientBuilderSync,
     pub(crate) options: BuilderOptions,
     pub(crate) api_key: Option<String>,
     pub(crate) payload_version: String,
@@ -23,21 +23,33 @@ pub struct ClientBuilderReqwestErrorSync {
 
 #[cfg(all(feature = "reqwest", feature = "sync"))]
 impl ClientBuilderReqwestErrorSync {
-    pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
+    pub fn set_client_builder(&mut self, client_builder: ClientBuilderSync) {
         self.client_builder = client_builder;
     }
 
-    #[cfg(feature = "async")]
-    pub fn non_blocking(self) -> ClientBuilderReqwestErrorAsync {
-        ClientBuilderReqwestErrorAsync {
-            client_builder: reqwest::ClientBuilder::from(self.client_builder),
-            options: self.options,
-            api_key: self.api_key,
-            payload_version: self.payload_version,
-            notifier: self.notifier,
-            events: self.events,
-        }
-    }
+    // ToDo:
+    // Previously, we had structured the code so that in order to get the
+    // synchronous client, you had to go through the asynchronous client.
+    // For example, ClientBuilder::error()::reqwest().sync(). Now that we
+    // are changing the structure of the code so that you use
+    // ClientBuilder::error()::reqwest()::async() or ::sync(), does this
+    // still serve a purpose? Is there a scenario where we need to allow
+    // the caller to switch back and forth between synchronous and
+    // asynchronous clients? Will they ever have a situation where they
+    // don't know if a reactor is running until the last second, or
+    // experience some sort of network error that would dictate a
+    // last-second change from one to the other?
+    // #[cfg(feature = "async")]
+    // pub fn non_blocking(self) -> ClientBuilderReqwestErrorAsync {
+    //     ClientBuilderReqwestErrorAsync {
+    //         client_builder: reqwest::ClientBuilder::from(self.client_builder),
+    //         options: self.options,
+    //         api_key: self.api_key,
+    //         payload_version: self.payload_version,
+    //         notifier: self.notifier,
+    //         events: self.events,
+    //     }
+    // }
 }
 
 #[cfg(all(feature = "reqwest", feature = "sync"))]

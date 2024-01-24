@@ -20,9 +20,10 @@ pub fn main() {
 #[cfg(test)]
 mod tests {
     use std::collections::HashMap;
+    use futures::future::Either;
     use url::Url;
     use crate::{
-        client::{builder::{ClientBuilder, ErrorClientBuilderInternal}},
+        client::{builder::{ClientBuilder, ErrorClientBuilderInternal, SyncDeciderTrait, BackendBuilderTrait}, ClientTraitAsync, ClientTraitSync},
         event::{
             stack_trace::StackTrace, notifier::Notifier,
             notifier_dependencies::NotifierDependencies, error_payload::{enums::breadcrumb_type::BreadcrumbType, error::Event, app::App, exception::Exception, breadcrumb::Breadcrumb}, enums::runtime_type::RuntimeType, stack_trace_code::StackTraceCode,
@@ -40,7 +41,7 @@ mod tests {
         let mut cb = ClientBuilder::error();
         cb.set_host("notify.bugsnag.com")
             .set_scheme("https");
-        cb.set_api_key("API_KEY".into())
+        cb.set_api_key("API_KEY".to_string())
         .set_notifier(
             Notifier::builder()
                 .set_name("Our client test")
@@ -126,11 +127,11 @@ mod tests {
 
     #[cfg(all(feature = "reqwest", feature = "sync"))]
     mod reqwest_sync {
-        use crate::client::{ClientTraitSync, builder::BackendBuilderTrait};
+        use crate::client::{ClientTraitSync, builder::{BackendBuilderTrait, SyncDeciderTrait}};
         use super::*;
         #[test]
         pub fn test_reqwest_sync() {
-            let mut rq = get_error_client_builder().reqwest().sync().build().unwrap();
+            let mut rq = get_error_client_builder().reqwest().blocking().build().unwrap();
             let result = rq.send();
     
             match result {
@@ -158,7 +159,7 @@ mod tests {
                 Some("development".into()),
                 None);
     
-            let result = cb.reqwest().sync().build().unwrap().send();
+            let result = cb.reqwest().blocking().build().unwrap().send();
     
             assert!(result.is_ok());
         }
@@ -167,7 +168,7 @@ mod tests {
     #[cfg(all(feature = "reqwest", feature = "async"))]
     mod reqwest_async {
         use client::ClientTraitAsync;
-        use crate::client::{builder::BackendBuilderTrait, ClientTraitSync};
+        use crate::client::{builder::{BackendBuilderTrait, SyncDeciderTrait}, ClientTraitSync};
 
         use super::*;
         #[tokio::test]
@@ -190,7 +191,7 @@ mod tests {
             builder.events_mut().unwrap().get_mut(0).unwrap().exceptions.get_mut(0)
                 .unwrap().stack_trace.extend(StackTrace::grab());
     
-            let mut rq = builder.reqwest().build().unwrap();
+            let mut rq = builder.reqwest().non_blocking().build().unwrap();
             let result = rq.send();
     
             match result.await {
@@ -218,7 +219,7 @@ mod tests {
                 Some("development".into()),
                 None);
     
-            let result = cb.reqwest().sync().build().unwrap().send();
+            let result = cb.reqwest().blocking().build().unwrap().send();
     
             assert!(result.is_ok());
         }
@@ -311,6 +312,89 @@ mod tests {
     #[test]
     pub fn test_drop() {
         let b = get_error_client_builder();
+    }
+
+    #[test]
+    pub fn test_deref_wrapper() {
+        let b = ClientBuilder::error();
+        println!("B = {:?}", b);
+
+        #[derive(Debug)]
+        struct Blah {
+            value: usize
+        }
+        
+        impl Blah {
+            pub fn blah(&self) -> &Self {
+                // self.value = 256;
+                
+                self
+            }
+            
+            pub fn new() -> Self {
+                Self { value: 64 }
+            }
+        }
+        let mut rcb = std::rc::Rc::new(Blah { value: 128 });
+        println!("Rcb = {:?}", rcb);
+
+    }
+
+    #[tokio::test]
+    pub async fn test_sync_async() {
+        let mut b = get_error_client_builder();
+        match b.events_mut() {
+            Some(events) => {
+                events.iter_mut().for_each(|event| {
+                    event.exceptions.iter_mut().for_each(|exception| {
+                        exception.error_class = "Sync/async: async.".into();
+                    })
+                });
+            },
+            None => ()
+        }
+        b.reqwest().non_blocking().build().unwrap().send().await;
+    }
+
+    #[test]
+    pub fn test_sync_asyncb() {
+         let mut b = get_error_client_builder();
+        match b.events_mut() {
+            Some(events) => {
+                events.iter_mut().for_each(|event| {
+                    event.exceptions.iter_mut().for_each(|exception| {
+                        exception.error_class = "Sync/async: sync.".into();
+                    })
+                });
+            },
+            None => ()
+        }
+
+        b.reqwest().blocking().build().unwrap().send();
+    }
+
+    #[test]
+    pub fn test_either() {
+        #[derive(Debug)]
+        pub struct Bleh{}
+
+        #[derive(Debug)]
+        pub struct Blah { t: Bleh }
+        impl Blah {
+            pub fn stuff() {
+                println!("Stuff");
+            }
+        }
+        impl std::ops::Deref for Blah {
+            type Target = Bleh;
+
+            fn deref(&self) -> &Self::Target {
+                &self.t
+            }
+        }
+        let e: Either<Blah, Blah> = tests::tests::Either::Left(Blah{t:Bleh{}});
+let b = Blah{t:Bleh{}};
+        println!("{:?}", e);
     }
 
     #[test]

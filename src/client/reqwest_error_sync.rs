@@ -1,4 +1,5 @@
 use reqwest::blocking::Client;
+use url::Url;
 use crate::{error::Error, event::error_payload::Payload};
 use super::{client::{ClientTrait, ClientTraitSync}, builder::{BuilderOptions, BackendBuilderTrait}};
 use reqwest::{ClientBuilder, blocking::ClientBuilder as ClientBuilderSync, header::{HeaderName, HeaderValue, HeaderMap}};
@@ -6,10 +7,8 @@ use crate::{event::{notifier::Notifier}};
 
 /// Synchronous Reqwest client for the BugSnag error-reporting API.
 pub struct ReqwestErrorSync {
-    pub url: String,
+    pub url: Url,
     pub client: Client,
-    // ToDo: Should the caller be able to modify the payload
-    // or any other members of this struct?
     pub payload: Payload
 }
 

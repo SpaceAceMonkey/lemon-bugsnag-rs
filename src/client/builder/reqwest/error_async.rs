@@ -33,16 +33,17 @@ impl ClientBuilderReqwestErrorAsync {
         self.client_builder = client_builder;
     }
 
-    pub fn sync(self) -> ClientBuilderReqwestErrorSync {
-        ClientBuilderReqwestErrorSync {
-            client_builder: self.client_builder,
-            options: self.options,
-            api_key: self.api_key,
-            payload_version: self.payload_version,
-            notifier: self.notifier,
-            events: self.events,
-        }
-    }
+    // ToDo: See note about sync and async in error_async.rs.
+    // pub fn sync(self) -> ClientBuilderReqwestErrorSync {
+    //     ClientBuilderReqwestErrorSync {
+    //         client_builder: self.client_builder,
+    //         options: self.options,
+    //         api_key: self.api_key,
+    //         payload_version: self.payload_version,
+    //         notifier: self.notifier,
+    //         events: self.events,
+    //     }
+    // }
 }
 
 #[cfg(all(feature = "reqwest", feature = "async"))]

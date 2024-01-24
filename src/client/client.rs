@@ -18,10 +18,6 @@ pub enum ClientType {
 
 /// Supertrait for synchronous and asynchronous client
 /// traits.
-/// 
-// ToDo: Decide whether the send() function
-// will consume the client, or allow the
-// client to stick around to be re-used.
 //
 // ToDo: Think about threading. Should these or other
 // of our structs be Sync? Should we be using Arcs

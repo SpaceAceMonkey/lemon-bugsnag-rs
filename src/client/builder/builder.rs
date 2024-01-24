@@ -3,11 +3,18 @@ use bugsnag::Severity;
 use url::Url;
 use crate::{client::{client::ClientTrait, ClientType}, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
 
-#[cfg(feature = "reqwest")]
+#[cfg(all(feature = "reqwest", feature = "async"))]
 use reqwest::ClientBuilder as ReqwestClientBuilder;
-
 #[cfg(all(feature = "reqwest", feature = "async"))]
 use super::reqwest::error_async::ClientBuilderReqwestErrorAsync;
+
+#[cfg(all(feature = "reqwest", feature = "sync"))]
+use reqwest::blocking::ClientBuilder as ReqwestBlockingClientBuilder;
+#[cfg(all(feature = "reqwest", feature = "sync"))]
+use super::reqwest::error_sync::ClientBuilderReqwestErrorSync;
+
+#[cfg(feature = "reqwest")]
+use super::sync_decider::ReqwestErrorDecider;
 
 /// Options struct common to all BugSnag client builders in this library.
 #[derive(Clone, Debug)]
@@ -36,9 +43,6 @@ impl ClientBuilder {
         ErrorClientBuilderInternal {
             builder_internal: ClientBuilderInternal {
                 options: BuilderOptions {
-                    // ToDo: Make sure this is private as far as the user is
-                    // concerned, so they cannot create this struct on their
-                    // own.
                     client_type: ClientType::Error,
                     scheme: None,
                     url: Some(Url::parse("https://notify.bugsnag.com/").unwrap()),
@@ -65,9 +69,6 @@ impl ClientBuilder {
         SessionClientBuilderInternal {
             builder_internal: ClientBuilderInternal {
                 options: BuilderOptions {
-                    // ToDo: Make sure this is private as far as the user is
-                    // concerned, so they cannot create this struct on their
-                    // own.
                     client_type: ClientType::Session,
                     scheme: None,
                     url: Some(Url::parse("https://sessions.bugsnag.com/").unwrap()),
@@ -90,13 +91,8 @@ impl ClientBuilder {
 /// Trait to be implemented by builders specific to various backend providers,
 /// such as Reqwest and Ureq. See client::reqwest_*_*. 
 pub trait BackendBuilderTrait<T, E> {
-    // ToDo: Should this be a consuming builder? I think it has to be, in case the implementation
-    // needs to do something that requires ownership of self. For instance, this build() calls
-    // build() on one of its members, and that second build() consumes self.
     fn build(self) -> Result<T, E>;
-    fn cobble(options: BuilderOptions) -> Result<String, crate::error::Error> {
-        // ToDo: Consider having this function return a Url.
-        // Build URL, etc.
+    fn cobble(options: BuilderOptions) -> Result<Url, crate::error::Error> {
         let url = if options.url.is_some() {
             let mut url = options.url.clone().unwrap();
             if options.scheme.is_some() {
@@ -165,7 +161,7 @@ pub trait BackendBuilderTrait<T, E> {
             Url::parse(&cobbled)?
         };
 
-        Ok(url.to_string())
+        Ok(url)
     }
 }
 
@@ -178,8 +174,7 @@ pub trait BackendBuilderTrait<T, E> {
 /// Deref can be implemented on the API-specific structs to make
 /// configuration of the underlying ClientBuilderInternal
 /// transparent to the caller.
-// ToDo: Consider making this internal or private to hide
-// it from the end user.
+#[derive(Clone, Debug)]
 pub struct ClientBuilderInternal {
     pub(crate) options: BuilderOptions,
     pub(crate) api_key: Option<String>,
@@ -189,22 +184,9 @@ pub struct ClientBuilderInternal {
     pub(crate) events: Option<Vec<Event>>
 }
 
-// ToDo: Do we want to return references, or should we
-// return owned values?
 impl ClientBuilderInternal {
     // ToDo: Support multiple verbs, such as POST, PATCH, etc?
 
-    // ToDo: Do we want to force the user to specify an API key by,
-    // for example, adding another intermediate builder struct,
-    // such as BsApiKeyConfigured which would provide the error()
-    // and session() methods, or possibly by checking for the
-    // existence of the API key in the build() method?
-    // Update: No, let the user send without the API key and deal
-    // with the fallout. There's only so much we can do to save
-    // the user from himself or herself. I made this update on
-    // 8/8/2023 while working alone. Remember to talk it over with
-    // the other Rusty Rebels.
-    //
     // ToDo: Should all of the setters take Option<Thing>, after
     // all? I feel like we decided to take Thing over Option<Thing>
     // because it is convenient for the caller, but it also means
@@ -216,8 +198,8 @@ impl ClientBuilderInternal {
         self.api_key.clone()
     }
 
-    pub fn set_api_key(&mut self, key: &str) -> &mut Self {
-        self.api_key = Some(key.into());
+    pub fn set_api_key(&mut self, key: impl Into<Option<String>>) -> &mut Self {
+        self.api_key = key.into();
 
         self
     }
@@ -227,6 +209,9 @@ impl ClientBuilderInternal {
         self.options.client_type
     }
 
+    pub fn strset<'a>(&self, s: impl Into<Option<&'a str>>) {
+        
+    }
     /// Creates a valid error payload with backtrace from a minimal
     /// configuration.
     pub fn configure(
@@ -506,22 +491,20 @@ impl ClientBuilderInternal {
 
 
 /// Builder specific to the BugSnag error-reporting API
+#[derive(Debug)]
 pub struct ErrorClientBuilderInternal {
     pub(crate) builder_internal: ClientBuilderInternal
 }
 
 impl ErrorClientBuilderInternal {
-    #[cfg(all(feature = "reqwest", feature = "async"))]
-    pub fn reqwest(self) -> ClientBuilderReqwestErrorAsync {
-        ClientBuilderReqwestErrorAsync {
-            client_builder: ReqwestClientBuilder::default(),
-            options: self.builder_internal.options.clone(),
-            api_key: self.api_key.clone(),
-            payload_version: self.payload_version_override.clone().unwrap_or(
-                self.payload_version.clone()
-            ),
-            notifier: self.notifier.clone(),
-            events: self.events.clone()
+    #[cfg(feature = "reqwest")]
+    pub fn reqwest(self) -> ReqwestErrorDecider {
+        use super::sync_decider::SyncDeciderInternal;
+
+        ReqwestErrorDecider {
+            internal: SyncDeciderInternal {
+                builder: self.clone(),
+            },
         }
     }
 }
