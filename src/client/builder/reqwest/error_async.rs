@@ -32,18 +32,6 @@ impl ClientBuilderReqwestErrorAsync {
     pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
         self.client_builder = client_builder;
     }
-
-    // ToDo: See note about sync and async in error_async.rs.
-    // pub fn sync(self) -> ClientBuilderReqwestErrorSync {
-    //     ClientBuilderReqwestErrorSync {
-    //         client_builder: self.client_builder,
-    //         options: self.options,
-    //         api_key: self.api_key,
-    //         payload_version: self.payload_version,
-    //         notifier: self.notifier,
-    //         events: self.events,
-    //     }
-    // }
 }
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
@@ -60,10 +48,11 @@ impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestError
             "Bugsnag-Payload-Version".into(),
             self.payload_version.clone(),
         );
-
+b
         // We check the headers and not self.api_key because it is possible for
         // the user to have directly set the API key in the headers, bypassing
-        // set_api_key().
+        // set_api_key(). By this point in the code, the API key will be in the
+        // headers no matter which was it was set, assuming it was set at all.
         if !headers.contains_key("Bugsnag-Api-Key") {
             missing_fields.push("api_key".into());
         }
@@ -80,12 +69,6 @@ impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestError
         if missing_fields.len() == 0 {
             let client = self
                 .client_builder
-                // ToDo: I'm not sure I like relying on headers always being
-                // initialized. See comment in error() in
-                // bs_client_builder.rs for details. Perhaps we should not
-                // assume headers will always be initialized, and rather we
-                // should match on it before using it. See also api_key
-                // code, above.
                 .default_headers(
                     self.options
                         .headers
@@ -109,9 +92,6 @@ impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestError
                 events: self.events.unwrap(),
             };
 
-            // ToDo: Clone options? Is there any point given that the client_builder
-            // above is getting consumed and there's nothing we can do about that?
-            // See 11/14/2023 comments in todo file.
             let url = Self::cobble(self.options)?;
 
             Ok(ReqwestErrorAsync {

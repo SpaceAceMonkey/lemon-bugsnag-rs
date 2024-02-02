@@ -41,7 +41,7 @@ mod tests {
         let mut cb = ClientBuilder::error();
         cb.set_host("notify.bugsnag.com")
             .set_scheme("https");
-        cb.set_api_key("API_KEY".to_string())
+        cb.set_api_key("API_KEY")
         .set_notifier(
             Notifier::builder()
                 .set_name("Our client test")
@@ -119,7 +119,7 @@ mod tests {
                     .set_meta_data(HashMap::from([("key".into(), "value".into())]))
                     .set_severity(event::event_severity::EventSeverity::Info)
                     .build().unwrap()
-            ].into()
+            ].to_vec()
         );
 
         cb
@@ -188,7 +188,7 @@ mod tests {
                 None => ()
             }
     
-            builder.events_mut().unwrap().get_mut(0).unwrap().exceptions.get_mut(0)
+            builder.events_mut().as_mut().unwrap().get_mut(0).unwrap().exceptions.get_mut(0)
                 .unwrap().stack_trace.extend(StackTrace::grab());
     
             let mut rq = builder.reqwest().non_blocking().build().unwrap();
@@ -257,26 +257,22 @@ mod tests {
     #[test]
     pub fn test_mutable_getters() {
         let mut builder = get_error_client_builder();
-        let from_some = "test_mutable_getters() from some".to_string();
-        let from_none = "test_mutable_getters() from none".to_string();
+        let from_some = "test_mutable_getters() from some";
+        let from_none = None;
 
         assert_ne!(builder.api_key(), None);
-        match builder.api_key_mut() {
-            Some(api_key) => *api_key = from_some.clone(),
-            None => (),
-        }
+        // match builder.api_key_mut() {
+        //     Some(api_key) => api_key = Some(from_some.to_string()),
+        //     None => (),
+        // }
+        // *endpoint = from_some.clone(),
+        //     None => {builder.set_endpoint(from_none.clone());},
+        // }
+        assert_eq!(builder.endpoint(), from_none.clone());
 
-        match builder.endpoint_mut() {
-            Some(endpoint) => *endpoint = from_some.clone(),
-            None => {builder.set_endpoint(from_none.clone());},
-        }
-        assert_eq!(builder.endpoint(), Some(from_none.clone()));
+        *builder.endpoint_mut() = from_some.clone().to_string().into();
 
-        match builder.endpoint_mut() {
-            Some(endpoint) => *endpoint = from_some.clone(),
-            None => {builder.set_endpoint(from_none.clone());},
-        }
-        assert_eq!(builder.endpoint(), Some(from_some.clone()));
+        assert_eq!(builder.endpoint(), Some(from_some.clone().into()));
 
         // This is not intended to be an exhaustive test. We just want to show
         // that you can mutate pieces of the returned struct.
@@ -425,4 +421,21 @@ let b = Blah{t:Bleh{}};
         // let s = StackTrace::grab();
         // println!("{:?}", s);
     }
+
+  #[test]
+  pub fn our_test() {
+    struct I {
+        value: Option<String>
+    }
+    impl I {
+        pub fn i(&mut self) -> &mut Option<String> {
+            &mut self.value
+        }
+    }
+    let mut i = I { value: Some("I value".into()) };
+    // let z = i.i() = Some("New value");
+    // let s: String = "String".into();
+    *i.i() = "New value".to_string().into();
+    // z = &mut Some("Different string".into());
+  }
 }

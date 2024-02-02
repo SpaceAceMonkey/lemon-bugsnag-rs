@@ -29,13 +29,6 @@ impl Into<Vec<Breadcrumb>> for Breadcrumb {
 
 #[derive(Default)]
 pub struct BreadcrumbBuilder {
-    // Copied fields from Breadcrumb struct rather
-    // than using a single BreadCrumb field, because we
-    // cannot derive Default for the Breadcrumb struct
-    // as long as it contains an enum, which it does in the
-    // form of the breadcrumb_type field. We decided
-    // duplicating the fields in here was better than adding a
-    // dummy variant, such as None, to the enum.
     timestamp: String,
     name: String,
     breadcrumb_type: Option<BreadcrumbType>,
@@ -43,11 +36,6 @@ pub struct BreadcrumbBuilder {
 }
 
 impl BreadcrumbBuilder {
-    // ToDo: Should we validate the timestamp, either here
-    // or in the build() function? The BugSnag
-    // documentation specified ISO 8601 formatting.
-    // ^^ Related: Does the BugSnag API actually reject
-    // malformed dates?
     pub fn set_timestamp(
         &mut self, timestamp: impl Into<String>
     ) -> &mut Self {
@@ -81,7 +69,6 @@ impl BreadcrumbBuilder {
     }
 
     pub fn build(&mut self) -> Result<Breadcrumb, BuilderError> {
-        // ToDo: See notes on NotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
         if self.timestamp == String::default() {

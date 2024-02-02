@@ -11,10 +11,6 @@ use super::{stack_trace_code::StackTraceCode};
 #[serde(rename_all = "camelCase")]
 pub struct StackTrace {
     pub file: String,
-    // Is there a scenario where the user might want this number to
-    // be negative? I can't think of any offhand, but it doesn't
-    // seem impossible.
-    // ToDo: Make this an unsigned integer type?
     pub line_number: i64,
     pub column_number: Option<i64>,
     pub method: String,
@@ -238,7 +234,6 @@ impl StackTraceBuilder {
     }
 
     pub fn build(&mut self) -> Result<StackTrace, BuilderError> {
-        // ToDo: See notes on NotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
         if self.file.is_none() {

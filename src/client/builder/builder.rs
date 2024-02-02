@@ -185,21 +185,12 @@ pub struct ClientBuilderInternal {
 }
 
 impl ClientBuilderInternal {
-    // ToDo: Support multiple verbs, such as POST, PATCH, etc?
-
-    // ToDo: Should all of the setters take Option<Thing>, after
-    // all? I feel like we decided to take Thing over Option<Thing>
-    // because it is convenient for the caller, but it also means
-    // the caller can't turn Thing back into None if he wants to.
-    // Once you've called set_events(), for example, you can never
-    // turn self.events back into None. The best you can do is set
-    // it again with an empty Vec.
     pub fn api_key(&self) -> Option<String> {
         self.api_key.clone()
     }
 
-    pub fn set_api_key(&mut self, key: impl Into<Option<String>>) -> &mut Self {
-        self.api_key = key.into();
+    pub fn set_api_key<'a>(&mut self, key: impl Into<Option<&'a str>>) -> &mut Self {
+        self.api_key = key.into().map(|s| s.to_string());
 
         self
     }
@@ -209,9 +200,6 @@ impl ClientBuilderInternal {
         self.options.client_type
     }
 
-    pub fn strset<'a>(&self, s: impl Into<Option<&'a str>>) {
-        
-    }
     /// Creates a valid error payload with backtrace from a minimal
     /// configuration.
     pub fn configure(
@@ -306,8 +294,8 @@ impl ClientBuilderInternal {
         self.options.endpoint.clone()
     }
 
-    pub fn set_endpoint(&mut self, endpoint: impl Into<String>) -> &mut Self {
-        self.options.endpoint = Some(endpoint.into());
+    pub fn set_endpoint<'a>(&mut self, endpoint: impl Into<Option<&'a str>>) -> &mut Self {
+        self.options.endpoint = endpoint.into().map(|s| s.to_string());
 
         self
     }
@@ -316,8 +304,8 @@ impl ClientBuilderInternal {
         self.events.clone()
     }
 
-    pub fn set_events(&mut self, events: Vec<Event>) -> &mut Self {
-        self.events = Some(events);
+    pub fn set_events(&mut self, events: impl Into<Option<Vec<Event>>>) -> &mut Self {
+        self.events = events.into();
 
         self
     }
@@ -329,18 +317,14 @@ impl ClientBuilderInternal {
     pub fn add_header(&mut self, header_name: impl Into<String>, header_value: impl Into<String>)
         -> &mut Self
     {
-        // ToDo: I'm not thrilled with running this check every time this
-        // function is called, not to mention silently initializing the
-        // headers HashMap, but I'm even less thrilled with the idea of
-        // forcing the user to check the state of the map before adding
-        // things to it it, or else risk having this function panic.
-        // Alternatives?
+        // I prefer this to making the caller check and initialize
+        // the headers map.
         if self.options.headers.is_none() {
             self.options.headers = Some(HashMap::new());
         }
 
-        let headers = self.headers_mut().unwrap();
-        headers.insert(header_name.into(), header_value.into());
+        self.options.headers
+            .as_mut().unwrap().insert(header_name.into(), header_value.into());
 
         self
     }
@@ -349,8 +333,8 @@ impl ClientBuilderInternal {
         self.options.host.clone()
     }
 
-    pub fn set_host(&mut self, host: impl Into<String>) -> &mut Self {
-        self.options.host = Some(host.into());
+    pub fn set_host<'a>(&mut self, host: impl Into<Option<&'a str>>) -> &mut Self {
+        self.options.host = host.into().map(|s| s.to_string());
 
         self
     }
@@ -359,8 +343,8 @@ impl ClientBuilderInternal {
         self.notifier.as_ref()
     }
 
-    pub fn set_notifier(&mut self, notifier: Notifier) -> &mut Self {
-        self.notifier = Some(notifier);
+    pub fn set_notifier(&mut self, notifier: impl Into<Option<Notifier>>) -> &mut Self {
+        self.notifier = notifier.into();
 
         self
     }
@@ -373,8 +357,11 @@ impl ClientBuilderInternal {
         }
     }
 
-    pub fn set_payload_version(&mut self, payload_version: impl Into<String>) -> &mut Self {
-        self.payload_version_override = Some(payload_version.into());
+    pub fn set_payload_version<'a>(
+        &mut self
+        , payload_version: impl Into<Option<&'a str>>) -> &mut Self
+    {
+        self.payload_version_override = payload_version.into().map(|s| s.to_string());
 
         self
     }
@@ -383,8 +370,8 @@ impl ClientBuilderInternal {
         self.options.port
     }
     
-    pub fn set_port(&mut self, port: u16) -> &mut Self {
-        self.options.port = Some(port);
+    pub fn set_port(&mut self, port: impl Into<Option<u16>>) -> &mut Self {
+        self.options.port = port.into();
 
         self
     }
@@ -393,8 +380,8 @@ impl ClientBuilderInternal {
         self.options.scheme.clone()
     }
 
-    pub fn set_scheme(&mut self, scheme: impl Into<String>) -> &mut Self {
-        self.options.scheme = Some(scheme.into());
+    pub fn set_scheme<'a>(&mut self, scheme: impl Into<Option<&'a str>>) -> &mut Self {
+        self.options.scheme = scheme.into().map(|s| s.to_string());
 
         self
     }
@@ -403,51 +390,37 @@ impl ClientBuilderInternal {
         self.options.url.clone()
     }
 
-    pub fn set_url(&mut self, url: Url) -> &mut Self {
-        self.options.url = Some(url);
+    pub fn set_url(&mut self, url: impl Into<Option<Url>>) -> &mut Self {
+        self.options.url = url.into();
 
         self
     }
 }
 
-// ToDo: Get rid of functions that return basic types like
-// String? I am adding them here for consistency with the
-// non-mutable getters, but I don't know that there's much
-// point in having them. Instead of doing a match on
-// mutable_string_getter() and setting *mutable_value =
-// "new value", you can just do set_string_value("new
-// value"). With comples structs, it makes sense to get
-// a mutable reference to the struct so you can modify it,
-// but is it worthwhile to do the same for Strings?
-//
-// Note that, because these allow direct modification of the
-// values inside of the Option<>s, you cannot use these to
-// set an optional field to None. For that, you must use
-// set_field(None).
 #[cfg(feature = "mutable-getters")]
 impl ClientBuilderInternal {
-    pub fn api_key_mut(&mut self) -> Option<&mut String> {
-        self.api_key.as_mut()
+    pub fn api_key_mut(&mut self) -> &mut Option<String> {
+        &mut self.api_key
     }
 
-    pub fn endpoint_mut(&mut self) -> Option<&mut String> {
-        self.options.endpoint.as_mut()
+    pub fn endpoint_mut(&mut self) -> &mut Option<String> {
+        &mut self.options.endpoint
     }
 
-    pub fn events_mut(&mut self) -> Option<&mut Vec<Event>> {
-        self.events.as_mut()
+    pub fn events_mut(&mut self) -> &mut Option<Vec<Event>> {
+        &mut self.events
     }
 
-    pub fn headers_mut(&mut self) -> Option<&mut HashMap<String, String>> {
-        self.options.headers.as_mut()
+    pub fn headers_mut(&mut self) -> &mut Option<HashMap<String, String>> {
+        &mut self.options.headers
     }
 
-    pub fn host_mut(&mut self) -> Option<&mut String> {
-        self.options.host.as_mut()
+    pub fn host_mut(&mut self) -> &mut Option<String> {
+        &mut self.options.host
     }
 
-    pub fn notifier_mut(&mut self) -> Option<&mut Notifier> {
-        self.notifier.as_mut()
+    pub fn notifier_mut(&mut self) -> &mut Option<Notifier> {
+        &mut self.notifier
     }
 
     // This function has the side-effect of setting payload_version_override

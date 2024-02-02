@@ -5,37 +5,13 @@ use reqwest::Error as ReqwestError;
 
 use serde_json::Error as JsonError;
 
-// #[derive(Debug)]
-// pub enum ErrorType {
-//     // ToDo: Include additional information,
-//     // such as the stack trace?
-//     ClientBuildError(String),
-//     ClientRequestError(String),
-//     SerializeError(String),
-//     Unknown
-// }
 #[derive(Debug)]
 pub enum ErrorType {
-    // ToDo: Include additional information,
-    // such as the stack trace?
     ClientBuildError,
     ClientRequestError,
     SerializeError,
     Unknown
 }
-
-// impl Display for ErrorType {
-//     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-//         let (error_type, error) = match self {
-//             ErrorType::ClientBuildError(error) => ("ClientBuilderError", error),
-//             ErrorType::ClientRequestError(error) => ("ClientRequestError", error),
-//             ErrorType::SerializeError(error) => ("SerializeError", error),
-//             ErrorType::Unknown => ("Unknown", &"An unknown error has occurred".to_string()),
-//         };
-
-//         write!(f, "{}: {}", error_type, error)
-//     }
-// }
 
 #[derive(Debug)]
 pub struct Error {
@@ -94,10 +70,6 @@ impl From<JsonError> for Error {
     }
 }
 
-/*
-Part of the cobble() experiment. See BackendBuilderTrait for details.
-ToDo: Remove this if we don't go with this solution.
-*/
 impl From<url::ParseError> for Error {
     fn from(error: url::ParseError) -> Self {
         Error::new(ErrorType::ClientBuildError, error.to_string(), Some(Box::new(error)))

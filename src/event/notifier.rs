@@ -55,7 +55,6 @@ impl NotifierBuilder {
     }
 
     pub fn build(&mut self) -> Result<Notifier, BuilderError> {
-        // ToDo: See notes on NotifierDependenciesBuilder build() function.
         let mut missing_fields: Vec<String> = Vec::new();
 
         if self.name == None {

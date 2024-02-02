@@ -7,9 +7,6 @@ use serde::Serialize;
 #[serde(rename_all = "camelCase")]
 pub struct Request {
     pub client_ip: Option<String>,
-    // ToDo: Auto-fill this from the headers set in the BuilderOptions
-    // struct on the client builder? Maybe provide a .auto_headers() function
-    // that will do that if the user wishes it?
     pub headers: Option<HashMap<String, String>>,
     pub http_method: Option<String>,
     pub url: Option<String>,

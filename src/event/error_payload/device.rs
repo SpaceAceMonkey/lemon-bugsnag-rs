@@ -19,7 +19,6 @@ pub struct Device {
     pub browser_version: Option<String>,
     pub jailbroken: Option<bool>,
     pub orientation: Option<String>,
-    // ToDo: Make this a datetime object of some sort?
     pub time: Option<String>,
     pub cpu_abi: Option<Vec<String>>,
     pub runtime_versions: Option<RuntimeVersion>,
