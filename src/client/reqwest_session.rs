@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use super::{client::{ClientTrait, ClientType}};
+use super::client::ClientType;
 
 #[derive(Debug)]
 pub struct SessionClient {
@@ -21,9 +21,3 @@ impl SessionClient {
         }
     }
 }
-
-// impl ClientTrait<Response> for SessionClient{
-//     fn send(&mut self) -> Result<Response, Error> {
-//         todo!()
-//     }
-// }

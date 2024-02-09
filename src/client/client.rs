@@ -1,9 +1,4 @@
-use std::collections::HashMap;
-use url::Url;
-use crate::{error::Error};
-
-use super::builder::{ErrorClientBuilderInternal, ClientBuilderInternal, BuilderOptions, SessionClientBuilderInternal};
-
+use crate::error::Error;
 
 /// Enum used to distinguish between BugSnag
 /// client types.

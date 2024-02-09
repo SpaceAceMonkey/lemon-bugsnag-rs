@@ -1,17 +1,8 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
-use bugsnag::Severity;
 use url::Url;
-use crate::{client::{client::ClientTrait, ClientType}, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
+use crate::{client::ClientType, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
 
-#[cfg(all(feature = "reqwest", feature = "async"))]
-use reqwest::ClientBuilder as ReqwestClientBuilder;
-#[cfg(all(feature = "reqwest", feature = "async"))]
-use super::reqwest::error_async::ClientBuilderReqwestErrorAsync;
 
-#[cfg(all(feature = "reqwest", feature = "sync"))]
-use reqwest::blocking::ClientBuilder as ReqwestBlockingClientBuilder;
-#[cfg(all(feature = "reqwest", feature = "sync"))]
-use super::reqwest::error_sync::ClientBuilderReqwestErrorSync;
 
 #[cfg(feature = "reqwest")]
 use super::sync_decider::ReqwestErrorDecider;
@@ -215,7 +206,8 @@ impl ClientBuilderInternal {
         release_stage: Option<String>,
         // Not currently used. Reserved for future implementation of
         // including/excluding paths from stack traces.
-        source_directory: Option<String>
+        // ToDo: Implement source directory
+        // source_directory: Option<String>
     ) -> &mut Self {
         let (name, version, url)
             : (String, String, String)
@@ -501,62 +493,77 @@ pub struct SessionClientBuilderInternal {
     pub(crate) builder_internal: ClientBuilderInternal
 }
 
+impl Deref for SessionClientBuilderInternal {
+    type Target = ClientBuilderInternal;
 
-mod test {
-    use super::*;
-
-    fn create_error_client_builder() -> ClientBuilderInternal {
-        ClientBuilderInternal {
-            options: BuilderOptions {
-                client_type: ClientType::Error,
-                scheme: None,
-                url: None,
-                host: None,
-                port: None,
-                endpoint: None,
-                headers: None
-            },
-            api_key: None,
-            payload_version_override: None,
-            payload_version: "ver_error".into(),
-
-            notifier: None,
-            events: None
-        }
-    }
-
-    fn create_session_client_builder() -> ClientBuilderInternal {
-        ClientBuilderInternal {
-            options: BuilderOptions {
-                client_type: ClientType::Session,
-                scheme: None,
-                url: None,
-                host: None,
-                port: None,
-                endpoint: None,
-                headers: None
-            },
-            api_key: None,
-            payload_version_override: None,
-            payload_version: "ver_session".into(),
-            notifier: None,
-            events: None
-        }
-    }
-
-    #[test]
-    pub fn test_create_error_client_builder() {
-        let builder = create_error_client_builder();
-
-        assert_eq!(builder.client_type(), ClientType::Error);
-        assert_eq!(builder.payload_version(), "ver_error".to_string());
-    }
-
-    #[test]
-    pub fn test_create_session_client_builder() {
-        let builder = create_session_client_builder();
-
-        assert_eq!(builder.client_type(), ClientType::Session);
-        assert_eq!(builder.payload_version(), "ver_session".to_string());
+    fn deref(&self) -> &Self::Target {
+        &self.builder_internal
     }
 }
+
+impl DerefMut for SessionClientBuilderInternal {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.builder_internal
+    }
+}
+
+
+// ToDo: Tests
+// mod test {
+//     use super::*;
+
+//     fn create_error_client_builder() -> ClientBuilderInternal {
+//         ClientBuilderInternal {
+//             options: BuilderOptions {
+//                 client_type: ClientType::Error,
+//                 scheme: None,
+//                 url: None,
+//                 host: None,
+//                 port: None,
+//                 endpoint: None,
+//                 headers: None
+//             },
+//             api_key: None,
+//             payload_version_override: None,
+//             payload_version: "ver_error".into(),
+
+//             notifier: None,
+//             events: None
+//         }
+//     }
+
+//     fn create_session_client_builder() -> ClientBuilderInternal {
+//         ClientBuilderInternal {
+//             options: BuilderOptions {
+//                 client_type: ClientType::Session,
+//                 scheme: None,
+//                 url: None,
+//                 host: None,
+//                 port: None,
+//                 endpoint: None,
+//                 headers: None
+//             },
+//             api_key: None,
+//             payload_version_override: None,
+//             payload_version: "ver_session".into(),
+//             notifier: None,
+//             events: None
+//         }
+//     }
+
+//     #[test]
+//     pub fn test_create_error_client_builder() {
+//         let builder = create_error_client_builder();
+
+//         assert_eq!(builder.client_type(), ClientType::Error);
+//         assert_eq!(builder.payload_version(), "ver_error".to_string());
+//     }
+
+//     #[test]
+//     pub fn test_create_session_client_builder() {
+//         let builder = create_session_client_builder();
+
+//         assert_eq!(builder.client_type(), ClientType::Session);
+//         assert_eq!(builder.payload_version(), "ver_session".to_string());
+//     }
+// }

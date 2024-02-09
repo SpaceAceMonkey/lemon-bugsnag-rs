@@ -28,14 +28,14 @@ impl Error {
 
 impl Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        let (error_type, error) = match self.error_type {
-            ErrorType::ClientBuildError => ("ClientBuilderError", &self.error),
-            ErrorType::ClientRequestError => ("ClientRequestError", &self.error),
-            ErrorType::SerializeError => ("SerializeError", &self.error),
-            ErrorType::Unknown => ("Unknown", &self.error),
+        let (error_type, error, source) = match self.error_type {
+            ErrorType::ClientBuildError => ("ClientBuilderError", &self.error, &self.source),
+            ErrorType::ClientRequestError => ("ClientRequestError", &self.error, &self.source),
+            ErrorType::SerializeError => ("SerializeError", &self.error, &self.source),
+            ErrorType::Unknown => ("Unknown", &self.error, &self.source),
         };
 
-        write!(f, "{}: {}", error_type, error)
+        write!(f, "{}: {} ({:?})", error_type, error, source)
     }
 }
 

@@ -7,15 +7,11 @@ use reqwest::{
 use crate::{event::{
     notifier::Notifier, error_payload::{error::Event, Payload},
 }, error::{Error, BuilderError}};
-use crate::client::{
-        builder::builder::{BackendBuilderTrait, BuilderOptions},
-    };
+use crate::client::builder::builder::{BackendBuilderTrait, BuilderOptions};
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
 use crate::client::reqwest_error_async::ReqwestErrorAsync;
 
-#[cfg(all(feature = "reqwest", feature = "sync"))]
-use super::error_sync::ClientBuilderReqwestErrorSync;
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
 pub struct ClientBuilderReqwestErrorAsync {
@@ -48,7 +44,7 @@ impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestError
             "Bugsnag-Payload-Version".into(),
             self.payload_version.clone(),
         );
-b
+
         // We check the headers and not self.api_key because it is possible for
         // the user to have directly set the API key in the headers, bypassing
         // set_api_key(). By this point in the code, the API key will be in the
@@ -104,9 +100,3 @@ b
         }
     }
 }
-
-// impl ClientBuilderReqwestError {
-//     fn configure_client(options: &BuilderOptions, client_builder: &mut ClientBuilder) {
-//         client_builder.
-//     }
-// }

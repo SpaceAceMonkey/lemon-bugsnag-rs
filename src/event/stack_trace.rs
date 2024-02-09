@@ -1,7 +1,7 @@
-use std::{collections::HashMap, path::Path};
+use std::path::Path;
 
 use backtrace::{Symbol, SymbolName};
-use serde::{Serialize, de::IntoDeserializer};
+use serde::Serialize;
 
 use crate::error::BuilderError;
 
@@ -256,8 +256,4 @@ impl StackTraceBuilder {
             Ok(self.bs_event_stack_trace.clone())
         }
     }
-}
-
-#[cfg(test)]
-pub fn test() {
 }

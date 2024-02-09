@@ -1,4 +1,3 @@
-use std::fmt::Debug;
 
 use reqwest::{blocking::ClientBuilder as ReqwestBlockingClientBuilder, ClientBuilder as ReqwestClientBuilder};
 

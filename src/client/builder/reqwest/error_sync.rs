@@ -1,13 +1,10 @@
 #[cfg(feature = "reqwest")]
 use reqwest::header::{HeaderName, HeaderValue, HeaderMap};
-#[cfg(all(feature = "reqwest", feature = "async"))]
-use reqwest::{ClientBuilder};
 #[cfg(all(feature = "reqwest", feature = "sync"))]
 use reqwest::{blocking::ClientBuilder as ClientBuilderSync};
 #[cfg(all(feature = "reqwest", feature = "async"))]
 use crate::client::reqwest_error_sync::ReqwestErrorSync;
-#[cfg(all(feature = "reqwest", feature = "async"))]
-use super::error_async::ClientBuilderReqwestErrorAsync;
+
 use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}}, error::{Error, BuilderError}, client::{builder::builder::{BuilderOptions, BackendBuilderTrait}}};
 
 

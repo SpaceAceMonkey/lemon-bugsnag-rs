@@ -6,7 +6,7 @@ pub use self::client::{
     ClientTrait,
     ClientType
 };
-pub mod reqwest_session;
+// pub mod reqwest_session;
 #[cfg(all(feature = "reqwest", feature = "async"))]
 pub mod reqwest_error_async;
 #[cfg(all(feature = "reqwest", feature = "sync"))]

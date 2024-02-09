@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use serde::{Serialize, Deserialize};
+use serde::Serialize;
 
 /**
  * Update, 11/29/2023: BugSnag replied to our report via Phill.
@@ -29,7 +29,6 @@ use serde::{Serialize, Deserialize};
  * is completely wrong about this field. Here is the documentation from their
  * webite.
  * 
- * ```
  * The code in this file surrounding this line. This is an object containing
  * key value pairs where each key is a line number and each value is the
  * code from that line. You can include up to three lines on either side of
@@ -44,7 +43,6 @@ use serde::{Serialize, Deserialize};
  *       "1236": "",
  *       "1237": "  end"
  *  }
- * ```
  * 
  * First of all, the example data shown above is not valid JSON. There is a comma
  * missing from one of the lines.
@@ -113,55 +111,55 @@ use serde::{Serialize, Deserialize};
  * 
  * Storing entire broken payload for future reference.
  *
-{
-  "apiKey": "API_KEY",
-  "payloadVersion": "5",
-  "notifier": {
-    "name": "Bugsnag Ruby",
-    "version": "1.0.11",
-    "url": "https://github.com/bugsnag/bugsnag-ruby"
-  },
-  "events": [
-    {
-      "exceptions": [
-        {
-          "errorClass": "NoMethodError",
-          "message": "Unable to connect to database",
-          "stacktrace": [
-            {
-              "file": "controllers/auth/session_controller.rb",
-              "lineNumber": 1234,
-              "columnNumber": 123,
-              "method": "create",
-              "inProject": true,
-              "code": {
-                  "1232": "before",
-                  "1234": "on",
-                  "1235": "after",
-                  "1236": "",
-                  "1237": "",
-                  "1238": "",
-                  "1239": "",
-                  "1240": ""
-              },
-              "frameAddress": "0x000000010d131040",
-              "loadAddress": "0x000000010d12e000",
-              "isLR": false,
-              "isPC": true,
-              "symbolAddress": "0x000000010d130fe6",
-              "machoFile": "/System/Library/Frameworks/Foundation.framework/Foundation",
-              "machoLoadAddress": "0x000000010d12e000",
-              "machoUUID": "B3196052-BAF1-3EA5-AD28-F9E6ECCF0B03",
-              "machoVMAddress": "0x0000000100000000",
-              "codeIdentifier": "b6b529d5e58421a0fba0fa2c5c2c5f3e"
-            }
-          ],
-          "type": "android"
-        }
-      ]
-    }
-  ]
-}
+ * {
+ *   "apiKey": "API_KEY",
+ *   "payloadVersion": "5",
+ *   "notifier": {  
+ *   "name": "Bugsnag Ruby",
+ *     "version": "1.0.11",
+ *     "url": "https://github.com/bugsnag/bugsnag-ruby"
+ *   },
+ *   "events": [
+ *     {
+ *       "exceptions": [
+ *         {
+ *           "errorClass": "NoMethodError",
+ *           "message": "Unable to connect to database",
+ *           "stacktrace": [
+ *             {
+ *               "file": "controllers/auth/session_controller.rb",
+ *               "lineNumber": 1234,
+ *               "columnNumber": 123,
+ *               "method": "create",
+ *               "inProject": true,
+ *               "code": {
+ *                   "1232": "before",
+ *                   "1234": "on",
+ *                   "1235": "after",
+ *                   "1236": "",
+ *                   "1237": "",
+ *                   "1238": "",
+ *                   "1239": "",
+ *                   "1240": ""
+ *               },
+ *               "frameAddress": "0x000000010d131040",
+ *               "loadAddress": "0x000000010d12e000",
+ *               "isLR": false,
+ *               "isPC": true,
+ *               "symbolAddress": "0x000000010d130fe6",
+ *               "machoFile": "/System/Library/Frameworks/Foundation.framework/Foundation",
+ *               "machoLoadAddress": "0x000000010d12e000",
+ *               "machoUUID": "B3196052-BAF1-3EA5-AD28-F9E6ECCF0B03",
+ *               "machoVMAddress": "0x0000000100000000",
+ *               "codeIdentifier": "b6b529d5e58421a0fba0fa2c5c2c5f3e"
+ *             }
+ *           ],
+ *           "type": "android"
+ *         }
+ *       ]
+ *    }
+ *  ]
+ * }
 */
 
 #[derive(Debug)]

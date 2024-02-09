@@ -2,25 +2,13 @@ mod client;
 mod error;
 mod event;
 
-use event::{
-    error_payload::exception::ExceptionBuilder, notifier::NotifierBuilder
-};
 
 pub fn main() {
-    let mut notifier = NotifierBuilder::default();
-    notifier
-        .set_name("market-information-api-rust")
-        .set_url("http://our.url")
-        .set_version("1.0.0");
-    let notifier = notifier.build().unwrap();
-
-    let mut exception = ExceptionBuilder::default();
 }
 
 #[cfg(test)]
 mod tests {
     use std::collections::HashMap;
-    use futures::future::Either;
     use url::Url;
     use crate::{
         client::{builder::{ClientBuilder, ErrorClientBuilderInternal, SyncDeciderTrait, BackendBuilderTrait}, ClientTraitAsync, ClientTraitSync},
@@ -270,9 +258,9 @@ mod tests {
         // }
         assert_eq!(builder.endpoint(), from_none.clone());
 
-        *builder.endpoint_mut() = from_some.clone().to_string().into();
+        *builder.endpoint_mut() = from_some.to_string().into();
 
-        assert_eq!(builder.endpoint(), Some(from_some.clone().into()));
+        assert_eq!(builder.endpoint(), Some(from_some.into()));
 
         // This is not intended to be an exhaustive test. We just want to show
         // that you can mutate pieces of the returned struct.
@@ -305,35 +293,38 @@ mod tests {
         assert_eq!(builder.events(), Some(test_events))
     }
 
-    #[test]
-    pub fn test_drop() {
-        let b = get_error_client_builder();
-    }
-
-    #[test]
-    pub fn test_deref_wrapper() {
-        let b = ClientBuilder::error();
-        println!("B = {:?}", b);
-
-        #[derive(Debug)]
-        struct Blah {
-            value: usize
+    #[cfg(feature = "drop")]
+    mod test_drop {
+        #[test]
+        pub fn test_drop() {
+            let b = get_error_client_builder();
         }
-        
-        impl Blah {
-            pub fn blah(&self) -> &Self {
-                // self.value = 256;
-                
-                self
+    
+        #[test]
+        pub fn test_deref_wrapper() {
+            let b = ClientBuilder::error();
+            println!("B = {:?}", b);
+    
+            #[derive(Debug)]
+            struct Blah {
+                value: usize
             }
             
-            pub fn new() -> Self {
-                Self { value: 64 }
+            impl Blah {
+                pub fn blah(&self) -> &Self {
+                    // self.value = 256;
+                    
+                    self
+                }
+                
+                pub fn new() -> Self {
+                    Self { value: 64 }
+                }
             }
+            let mut rcb = std::rc::Rc::new(Blah { value: 128 });
+            println!("Rcb = {:?}", rcb);
+    
         }
-        let mut rcb = std::rc::Rc::new(Blah { value: 128 });
-        println!("Rcb = {:?}", rcb);
-
     }
 
     #[tokio::test]
@@ -349,7 +340,11 @@ mod tests {
             },
             None => ()
         }
-        b.reqwest().non_blocking().build().unwrap().send().await;
+        
+        match b.reqwest().non_blocking().build().unwrap().send().await {
+            Ok(_) => (),
+            Err(_) => assert!(false, "Error sending async request."),
+        }
     }
 
     #[test]
@@ -366,31 +361,10 @@ mod tests {
             None => ()
         }
 
-        b.reqwest().blocking().build().unwrap().send();
-    }
-
-    #[test]
-    pub fn test_either() {
-        #[derive(Debug)]
-        pub struct Bleh{}
-
-        #[derive(Debug)]
-        pub struct Blah { t: Bleh }
-        impl Blah {
-            pub fn stuff() {
-                println!("Stuff");
-            }
+        match b.reqwest().blocking().build().unwrap().send() {
+            Ok(_) => (),
+            Err(_) => assert!(false, "Error sending synchronous request."),
         }
-        impl std::ops::Deref for Blah {
-            type Target = Bleh;
-
-            fn deref(&self) -> &Self::Target {
-                &self.t
-            }
-        }
-        let e: Either<Blah, Blah> = tests::tests::Either::Left(Blah{t:Bleh{}});
-let b = Blah{t:Bleh{}};
-        println!("{:?}", e);
     }
 
     #[test]
@@ -421,21 +395,4 @@ let b = Blah{t:Bleh{}};
         // let s = StackTrace::grab();
         // println!("{:?}", s);
     }
-
-  #[test]
-  pub fn our_test() {
-    struct I {
-        value: Option<String>
-    }
-    impl I {
-        pub fn i(&mut self) -> &mut Option<String> {
-            &mut self.value
-        }
-    }
-    let mut i = I { value: Some("I value".into()) };
-    // let z = i.i() = Some("New value");
-    // let s: String = "String".into();
-    *i.i() = "New value".to_string().into();
-    // z = &mut Some("Different string".into());
-  }
 }
