@@ -1,8 +1,16 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use url::Url;
-use crate::{client::ClientType, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
+use crate::{client::{ClientType}, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
 
+// #[cfg(all(feature = "reqwest", feature = "async"))]
+// use reqwest::ClientBuilder as ReqwestClientBuilder;
+// #[cfg(all(feature = "reqwest", feature = "async"))]
+// use super::reqwest::error_async::ClientBuilderReqwestErrorAsync;
 
+// #[cfg(all(feature = "reqwest", feature = "sync"))]
+// use reqwest::blocking::ClientBuilder as ReqwestBlockingClientBuilder;
+// #[cfg(all(feature = "reqwest", feature = "sync"))]
+// use super::reqwest::error_sync::ClientBuilderReqwestErrorSync;
 
 #[cfg(feature = "reqwest")]
 use super::sync_decider::ReqwestErrorDecider;
@@ -83,7 +91,29 @@ impl ClientBuilder {
 /// such as Reqwest and Ureq. See client::reqwest_*_*. 
 pub trait BackendBuilderTrait<T, E> {
     fn build(self) -> Result<T, E>;
-    fn cobble(options: BuilderOptions) -> Result<Url, crate::error::Error> {
+}
+
+/// Provides a default implementation for combining BuilderOptions with
+/// an existing URL. With this implementation, if both the url field
+/// and individual URL pieces, such as the host, port, etc, have been
+/// set, the individual pieces are applied to the url field.
+/// 
+/// It is recommended that you use this cobble() function when
+/// implementing additional backends unless you have specific
+/// requirements that make doing so impossible. That way, all backends
+/// generate the same URL given the same options.
+/// 
+/// # Example:
+/// ```
+/// let mut cb = ClientBuilder::error();
+/// cb.set_url(Url::from_str("https://www.example.com:4000/endpoint").unwrap());
+/// cb.set_host("some.host.com").set_endpoint("/new_endpoint");
+/// ```
+/// Using the code above, the final URL that data will be POSTed to is
+/// https://some.host.com:4000/new_endpoint.
+pub(crate) struct Cobbler {}
+impl Cobbler {
+    pub(crate) fn cobble(options: BuilderOptions) -> Result<Url, crate::error::Error> {
         let url = if options.url.is_some() {
             let mut url = options.url.clone().unwrap();
             if options.scheme.is_some() {
@@ -155,8 +185,6 @@ pub trait BackendBuilderTrait<T, E> {
         Ok(url)
     }
 }
-
-
 
 
 /// This builder allows the configuration of values that are common
@@ -426,7 +454,7 @@ impl ClientBuilderInternal {
     // underlying data. We could return a reference to the value inside of
     // payload_version_override's Option<> when that Options is Some(String),
     // and a reference to payload_version when payload_version_override is
-    // None, but we do not want to calle to modify payload_version, only
+    // None, but we do not want the call to modify payload_version, only
     // payload_version_override. In order to always return a valid String
     // here, while also preventing the caller from modifying payload_version
     // directly (which would not compile, anyway, since payload_version is

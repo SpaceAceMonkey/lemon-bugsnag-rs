@@ -1,4 +1,3 @@
-
 use reqwest::{blocking::ClientBuilder as ReqwestBlockingClientBuilder, ClientBuilder as ReqwestClientBuilder};
 
 use super::{ClientBuilderInternal, reqwest::{error_async::ClientBuilderReqwestErrorAsync, error_sync::ClientBuilderReqwestErrorSync}};
@@ -8,6 +7,9 @@ use super::{ClientBuilderInternal, reqwest::{error_async::ClientBuilderReqwestEr
 /// supports both synchronous and asynchronous requests.
 /// A = Asynchronous client builder
 /// S = Synchronous client builder
+/// This trait provides the blocking() and non_blocking()
+/// interface for selecting which sort of networking
+/// client to create and return to the caller.
 pub trait SyncDeciderTrait<A, S>
 {
     #[cfg(feature = "async")]

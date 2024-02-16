@@ -2,13 +2,13 @@
 use reqwest::header::{HeaderName, HeaderValue, HeaderMap};
 #[cfg(all(feature = "reqwest", feature = "sync"))]
 use reqwest::{blocking::ClientBuilder as ClientBuilderSync};
-#[cfg(all(feature = "reqwest", feature = "async"))]
+#[cfg(all(feature = "reqwest", feature = "sync"))]
 use crate::client::reqwest_error_sync::ReqwestErrorSync;
 
-use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}}, error::{Error, BuilderError}, client::{builder::builder::{BuilderOptions, BackendBuilderTrait}}};
+use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}}, error::{Error, BuilderError}, client::{builder::builder::{BackendBuilderTrait, BuilderOptions, Cobbler}}};
 
 
-#[cfg(all(feature = "reqwest", feature = "async"))]
+#[cfg(all(feature = "reqwest", feature = "sync"))]
 pub struct ClientBuilderReqwestErrorSync {
     pub client_builder: ClientBuilderSync,
     pub(crate) options: BuilderOptions,
@@ -81,7 +81,7 @@ impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorS
                 events: self.events.unwrap(),
             };            
 
-            let url = Self::cobble(self.options)?;
+            let url = Cobbler::cobble(self.options)?;
 
             Ok(ReqwestErrorSync {
                 url,

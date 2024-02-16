@@ -4,31 +4,35 @@ use reqwest::{
     ClientBuilder,
 };
 
-use crate::{event::{
+use crate::{client::builder::builder::Cobbler, error::{Error, BuilderError}, event::{
     notifier::Notifier, error_payload::{error::Event, Payload},
-}, error::{Error, BuilderError}};
+}};
 use crate::client::builder::builder::{BackendBuilderTrait, BuilderOptions};
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
 use crate::client::reqwest_error_async::ReqwestErrorAsync;
 
+// #[cfg(all(feature = "reqwest", feature = "sync"))]
+// use super::error_sync::ClientBuilderReqwestErrorSync;
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
 pub struct ClientBuilderReqwestErrorAsync {
-    pub client_builder: ClientBuilder,
-    pub options: BuilderOptions,
-    pub api_key: Option<String>,
-    pub payload_version: String,
-    pub notifier: Option<Notifier>,
-    pub events: Option<Vec<Event>>,
+    pub(crate) client_builder: ClientBuilder,
+    pub(crate) options: BuilderOptions,
+    pub(crate) api_key: Option<String>,
+    pub(crate) payload_version: String,
+    pub(crate) notifier: Option<Notifier>,
+    pub(crate) events: Option<Vec<Event>>,
 }
 
-#[cfg(all(feature = "reqwest", feature = "async"))]
-impl ClientBuilderReqwestErrorAsync {
-    pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
-        self.client_builder = client_builder;
-    }
-}
+// ToDo: Do we still need this? Do we want the caller to
+// be able to set a new ClientBuilder at this point?
+// #[cfg(all(feature = "reqwest", feature = "async"))]
+// impl ClientBuilderReqwestErrorAsync {
+//     pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
+//         self.client_builder = client_builder;
+//     }
+// }
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
 impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestErrorAsync {
@@ -88,7 +92,7 @@ impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestError
                 events: self.events.unwrap(),
             };
 
-            let url = Self::cobble(self.options)?;
+            let url = Cobbler::cobble(self.options)?;
 
             Ok(ReqwestErrorAsync {
                 url,
