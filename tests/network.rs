@@ -1,8 +1,12 @@
+mod utility;
+
 #[cfg(test)]
 mod tests {
-    use super::tests;
+    use super::utility::get_error_client_builder;
+
     #[cfg(all(feature = "reqwest", feature = "sync"))]
     mod reqwest_sync {
+        use super::*;
         use client::{ClientTraitSync, builder::{BackendBuilderTrait, SyncDeciderTrait}};
         use lemon_bugsnag_rs::{client::{self, builder::ClientBuilder}, event};
 
@@ -34,7 +38,8 @@ mod tests {
                 "https://github.com/SpaceAceMonkey/lemon-bugsnag-rs",
                 Some("Rust library".into()),
                 Some("development".into()),
-                None);
+                // None
+            );
     
             let result = cb.reqwest().blocking().build().unwrap().send();
     

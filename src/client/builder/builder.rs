@@ -1,4 +1,4 @@
-use std::{collections::HashMap, ops::{Deref, DerefMut}};
+use std::{collections::HashMap, ops::{Deref, DerefMut}, str::FromStr};
 use url::Url;
 use crate::{client::{ClientType}, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
 
@@ -105,8 +105,10 @@ pub trait BackendBuilderTrait<T, E> {
 /// 
 /// # Example:
 /// ```
+/// use lemon_bugsnag_rs::client::builder::ClientBuilder;
+/// use url::Url;
 /// let mut cb = ClientBuilder::error();
-/// cb.set_url(Url::from_str("https://www.example.com:4000/endpoint").unwrap());
+/// cb.set_url(Url::parse("https://www.example.com:4000/endpoint").unwrap());
 /// cb.set_host("some.host.com").set_endpoint("/new_endpoint");
 /// ```
 /// Using the code above, the final URL that data will be POSTed to is

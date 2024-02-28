@@ -1,9 +1,14 @@
+mod utility;
+
 #[cfg(test)]
 mod tests {
+    use super::utility::get_error_client_builder;
+
     #[cfg(all(feature = "reqwest", feature = "sync"))]
     mod reqwest_sync {
         use client::{ClientTraitSync, builder::{BackendBuilderTrait, SyncDeciderTrait}};
         use lemon_bugsnag_rs::{client::{self, builder::ClientBuilder}, event};
+        use super::*;
 
         #[test]
         pub fn test_reqwest_sync() {
@@ -33,7 +38,8 @@ mod tests {
                 "https://github.com/SpaceAceMonkey/lemon-bugsnag-rs",
                 Some("Rust library".into()),
                 Some("development".into()),
-                None);
+                // None
+            );
     
             let result = cb.reqwest().blocking().build().unwrap().send();
     
@@ -46,8 +52,6 @@ mod tests {
         use client::ClientTraitAsync;
         use lemon_bugsnag_rs::{client::{self, builder::ClientBuilder}, event::{self, stack_trace::StackTrace}};
         use client::{builder::{BackendBuilderTrait, SyncDeciderTrait}, ClientTraitSync};
-
-        use crate::test_utility::get_error_client_builder;
 
         use super::*;
         #[tokio::test]
@@ -96,11 +100,32 @@ mod tests {
                 "https://github.com/SpaceAceMonkey/lemon-bugsnag-rs",
                 Some("Rust library".into()),
                 Some("development".into()),
-                None);
+                // None
+            );
     
             let result = cb.reqwest().blocking().build().unwrap().send();
     
             assert!(result.is_ok());
+        }
+
+        #[tokio::test]
+        pub async fn threaded_builder() {
+            let mut builder = get_error_client_builder();
+            builder.set_port(80);
+            println!("Port at start: {}", builder.port().unwrap());
+            let am = std::sync::Arc::new(std::sync::Mutex::new(builder));
+            let mut set = tokio::task::JoinSet::new();
+            for i in 0..8 {
+                let amc = std::sync::Arc::clone(&am);
+                set.spawn(async move { 
+                    let mut builder = amc.lock().unwrap();
+                    let port = builder.port().unwrap();
+                    builder.set_port(port + 1);
+                 });
+            }
+            while let Some(res) = set.join_next().await {}
+            let builder = am.lock().unwrap();
+            println!("Port at end: {}", builder.port().unwrap());
         }
     }
 }

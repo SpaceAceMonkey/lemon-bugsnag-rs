@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 
 [features]
-default = ["sync", "async", "mutable-getters", "reqwest"]
+default = ["sync", "async", "mutable-getters", "reqwest", "dep:tokio"]
 async = ["dep:tokio", "dep:async-trait"]
 reqwest = ["dep:reqwest"]
 sync = []
