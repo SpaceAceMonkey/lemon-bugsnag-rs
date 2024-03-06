@@ -17,7 +17,7 @@ use crate::client::reqwest_error_async::ReqwestErrorAsync;
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
 pub struct ClientBuilderReqwestErrorAsync {
-    pub(crate) client_builder: ClientBuilder,
+    pub client_builder: ClientBuilder,
     pub(crate) options: BuilderOptions,
     pub(crate) api_key: Option<String>,
     pub(crate) payload_version: String,
