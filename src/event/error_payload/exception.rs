@@ -46,8 +46,8 @@ impl ExceptionBuilder {
         self
     }
 
-    pub fn set_stack_trace(&mut self, stack_trace: Vec<StackTrace>) -> &mut Self {
-        self.stack_trace = Some(stack_trace);
+    pub fn set_stack_trace(&mut self, stack_trace: impl Into<Vec<StackTrace>>) -> &mut Self {
+        self.stack_trace = Some(stack_trace.into());
 
         self
     }

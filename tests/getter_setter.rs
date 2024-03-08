@@ -1,37 +1,57 @@
 mod utility;
 use lemon_bugsnag_rs::event::{error_payload::{error::Event, exception::Exception}, stack_trace::StackTrace};
-use utility::get_error_client_builder;
+use utility::{get_error_client_builder, get_event_builder};
 
 mod error_event {
     use std::collections::HashMap;
 
-    use lemon_bugsnag_rs::event::{error_payload::{error::{Event, EventBuilder}, exception::Exception}, stack_trace::{StackTrace, StackTraceBuilder}};
+    use lemon_bugsnag_rs::event::{error_payload::{error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}}, stack_trace::{StackTrace, StackTraceBuilder}};
 
-    use crate::utility::get_error_client_builder;
+    use crate::utility::{get_error_client_builder, get_event_builder};
 
     #[test]
     pub fn metadata() {
         let mut builder = get_error_client_builder();
-        builder.set_events(None);
 
-        let mut event_builder = EventBuilder::default();
-        let mut exception = Exception::default();
-        let stack_trace = StackTrace::default();
-        exception.stack_trace = stack_trace.into();
+        let mut event_builder = get_event_builder();
 
         let mut metadata = HashMap::new();
         metadata.insert("key_one".into(), "value 1".into());
         metadata.insert("key_two".into(), "value 2".into());
 
-        event_builder.set_exceptions(exception);
         event_builder.set_meta_data(metadata.clone());
         builder.set_events(event_builder.build().unwrap());
 
         let events = builder.events().unwrap();
         let event = events.get(0).unwrap();
+        
         assert_eq!(event.meta_data.clone().unwrap(), metadata);
     }
+
+    #[test]
+    pub fn feature_flag() {
+        let mut builder = get_error_client_builder();
+
+        let mut event_builder = get_event_builder();
+
+        let feature_flag_base = FeatureFlag { 
+            feature_flag: "Feature Flag Test".into(),
+            variant: Some("Feature Flag Variant Test".into())
+        };
+
+        event_builder.set_feature_flags(feature_flag_base.clone());
+        builder.set_events(event_builder.build().unwrap());
+
+        let events = builder.events().unwrap();
+        let event = events.get(0).unwrap();
+        let feature_flags = event.feature_flags.clone().unwrap();
+        let feature_flag = feature_flags.get(0).unwrap();
+
+        assert_eq!(feature_flag, &feature_flag_base);
+    }
 }
+
+
 
 #[test]
 pub fn test_mutable_getters() {
@@ -64,12 +84,12 @@ pub fn test_mutable_getters() {
     let test_events: Vec<Event> = [Event::builder().set_exceptions(
         Exception::builder()
         .set_error_class(exception_error_class)
-        .set_stack_trace([
+        .set_stack_trace(
             StackTrace::builder()
             .set_file(stack_trace_file)
             .set_line_number(stack_trace_line_number)
             .set_method(stack_trace_method).build().unwrap()
-        ].into())
+        )
         .build().unwrap()
     )
     .set_context(event_context)
