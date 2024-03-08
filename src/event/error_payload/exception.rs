@@ -20,6 +20,12 @@ impl Exception {
     }
 }
 
+impl Into<Vec<Exception>> for Exception {
+    fn into(self) -> Vec<Exception> {
+        [self].into()
+    }
+}
+
 #[derive(Clone, Default)]
 pub struct ExceptionBuilder {
     exception: Exception,

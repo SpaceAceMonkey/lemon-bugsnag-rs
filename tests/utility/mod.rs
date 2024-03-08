@@ -37,46 +37,44 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
                     App::default()
                 )
                 .set_exceptions(
-                    [
-                        Exception::builder()
-                        .set_error_class("Exception name goes here")
-                        .set_message("This is an error message")
-                        .set_stack_trace(
-                            [
-                                StackTrace::builder()
-                                    .set_file("this is the file the error occurred in")
-                                    .set_line_number(42)
-                                    .set_column_number(128)
-                                    .set_method("method_name()")
-                                    .set_in_project(true)
-                                    .set_code(
-                                        StackTraceCode::from(
-                                            &[
-                                                (2, "This is the code on line 2"),
-                                                (4, "This is the code on line 4"),
-                                                (6, "This is the code on line 2"),
-                                                (8, "This is the code on line 4"),
-                                                (10, "This is the code on line 2"),
-                                                (12, "This is the code on line 4"),
-                                            ][..]
-                                        )
+                    Exception::builder()
+                    .set_error_class("Exception name goes here")
+                    .set_message("This is an error message")
+                    .set_stack_trace(
+                        [
+                            StackTrace::builder()
+                                .set_file("this is the file the error occurred in")
+                                .set_line_number(42)
+                                .set_column_number(128)
+                                .set_method("method_name()")
+                                .set_in_project(true)
+                                .set_code(
+                                    StackTraceCode::from(
+                                        &[
+                                            (2, "This is the code on line 2"),
+                                            (4, "This is the code on line 4"),
+                                            (6, "This is the code on line 2"),
+                                            (8, "This is the code on line 4"),
+                                            (10, "This is the code on line 2"),
+                                            (12, "This is the code on line 4"),
+                                        ][..]
                                     )
-                                    .set_frame_address("0x00BFD60000")
-                                    .set_load_address ("0x0000000000")
-                                    .set_is_lr(false)
-                                    .set_is_pc(false)
-                                    .set_symbol_address("0x00bb00bbdd")
-                                    .set_macho_file("we don't have this nosnense")
-                                    .set_macho_load_address("0x00ffff00dd")
-                                    .set_macho_uuid("asdffdsaqwerrewq")
-                                    .set_macho_vm_address("Come on, now")
-                                    .set_code_identifier("this is probably going to be a hash of the binary or something")
-                                    .build().unwrap()
-                            ].into()
-                        )
-                        .set_runtime_type(RuntimeType::Go)
-                        .build().unwrap()
-                    ].into()
+                                )
+                                .set_frame_address("0x00BFD60000")
+                                .set_load_address ("0x0000000000")
+                                .set_is_lr(false)
+                                .set_is_pc(false)
+                                .set_symbol_address("0x00bb00bbdd")
+                                .set_macho_file("we don't have this nosnense")
+                                .set_macho_load_address("0x00ffff00dd")
+                                .set_macho_uuid("asdffdsaqwerrewq")
+                                .set_macho_vm_address("Come on, now")
+                                .set_code_identifier("this is probably going to be a hash of the binary or something")
+                                .build().unwrap()
+                        ].into()
+                    )
+                    .set_runtime_type(RuntimeType::Go)
+                    .build().unwrap()                    
                 )
                 .set_breadcrumbs(
                     [

@@ -48,9 +48,9 @@ pub struct EventBuilder {
 impl EventBuilder {
     pub fn set_exceptions(
         &mut self,
-        exceptions: Vec<Exception>
+        exceptions: impl Into<Vec<Exception>>
     ) -> &mut Self {
-        self.exceptions = exceptions.into();
+        self.exceptions = Some(exceptions.into());
 
         self
     }

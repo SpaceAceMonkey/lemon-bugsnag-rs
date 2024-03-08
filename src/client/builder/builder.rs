@@ -196,7 +196,7 @@ impl Cobbler {
 /// configuration of the underlying ClientBuilderInternal
 /// transparent to the caller.
 #[derive(Clone, Debug)]
-pub struct ClientBuilderInternal {
+pub struct  ClientBuilderInternal {
     pub(crate) options: BuilderOptions,
     pub(crate) api_key: Option<String>,
     pub(crate) payload_version: String,

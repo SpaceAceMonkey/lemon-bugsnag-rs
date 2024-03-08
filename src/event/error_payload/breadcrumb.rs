@@ -4,7 +4,6 @@ use crate::error::BuilderError;
 
 use super::enums::breadcrumb_type::BreadcrumbType;
 
-
 #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Breadcrumb {
@@ -12,7 +11,7 @@ pub struct Breadcrumb {
     pub name: String,
     #[serde(rename(serialize = "type"))]
     pub breadcrumb_type: BreadcrumbType,
-    pub metadata: Option<HashMap<String, String>>
+    pub meta_data: Option<HashMap<String, String>>
 }
 
 impl Breadcrumb {
@@ -32,7 +31,7 @@ pub struct BreadcrumbBuilder {
     timestamp: String,
     name: String,
     breadcrumb_type: Option<BreadcrumbType>,
-    metadata: Option<HashMap<String, String>>
+    meta_data: Option<HashMap<String, String>>
 }
 
 impl BreadcrumbBuilder {
@@ -63,7 +62,7 @@ impl BreadcrumbBuilder {
     pub fn set_metadata(
         &mut self, metadata: Option<HashMap<String, String>>
     ) -> &mut Self {
-        self.metadata = metadata;
+        self.meta_data = metadata;
 
         self
     }
@@ -89,7 +88,7 @@ impl BreadcrumbBuilder {
                     timestamp: self.timestamp.clone(),
                     name: self.name.clone(),
                     breadcrumb_type: self.breadcrumb_type.clone().unwrap(),
-                    metadata: self.metadata.clone(),
+                    meta_data: self.meta_data.clone(),
                 }
             )
         }
