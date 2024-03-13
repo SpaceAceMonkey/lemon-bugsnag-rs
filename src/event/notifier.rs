@@ -68,7 +68,7 @@ impl NotifierBuilder {
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField(missing_fields))
+            Err(BuilderError::MissingField("NotifierBuilder", missing_fields))
         } else {
             self.notifier.name = self.name.clone().unwrap();
             self.notifier.version = self.version.clone().unwrap();

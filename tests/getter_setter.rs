@@ -5,7 +5,8 @@ use utility::{get_error_client_builder, get_event_builder};
 mod error_event {
     use std::collections::HashMap;
 
-    use lemon_bugsnag_rs::event::{error_payload::{error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}}, stack_trace::{StackTrace, StackTraceBuilder}};
+    use lemon_bugsnag_rs::event::{error_payload::{error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}};
+    use serde::Serialize;
 
     use crate::utility::{get_error_client_builder, get_event_builder};
 
@@ -31,7 +32,6 @@ mod error_event {
     #[test]
     pub fn feature_flag() {
         let mut builder = get_error_client_builder();
-
         let mut event_builder = get_event_builder();
 
         let feature_flag_base = FeatureFlag { 
@@ -49,9 +49,37 @@ mod error_event {
 
         assert_eq!(feature_flag, &feature_flag_base);
     }
+
+    #[test]
+    pub fn event_session() {
+        let mut builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+
+        let id = "2".to_string();
+        let started_at = "Some date".to_string();
+        let handled = 32;
+        let unhandled = 64;
+
+        let session = EventSession {
+            common: Session {
+                id,
+                started_at,
+            },
+            events: EventSessionEvent {
+                handled,
+                unhandled,
+            },
+        };
+
+        event_builder.set_session(session.clone());
+        builder.set_events(event_builder.build().unwrap());
+        let events = builder.events().unwrap();
+        let event = events.get(0).unwrap();
+
+        assert_eq!(*event.session.as_ref().unwrap(), session);
+    }
 }
-
-
 
 #[test]
 pub fn test_mutable_getters() {

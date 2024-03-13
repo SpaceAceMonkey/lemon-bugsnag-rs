@@ -56,7 +56,7 @@ impl NotifierDependenciesBuilder {
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField(missing_fields))
+            Err(BuilderError::MissingField("NotifierDependenciesBuilder", missing_fields))
         } else {
             self.dependencies.name = self.name.clone().unwrap();
             self.dependencies.version = self.version.clone().unwrap();

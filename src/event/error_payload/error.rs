@@ -198,7 +198,7 @@ impl EventBuilder {
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField(missing_fields))
+            Err(BuilderError::MissingField("EventBuilder", missing_fields))
         } else {
             self.error_event.exceptions = self.exceptions.clone().unwrap();
 

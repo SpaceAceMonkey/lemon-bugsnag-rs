@@ -100,7 +100,7 @@ impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestError
                 payload,
             })
         } else {
-            Err(BuilderError::MissingField(missing_fields).into())
+            Err(BuilderError::MissingField("BackendBuilderTrait<ReqwestErrorAsync, Error>", missing_fields).into())
         }
     }
 }

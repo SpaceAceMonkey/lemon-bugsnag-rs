@@ -89,7 +89,7 @@ impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorS
                 payload
             })
         } else {
-            Err(BuilderError::MissingField(missing_fields).into())
+            Err(BuilderError::MissingField("BackendBuilderTrait<ReqwestErrorSync, Error>", missing_fields).into())
         }
     }
 }

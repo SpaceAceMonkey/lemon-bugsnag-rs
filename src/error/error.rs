@@ -1,4 +1,4 @@
-use std::{error::Error as StdError, fmt::Display};
+use std::{error::Error as StdError, fmt::Display, thread::Builder};
 
 #[cfg(feature = "reqwest")]
 use reqwest::Error as ReqwestError;
@@ -39,7 +39,7 @@ impl Display for Error {
     }
 }
 
-impl From<BuilderError> for Error {
+impl<'a> From<BuilderError<'a>> for Error {
     fn from(builder_error: BuilderError) -> Self {
         Error::new(
             ErrorType::ClientBuildError,
@@ -77,15 +77,15 @@ impl From<url::ParseError> for Error {
 }
 
 #[derive(Debug)]
-pub enum BuilderError {
-    MissingField(Vec<String>)
+pub enum BuilderError<'a> {
+    MissingField(&'a str, Vec<String>)
 }
 
-impl Display for BuilderError {
+impl<'a> Display for BuilderError<'a> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            BuilderError::MissingField(fields) => {
-                write!(f, "Struct is missing required field(s) {}", fields.join(", "))
+            BuilderError::MissingField(struct_name, fields) => {
+                write!(f, "Struct {} is missing required field(s) {}", struct_name, fields.join(", "))
             },
         }
     }

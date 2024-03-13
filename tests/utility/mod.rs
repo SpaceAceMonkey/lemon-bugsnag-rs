@@ -108,3 +108,5 @@ pub fn get_event_builder() -> EventBuilder {
     
     event_builder
 }
+
+// pub fn get_event_at_index(event_builder)

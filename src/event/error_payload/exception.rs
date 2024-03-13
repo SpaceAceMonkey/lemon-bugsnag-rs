@@ -89,7 +89,7 @@ impl ExceptionBuilder {
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField(missing_fields))
+            Err(BuilderError::MissingField("ExceptionBuilder", missing_fields))
         } else {
             self.exception.error_class = self.error_class.clone().unwrap();
             self.exception.stack_trace = self.stack_trace.clone().unwrap();

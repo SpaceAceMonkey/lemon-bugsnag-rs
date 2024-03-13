@@ -81,7 +81,7 @@ impl BreadcrumbBuilder {
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField(missing_fields))
+            Err(BuilderError::MissingField("BreadcrumbBuilder", missing_fields))
         } else {
             Ok(
                 Breadcrumb {

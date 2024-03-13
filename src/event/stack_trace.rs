@@ -247,7 +247,7 @@ impl StackTraceBuilder {
         }
         
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField(missing_fields))
+            Err(BuilderError::MissingField("StackTraceBuilder", missing_fields))
         } else {
             self.bs_event_stack_trace.file = self.file.clone().unwrap();
             self.bs_event_stack_trace.line_number = self.line_number.clone().unwrap();
