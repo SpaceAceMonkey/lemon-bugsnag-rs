@@ -2,8 +2,7 @@ use serde::Serialize;
 
 use crate::event::runtime_version::RuntimeVersion;
 
-#[cfg_attr(feature = "builders-when-all-public", derive(Default))]
-#[derive(Clone, Debug, Serialize, Eq, PartialEq)]
+#[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Device {
     pub hostname: Option<String>,
@@ -26,6 +25,7 @@ pub struct Device {
     pub mac_catalyst_ios_version: Option<String>
 }
 
+#[cfg(feature = "builders-when-all-public")]
 impl Device {
     pub fn builder() -> DeviceBuilder {
         DeviceBuilder {
@@ -34,10 +34,12 @@ impl Device {
     }
 }
 
+#[cfg(feature = "builders-when-all-public")]
 pub struct DeviceBuilder {
     device: Device
 }
 
+#[cfg(feature = "builders-when-all-public")]
 impl DeviceBuilder {
     pub fn set_hostname(
         &mut self,

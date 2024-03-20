@@ -5,7 +5,7 @@ use utility::{get_error_client_builder, get_event_builder};
 mod error_event {
     use std::collections::HashMap;
 
-    use lemon_bugsnag_rs::event::{error_payload::{device::Device, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}};
+    use lemon_bugsnag_rs::event::{error_payload::{app::{App, AppBuilder}, device::Device, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}};
     use serde::Serialize;
     use tokio::runtime::Runtime;
 
@@ -198,7 +198,14 @@ mod error_event {
         let mut builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
-        
+        let mut app_builder = App::builder();
+
+        app_builder
+            .set_id(None)
+            .set_duration_in_foreground(100)
+            .set_dsym_uuids(["acx", "poi"].to_vec().into())
+            ;
+
     }
 }
 
