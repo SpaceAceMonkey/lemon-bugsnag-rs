@@ -5,13 +5,14 @@ use utility::{get_error_client_builder, get_event_builder};
 mod error_event {
     use std::collections::HashMap;
 
-    use lemon_bugsnag_rs::event::{error_payload::{error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}};
+    use lemon_bugsnag_rs::event::{error_payload::{device::Device, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}};
     use serde::Serialize;
+    use tokio::runtime::Runtime;
 
     use crate::utility::{get_error_client_builder, get_event_builder};
 
     #[test]
-    pub fn metadata() {
+    pub fn event_metadata() {
         let mut builder = get_error_client_builder();
 
         let mut event_builder = get_event_builder();
@@ -30,7 +31,7 @@ mod error_event {
     }
 
     #[test]
-    pub fn feature_flag() {
+    pub fn event_feature_flag() {
         let mut builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
@@ -78,6 +79,119 @@ mod error_event {
         let event = events.get(0).unwrap();
 
         assert_eq!(*event.session.as_ref().unwrap(), session);
+    }
+
+    #[test]
+    pub fn event_device() {
+        let test_device = Device {
+            hostname: Some("hostname".into()),
+            id: Some("id".into()),
+            manufacturer: Some("manufacturer".into()),
+            model: Some("model".into()),
+            model_number: Some("mode number".into()),
+            os_name: Some("os name".into()),
+            os_version: Some("os version".into()),
+            free_memory: Some(32768),
+            total_memory: Some(65556),
+            free_disk: Some(2000000000),
+            browser_name: Some("Godzilla".into()),
+            browser_version: Some("2.2 Tokyo".into()),
+            jailbroken: Some(true),
+            orientation: Some("Vertical".into()),
+            time: Some("00:02:04UTC".into()),
+            cpu_abi: Some(["What even is this?".into()].into()),
+            runtime_versions: 
+                RuntimeVersion::builder()
+                .set_android_api_level(Some("android_api_level".into()))
+                .set_bottle(Some("bottle".into()))
+                .set_celery(Some("Celery".into()))
+                .set_clang_version(Some("clang_version".into()))
+                .set_cocos2dx(Some("cocos2dx".into()))
+                .set_delayed_job(Some("delayed_job".into()))
+                .set_django(Some("django".into()))
+                .set_dotnet(Some("dotnet".into()))
+                .set_dotnet_api_compatibility(Some("dotnet_api_compatibility".into()))
+                .set_dotnet_clr(Some("dotnet_clr".into()))
+                .set_dotnet_scripting_runtime(Some("dotnet_scripting_runtime".into()))
+                .set_electron(Some("electron".into()))
+                .set_event_machine(Some("event_machine".into()))
+                .set_expo_app(Some("expo_app".into()))
+                .set_expo_sdk(Some("expo_sdk".into()))
+                .set_flask(Some("flask".into()))
+                .set_gin(Some("gin".into()))
+                .set_go(Some("go".into()))
+                .set_java_type(Some("java_type".into()))
+                .set_java_version(Some("java_version".into()))
+                .set_jruby(Some("jruby".into()))
+                .set_laravel(Some("laravel".into()))
+                .set_lumen(Some("lumen".into()))
+                .set_magento(Some("magento".into()))
+                .set_mailman(Some("mailman".into()))
+                .set_martini(Some("martini".into()))
+                .set_negroni(Some("negroni".into()))
+                .set_node(Some("node".into()))
+                .set_os_build(Some("os_build".into()))
+                .set_php(Some("php".into()))
+                .set_python(Some("python".into()))
+                .set_que(Some("que".into()))
+                .set_rack(Some("rack".into()))
+                .set_rails(Some("rails".into()))
+                .set_rake(Some("rake".into()))
+                .set_react_native(Some("react_native".into()))
+                .set_react_native_js_engine(Some("react_native_js_engine".into()))
+                .set_resque(Some("resque".into()))
+                .set_revel(Some("revel".into()))
+                .set_ruby(Some("ruby".into()))
+                .set_shoryoken(Some("shoryoken".into()))
+                .set_sidekiq(Some("sidekiq".into()))
+                .set_silex(Some("silex".into()))
+                .set_sinatra(Some("sinatra".into()))
+                .set_spring_boot(Some("spring_boot".into()))
+                .set_spring_framework(Some("spring_framework".into()))
+                .set_swift(Some("swift".into()))
+                .set_symfony(Some("symfony".into()))
+                .set_tornado(Some("tornado".into()))
+                .set_unity(Some("unity".into()))
+                .set_unity_scripting_backend(Some("unity_scripting_backend".into()))
+                .set_wordpress(Some("wordpress".into()))
+                .build().into()
+                ,
+            mac_catalyst_ios_version: Some("ios version".into()),
+        };
+        let mut builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+        let mut device_builder = Device::builder();
+
+        device_builder
+        .set_hostname(test_device.hostname.clone())
+        .set_id(test_device.id.clone())
+        .set_manufacturer(test_device.manufacturer.clone())
+        .set_model(test_device.model.clone())
+        .set_model_number(test_device.model_number.clone())
+        .set_os_name(test_device.os_name.clone())
+        .set_os_version(test_device.os_version.clone())
+        .set_free_memory(test_device.free_memory.clone())
+        .set_total_memory(test_device.total_memory.clone())
+        .set_free_disk(test_device.free_disk.clone())
+        .set_browser_name(test_device.browser_name.clone())
+        .set_browser_version(test_device.browser_version.clone())
+        .set_jailbroken(test_device.jailbroken.clone())
+        .set_orientation(test_device.orientation.clone())
+        .set_time(test_device.time.clone())
+        .set_cpu_abi(test_device.cpu_abi.clone())
+        .set_runtime_versions(test_device.runtime_versions.clone())
+        .set_mac_catalyst_ios_version(test_device.mac_catalyst_ios_version.clone());
+
+        builder.set_events(
+            event_builder.set_device(
+                device_builder.build()
+            ).build().unwrap()
+        );
+
+        let events = builder.events().unwrap();
+        let event = events.get(0).unwrap();
+
+        assert_eq!(&test_device, event.device.as_ref().unwrap())
     }
 }
 
