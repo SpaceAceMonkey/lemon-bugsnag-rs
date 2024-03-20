@@ -1,3 +1,5 @@
+use std::process::id;
+
 use serde::Serialize;
 
 use super::enums::binary_arch::BinaryArch;
@@ -21,4 +23,111 @@ pub struct App {
     pub is_launching: Option<bool>,
     pub binary_arch: Option<BinaryArch>,
     pub running_on_rosetta: Option<bool>
+}
+
+#[cfg(feature = "builders-when-all-public")]
+impl App {
+    pub fn builder() -> AppBuilder {
+        AppBuilder {
+            app: App::default()
+        }
+    }
+}
+
+#[cfg(feature = "builders-when-all-public")]
+pub struct AppBuilder {
+    app: App
+}
+
+#[cfg(feature = "builders-when-all-public")]
+impl AppBuilder {
+    pub fn set_id(&mut self, id: impl Into<Option<String>>) -> &mut Self {
+        self.app.id = id.into();
+
+        self
+    }
+
+    pub fn set_version(&mut self, version: impl Into<Option<String>>) -> &mut Self {
+        self.app.version = version.into();
+
+        self
+    }
+
+    pub fn set_version_code(&mut self, version_code: impl Into<Option<u16>>) -> &mut Self {
+        self.app.version_code = version_code.into();
+
+        self
+    }
+
+    pub fn set_bundle_version(&mut self, bundle_version: impl Into<Option<String>>) -> &mut Self {
+        self.app.bundle_version = bundle_version.into();
+
+        self
+    }
+
+    pub fn set_code_bundle_id(&mut self, code_bundle_id: impl Into<Option<String>>) -> &mut Self {
+        self.app.code_bundle_id = code_bundle_id.into();
+
+        self
+    }
+
+    pub fn set_build_uuid(&mut self, build_uuid: impl Into<Option<String>>) -> &mut Self {
+        self.app.build_uuid = build_uuid.into();
+
+        self
+    }
+
+    pub fn set_release_stage(&mut self, release_stage: impl Into<Option<String>>) -> &mut Self {
+        self.app.release_stage = release_stage.into();
+
+        self
+    }
+
+    pub fn set_app_type(&mut self, app_type: impl Into<Option<String>>) -> &mut Self {
+        self.app.app_type = app_type.into();
+
+        self
+    }
+
+    pub fn set_dsym_uuids(&mut self, dsym_uuids: impl Into<Option<Vec<String>>>) -> &mut Self {
+        self.app.dsym_uuids = dsym_uuids.into();
+
+        self
+    }
+
+    pub fn set_duration(&mut self, duration: impl Into<Option<i64>>) -> &mut Self {
+        self.app.duration = duration.into();
+
+        self
+    }
+
+    pub fn set_duration_in_foreground(&mut self, duration_in_foreground: impl Into<Option<i64>>) -> &mut Self {
+        self.app.duration_in_foreground = duration_in_foreground.into();
+
+        self
+    }
+
+    pub fn set_in_foreground(&mut self, in_foreground: impl Into<Option<bool>>) -> &mut Self {
+        self.app.in_foreground = in_foreground.into();
+
+        self
+    }
+
+    pub fn set_is_launching(&mut self, is_launching: impl Into<Option<bool>>) -> &mut Self {
+        self.app.is_launching = is_launching.into();
+
+        self
+    }
+
+    pub fn set_binary_arch(&mut self, binary_arch: impl Into<Option<BinaryArch>>) -> &mut Self {
+        self.app.binary_arch = binary_arch.into();
+
+        self
+    }
+
+    pub fn set_running_on_rosetta(&mut self, running_on_rosetta: impl Into<Option<bool>>) -> &mut Self {
+        self.app.running_on_rosetta = running_on_rosetta.into();
+
+        self
+    }
 }

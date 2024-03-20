@@ -193,6 +193,13 @@ mod error_event {
 
         assert_eq!(&test_device, event.device.as_ref().unwrap())
     }
+
+    pub fn event_app() {
+        let mut builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        
+    }
 }
 
 #[test]
