@@ -57,135 +57,145 @@ impl EventBuilder {
 
     pub fn set_breadcrumbs(
         &mut self,
-        breadcrumbs: impl Into<Vec<Breadcrumb>>
+        breadcrumbs: impl Into<Option<Vec<Breadcrumb>>>
     ) -> &mut Self {
-        self.error_event.breadcrumbs = Some(breadcrumbs.into());
+        self.error_event.breadcrumbs = breadcrumbs.into();
 
         self
     }
 
     pub fn set_request(
         &mut self,
-        request: Request
+        request: impl Into<Option<Request>>
     ) -> &mut Self {
-        self.error_event.request = Some(request);
+        self.error_event.request = request.into();
 
         self
     }
 
     pub fn set_threads(
         &mut self,
-        threads: impl Into<Vec<EventThread>>
+        threads: impl Into<Option<Vec<EventThread>>>
     ) -> &mut Self {
-        self.error_event.threads = Some(threads.into());
+        self.error_event.threads = threads.into();
 
         self
     }
 
-    pub fn set_context(
+    pub fn set_context<'a>(
         &mut self,
-        context: impl Into<String>
+        context: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.error_event.context = Some(context.into());
+        self.error_event.context = context.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_grouping_hash(
+    pub fn set_grouping_hash<'a>(
         &mut self,
-        grouping_hash: impl Into<String>
+        grouping_hash: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.error_event.grouping_hash = Some(grouping_hash.into());
+        self.error_event.grouping_hash = grouping_hash.into().map(|item| item.into());
 
         self
     }
 
     pub fn set_unhandled(
         &mut self,
-        unhandled: bool
+        unhandled: impl Into<Option<bool>>
     ) -> &mut Self {
-        self.error_event.unhandled = Some(unhandled);
-
+        self.error_event.unhandled = unhandled.into();
+        
         self
     }
 
     pub fn set_severity(
         &mut self,
-        severity: EventSeverity
+        severity: impl Into<Option<EventSeverity>>
     ) -> &mut Self {
-        self.error_event.severity = Some(severity);
+        self.error_event.severity = severity.into();
 
         self
     }
 
     pub fn set_severity_reason(
         &mut self,
-        severity_reason: SeverityReason
+        severity_reason: impl Into<Option<SeverityReason>>
     ) -> &mut Self {
-        self.error_event.severity_reason = Some(severity_reason);
+        self.error_event.severity_reason = severity_reason.into();
 
         self
     }
 
     pub fn set_project_packages(
         &mut self,
-        project_packages: Vec<String>
+        project_packages: Option<Vec<String>>
     ) -> &mut Self {
-        self.error_event.project_packages = Some(project_packages);
+        self.error_event.project_packages = project_packages;
 
         self
     }
 
     pub fn set_user(
         &mut self,
-        user: User
+        user: impl Into<Option<User>>
     ) -> &mut Self {
-        self.error_event.user = Some(user);
+        self.error_event.user = user.into();
 
         self
     }
 
     pub fn set_app(
         &mut self,
-        app: App
+        app: impl Into<Option<App>>
     ) -> &mut Self {
-        self.error_event.app = Some(app);
+        self.error_event.app = app.into();
 
         self
     }
 
     pub fn set_device(
         &mut self,
-        device: Device
+        device: impl Into<Option<Device>>
     ) -> &mut Self {
-        self.error_event.device = Some(device);
+        self.error_event.device = device.into();
 
         self
     }
 
     pub fn set_session(
         &mut self,
-        session: EventSession
+        session: impl Into<Option<EventSession>>
     ) -> &mut Self {
-        self.error_event.session = Some(session);
+        self.error_event.session = session.into();
 
         self
     }
 
     pub fn set_feature_flags(
         &mut self,
-        feature_flags: impl Into<Vec<FeatureFlag>>
+        feature_flags: impl Into<Option<Vec<FeatureFlag>>>
     ) -> &mut Self {
-        self.error_event.feature_flags = Some(feature_flags.into());
+        self.error_event.feature_flags = feature_flags.into();
 
         self
     }
 
-    pub fn set_meta_data(
+    pub fn set_meta_data<'a>(
         &mut self,
-        meta_data: HashMap<String, String>
+        meta_data: impl Into<Option<HashMap<&'a str, &'a str>>>
     ) -> &mut Self {
-        self.error_event.meta_data = Some(meta_data);
+        self.error_event.meta_data = 
+        meta_data
+            .into()
+            .map(|item| {
+                item
+                    .into_iter()
+                    .map(|(key, value)| {
+                        (key.into(), value.into())
+                    })
+                    .collect()
+            });
 
         self
     }

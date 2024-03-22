@@ -82,9 +82,9 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
                             .set_breadcrumb_type(BreadcrumbType::Navigation)
                             .set_metadata(Some(HashMap::new()))
                             .build().unwrap()
-                    ]
+                    ].to_vec()
                 )
-                .set_meta_data(HashMap::from([("key".into(), "value".into())]))
+                .set_meta_data(HashMap::from([("key", "value")]))
                 .set_severity(event::event_severity::EventSeverity::Info)
                 .build().unwrap()
         ].to_vec()

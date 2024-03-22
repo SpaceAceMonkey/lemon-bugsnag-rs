@@ -12,3 +12,9 @@ impl Into<Vec<FeatureFlag>> for FeatureFlag {
         [self].into()
     }
 }
+
+impl Into<Option<Vec<FeatureFlag>>> for FeatureFlag {
+    fn into(self) -> Option<Vec<FeatureFlag>> {
+        Some([self].into())
+    }
+}

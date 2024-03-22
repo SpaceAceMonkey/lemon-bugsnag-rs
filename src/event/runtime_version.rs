@@ -537,7 +537,7 @@ impl RuntimeVersionBuilder {
         self
     }
 
-    pub fn build(&mut self) -> RuntimeVersion {
+    pub fn build(&self) -> RuntimeVersion {
         self.runtime_version.clone()
     }
 }

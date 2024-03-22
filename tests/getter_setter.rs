@@ -5,7 +5,7 @@ use utility::{get_error_client_builder, get_event_builder};
 mod error_event {
     use std::collections::HashMap;
 
-    use lemon_bugsnag_rs::event::{error_payload::{app::{App, AppBuilder}, device::Device, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}};
+    use lemon_bugsnag_rs::event::{error_payload::{app::{App, AppBuilder}, device::Device, enums::binary_arch::BinaryArch, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}};
     use serde::Serialize;
     use tokio::runtime::Runtime;
 
@@ -18,8 +18,8 @@ mod error_event {
         let mut event_builder = get_event_builder();
 
         let mut metadata = HashMap::new();
-        metadata.insert("key_one".into(), "value 1".into());
-        metadata.insert("key_two".into(), "value 2".into());
+        metadata.insert("key_one", "value 1");
+        metadata.insert("key_two", "value 2");
 
         event_builder.set_meta_data(metadata.clone());
         builder.set_events(event_builder.build().unwrap());
@@ -27,7 +27,15 @@ mod error_event {
         let events = builder.events().unwrap();
         let event = events.get(0).unwrap();
         
-        assert_eq!(event.meta_data.clone().unwrap(), metadata);
+        assert_eq!(
+            event.meta_data.clone().unwrap(), 
+            metadata
+                .into_iter()
+                .map(|(key, val)| {
+                    (key.into(), val.into())
+                })
+                .collect()
+        );
     }
 
     #[test]
@@ -35,7 +43,7 @@ mod error_event {
         let mut builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
-        let feature_flag_base = FeatureFlag { 
+        let feature_flag_base = FeatureFlag {
             feature_flag: "Feature Flag Test".into(),
             variant: Some("Feature Flag Variant Test".into())
         };
@@ -200,11 +208,39 @@ mod error_event {
 
         let mut app_builder = App::builder();
 
-        app_builder
-            .set_id(None)
-            .set_duration_in_foreground(100)
+        let app = app_builder
+            .set_id("1")
+            .set_version("1.0")
+            .set_version_code(1)
+            .set_bundle_version("1.0")
+            .set_code_bundle_id("20")
+            .set_build_uuid("10")
+            .set_release_stage("15")
+            .set_app_type("rust")
             .set_dsym_uuids(["acx", "poi"].to_vec().into())
-            ;
+            .set_duration(90000000)
+            .set_duration_in_foreground(800000)
+            .set_in_foreground(true)
+            .set_is_launching(true)
+            .set_binary_arch(BinaryArch::Amd64)
+            .set_running_on_rosetta(false)
+            .build();
+
+        event_builder.set_app(app.clone());
+        let event_app = event_builder.build().unwrap().app.unwrap();
+
+        assert_eq!(app, event_app);
+
+        event_builder.set_app(None);
+        let event_app_none = event_builder.build().unwrap().app.unwrap();
+
+
+        // flesh app builder
+        // build the app using the app builder
+            // ensure the app builder is bound
+        // set the clone in the event builder (otherwise it gets consumed)
+        // we can get app from the event builder
+        // compare the app from the event builder & the app generated from the app builder
 
     }
 }
@@ -233,7 +269,7 @@ pub fn test_mutable_getters() {
     // that you can mutate pieces of the returned struct.
     assert_ne!(builder.events(), None);
     let exception_error_class = "test_mutable_getters() error class".to_string();
-    let event_context = "test_mutable_getters() event context".to_string();
+    let event_context = "test_mutable_getters() event context";
     let stack_trace_file = "test_mutable_getters() stack trace file".to_string();
     let stack_trace_line_number = 128;
     let stack_trace_method = "test_mutable_getters() stack trace method".to_string();

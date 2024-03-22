@@ -47,47 +47,47 @@ impl AppBuilder {
         self
     }
 
-    //  pub fn set_version<'a>(&mut self, version: impl Into<Option<&'a str>>) -> &mut Self {
-    //     self.app.version = version.into();
+     pub fn set_version<'a>(&mut self, version: impl Into<Option<&'a str>>) -> &mut Self {
+        self.app.version = version.into().map(|item| item.into());
 
-    //     self
-    // }
+        self
+    }
 
-    //  pub fn set_version_code<'a>(&mut self, version_code: impl Into<Option<&'a u16>>) -> &mut Self {
-    //     self.app.version_code = version_code.into();
+     pub fn set_version_code(&mut self, version_code: impl Into<Option<u16>>) -> &mut Self {
+        self.app.version_code = version_code.into();
 
-    //     self
-    // }
+        self
+    }
 
-    //  pub fn set_bundle_version<'a>(&mut self, bundle_version: impl Into<Option<&'a str>>) -> &mut Self {
-    //     self.app.bundle_version = bundle_version.into();
+     pub fn set_bundle_version<'a>(&mut self, bundle_version: impl Into<Option<&'a str>>) -> &mut Self {
+        self.app.bundle_version = bundle_version.into().map(|item| item.into());
 
-    //     self
-    // }
+        self
+    }
 
-    //  pub fn set_code_bundle_id<'a>(&mut self, code_bundle_id: impl Into<Option<&'a str>>) -> &mut Self {
-    //     self.app.code_bundle_id = code_bundle_id.into();
+     pub fn set_code_bundle_id<'a>(&mut self, code_bundle_id: impl Into<Option<&'a str>>) -> &mut Self {
+        self.app.code_bundle_id = code_bundle_id.into().map(|item| item.into());
 
-    //     self
-    // }
+        self
+    }
 
-    //  pub fn set_build_uuid<'a>(&mut self, build_uuid: impl Into<Option<&'a str>>) -> &mut Self {
-    //     self.app.build_uuid = build_uuid.into();
+     pub fn set_build_uuid<'a>(&mut self, build_uuid: impl Into<Option<&'a str>>) -> &mut Self {
+        self.app.build_uuid = build_uuid.into().map(|item| item.into());
 
-    //     self
-    // }
+        self
+    }
 
-    //  pub fn set_release_stage<'a>(&mut self, release_stage: impl Into<Option<&'a str>>) -> &mut Self {
-    //     self.app.release_stage = release_stage.into();
+     pub fn set_release_stage<'a>(&mut self, release_stage: impl Into<Option<&'a str>>) -> &mut Self {
+        self.app.release_stage = release_stage.into().map(|item| item.into());
 
-    //     self
-    // }
+        self
+    }
 
-    //  pub fn set_app_type<'a>(&mut self, app_type: impl Into<Option<&'a str>>) -> &mut Self {
-    //     self.app.app_type = app_type.into();
+     pub fn set_app_type<'a>(&mut self, app_type: impl Into<Option<&'a str>>) -> &mut Self {
+        self.app.app_type = app_type.into().map(|item| item.into());
 
-    //     self
-    // }
+        self
+    }
 
      pub fn set_dsym_uuids<'a>(&mut self, dsym_uuids: Option<Vec<&'a str>>) -> &mut Self {
         self.app.dsym_uuids = match dsym_uuids {
@@ -138,5 +138,9 @@ impl AppBuilder {
         self.app.running_on_rosetta = running_on_rosetta.into();
 
         self
+    }
+
+    pub fn build(&self) -> App {
+        self.app.clone()
     }
 }
