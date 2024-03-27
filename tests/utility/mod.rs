@@ -109,4 +109,12 @@ pub fn get_event_builder() -> EventBuilder {
     event_builder
 }
 
-// pub fn get_event_at_index(event_builder)
+pub fn extract_event_at_index(
+    client_builder: &ErrorClientBuilderInternal,
+    index: usize
+) -> Event {
+    let events = client_builder.events().unwrap();
+    let event = events.get(index).unwrap().to_owned();
+    
+    event
+}

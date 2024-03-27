@@ -5,15 +5,15 @@ use utility::{get_error_client_builder, get_event_builder};
 mod error_event {
     use std::collections::HashMap;
 
-    use lemon_bugsnag_rs::event::{error_payload::{app::{App, AppBuilder}, device::Device, enums::binary_arch::BinaryArch, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}};
+    use lemon_bugsnag_rs::event::{error_payload::{app::{App, AppBuilder}, device::Device, enums::binary_arch::BinaryArch, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}, user::{User, UserBuilder}};
     use serde::Serialize;
     use tokio::runtime::Runtime;
 
-    use crate::utility::{get_error_client_builder, get_event_builder};
+    use crate::utility::{extract_event_at_index, get_error_client_builder, get_event_builder};
 
     #[test]
     pub fn event_metadata() {
-        let mut builder = get_error_client_builder();
+        let mut client_builder = get_error_client_builder();
 
         let mut event_builder = get_event_builder();
 
@@ -22,13 +22,12 @@ mod error_event {
         metadata.insert("key_two", "value 2");
 
         event_builder.set_meta_data(metadata.clone());
-        builder.set_events(event_builder.build().unwrap());
+        client_builder.set_events(event_builder.build().unwrap());
 
-        let events = builder.events().unwrap();
-        let event = events.get(0).unwrap();
+        let mut event = extract_event_at_index(&client_builder, 0);
         
         assert_eq!(
-            event.meta_data.clone().unwrap(), 
+            event.meta_data.clone().unwrap(),
             metadata
                 .into_iter()
                 .map(|(key, val)| {
@@ -36,11 +35,18 @@ mod error_event {
                 })
                 .collect()
         );
+
+        event_builder.set_meta_data(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.meta_data.is_none())
     }
 
     #[test]
     pub fn event_feature_flag() {
-        let mut builder = get_error_client_builder();
+        let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
         let feature_flag_base = FeatureFlag {
@@ -49,19 +55,26 @@ mod error_event {
         };
 
         event_builder.set_feature_flags(feature_flag_base.clone());
-        builder.set_events(event_builder.build().unwrap());
+        client_builder.set_events(event_builder.build().unwrap());
 
-        let events = builder.events().unwrap();
-        let event = events.get(0).unwrap();
+        let mut event = extract_event_at_index(&client_builder, 0);
+        
         let feature_flags = event.feature_flags.clone().unwrap();
         let feature_flag = feature_flags.get(0).unwrap();
 
         assert_eq!(feature_flag, &feature_flag_base);
+
+        event_builder.set_feature_flags(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.feature_flags.is_none())
     }
 
     #[test]
     pub fn event_session() {
-        let mut builder = get_error_client_builder();
+        let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
 
@@ -82,11 +95,18 @@ mod error_event {
         };
 
         event_builder.set_session(session.clone());
-        builder.set_events(event_builder.build().unwrap());
-        let events = builder.events().unwrap();
-        let event = events.get(0).unwrap();
+        client_builder.set_events(event_builder.build().unwrap());
+        
+        let mut event = extract_event_at_index(&client_builder, 0);
 
         assert_eq!(*event.session.as_ref().unwrap(), session);
+
+        event_builder.set_session(None);
+        client_builder.set_events(event_builder.build().unwrap());
+        
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.session.is_none())
     }
 
     #[test]
@@ -166,7 +186,7 @@ mod error_event {
                 ,
             mac_catalyst_ios_version: Some("ios version".into()),
         };
-        let mut builder = get_error_client_builder();
+        let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
         let mut device_builder = Device::builder();
 
@@ -190,20 +210,27 @@ mod error_event {
         .set_runtime_versions(test_device.runtime_versions.clone())
         .set_mac_catalyst_ios_version(test_device.mac_catalyst_ios_version.clone());
 
-        builder.set_events(
+        client_builder.set_events(
             event_builder.set_device(
                 device_builder.build()
             ).build().unwrap()
         );
 
-        let events = builder.events().unwrap();
-        let event = events.get(0).unwrap();
+        let mut event = extract_event_at_index(&client_builder, 0);
 
-        assert_eq!(&test_device, event.device.as_ref().unwrap())
+        assert_eq!(&test_device, event.device.as_ref().unwrap());
+
+        event_builder.set_device(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.device.is_none());
     }
 
+    #[test]
     pub fn event_app() {
-        let mut builder = get_error_client_builder();
+        let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
         let mut app_builder = App::builder();
@@ -227,21 +254,46 @@ mod error_event {
             .build();
 
         event_builder.set_app(app.clone());
-        let event_app = event_builder.build().unwrap().app.unwrap();
+        client_builder.set_events(event_builder.build().unwrap());
 
-        assert_eq!(app, event_app);
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(app, event.app.clone().unwrap());
 
         event_builder.set_app(None);
-        let event_app_none = event_builder.build().unwrap().app.unwrap();
+        client_builder.set_events(event_builder.build().unwrap());
 
+        event = extract_event_at_index(&client_builder, 0);
 
-        // flesh app builder
-        // build the app using the app builder
-            // ensure the app builder is bound
-        // set the clone in the event builder (otherwise it gets consumed)
-        // we can get app from the event builder
-        // compare the app from the event builder & the app generated from the app builder
+        assert!(event.app.is_none())
+    }
 
+    #[test]
+    pub fn event_user() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let mut user_builder = User::builder();
+        let user = user_builder
+            .set_id("1")
+            .set_name("John Doe")
+            .set_email("jdoe@email.com")
+            .build()
+        ;
+
+        event_builder.set_user(user.clone());
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(user, event.user.clone().unwrap());
+
+        event_builder.set_user(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.user.is_none())
     }
 }
 
