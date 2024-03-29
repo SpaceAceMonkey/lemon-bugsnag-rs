@@ -11,3 +11,104 @@ pub struct SeverityReasonAttribute {
     pub framework: Option<String>,
     pub exception_class: Option<String>
 }
+
+#[cfg(feature = "builders-when-all-public")]
+impl SeverityReasonAttribute {
+    pub fn builder() -> SeverityReasonAttributeBuilder {
+        SeverityReasonAttributeBuilder {
+            severity_reason_attribute: SeverityReasonAttribute {
+                error_type: None,
+                level: None,
+                signal_type: None,
+                violation_type: None,
+                error_class: None,
+                framework: None,
+                exception_class: None,
+            }
+        }
+    }
+}
+
+#[cfg(feature = "builders-when-all-public")]
+pub struct SeverityReasonAttributeBuilder {
+    severity_reason_attribute: SeverityReasonAttribute
+}
+
+#[cfg(feature = "builders-when-all-public")]
+impl SeverityReasonAttributeBuilder {
+    pub fn set_error_type<'a>(
+        &mut self,
+        error_type: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.severity_reason_attribute.error_type = 
+            error_type.into().map(|item| item.into());
+
+        self
+    }
+
+    pub fn set_level<'a>(
+        &mut self,
+        level: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.severity_reason_attribute.level = 
+            level.into().map(|item| item.into());
+
+        self
+    }
+
+    pub fn set_signal_type<'a>(
+        &mut self,
+        signal_type: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.severity_reason_attribute.signal_type = 
+            signal_type.into().map(|item| item.into());
+
+        self
+    }
+
+    pub fn set_violation_type<'a>(
+        &mut self,
+        violation_type: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.severity_reason_attribute.violation_type = 
+            violation_type.into().map(|item| item.into());
+
+        self
+    }
+
+    pub fn set_error_class<'a>(
+        &mut self,
+        error_class: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.severity_reason_attribute.error_class = 
+            error_class.into().map(|item| item.into());
+
+        self
+    }
+
+    pub fn set_framework<'a>(
+        &mut self,
+        framework: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.severity_reason_attribute.framework = 
+            framework.into().map(|item| item.into());
+
+        self
+    }
+
+    pub fn set_exception_class<'a>(
+        &mut self,
+        exception_class: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.severity_reason_attribute.exception_class = 
+            exception_class.into().map(|item| item.into());
+
+        self
+    }
+
+    
+
+    pub fn build(&self) -> SeverityReasonAttribute {
+        self.severity_reason_attribute.clone()
+    }
+}

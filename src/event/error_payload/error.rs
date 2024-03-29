@@ -127,11 +127,13 @@ impl EventBuilder {
         self
     }
 
-    pub fn set_project_packages(
+    pub fn set_project_packages<'a>(
         &mut self,
-        project_packages: Option<Vec<String>>
+        project_packages: impl Into<Option<Vec<&'a str>>>
     ) -> &mut Self {
-        self.error_event.project_packages = project_packages;
+        self.error_event.project_packages = project_packages.into().map(
+            |vec| vec.into_iter().map(|item| item.into()).collect()
+        );
 
         self
     }
