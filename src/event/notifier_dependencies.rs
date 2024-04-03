@@ -43,16 +43,16 @@ impl NotifierDependenciesBuilder {
     }
 
     pub fn build(&mut self) -> Result<NotifierDependencies, BuilderError> {
-        let mut missing_fields: Vec<String> = Vec::new();
+        let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.name.is_none() {
-            missing_fields.push("name".into());
+            missing_fields.push("name");
         }
         if self.version.is_none() {
-            missing_fields.push("version".into());
+            missing_fields.push("version");
         }
         if self.url.is_none() {
-            missing_fields.push("url".into());
+            missing_fields.push("url");
         }
 
         if missing_fields.len() > 0 {

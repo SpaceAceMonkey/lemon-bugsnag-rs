@@ -5,7 +5,8 @@ use utility::{get_error_client_builder, get_event_builder};
 mod error_event {
     use std::collections::HashMap;
 
-    use lemon_bugsnag_rs::event::{error_payload::{app::{App, AppBuilder}, device::Device, enums::binary_arch::BinaryArch, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, stack_trace::{StackTrace, StackTraceBuilder}, user::{User, UserBuilder}};
+    use bugsnag::Severity;
+    use lemon_bugsnag_rs::{client, event::{self, enums::severity_reason_type::{self, SeverityReasonType}, error_payload::{app::{App, AppBuilder}, device::Device, enums::binary_arch::BinaryArch, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, event_severity::{self, EventSeverity}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, severity_reason::{self, SeverityReason}, severity_reason_attribute::{self, SeverityReasonAttribute}, stack_trace::{StackTrace, StackTraceBuilder}, user::{User, UserBuilder}}};
     use serde::Serialize;
     use tokio::runtime::Runtime;
 
@@ -77,29 +78,27 @@ mod error_event {
         let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
-
-        let id = "2".to_string();
-        let started_at = "Some date".to_string();
-        let handled = 32;
-        let unhandled = 64;
-
-        let session = EventSession {
-            common: Session {
-                id,
-                started_at,
-            },
+        let test_event_session = EventSession {
+            id: "2".to_string(),
+            started_at: "Some date".to_string(),
             events: EventSessionEvent {
-                handled,
-                unhandled,
+                handled: 32,
+                unhandled: 64,
             },
         };
 
-        event_builder.set_session(session.clone());
+        let mut event_session_builder = EventSession::builder();
+        event_session_builder
+            .set_id(test_event_session.id.as_str())
+            .set_started_at(test_event_session.started_at.as_str())
+            .set_events(test_event_session.events.clone());
+
+        event_builder.set_session(event_session_builder.build().unwrap());
         client_builder.set_events(event_builder.build().unwrap());
         
         let mut event = extract_event_at_index(&client_builder, 0);
 
-        assert_eq!(*event.session.as_ref().unwrap(), session);
+        assert_eq!(event.session.clone().unwrap(), test_event_session);
 
         event_builder.set_session(None);
         client_builder.set_events(event_builder.build().unwrap());
@@ -218,7 +217,7 @@ mod error_event {
 
         let mut event = extract_event_at_index(&client_builder, 0);
 
-        assert_eq!(&test_device, event.device.as_ref().unwrap());
+        assert_eq!(test_device, event.device.clone().unwrap());
 
         event_builder.set_device(None);
         client_builder.set_events(event_builder.build().unwrap());
@@ -294,6 +293,182 @@ mod error_event {
         event = extract_event_at_index(&client_builder, 0);
 
         assert!(event.user.is_none())
+    }
+
+    #[test]
+    pub fn event_project_packages() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let project_package = ["package 1", "package 2"].to_vec();
+
+        event_builder.set_project_packages(project_package.clone());
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(
+            event.project_packages.unwrap(),
+            project_package.into_iter().map(
+                |item| item.into()
+            ).collect::<Vec<String>>()
+        );
+
+        event_builder.set_project_packages(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.project_packages.is_none());
+    }
+
+    #[test]
+    pub fn event_severity_reason() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let mut severity_reason_builder = SeverityReason::builder();
+        let mut severity_reason_attribute_builder = SeverityReasonAttribute::builder();
+        
+        let test_severity_reason_attribute = SeverityReasonAttribute {
+            error_class: "Car".to_string().into(),
+            error_type: "Sparkplug".to_string().into(),
+            exception_class: "Engine".to_string().into(),
+            framework: "Unibody".to_string().into(),
+            level: "Coupe".to_string().into(),
+            signal_type: "Left".to_string().into(),
+            violation_type: "Moving".to_string().into(),
+        };
+        
+        let severity_reason_attribute = severity_reason_attribute_builder
+            .set_error_class(test_severity_reason_attribute.error_class.as_deref().unwrap())
+            .set_error_type(test_severity_reason_attribute.error_type.as_deref().unwrap())
+            .set_exception_class(test_severity_reason_attribute.exception_class.as_deref().unwrap())
+            .set_framework(test_severity_reason_attribute.framework.as_deref().unwrap())
+            .set_level(test_severity_reason_attribute.level.as_deref().unwrap())
+            .set_signal_type(test_severity_reason_attribute.signal_type.as_deref().unwrap())
+            .set_violation_type(test_severity_reason_attribute.violation_type.as_deref().unwrap())
+            .build()
+        ;
+
+        assert_eq!(severity_reason_attribute, test_severity_reason_attribute);
+
+        let test_severity_reason = SeverityReason {
+            severity_reason_type: SeverityReasonType::AppHang.into(),
+            attributes: severity_reason_attribute.clone().into(),
+            unhandled_overridden: true.into(),
+        };
+        
+        let severity_reason = severity_reason_builder
+            .set_severity_reason_type(test_severity_reason.severity_reason_type.clone())
+            .set_attributes(test_severity_reason.attributes.clone())
+            .set_unhandled_overridden(test_severity_reason.unhandled_overridden.clone())
+            .build()
+        ;
+
+        assert_eq!(severity_reason, test_severity_reason);
+
+        event_builder.set_severity_reason(severity_reason.clone());
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(event.severity_reason, severity_reason.into());
+        
+        event_builder.set_severity_reason(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(event.severity_reason, None);
+    }
+
+    #[test]
+    pub fn event_severity() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let test_event_severity = EventSeverity::Error;
+
+        event_builder.set_severity(test_event_severity.clone());
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(test_event_severity, event.severity.unwrap().clone());
+
+        event_builder.set_severity(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.severity.is_none());
+    }
+
+    #[test]
+    pub fn event_unhandled() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let test_event_unhandled = true;
+
+        event_builder.set_unhandled(test_event_unhandled);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(test_event_unhandled, event.unhandled.unwrap());
+
+        event_builder.set_unhandled(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.unhandled.is_none());
+    }
+
+    #[test]
+    pub fn event_grouping_hash() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let test_event_grouping_hash = "Group";
+
+        event_builder.set_grouping_hash(test_event_grouping_hash);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(test_event_grouping_hash, event.grouping_hash.unwrap());
+
+        event_builder.set_grouping_hash(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.grouping_hash.is_none());
+    }
+
+    #[test]
+    pub fn event_context() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let test_event_context = "Random Context";
+
+        event_builder.set_context(test_event_context);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(test_event_context, event.context.unwrap());
+
+        event_builder.set_context(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.context.is_none());
     }
 }
 

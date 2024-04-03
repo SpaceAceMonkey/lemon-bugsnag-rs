@@ -55,16 +55,16 @@ impl NotifierBuilder {
     }
 
     pub fn build(&mut self) -> Result<Notifier, BuilderError> {
-        let mut missing_fields: Vec<String> = Vec::new();
+        let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.name == None {
-            missing_fields.push("name".into());
+            missing_fields.push("name");
         }
         if self.version == None {
-            missing_fields.push("version".into());
+            missing_fields.push("version");
         }
         if self.url == None {
-            missing_fields.push("url".into());
+            missing_fields.push("url");
         }
 
         if missing_fields.len() > 0 {

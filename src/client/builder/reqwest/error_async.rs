@@ -37,7 +37,7 @@ pub struct ClientBuilderReqwestErrorAsync {
 #[cfg(all(feature = "reqwest", feature = "async"))]
 impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestErrorAsync {
     fn build(mut self) -> Result<ReqwestErrorAsync, Error> {
-        let mut missing_fields: Vec<String> = Vec::new();
+        let mut missing_fields: Vec<&str> = Vec::new();
 
         let headers = self.options.headers.as_mut().unwrap();
         if self.api_key.is_some() {
@@ -54,15 +54,15 @@ impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestError
         // set_api_key(). By this point in the code, the API key will be in the
         // headers no matter which was it was set, assuming it was set at all.
         if !headers.contains_key("Bugsnag-Api-Key") {
-            missing_fields.push("api_key".into());
+            missing_fields.push("api_key");
         }
 
         if self.notifier.is_none() {
-            missing_fields.push("notifier".into());
+            missing_fields.push("notifier");
         }
 
         if self.events.is_none() {
-            missing_fields.push("events".into());
+            missing_fields.push("events");
         }
 
         // Self::configure_client(&self.options, &mut self.client_builder);

@@ -78,14 +78,14 @@ impl ExceptionBuilder {
 
     // ToDo: Change other builders to use non-consuming build() functions?
     pub fn build(&mut self) -> Result<Exception, BuilderError> {
-        let mut missing_fields: Vec<String> = Vec::new();
+        let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.error_class.is_none() {
-            missing_fields.push("error_class".into());
+            missing_fields.push("error_class");
         }
 
         if self.stack_trace.is_none() {
-            missing_fields.push("stack_trace".into());
+            missing_fields.push("stack_trace");
         }
 
         if missing_fields.len() > 0 {

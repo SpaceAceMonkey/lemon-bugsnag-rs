@@ -78,7 +78,7 @@ impl From<url::ParseError> for Error {
 
 #[derive(Debug)]
 pub enum BuilderError<'a> {
-    MissingField(&'a str, Vec<String>)
+    MissingField(&'a str, Vec<&'a str>)
 }
 
 impl<'a> Display for BuilderError<'a> {

@@ -30,7 +30,7 @@ impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorS
     fn build(mut self) -> 
         Result<ReqwestErrorSync, Error>
     {
-        let mut missing_fields: Vec<String> = Vec::new();
+        let mut missing_fields: Vec<&str> = Vec::new();
 
         let headers = self.options.headers.as_mut().unwrap();
         if self.api_key.is_some() {
@@ -46,15 +46,15 @@ impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorS
         // the user to have directly set the API key in the headers, bypassing
         // set_api_key().
         if !headers.contains_key("Bugsnag-Api-Key") {
-            missing_fields.push("api_key".into());
+            missing_fields.push("api_key");
         }
 
         if self.notifier.is_none() {
-            missing_fields.push("notifier".into());
+            missing_fields.push("notifier");
         }
 
         if self.events.is_none() {
-            missing_fields.push("events".into());
+            missing_fields.push("events");
         }
 
 

@@ -68,16 +68,16 @@ impl BreadcrumbBuilder {
     }
 
     pub fn build(&mut self) -> Result<Breadcrumb, BuilderError> {
-        let mut missing_fields: Vec<String> = Vec::new();
+        let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.timestamp == String::default() {
-            missing_fields.push("timestamp".into());
+            missing_fields.push("timestamp");
         }
         if self.name == String::default() {
-            missing_fields.push("name".into());
+            missing_fields.push("name");
         }
         if self.breadcrumb_type.is_none() {
-            missing_fields.push("breadcrumb_type".into());
+            missing_fields.push("breadcrumb_type");
         }
 
         if missing_fields.len() > 0 {

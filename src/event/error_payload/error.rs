@@ -203,10 +203,10 @@ impl EventBuilder {
     }
 
     pub fn build(&mut self) -> Result<Event, BuilderError> {
-        let mut missing_fields: Vec<String> = Vec::new();
+        let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.exceptions.is_none() {
-            missing_fields.push("exceptions".into());
+            missing_fields.push("exceptions");
         }
 
         if missing_fields.len() > 0 {

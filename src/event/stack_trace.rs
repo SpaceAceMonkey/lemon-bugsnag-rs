@@ -234,16 +234,16 @@ impl StackTraceBuilder {
     }
 
     pub fn build(&mut self) -> Result<StackTrace, BuilderError> {
-        let mut missing_fields: Vec<String> = Vec::new();
+        let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.file.is_none() {
-            missing_fields.push("file".into());
+            missing_fields.push("file");
         }
         if self.line_number.is_none() {
-            missing_fields.push("line_number".into());
+            missing_fields.push("line_number");
         }
         if self.method.is_none() {
-            missing_fields.push("method".into());
+            missing_fields.push("method");
         }
         
         if missing_fields.len() > 0 {
