@@ -174,6 +174,12 @@ impl StackTraceCodeBuilder {
         self
     }
 
+    pub fn set_code(&mut self, code: HashMap<usize, String>) -> &mut Self {
+        self.code = code;
+
+        self
+    }
+
     pub fn remove(&mut self, line_number: usize) -> &mut Self {
         self.code.remove(&line_number);
 

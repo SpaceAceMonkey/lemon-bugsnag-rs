@@ -6,7 +6,7 @@ mod error_event {
     use std::collections::HashMap;
 
     use bugsnag::Severity;
-    use lemon_bugsnag_rs::{client, event::{self, enums::severity_reason_type::{self, SeverityReasonType}, error_payload::{app::{App, AppBuilder}, device::Device, enums::binary_arch::BinaryArch, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, session::{EventSession, EventSessionEvent}}, event_severity::{self, EventSeverity}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, severity_reason::{self, SeverityReason}, severity_reason_attribute::{self, SeverityReasonAttribute}, stack_trace::{StackTrace, StackTraceBuilder}, user::{User, UserBuilder}}};
+    use lemon_bugsnag_rs::{client, event::{self, enums::{runtime_type::RuntimeType, severity_reason_type::{self, SeverityReasonType}}, error_payload::{app::{App, AppBuilder}, breadcrumb::{self, Breadcrumb}, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType}, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, request::Request, session::{EventSession, EventSessionEvent}}, event_severity::{self, EventSeverity}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, severity_reason::{self, SeverityReason}, severity_reason_attribute::{self, SeverityReasonAttribute}, stack_trace::{self, StackTrace, StackTraceBuilder}, stack_trace_code::{self, StackTraceCode, StackTraceCodeBuilder}, thread::{EventThread, EventThreadBuilder}, user::{User, UserBuilder}}};
     use serde::Serialize;
     use tokio::runtime::Runtime;
 
@@ -469,6 +469,205 @@ mod error_event {
         event = extract_event_at_index(&client_builder, 0);
 
         assert!(event.context.is_none());
+    }
+
+    #[test]
+    pub fn event_threads() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+        
+        let test_stack_trace_code: StackTraceCode = (
+            &[
+                (1 as usize, "Error"),
+                (2 as usize, "Another Error")
+            ][..])
+        .into();
+
+        let stack_trace_code = StackTraceCode::builder()
+            .set_code(test_stack_trace_code.code.clone())
+            .build();
+        
+        let test_stack_trace = StackTrace {
+            file: "Filename".to_string(),
+            line_number: 12,
+            column_number: 24.into(),
+            method: "Function".to_string(),
+            in_project: true.into(),
+            code: test_stack_trace_code.clone().into(),
+            frame_address: "Frame Address".to_string().into(),
+            load_address: "Load Address".to_string().into(),
+            is_lr: true.into(),
+            is_pc: false.into(),
+            symbol_address: "Symbol Address".to_string().into(),
+            macho_file: "Macho File".to_string().into(),
+            macho_load_address: "Macho Load Address".to_string().into(),
+            macho_uuid: "Macho UUID".to_string().into(),
+            macho_vm_address: "Macho VM Adress".to_string().into(),
+            code_identifier: "Code Identifier".to_string().into(),
+        };
+
+        let stack_trace_clone = test_stack_trace.clone();
+
+        let stack_trace: Vec<StackTrace> = StackTrace::builder()
+            .set_file(stack_trace_clone.file)
+            .set_line_number(stack_trace_clone.line_number)
+            .set_column_number(stack_trace_clone.column_number)
+            .set_method(stack_trace_clone.method)
+            .set_in_project(stack_trace_clone.in_project)
+            .set_code(stack_trace_clone.code)
+            .set_frame_address(stack_trace_clone.frame_address)
+            .set_load_address(stack_trace_clone.load_address)
+            .set_is_lr(stack_trace_clone.is_lr)
+            .set_is_pc(stack_trace_clone.is_pc)
+            .set_symbol_address(stack_trace_clone.symbol_address)
+            .set_macho_file(stack_trace_clone.macho_file)
+            .set_macho_load_address(stack_trace_clone.macho_load_address)
+            .set_macho_uuid(stack_trace_clone.macho_uuid)
+            .set_macho_vm_address(stack_trace_clone.macho_vm_address)
+            .set_code_identifier(stack_trace_clone.code_identifier)
+            .build().unwrap().into()
+        ;
+        
+        let test_event_thread = EventThread {
+            id: "2".to_string().into(),
+            name: "Thread name".to_string().into(),
+            error_reporting_thread: true.into(),
+            stack_trace: stack_trace.into(),
+            state: "State".to_string().into(),
+            runtime_type: RuntimeType::BrowserJs.into(),
+        };
+
+        let thread: Vec<EventThread> = EventThread::builder()
+            .set_id(test_event_thread.id.unwrap())
+            .set_name(test_event_thread.name.unwrap())
+            .set_error_reporting_thread(test_event_thread.error_reporting_thread.unwrap())
+            .set_stack_trace(test_event_thread.stack_trace.unwrap())
+            .set_state(test_event_thread.state.unwrap())
+            .set_runtime_type(test_event_thread.runtime_type.unwrap())
+            .build().into();
+
+        event_builder.set_threads(thread.clone());
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(event.threads.unwrap(), thread);
+
+        event_builder.set_threads(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.threads.is_none());
+    }
+
+    #[test]
+    pub fn event_request() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let test_headers: HashMap<String, String> = [(
+            "abc".to_string(),
+            "def".to_string()
+        )].into();
+        
+        let test_request = Request {
+            client_ip: "Client IP".to_string().into(),
+            headers: test_headers.into(),
+            http_method: "Http Method".to_string().into(),
+            url: "Url".to_string().into(),
+            referer: "".to_string().into(),
+        };
+
+        event_builder.set_request(test_request.clone());
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(event.request.unwrap(), test_request);
+
+        event_builder.set_request(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.request.is_none());
+    }
+
+    #[test]
+    pub fn event_breadcrumbs() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let test_metadata: HashMap<String, String> = [(
+            "key 1".to_string(),
+            "value 1".to_string()
+        ),
+        (
+            "key 2".to_string(),
+            "value 2".to_string()
+        )].into();
+        
+        let test_breadcrumb: Vec<Breadcrumb> = Breadcrumb {
+            timestamp: "01:02:03".to_string(),
+            name: "Breadcrumb".to_string(),
+            breadcrumb_type: BreadcrumbType::Request,
+            meta_data: test_metadata.into(),
+        }.into();
+
+        event_builder.set_breadcrumbs(test_breadcrumb.clone());
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let mut event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!(event.breadcrumbs.unwrap(), test_breadcrumb);
+
+        event_builder.set_breadcrumbs(None);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        event = extract_event_at_index(&client_builder, 0);
+
+        assert!(event.breadcrumbs.is_none());
+    }
+
+    pub fn event_exceptions() {
+        let mut client_builder = get_error_client_builder();
+        let mut event_builder = get_event_builder();
+
+        let test_stack_trace_code: StackTraceCode = (
+            &[
+                (1 as usize, "Error"),
+                (2 as usize, "Another Error")
+            ][..])
+        .into();
+        
+        let test_stack_trace: Vec<StackTrace> = StackTrace {
+            file: "Filename".to_string(),
+            line_number: 12,
+            column_number: 24.into(),
+            method: "Function".to_string(),
+            in_project: true.into(),
+            code: test_stack_trace_code.clone().into(),
+            frame_address: "Frame Address".to_string().into(),
+            load_address: "Load Address".to_string().into(),
+            is_lr: true.into(),
+            is_pc: false.into(),
+            symbol_address: "Symbol Address".to_string().into(),
+            macho_file: "Macho File".to_string().into(),
+            macho_load_address: "Macho Load Address".to_string().into(),
+            macho_uuid: "Macho UUID".to_string().into(),
+            macho_vm_address: "Macho VM Adress".to_string().into(),
+            code_identifier: "Code Identifier".to_string().into(),
+        }.into();
+        
+        let test_exceptions: Vec<Exception> = Exception {
+            error_class: "Error Class".to_string(),
+            message: "Message".to_string().into(),
+            stack_trace: test_stack_trace,
+            runtime_type: RuntimeType::BrowserJs.into()
+        }.into();
+
+
     }
 }
 
