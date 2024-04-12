@@ -103,14 +103,14 @@ pub struct StackTraceBuilder {
 }
 
 impl StackTraceBuilder {
-    pub fn set_file(&mut self, file_name: impl Into<String>) -> &mut Self {
-        self.file = Some(file_name.into());
+    pub fn set_file<'a>(&mut self, file_name: impl Into<Option<&'a str>>) -> &mut Self {
+        self.file = file_name.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_line_number(&mut self, line_number: impl Into<i64>) -> &mut Self {
-        self.line_number = Some(line_number.into());
+    pub fn set_line_number(&mut self, line_number: impl Into<Option<i64>>) -> &mut Self {
+        self.line_number = line_number.into();
 
         self
     }
@@ -122,9 +122,9 @@ impl StackTraceBuilder {
         self
     }
 
-    pub fn set_method(&mut self, method: impl Into<Option<String>>)
+    pub fn set_method<'a>(&mut self, method: impl Into<Option<&'a str>>)
     -> &mut Self {
-        self.method = method.into();
+        self.method = method.into().map(|item| item.into());
 
         self
     }
@@ -143,20 +143,22 @@ impl StackTraceBuilder {
         self
     }
 
-    pub fn set_frame_address(
+    pub fn set_frame_address<'a>(
         &mut self,
-        frame_address: impl Into<Option<String>>
+        frame_address: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.bs_event_stack_trace.frame_address = frame_address.into();
+        self.bs_event_stack_trace.frame_address
+            = frame_address.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_load_address(
+    pub fn set_load_address<'a>(
         &mut self,
-        load_address: impl Into<Option<String>>
+        load_address: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.bs_event_stack_trace.load_address = load_address.into();
+        self.bs_event_stack_trace.load_address
+            = load_address.into().map(|item| item.into());
 
         self
     }
@@ -179,56 +181,62 @@ impl StackTraceBuilder {
         self
     }
 
-    pub fn set_symbol_address(
+    pub fn set_symbol_address<'a>(
         &mut self,
-        symbol_address: impl Into<Option<String>>
+        symbol_address: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.bs_event_stack_trace.symbol_address = symbol_address.into();
+        self.bs_event_stack_trace.symbol_address
+            = symbol_address.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_macho_file(
+    pub fn set_macho_file<'a>(
         &mut self,
-        macho_file: impl Into<Option<String>>
+        macho_file: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.bs_event_stack_trace.macho_file = macho_file.into();
+        self.bs_event_stack_trace.macho_file
+            = macho_file.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_macho_load_address(
+    pub fn set_macho_load_address<'a>(
         &mut self,
-        macho_load_address: impl Into<Option<String>>
+        macho_load_address: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.bs_event_stack_trace.macho_load_address = macho_load_address.into();
+        self.bs_event_stack_trace.macho_load_address
+            = macho_load_address.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_macho_uuid(
+    pub fn set_macho_uuid<'a>(
         &mut self,
-        macho_uuid: impl Into<Option<String>>
+        macho_uuid: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.bs_event_stack_trace.macho_uuid = macho_uuid.into();
+        self.bs_event_stack_trace.macho_uuid
+            = macho_uuid.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_macho_vm_address(
+    pub fn set_macho_vm_address<'a>(
         &mut self,
-        macho_vm_address: impl Into<Option<String>>
+        macho_vm_address: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.bs_event_stack_trace.macho_vm_address = macho_vm_address.into();
+        self.bs_event_stack_trace.macho_vm_address
+            = macho_vm_address.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_code_identifier(
+    pub fn set_code_identifier<'a>(
         &mut self,
-        code_identifier: impl Into<Option<String>>
+        code_identifier: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.bs_event_stack_trace.code_identifier = code_identifier.into();
+        self.bs_event_stack_trace.code_identifier
+            = code_identifier.into().map(|item| item.into());
 
         self
     }

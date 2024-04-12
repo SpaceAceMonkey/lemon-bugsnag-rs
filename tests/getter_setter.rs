@@ -110,6 +110,131 @@ mod error_event {
 
     #[test]
     pub fn event_device() {
+        let test_runtime_version = RuntimeVersion {
+            android_api_level: "android_api_level".to_string().into(),
+            bottle: "bottle".to_string().into(),
+            celery: "Celery".to_string().into(),
+            clang_version: "clang_version".to_string().into(),
+            cocos2dx: "cocos2dx".to_string().into(),
+            delayed_job: "delayed_job".to_string().into(),
+            django: "django".to_string().into(),
+            dotnet: "dotnet".to_string().into(),
+            dotnet_api_compatibility: "dotnet_api_compatability".to_string().into(),
+            dotnet_clr: "dotnet_clr".to_string().into(),
+            dotnet_scripting_runtime: "dotnet_scripting_runtime".to_string().into(),
+            electron: "electron".to_string().into(),
+            event_machine: "event_machine".to_string().into(),
+            expo_app: "expo_app".to_string().into(),
+            expo_sdk: "expo_sdk".to_string().into(),
+            flask: "flask".to_string().into(),
+            gin: "gin".to_string().into(),
+            go: "go".to_string().into(),
+            java_type: "java_type".to_string().into(),
+            java_version: "java_version".to_string().into(),
+            jruby: "jruby".to_string().into(),
+            laravel: "laravel".to_string().into(),
+            lumen: "lumen".to_string().into(),
+            magento: "magento".to_string().into(),
+            mailman: "mailman".to_string().into(),
+            martini: "martini".to_string().into(),
+            negroni: "negroni".to_string().into(),
+            node: "node".to_string().into(),
+            os_build: "os_build".to_string().into(),
+            php: "php".to_string().into(),
+            python: "python".to_string().into(),
+            que: "que".to_string().into(),
+            rack: "rack".to_string().into(),
+            rails: "rails".to_string().into(),
+            rake: "rake".to_string().into(),
+            react_native: "react_native".to_string().into(),
+            react_native_js_engine: "react_native_js_engine".to_string().into(),
+            resque: "resque".to_string().into(),
+            revel: "revel".to_string().into(),
+            ruby: "ruby".to_string().into(),
+            shoryoken: "shoryoken".to_string().into(),
+            sidekiq: "sidekiq".to_string().into(),
+            silex: "silex".to_string().into(),
+            sinatra: "sinatra".to_string().into(),
+            spring_boot: "spring_boot".to_string().into(),
+            spring_framework: "spring_framework".to_string().into(),
+            swift: "swift".to_string().into(),
+            symfony: "symfony".to_string().into(),
+            tornado: "tornado".to_string().into(),
+            unity: "unity".to_string().into(),
+            unity_scripting_backend: "unity_scripting_backend".to_string().into(),
+            wordpress: "wordpress".to_string().into(),
+        };
+
+        let test_runtime_version_clone = test_runtime_version.clone();
+        let runtime_version = RuntimeVersion::builder()
+            .set_android_api_level(
+                test_runtime_version_clone.android_api_level
+            )
+            .set_bottle(test_runtime_version_clone.bottle)
+            .set_celery(test_runtime_version_clone.celery)
+            .set_clang_version(test_runtime_version_clone.clang_version)
+            .set_cocos2dx(test_runtime_version_clone.cocos2dx)
+            .set_delayed_job(test_runtime_version_clone.delayed_job)
+            .set_django(test_runtime_version_clone.django)
+            .set_dotnet(test_runtime_version_clone.dotnet)
+            .set_dotnet_api_compatibility(
+                test_runtime_version_clone.dotnet_api_compatibility
+            )
+            .set_dotnet_clr(
+                test_runtime_version_clone.dotnet_clr
+            )
+            .set_dotnet_scripting_runtime(
+                test_runtime_version_clone.dotnet_scripting_runtime
+            )
+            .set_electron(test_runtime_version_clone.electron)
+            .set_event_machine(test_runtime_version_clone.event_machine)
+            .set_expo_app(test_runtime_version_clone.expo_app)
+            .set_expo_sdk(test_runtime_version_clone.expo_sdk)
+            .set_flask(test_runtime_version_clone.flask)
+            .set_gin(test_runtime_version_clone.gin)
+            .set_go(test_runtime_version_clone.go)
+            .set_java_type(test_runtime_version_clone.java_type)
+            .set_java_version(test_runtime_version_clone.java_version)
+            .set_jruby(test_runtime_version_clone.jruby)
+            .set_laravel(test_runtime_version_clone.laravel)
+            .set_lumen(test_runtime_version_clone.lumen)
+            .set_magento(test_runtime_version_clone.magento)
+            .set_mailman(test_runtime_version_clone.mailman)
+            .set_martini(test_runtime_version_clone.martini)
+            .set_negroni(test_runtime_version_clone.negroni)
+            .set_node(test_runtime_version_clone.node)
+            .set_os_build(test_runtime_version_clone.os_build)
+            .set_php(test_runtime_version_clone.php)
+            .set_python(test_runtime_version_clone.python)
+            .set_que(test_runtime_version_clone.que)
+            .set_rack(test_runtime_version_clone.rack)
+            .set_rails(test_runtime_version_clone.rails)
+            .set_rake(test_runtime_version_clone.rake)
+            .set_react_native(test_runtime_version_clone.react_native)
+            .set_react_native_js_engine(
+                test_runtime_version_clone.react_native_js_engine
+            )
+            .set_resque(test_runtime_version_clone.resque)
+            .set_revel(test_runtime_version_clone.revel)
+            .set_ruby(test_runtime_version_clone.ruby)
+            .set_shoryoken(test_runtime_version_clone.shoryoken)
+            .set_sidekiq(test_runtime_version_clone.sidekiq)
+            .set_silex(test_runtime_version_clone.silex)
+            .set_sinatra(test_runtime_version_clone.sinatra)
+            .set_spring_boot(test_runtime_version_clone.spring_boot)
+            .set_spring_framework(test_runtime_version_clone.spring_framework)
+            .set_swift(test_runtime_version_clone.swift)
+            .set_symfony(test_runtime_version_clone.symfony)
+            .set_tornado(test_runtime_version_clone.tornado)
+            .set_unity(test_runtime_version_clone.unity)
+            .set_unity_scripting_backend(
+                test_runtime_version_clone.unity_scripting_backend
+            )
+            .set_wordpress(test_runtime_version_clone.wordpress)
+            .build();
+
+        assert_eq!(runtime_version, test_runtime_version);
+
         let test_device = Device {
             hostname: Some("hostname".into()),
             id: Some("id".into()),
@@ -127,93 +252,42 @@ mod error_event {
             orientation: Some("Vertical".into()),
             time: Some("00:02:04UTC".into()),
             cpu_abi: Some(["What even is this?".into()].into()),
-            runtime_versions: 
-                RuntimeVersion::builder()
-                .set_android_api_level(Some("android_api_level".into()))
-                .set_bottle(Some("bottle".into()))
-                .set_celery(Some("Celery".into()))
-                .set_clang_version(Some("clang_version".into()))
-                .set_cocos2dx(Some("cocos2dx".into()))
-                .set_delayed_job(Some("delayed_job".into()))
-                .set_django(Some("django".into()))
-                .set_dotnet(Some("dotnet".into()))
-                .set_dotnet_api_compatibility(Some("dotnet_api_compatibility".into()))
-                .set_dotnet_clr(Some("dotnet_clr".into()))
-                .set_dotnet_scripting_runtime(Some("dotnet_scripting_runtime".into()))
-                .set_electron(Some("electron".into()))
-                .set_event_machine(Some("event_machine".into()))
-                .set_expo_app(Some("expo_app".into()))
-                .set_expo_sdk(Some("expo_sdk".into()))
-                .set_flask(Some("flask".into()))
-                .set_gin(Some("gin".into()))
-                .set_go(Some("go".into()))
-                .set_java_type(Some("java_type".into()))
-                .set_java_version(Some("java_version".into()))
-                .set_jruby(Some("jruby".into()))
-                .set_laravel(Some("laravel".into()))
-                .set_lumen(Some("lumen".into()))
-                .set_magento(Some("magento".into()))
-                .set_mailman(Some("mailman".into()))
-                .set_martini(Some("martini".into()))
-                .set_negroni(Some("negroni".into()))
-                .set_node(Some("node".into()))
-                .set_os_build(Some("os_build".into()))
-                .set_php(Some("php".into()))
-                .set_python(Some("python".into()))
-                .set_que(Some("que".into()))
-                .set_rack(Some("rack".into()))
-                .set_rails(Some("rails".into()))
-                .set_rake(Some("rake".into()))
-                .set_react_native(Some("react_native".into()))
-                .set_react_native_js_engine(Some("react_native_js_engine".into()))
-                .set_resque(Some("resque".into()))
-                .set_revel(Some("revel".into()))
-                .set_ruby(Some("ruby".into()))
-                .set_shoryoken(Some("shoryoken".into()))
-                .set_sidekiq(Some("sidekiq".into()))
-                .set_silex(Some("silex".into()))
-                .set_sinatra(Some("sinatra".into()))
-                .set_spring_boot(Some("spring_boot".into()))
-                .set_spring_framework(Some("spring_framework".into()))
-                .set_swift(Some("swift".into()))
-                .set_symfony(Some("symfony".into()))
-                .set_tornado(Some("tornado".into()))
-                .set_unity(Some("unity".into()))
-                .set_unity_scripting_backend(Some("unity_scripting_backend".into()))
-                .set_wordpress(Some("wordpress".into()))
-                .build().into()
-                ,
+            runtime_versions: runtime_version.into(),
             mac_catalyst_ios_version: Some("ios version".into()),
         };
-        let mut client_builder = get_error_client_builder();
-        let mut event_builder = get_event_builder();
+
         let mut device_builder = Device::builder();
+        let device = device_builder
+            .set_hostname(test_device.hostname.clone())
+            .set_id(test_device.id.clone())
+            .set_manufacturer(test_device.manufacturer.clone())
+            .set_model(test_device.model.clone())
+            .set_model_number(test_device.model_number.clone())
+            .set_os_name(test_device.os_name.clone())
+            .set_os_version(test_device.os_version.clone())
+            .set_free_memory(test_device.free_memory.clone())
+            .set_total_memory(test_device.total_memory.clone())
+            .set_free_disk(test_device.free_disk.clone())
+            .set_browser_name(test_device.browser_name.clone())
+            .set_browser_version(test_device.browser_version.clone())
+            .set_jailbroken(test_device.jailbroken.clone())
+            .set_orientation(test_device.orientation.clone())
+            .set_time(test_device.time.clone())
+            .set_cpu_abi(test_device.cpu_abi.clone())
+            .set_runtime_versions(test_device.runtime_versions.clone())
+            .set_mac_catalyst_ios_version(test_device.mac_catalyst_ios_version.clone())
+            .build();
 
-        device_builder
-        .set_hostname(test_device.hostname.clone())
-        .set_id(test_device.id.clone())
-        .set_manufacturer(test_device.manufacturer.clone())
-        .set_model(test_device.model.clone())
-        .set_model_number(test_device.model_number.clone())
-        .set_os_name(test_device.os_name.clone())
-        .set_os_version(test_device.os_version.clone())
-        .set_free_memory(test_device.free_memory.clone())
-        .set_total_memory(test_device.total_memory.clone())
-        .set_free_disk(test_device.free_disk.clone())
-        .set_browser_name(test_device.browser_name.clone())
-        .set_browser_version(test_device.browser_version.clone())
-        .set_jailbroken(test_device.jailbroken.clone())
-        .set_orientation(test_device.orientation.clone())
-        .set_time(test_device.time.clone())
-        .set_cpu_abi(test_device.cpu_abi.clone())
-        .set_runtime_versions(test_device.runtime_versions.clone())
-        .set_mac_catalyst_ios_version(test_device.mac_catalyst_ios_version.clone());
+            assert_eq!(test_device, device);
 
-        client_builder.set_events(
-            event_builder.set_device(
-                device_builder.build()
-            ).build().unwrap()
-        );
+            let mut client_builder = get_error_client_builder();
+            let mut event_builder = get_event_builder();
+
+            client_builder.set_events(
+                event_builder.set_device(
+                    device
+                ).build().unwrap()
+            );
 
         let mut event = extract_event_at_index(&client_builder, 0);
 
@@ -232,25 +306,46 @@ mod error_event {
         let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
+        let test_app = App {
+            id: "1".to_string().into(),
+            version: "1.0".to_string().into(),
+            version_code: 1.into(),
+            bundle_version: "1.0".to_string().into(),
+            code_bundle_id: "20".to_string().into(),
+            build_uuid: "10".to_string().into(),
+            release_stage: "15".to_string().into(),
+            app_type: "rust".to_string().into(),
+            dsym_uuids: ["acx".into(), "poi".into()].to_vec().into(),
+            duration: 90000000.into(),
+            duration_in_foreground: 800000.into(),
+            in_foreground: true.into(),
+            is_launching: true.into(),
+            binary_arch: BinaryArch::Amd64.into(),
+            running_on_rosetta: false.into(),
+        };
+
         let mut app_builder = App::builder();
 
+        let test_app_clone = test_app.clone();
         let app = app_builder
-            .set_id("1")
-            .set_version("1.0")
-            .set_version_code(1)
-            .set_bundle_version("1.0")
-            .set_code_bundle_id("20")
-            .set_build_uuid("10")
-            .set_release_stage("15")
-            .set_app_type("rust")
-            .set_dsym_uuids(["acx", "poi"].to_vec().into())
-            .set_duration(90000000)
-            .set_duration_in_foreground(800000)
-            .set_in_foreground(true)
-            .set_is_launching(true)
-            .set_binary_arch(BinaryArch::Amd64)
-            .set_running_on_rosetta(false)
+            .set_id(test_app_clone.id.as_deref())
+            .set_version(test_app_clone.version.as_deref())
+            .set_version_code(test_app_clone.version_code)
+            .set_bundle_version(test_app_clone.bundle_version.as_deref())
+            .set_code_bundle_id(test_app_clone.code_bundle_id.as_deref())
+            .set_build_uuid(test_app_clone.build_uuid.as_deref())
+            .set_release_stage(test_app_clone.release_stage.as_deref())
+            .set_app_type(test_app_clone.app_type.as_deref())
+            .set_dsym_uuids(test_app_clone.dsym_uuids)
+            .set_duration(test_app_clone.duration)
+            .set_duration_in_foreground(test_app_clone.duration_in_foreground)
+            .set_in_foreground(test_app_clone.in_foreground)
+            .set_is_launching(test_app_clone.is_launching)
+            .set_binary_arch(test_app_clone.binary_arch)
+            .set_running_on_rosetta(test_app_clone.running_on_rosetta)
             .build();
+
+        assert_eq!(test_app, app);
 
         event_builder.set_app(app.clone());
         client_builder.set_events(event_builder.build().unwrap());
@@ -272,13 +367,19 @@ mod error_event {
         let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
-        let mut user_builder = User::builder();
-        let user = user_builder
-            .set_id("1")
-            .set_name("John Doe")
-            .set_email("jdoe@email.com")
-            .build()
-        ;
+        let test_user = User {
+            id: "1".to_string().into(),
+            name: "John Doe".to_string().into(),
+            email: "jdoe@email.com".to_string().into()
+        };
+
+        let user = User::builder()
+            .set_id(test_user.id.clone().unwrap().as_str())
+            .set_name(test_user.name.clone().unwrap().as_str())
+            .set_email(test_user.email.clone().unwrap().as_str())
+            .build();
+
+        assert_eq!(test_user, user);
 
         event_builder.set_user(user.clone());
         client_builder.set_events(event_builder.build().unwrap());
@@ -509,22 +610,34 @@ mod error_event {
         let stack_trace_clone = test_stack_trace.clone();
 
         let stack_trace: Vec<StackTrace> = StackTrace::builder()
-            .set_file(stack_trace_clone.file)
+            .set_file(stack_trace_clone.file.as_ref())
             .set_line_number(stack_trace_clone.line_number)
             .set_column_number(stack_trace_clone.column_number)
-            .set_method(stack_trace_clone.method)
+            .set_method(stack_trace_clone.method.as_str())
             .set_in_project(stack_trace_clone.in_project)
             .set_code(stack_trace_clone.code)
-            .set_frame_address(stack_trace_clone.frame_address)
-            .set_load_address(stack_trace_clone.load_address)
+            .set_frame_address(
+                stack_trace_clone.frame_address.unwrap().as_str()
+            )
+            .set_load_address(
+                stack_trace_clone.load_address.unwrap().as_str()
+            )
             .set_is_lr(stack_trace_clone.is_lr)
             .set_is_pc(stack_trace_clone.is_pc)
-            .set_symbol_address(stack_trace_clone.symbol_address)
-            .set_macho_file(stack_trace_clone.macho_file)
-            .set_macho_load_address(stack_trace_clone.macho_load_address)
-            .set_macho_uuid(stack_trace_clone.macho_uuid)
-            .set_macho_vm_address(stack_trace_clone.macho_vm_address)
-            .set_code_identifier(stack_trace_clone.code_identifier)
+            .set_symbol_address(
+                stack_trace_clone.symbol_address.unwrap().as_str()
+            )
+            .set_macho_file(stack_trace_clone.macho_file.unwrap().as_str())
+            .set_macho_load_address(
+                stack_trace_clone.macho_load_address.unwrap().as_str()
+            )
+            .set_macho_uuid(stack_trace_clone.macho_uuid.unwrap().as_str())
+            .set_macho_vm_address(
+                stack_trace_clone.macho_vm_address.unwrap().as_str()
+            )
+            .set_code_identifier(
+                stack_trace_clone.code_identifier.unwrap().as_str()
+            )
             .build().unwrap().into()
         ;
         
@@ -704,9 +817,10 @@ pub fn test_mutable_getters() {
         .set_error_class(exception_error_class)
         .set_stack_trace(
             StackTrace::builder()
-            .set_file(stack_trace_file)
+            .set_file(stack_trace_file.as_str())
             .set_line_number(stack_trace_line_number)
-            .set_method(stack_trace_method).build().unwrap()
+            .set_method(stack_trace_method.as_str())
+            .build().unwrap()
         )
         .build().unwrap()
     )
@@ -721,3 +835,9 @@ pub fn test_mutable_getters() {
     }
     assert_eq!(builder.events(), Some(test_events))
 }
+
+
+
+// ToDo: See hash ce3ba250b783571a9bcc3686cda9efdb5aee5743 for code
+// and comments that illustrate the problem with moving all our
+// structs to use &strs instead of Strings.

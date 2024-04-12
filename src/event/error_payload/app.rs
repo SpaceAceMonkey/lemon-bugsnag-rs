@@ -89,17 +89,8 @@ impl AppBuilder {
         self
     }
 
-     pub fn set_dsym_uuids<'a>(&mut self, dsym_uuids: Option<Vec<&'a str>>) -> &mut Self {
-        self.app.dsym_uuids = match dsym_uuids {
-            Some(item) => {
-                item
-                    .into_iter()
-                    .map(|value| value.to_string())
-                    .collect::<Vec<String>>()
-                    .into()
-            },
-            None => None,
-        };
+     pub fn set_dsym_uuids<'a>(&mut self, dsym_uuids: impl Into<Option<Vec<String>>>) -> &mut Self {
+        self.app.dsym_uuids = dsym_uuids.into();
 
         self
     }
