@@ -692,7 +692,18 @@ mod error_event {
             referer: "".to_string().into(),
         };
 
-        event_builder.set_request(test_request.clone());
+        let mut request_builder = Request::builder();
+        request_builder
+            .set_client_ip(test_request.client_ip.clone().as_deref())
+            .set_headers(test_request.headers.clone())
+            .set_http_method(test_request.http_method.clone().as_deref())
+            .set_referer(test_request.referer.clone().as_deref())
+            .set_url(test_request.url.clone().as_deref());
+        let request = request_builder.build();
+
+        assert_eq!(test_request, request);
+
+        event_builder.set_request(request);
         client_builder.set_events(event_builder.build().unwrap());
 
         let mut event = extract_event_at_index(&client_builder, 0);
@@ -721,19 +732,29 @@ mod error_event {
             "value 2".to_string()
         )].into();
         
-        let test_breadcrumb: Vec<Breadcrumb> = Breadcrumb {
+        let test_breadcrumb = Breadcrumb {
             timestamp: "01:02:03".to_string(),
             name: "Breadcrumb".to_string(),
             breadcrumb_type: BreadcrumbType::Request,
             meta_data: test_metadata.into(),
-        }.into();
+        };
 
-        event_builder.set_breadcrumbs(test_breadcrumb.clone());
+        let mut breadcrumb_builder = Breadcrumb::builder();
+        breadcrumb_builder
+            .set_breadcrumb_type(test_breadcrumb.clone().breadcrumb_type)
+            .set_metadata(test_breadcrumb.clone().meta_data)
+            .set_name(test_breadcrumb.clone().name)
+            .set_timestamp(test_breadcrumb.clone().timestamp);
+        let breadcrumb = breadcrumb_builder.build().unwrap();
+
+        assert_eq!(test_breadcrumb, breadcrumb);
+
+        event_builder.set_breadcrumbs([breadcrumb.clone()].to_vec());
         client_builder.set_events(event_builder.build().unwrap());
 
         let mut event = extract_event_at_index(&client_builder, 0);
 
-        assert_eq!(event.breadcrumbs.unwrap(), test_breadcrumb);
+        assert_eq!([test_breadcrumb].to_vec(), event.breadcrumbs.unwrap());
 
         event_builder.set_breadcrumbs(None);
         client_builder.set_events(event_builder.build().unwrap());
@@ -747,13 +768,21 @@ mod error_event {
         let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
-        let test_stack_trace_code: StackTraceCode = (
-            &[
-                (1 as usize, "Error"),
-                (2 as usize, "Another Error")
-            ][..])
-        .into();
+        let mut test_code_map: HashMap<usize, String> = HashMap::new();
+        test_code_map.insert(1, "Error".into());
+        test_code_map.insert(2, "Another Error".to_string());
+
+        let test_stack_trace_code: StackTraceCode
+            = test_code_map.clone().into();
+
+        assert_eq!(test_code_map, test_stack_trace_code.code);
         
+        let mut stack_trace_code_builder = StackTraceCode::builder();
+        stack_trace_code_builder
+            .set_code(test_code_map);
+
+        assert_eq!(test_stack_trace_code, stack_trace_code_builder.build());
+
         let test_stack_trace: Vec<StackTrace> = StackTrace {
             file: "Filename".to_string(),
             line_number: 12,

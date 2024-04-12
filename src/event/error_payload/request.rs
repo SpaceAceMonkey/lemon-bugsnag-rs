@@ -14,7 +14,7 @@ pub struct Request {
 }
 
 impl Request {
-    pub fn build() -> RequestBuilder {
+    pub fn builder() -> RequestBuilder {
         RequestBuilder::default()
     }
 }
@@ -25,47 +25,47 @@ pub struct RequestBuilder {
 }
 
 impl RequestBuilder {
-    pub fn set_client_ip(
+    pub fn set_client_ip<'a>(
         &mut self,
-        client_ip: impl Into<String>
+        client_ip: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.request.client_ip = Some(client_ip.into());
+        self.request.client_ip = client_ip.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_headers(
+    pub fn set_headers<'a>(
         &mut self,
-        headers: HashMap<String, String>
+        headers: impl Into<Option<HashMap<String, String>>>
     ) -> &mut Self {
-        self.request.headers = Some(headers.into());
+        self.request.headers = headers.into();
 
         self
     }
 
-    pub fn set_http_method(
+    pub fn set_http_method<'a>(
         &mut self,
-        http_method: impl Into<String>
+        http_method: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.request.http_method = Some(http_method.into());
+        self.request.http_method = http_method.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_url(
+    pub fn set_url<'a>(
         &mut self,
-        url: impl Into<String>
+        url: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.request.url = Some(url.into());
+        self.request.url = url.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_referer(
+    pub fn set_referer<'a>(
         &mut self,
-        referer: impl Into<String>
+        referer: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.request.referer = Some(referer.into());
+        self.request.referer = referer.into().map(|item| item.into());
 
         self
     }
