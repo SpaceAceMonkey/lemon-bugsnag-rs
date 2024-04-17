@@ -34,14 +34,14 @@ pub struct ExceptionBuilder {
 }
 
 impl ExceptionBuilder {
-    pub fn set_error_class(&mut self, error_class: impl Into<String>) -> &mut Self {
-        self.error_class = Some(error_class.into());
+    pub fn set_error_class<'a>(&mut self, error_class: impl Into<Option<&'a str>>) -> &mut Self {
+        self.error_class = error_class.into().map(|item| item.into());
 
         self
     }
 
-    pub fn set_message(&mut self, message: impl Into<String>) -> &mut Self {
-        self.exception.message = Some(message.into());
+    pub fn set_message<'a>(&mut self, message: impl Into<Option<&'a str>>) -> &mut Self {
+        self.exception.message = message.into().map(|item| item.into());
 
         self
     }
@@ -70,8 +70,8 @@ impl ExceptionBuilder {
         self
     }
 
-    pub fn set_runtime_type(&mut self, runtime_type: RuntimeType) -> &mut Self {
-        self.exception.runtime_type = Some(runtime_type);
+    pub fn set_runtime_type(&mut self, runtime_type: impl Into<Option<RuntimeType>>) -> &mut Self {
+        self.exception.runtime_type = runtime_type.into();
 
         self
     }

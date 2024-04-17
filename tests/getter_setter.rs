@@ -1,14 +1,9 @@
 mod utility;
-use lemon_bugsnag_rs::event::{error_payload::{error::Event, exception::Exception}, stack_trace::StackTrace};
-use utility::{get_error_client_builder, get_event_builder};
 
 mod error_event {
     use std::collections::HashMap;
 
-    use bugsnag::Severity;
-    use lemon_bugsnag_rs::{client, event::{self, enums::{runtime_type::RuntimeType, severity_reason_type::{self, SeverityReasonType}}, error_payload::{app::{App, AppBuilder}, breadcrumb::{self, Breadcrumb}, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType}, error::{Event, EventBuilder}, exception::Exception, feature_flag::{self, FeatureFlag}, request::Request, session::{EventSession, EventSessionEvent}}, event_severity::{self, EventSeverity}, runtime_version::{RuntimeVersion, RuntimeVersionBuilder}, session::Session, severity_reason::{self, SeverityReason}, severity_reason_attribute::{self, SeverityReasonAttribute}, stack_trace::{self, StackTrace, StackTraceBuilder}, stack_trace_code::{self, StackTraceCode, StackTraceCodeBuilder}, thread::{EventThread, EventThreadBuilder}, user::{User, UserBuilder}}};
-    use serde::Serialize;
-    use tokio::runtime::Runtime;
+    use lemon_bugsnag_rs::event::{enums::{runtime_type::RuntimeType, severity_reason_type::SeverityReasonType}, error_payload::{app::App, breadcrumb::Breadcrumb, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType}, exception::Exception, feature_flag::FeatureFlag, request::Request, session::{EventSession, EventSessionEvent}}, event_severity::EventSeverity, runtime_version::RuntimeVersion, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, stack_trace::StackTrace, stack_trace_code::StackTraceCode, thread::EventThread, user::User};
 
     use crate::utility::{extract_event_at_index, get_error_client_builder, get_event_builder};
 
@@ -587,6 +582,8 @@ mod error_event {
         let stack_trace_code = StackTraceCode::builder()
             .set_code(test_stack_trace_code.code.clone())
             .build();
+
+        assert_eq!(test_stack_trace_code, stack_trace_code);
         
         let test_stack_trace = StackTrace {
             file: "Filename".to_string(),
@@ -594,7 +591,7 @@ mod error_event {
             column_number: 24.into(),
             method: "Function".to_string(),
             in_project: true.into(),
-            code: test_stack_trace_code.clone().into(),
+            code: stack_trace_code.clone().into(),
             frame_address: "Frame Address".to_string().into(),
             load_address: "Load Address".to_string().into(),
             is_lr: true.into(),
@@ -764,6 +761,7 @@ mod error_event {
         assert!(event.breadcrumbs.is_none());
     }
 
+    #[test]
     pub fn event_exceptions() {
         let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
@@ -783,7 +781,7 @@ mod error_event {
 
         assert_eq!(test_stack_trace_code, stack_trace_code_builder.build());
 
-        let test_stack_trace: Vec<StackTrace> = StackTrace {
+        let test_stack_trace = StackTrace {
             file: "Filename".to_string(),
             line_number: 12,
             column_number: 24.into(),
@@ -800,69 +798,107 @@ mod error_event {
             macho_uuid: "Macho UUID".to_string().into(),
             macho_vm_address: "Macho VM Adress".to_string().into(),
             code_identifier: "Code Identifier".to_string().into(),
-        }.into();
+        };
+
+        let stack_trace = StackTrace::builder()
+            .set_file(test_stack_trace.file.as_str())
+            .set_line_number(test_stack_trace.line_number)
+            .set_column_number(test_stack_trace.column_number)
+            .set_method(test_stack_trace.method.as_str())
+            .set_in_project(test_stack_trace.in_project)
+            .set_code(test_stack_trace.code.clone())
+            .set_frame_address(test_stack_trace.frame_address.as_deref())
+            .set_load_address(test_stack_trace.load_address.as_deref())
+            .set_macho_uuid(test_stack_trace.macho_uuid.as_deref())
+            .set_macho_vm_address(test_stack_trace.macho_vm_address.as_deref())
+            .set_code_identifier(test_stack_trace.code_identifier.as_deref())
+            .build().unwrap();
+
+        assert_eq!(test_stack_trace, stack_trace);
         
-        let test_exceptions: Vec<Exception> = Exception {
+        let test_exception = Exception {
             error_class: "Error Class".to_string(),
             message: "Message".to_string().into(),
-            stack_trace: test_stack_trace,
+            stack_trace: stack_trace.into(),
             runtime_type: RuntimeType::BrowserJs.into()
-        }.into();
+        };
 
+        let exception = Exception::builder()
+            .set_error_class(test_exception.error_class.as_str())
+            .set_message(test_exception.message.as_deref())
+            .set_stack_trace(test_exception.stack_trace.clone())
+            .set_runtime_type(test_exception.runtime_type.clone())
+            .build().unwrap()
+        ;
 
+        assert_eq!(test_exception, exception);
+
+        event_builder.set_exceptions(exception);
+        client_builder.set_events(event_builder.build().unwrap());
+
+        let event = extract_event_at_index(&client_builder, 0);
+
+        assert_eq!([test_exception].to_vec(), event.exceptions);
     }
 }
 
-#[test]
-pub fn test_mutable_getters() {
-    let mut builder = get_error_client_builder();
-    let from_some = "test_mutable_getters() from some";
-    let from_none = None;
+mod convenience_features {
+    use lemon_bugsnag_rs::event::{error_payload::{error::Event, exception::Exception}, stack_trace::StackTrace};
 
-    assert_ne!(builder.api_key(), None);
-    // match builder.api_key_mut() {
-    //     Some(api_key) => api_key = Some(from_some.to_string()),
-    //     None => (),
-    // }
-    // *endpoint = from_some.clone(),
-    //     None => {builder.set_endpoint(from_none.clone());},
-    // }
-    assert_eq!(builder.endpoint(), from_none.clone());
+    use crate::utility::get_error_client_builder;
 
-    *builder.endpoint_mut() = from_some.to_string().into();
+    
+    #[test]
+    pub fn test_mutable_getters() {
+        let mut builder = get_error_client_builder();
+        let from_some = "test_mutable_getters() from some";
+        let from_none = None;
 
-    assert_eq!(builder.endpoint(), Some(from_some.into()));
+        assert_ne!(builder.api_key(), None);
+        // match builder.api_key_mut() {
+        //     Some(api_key) => api_key = Some(from_some.to_string()),
+        //     None => (),
+        // }
+        // *endpoint = from_some.clone(),
+        //     None => {builder.set_endpoint(from_none.clone());},
+        // }
+        assert_eq!(builder.endpoint(), from_none.clone());
 
-    // This is not intended to be an exhaustive test. We just want to show
-    // that you can mutate pieces of the returned struct.
-    assert_ne!(builder.events(), None);
-    let exception_error_class = "test_mutable_getters() error class".to_string();
-    let event_context = "test_mutable_getters() event context";
-    let stack_trace_file = "test_mutable_getters() stack trace file".to_string();
-    let stack_trace_line_number = 128;
-    let stack_trace_method = "test_mutable_getters() stack trace method".to_string();
-    let test_events: Vec<Event> = [Event::builder().set_exceptions(
-        Exception::builder()
-        .set_error_class(exception_error_class)
-        .set_stack_trace(
-            StackTrace::builder()
-            .set_file(stack_trace_file.as_str())
-            .set_line_number(stack_trace_line_number)
-            .set_method(stack_trace_method.as_str())
+        *builder.endpoint_mut() = from_some.to_string().into();
+
+        assert_eq!(builder.endpoint(), Some(from_some.into()));
+
+        // This is not intended to be an exhaustive test. We just want to show
+        // that you can mutate pieces of the returned struct.
+        assert_ne!(builder.events(), None);
+        let exception_error_class = "test_mutable_getters() error class".to_string();
+        let event_context = "test_mutable_getters() event context";
+        let stack_trace_file = "test_mutable_getters() stack trace file".to_string();
+        let stack_trace_line_number = 128;
+        let stack_trace_method = "test_mutable_getters() stack trace method".to_string();
+        let test_events: Vec<Event> = [Event::builder().set_exceptions(
+            Exception::builder()
+            .set_error_class(exception_error_class.as_str())
+            .set_stack_trace(
+                StackTrace::builder()
+                .set_file(stack_trace_file.as_str())
+                .set_line_number(stack_trace_line_number)
+                .set_method(stack_trace_method.as_str())
+                .build().unwrap()
+            )
             .build().unwrap()
         )
-        .build().unwrap()
-    )
-    .set_context(event_context)
-    .build().unwrap()].into();
+        .set_context(event_context)
+        .build().unwrap()].into();
 
-    match builder.events_mut() {
-        Some(events) => {
-            *events = test_events.clone();
-        },
-        None => assert_eq!(true, false, "Unexpected None in events_mut().")
+        match builder.events_mut() {
+            Some(events) => {
+                *events = test_events.clone();
+            },
+            None => assert_eq!(true, false, "Unexpected None in events_mut().")
+        }
+        assert_eq!(builder.events(), Some(test_events))
     }
-    assert_eq!(builder.events(), Some(test_events))
 }
 
 
