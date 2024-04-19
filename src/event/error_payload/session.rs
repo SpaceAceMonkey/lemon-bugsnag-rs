@@ -1,7 +1,5 @@
-use std::thread::Builder;
-
 use serde::Serialize;
-use crate::{error::{BuilderError, Error}, event::session::Session};
+use crate::error::BuilderError;
 
 #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
