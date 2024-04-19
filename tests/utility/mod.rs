@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use lemon_bugsnag_rs::{client::builder::{ClientBuilder, ErrorClientBuilderInternal}, event::{self, enums::runtime_type::RuntimeType, error_payload::{app::App, breadcrumb::Breadcrumb, enums::breadcrumb_type::BreadcrumbType, error::{Event, EventBuilder}, exception::{self, Exception, ExceptionBuilder}}, notifier::Notifier, notifier_dependencies::NotifierDependencies, stack_trace::{self, StackTrace, StackTraceBuilder}, stack_trace_code::StackTraceCode}};
+use lemon_bugsnag_rs::{client::builder::{ClientBuilder, ErrorClientBuilderInternal}, event::{self, enums::runtime_type::RuntimeType, error_payload::{app::App, breadcrumb::Breadcrumb, enums::breadcrumb_type::BreadcrumbType, error::{Event, EventBuilder}, exception::Exception}, notifier::Notifier, notifier_dependencies::NotifierDependencies, stack_trace::StackTrace, stack_trace_code::StackTraceCode}};
 use url::Url;
 
 pub fn get_error_client_builder() -> ErrorClientBuilderInternal {

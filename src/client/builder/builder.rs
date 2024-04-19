@@ -1,6 +1,6 @@
-use std::{collections::HashMap, ops::{Deref, DerefMut}, str::FromStr};
+use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use url::Url;
-use crate::{client::{ClientType}, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
+use crate::{client::ClientType, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
 
 // #[cfg(all(feature = "reqwest", feature = "async"))]
 // use reqwest::ClientBuilder as ReqwestClientBuilder;

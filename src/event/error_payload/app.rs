@@ -1,5 +1,3 @@
-use std::process::id;
-
 use serde::Serialize;
 
 use super::enums::binary_arch::BinaryArch;

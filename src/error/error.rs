@@ -1,4 +1,4 @@
-use std::{error::Error as StdError, fmt::Display, thread::Builder};
+use std::{error::Error as StdError, fmt::Display};
 
 #[cfg(feature = "reqwest")]
 use reqwest::Error as ReqwestError;
