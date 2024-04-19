@@ -15,7 +15,7 @@ mod tests {
         client::{builder::{ClientBuilder, ErrorClientBuilderInternal, SyncDeciderTrait, BackendBuilderTrait}, ClientTraitAsync, ClientTraitSync},
         event::{
             stack_trace::StackTrace, notifier::Notifier,
-            notifier_dependencies::NotifierDependencies, error_payload::{enums::breadcrumb_type::BreadcrumbType, error::Event, app::App, exception::Exception, breadcrumb::Breadcrumb}, enums::runtime_type::RuntimeType, stack_trace_code::StackTraceCode,
+            notifier_dependencies::NotifierDependency, error_payload::{enums::breadcrumb_type::BreadcrumbType, error::Event, app::App, exception::Exception, breadcrumb::Breadcrumb}, enums::runtime_type::RuntimeType, stack_trace_code::StackTraceCode,
         },
     };
     use self::client::builder::reqwest::error_async::ClientBuilderReqwestErrorAsync;

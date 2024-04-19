@@ -842,6 +842,54 @@ mod error_event {
     }
 }
 
+mod error_notifier {
+    use lemon_bugsnag_rs::event::{notifier::Notifier, notifier_dependencies::{self, NotifierDependency}};
+
+    use crate::utility::get_error_client_builder;
+
+    #[test]
+    pub fn notifier() {
+        let mut client_builder = get_error_client_builder();
+
+        let mut test_notifier_dependencies = [
+            NotifierDependency {
+                name: "Dependency 1".to_string(),
+                version: "Dependency 1 version".to_string(),
+                url: "Dependency 1 url".to_string()
+            },
+            NotifierDependency {
+                name: "Dependency 2".to_string(),
+                version: "Dependency 2 Version".to_string(),
+                url: "Dependency 2 Url".to_string()
+            },
+        ].to_vec();
+
+        // let mut notifier_dependencies = [
+        //     NotifierDependency::builder()
+        //         .set_name(test_notifier_dependencies[0].name)
+        //         .set_version(test_notifier_dependencies[0].version)
+        //         .set_url(test_notifier_dependencies[0].url)
+        //         .build().unwrap(),
+        //     NotifierDependency::builder()
+        //         .set_name(test_notifier_dependencies[1].name)
+        //         .set_version(test_notifier_dependencies[1].version)
+        //         .set_url(test_notifier_dependencies[1].url)
+        //         .build().unwrap(),
+        // ].to_vec();
+
+        // assert_eq!(test_notifier_dependencies, notifier_dependencies);
+
+        // let mut test_notifier = Notifier {
+        //     name: "Name".to_string(),
+        //     version: "Version".to_string(),
+        //     url: "Url".to_string(),
+        //     dependencies: test_notifier_dependencies,
+        // };
+
+
+    }
+}
+
 mod convenience_features {
     use lemon_bugsnag_rs::event::{error_payload::{error::Event, exception::Exception}, stack_trace::StackTrace};
 

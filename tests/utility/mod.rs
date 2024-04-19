@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use lemon_bugsnag_rs::{client::builder::{ClientBuilder, ErrorClientBuilderInternal}, event::{self, enums::runtime_type::RuntimeType, error_payload::{app::App, breadcrumb::Breadcrumb, enums::breadcrumb_type::BreadcrumbType, error::{Event, EventBuilder}, exception::Exception}, notifier::Notifier, notifier_dependencies::NotifierDependencies, stack_trace::StackTrace, stack_trace_code::StackTraceCode}};
+use lemon_bugsnag_rs::{client::builder::{ClientBuilder, ErrorClientBuilderInternal}, event::{self, enums::runtime_type::RuntimeType, error_payload::{app::App, breadcrumb::Breadcrumb, enums::breadcrumb_type::BreadcrumbType, error::{Event, EventBuilder}, exception::Exception}, notifier::Notifier, notifier_dependencies::NotifierDependency, stack_trace::StackTrace, stack_trace_code::StackTraceCode}};
 use url::Url;
 
 pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
@@ -21,7 +21,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
             .set_url(Url::parse("https://dev.null/").unwrap())
             .set_dependencies(
                 Some([
-                    NotifierDependencies::builder()
+                    NotifierDependency::builder()
                     .set_name("Dependency name")
                     .set_version("Dependency version")
                     .set_url(Url::parse("http://dependency.dev").unwrap())
