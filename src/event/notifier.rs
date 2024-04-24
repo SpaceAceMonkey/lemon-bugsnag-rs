@@ -2,9 +2,9 @@ use serde::Serialize;
 
 use crate::error::BuilderError;
 
-use super::{notifier_dependencies::NotifierDependency};
+use super::notifier_dependencies::NotifierDependency;
 
-#[derive(Debug, Default, Clone, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct Notifier {
     pub name: String,
     pub version: String,

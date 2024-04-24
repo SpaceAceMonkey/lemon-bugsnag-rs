@@ -24,7 +24,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
                     NotifierDependency::builder()
                     .set_name("Dependency name")
                     .set_version("Dependency version")
-                    .set_url(Url::parse("http://dependency.dev").unwrap())
+                    .set_url(Url::parse("http://dependency.dev").unwrap().as_str())
                     .build().unwrap()
                 ].into())
             )
@@ -93,6 +93,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
     cb
 }
 
+#[allow(dead_code)]
 pub fn get_event_builder() -> EventBuilder {
     let mut event_builder = EventBuilder::default();
     let mut exception_builder = Exception::builder();
@@ -109,6 +110,7 @@ pub fn get_event_builder() -> EventBuilder {
     event_builder
 }
 
+#[allow(dead_code)]
 pub fn extract_event_at_index(
     client_builder: &ErrorClientBuilderInternal,
     index: usize
