@@ -25,15 +25,6 @@ pub struct ClientBuilderReqwestErrorAsync {
     pub(crate) events: Option<Vec<Event>>,
 }
 
-// ToDo: Do we still need this? Do we want the caller to
-// be able to set a new ClientBuilder at this point?
-// #[cfg(all(feature = "reqwest", feature = "async"))]
-// impl ClientBuilderReqwestErrorAsync {
-//     pub fn set_client_builder(&mut self, client_builder: ClientBuilder) {
-//         self.client_builder = client_builder;
-//     }
-// }
-
 #[cfg(all(feature = "reqwest", feature = "async"))]
 impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestErrorAsync {
     fn build(mut self) -> Result<ReqwestErrorAsync, Error> {

@@ -67,7 +67,7 @@ impl BreadcrumbBuilder {
         self
     }
 
-    pub fn build(&mut self) -> Result<Breadcrumb, BuilderError> {
+    pub fn build(&self) -> Result<Breadcrumb, BuilderError> {
         let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.timestamp == String::default() {

@@ -33,12 +33,6 @@ impl Event {
     }
 }
 
-impl Into<Option<Vec<Event>>> for Event {
-    fn into(self) -> Option<Vec<Event>> {
-        Some([self].into())
-    }
-}
-
 #[derive(Default)]
 pub struct EventBuilder {
     error_event: Event,
@@ -221,16 +215,12 @@ impl EventBuilder {
 
 impl Into<Vec<Event>> for Event {
     fn into(self) -> Vec<Event> {
-        todo!()
+        [self].to_vec()
     }
 }
 
-
-// impl<T> Into<Vec<Event>> for T 
-// where
-//     T: AsRef<[Event]>
-// {
-//     fn into(self) -> Vec<Event> {
-//         todo!()
-//     }
-// }
+impl Into<Option<Vec<Event>>> for Event {
+    fn into(self) -> Option<Vec<Event>> {
+        Some([self].into())
+    }
+}

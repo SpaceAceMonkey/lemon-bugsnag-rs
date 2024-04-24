@@ -178,7 +178,7 @@ impl Cobbler {
     
                     cobbled.push_str(&endpoint);
                 },
-                None => todo!(),
+                None => (),
             }
 
             Url::parse(&cobbled)?
@@ -536,64 +536,3 @@ impl DerefMut for SessionClientBuilderInternal {
         &mut self.builder_internal
     }
 }
-
-
-// ToDo: Tests
-// mod test {
-//     use super::*;
-
-//     fn create_error_client_builder() -> ClientBuilderInternal {
-//         ClientBuilderInternal {
-//             options: BuilderOptions {
-//                 client_type: ClientType::Error,
-//                 scheme: None,
-//                 url: None,
-//                 host: None,
-//                 port: None,
-//                 endpoint: None,
-//                 headers: None
-//             },
-//             api_key: None,
-//             payload_version_override: None,
-//             payload_version: "ver_error".into(),
-
-//             notifier: None,
-//             events: None
-//         }
-//     }
-
-//     fn create_session_client_builder() -> ClientBuilderInternal {
-//         ClientBuilderInternal {
-//             options: BuilderOptions {
-//                 client_type: ClientType::Session,
-//                 scheme: None,
-//                 url: None,
-//                 host: None,
-//                 port: None,
-//                 endpoint: None,
-//                 headers: None
-//             },
-//             api_key: None,
-//             payload_version_override: None,
-//             payload_version: "ver_session".into(),
-//             notifier: None,
-//             events: None
-//         }
-//     }
-
-//     #[test]
-//     pub fn test_create_error_client_builder() {
-//         let builder = create_error_client_builder();
-
-//         assert_eq!(builder.client_type(), ClientType::Error);
-//         assert_eq!(builder.payload_version(), "ver_error".to_string());
-//     }
-
-//     #[test]
-//     pub fn test_create_session_client_builder() {
-//         let builder = create_session_client_builder();
-
-//         assert_eq!(builder.client_type(), ClientType::Session);
-//         assert_eq!(builder.payload_version(), "ver_session".to_string());
-//     }
-// }

@@ -204,7 +204,7 @@ impl DeviceBuilder {
         self
     }
 
-    pub fn build(&mut self) -> Device {
+    pub fn build(&self) -> Device {
         self.device.clone()
     }
 }

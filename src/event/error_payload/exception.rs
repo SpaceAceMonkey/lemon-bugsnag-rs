@@ -76,7 +76,6 @@ impl ExceptionBuilder {
         self
     }
 
-    // ToDo: Change other builders to use non-consuming build() functions?
     pub fn build(&mut self) -> Result<Exception, BuilderError> {
         let mut missing_fields: Vec<&str> = Vec::new();
 
