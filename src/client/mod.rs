@@ -11,3 +11,5 @@ pub use self::client::{
 pub mod reqwest_error_async;
 #[cfg(all(feature = "reqwest", feature = "sync"))]
 pub mod reqwest_error_sync;
+#[cfg(all(feature = "ureq", feature = "sync"))]
+pub mod ureq_error_sync;

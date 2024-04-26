@@ -7,3 +7,5 @@ pub use sync_decider::{SyncDeciderTrait};
 pub mod reqwest;
 #[cfg(feature = "reqwest")]
 pub use sync_decider::{ReqwestErrorDecider};
+#[cfg(feature = "ureq")]
+pub mod ureq;

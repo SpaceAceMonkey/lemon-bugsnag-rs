@@ -4,12 +4,13 @@ version = "0.1.0"
 edition = "2021"
 
 [features]
-default = ["sync", "async", "builders-when-all-public", "mutable-getters", "reqwest", "dep:tokio"]
+default = ["sync", "async", "builders-when-all-public", "mutable-getters", "reqwest", "dep:tokio", "ureq"]
 async = ["dep:tokio", "dep:async-trait"]
 builders-when-all-public = []
 mutable-getters = []
 reqwest = ["dep:reqwest"]
 sync = []
+ureq = ["dep:ureq"]
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -20,6 +21,7 @@ serde_json = "1.0"
 serde = { version = "1.0", features = ["derive"] }
 url = "2.4.1"
 futures = "0.3.1"
+ureq = { version = "2.9.7", features = ["json"], optional = true }
 
 bugsnag = "0.2.1"
 tokio = { version = "1", features = ["full"], optional = true }

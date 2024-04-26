@@ -16,7 +16,10 @@ impl ClientTrait for ReqwestErrorAsync{}
 #[async_trait::async_trait]
 impl ClientTraitAsync<Response> for ReqwestErrorAsync {
     async fn send(&mut self) -> Result<Response, Error> {
-        Ok(self.client.post(self.url.clone()).json(&self.payload).send().await?)
+        Ok(
+            self.client.post(self.url.clone())
+                .json(&self.payload).send().await?
+        )
     }
 }
 
