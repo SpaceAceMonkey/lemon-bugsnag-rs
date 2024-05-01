@@ -10,7 +10,7 @@ builders-when-all-public = []
 mutable-getters = []
 reqwest = ["dep:reqwest"]
 sync = []
-ureq = ["dep:ureq"]
+ureq = ["dep:ureq", "sync"]
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 

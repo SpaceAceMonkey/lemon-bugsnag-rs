@@ -1,4 +1,6 @@
-use crate::error::Error;
+use std::error::Error;
+
+// use crate::error::Error as CrateError;
 
 /// Enum used to distinguish between BugSnag
 /// client types.
@@ -23,8 +25,10 @@ pub trait ClientTrait{}
 /// clients. For example, a client built from
 /// Reqwest::blocking.
 #[cfg(feature = "sync")]
-pub trait ClientTraitSync<T> : ClientTrait {
-    fn send(&mut self) -> Result<T, Error>;
+pub trait ClientTraitSync<T, E> : ClientTrait
+    where E: Error
+{
+    fn send(&mut self) -> Result<T, E>;
 }
 
 /// Trait to be implemented for asynchronous backend
@@ -32,8 +36,10 @@ pub trait ClientTraitSync<T> : ClientTrait {
 /// async_impl components in Reqwest.
 #[cfg(feature = "async")]
 #[async_trait::async_trait]
-pub trait ClientTraitAsync<T> : ClientTrait {
-    async fn send(&mut self) -> Result<T, Error>;
+pub trait ClientTraitAsync<T, E> : ClientTrait
+    where E: Error
+{
+    async fn send(&mut self) -> Result<T, E>;
 }
 
 

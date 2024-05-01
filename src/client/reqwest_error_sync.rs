@@ -12,7 +12,7 @@ pub struct ReqwestErrorSync {
 
 impl ClientTrait for ReqwestErrorSync{}
 
-impl ClientTraitSync<reqwest::blocking::Response> for ReqwestErrorSync {
+impl ClientTraitSync<reqwest::blocking::Response, Error> for ReqwestErrorSync {
     fn send(&mut self) -> Result<reqwest::blocking::Response, Error> {
         Ok(self.client.post(self.url.clone()).json(&self.payload).send()?)
     }

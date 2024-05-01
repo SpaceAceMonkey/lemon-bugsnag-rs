@@ -2,8 +2,6 @@ use std::{error::Error as StdError, fmt::Display};
 
 #[cfg(feature = "reqwest")]
 use reqwest::Error as ReqwestError;
-#[cfg(feature = "ureq")]
-use ureq::Error as UreqError;
 
 use serde_json::Error as JsonError;
 
@@ -41,6 +39,8 @@ impl Display for Error {
     }
 }
 
+impl StdError for Error {}
+
 impl<'a> From<BuilderError<'a>> for Error {
     fn from(builder_error: BuilderError) -> Self {
         Error::new(
@@ -73,27 +73,6 @@ impl From<ReqwestError> for Error {
                 error.to_string(), 
                 Some(Box::new(error)))
         }
-    }
-}
-
-#[cfg(feature = "ureq")]
-impl From<UreqError> for Error {
-    fn from(error: UreqError) -> Self {
-        match error {
-            UreqError::Status(code, response) => {
-                
-            },
-            UreqError::Transport(_) => todo!(),
-        }
-        // if error.is_builder() {
-        //     Error::new(ErrorType::ClientBuildError, error.to_string(), Some(Box::new(error)))
-        // }
-        // else if error.is_body() {
-        //     Error::new(ErrorType::ClientRequestError, error.to_string(), Some(Box::new(error)))
-        // }
-        // else {
-        //     Error::new(ErrorType::Unknown, error.to_string(), Some(Box::new(error)))
-        // }
     }
 }
 

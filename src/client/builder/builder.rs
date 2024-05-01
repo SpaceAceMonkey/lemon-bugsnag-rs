@@ -1,6 +1,9 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use url::Url;
 use crate::{client::ClientType, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
+use super::{sync_decider::SyncDeciderInternal, ureq::error_sync::ClientBuilderUreqErrorSync};
+#[cfg(feature = "ureq")]
+use ureq::AgentBuilder;
 
 // #[cfg(all(feature = "reqwest", feature = "async"))]
 // use reqwest::ClientBuilder as ReqwestClientBuilder;
@@ -494,12 +497,24 @@ pub struct ErrorClientBuilderInternal {
 impl ErrorClientBuilderInternal {
     #[cfg(feature = "reqwest")]
     pub fn reqwest(self) -> ReqwestErrorDecider {
-        use super::sync_decider::SyncDeciderInternal;
-
         ReqwestErrorDecider {
             internal: SyncDeciderInternal {
                 builder: self.clone(),
             },
+        }
+    }
+
+    #[cfg(feature = "ureq")]
+    pub fn ureq(self) -> ClientBuilderUreqErrorSync {
+        ClientBuilderUreqErrorSync {
+            client_builder: AgentBuilder::new(),
+            options: self.options.clone(),
+            api_key: self.api_key.clone(),
+            payload_version: self.payload_version_override.clone().unwrap_or(
+                self.payload_version.clone()
+            ),
+            notifier: self.notifier.clone(),
+            events: self.events.clone()
         }
     }
 }

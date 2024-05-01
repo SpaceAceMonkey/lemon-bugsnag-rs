@@ -18,12 +18,12 @@ pub struct ClientBuilderReqwestErrorSync {
     pub(crate) events: Option<Vec<Event>>
 }
 
-#[cfg(all(feature = "reqwest", feature = "sync"))]
-impl ClientBuilderReqwestErrorSync {
-    pub fn set_client_builder(&mut self, client_builder: ClientBuilderSync) {
-        self.client_builder = client_builder;
-    }
-}
+// #[cfg(all(feature = "reqwest", feature = "sync"))]
+// impl ClientBuilderReqwestErrorSync {
+//     pub fn set_client_builder(&mut self, client_builder: ClientBuilderSync) {
+//         self.client_builder = client_builder;
+//     }
+// }
 
 #[cfg(all(feature = "reqwest", feature = "sync"))]
 impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {

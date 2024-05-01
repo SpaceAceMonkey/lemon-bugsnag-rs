@@ -14,7 +14,7 @@ pub struct ReqwestErrorAsync {
 impl ClientTrait for ReqwestErrorAsync{}
 
 #[async_trait::async_trait]
-impl ClientTraitAsync<Response> for ReqwestErrorAsync {
+impl ClientTraitAsync<Response, Error> for ReqwestErrorAsync {
     async fn send(&mut self) -> Result<Response, Error> {
         Ok(
             self.client.post(self.url.clone())
