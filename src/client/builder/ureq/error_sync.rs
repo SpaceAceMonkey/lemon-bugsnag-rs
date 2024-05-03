@@ -1,5 +1,4 @@
-use serde::de::value;
-use ureq::AgentBuilder;
+use ureq::{AgentBuilder, Request};
 
 use crate::{client::{builder::{builder::Cobbler, BackendBuilderTrait, BuilderOptions}, ureq_error_sync::UreqErrorSync}, error::Error, event::{error_payload::{error::Event, Payload}, notifier::Notifier}};
 
@@ -18,15 +17,19 @@ impl BackendBuilderTrait<UreqErrorSync, Error> for ClientBuilderUreqErrorSync {
   fn build(self) -> Result<UreqErrorSync, Error> {
     let url = Cobbler::cobble(self.options.clone())?;
     let mut request = self.client_builder.build().post(url.as_str());
+    // let mut request_clone = request.clone();
+
+    // for headers in self.options.headers.iter().iter() {
+
+    // }
+
     self.options.headers.map(|headers| {
-        headers.iter().for_each(|(key, value)| {
-          // Iterate over headers without using closures here. I.E. For iterators
-          // for in, etc.
-          // request = request.set(key, value);
-        })
+      for (header, value) in headers.into_iter() {
+        let request_clone = request.clone();
+        request = request_clone.set(header.as_str(), value.as_str());
       }
-    );
-    // .set(header, value);
+    });
+
     let payload = Payload {
       api_key: self.api_key,
       payload_version: self.payload_version,
