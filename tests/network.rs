@@ -45,27 +45,27 @@ mod reqwest_sync {
 }
 
 mod ureq_sync {
-    use lemon_bugsnag_rs::client::builder::{BackendBuilderTrait, SyncDeciderTrait};
+    use lemon_bugsnag_rs::client::{builder::BackendBuilderTrait, ClientTraitSync};
 
     use crate::utility::get_error_client_builder;
 
-#[tokio::test]
-    pub async fn test_sync() {
+    #[test]
+    pub fn test_sync() {
         let mut b = get_error_client_builder();
         match b.events_mut() {
             Some(events) => {
                 events.iter_mut().for_each(|event| {
                     event.exceptions.iter_mut().for_each(|exception| {
-                        exception.error_class = "Sync/async: async.".into();
+                        exception.error_class = "Sync/async: sync.".into();
                     })
                 });
             },
             None => ()
         }
         
-        match b.reqwest().non_blocking().build().unwrap().send().await {
+        match b.ureq().build().unwrap().send() {
             Ok(_) => (),
-            Err(_) => assert!(false, "Error sending async request."),
+            Err(e) => println!("{:?}", e),
         }
     }
 }

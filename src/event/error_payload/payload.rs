@@ -4,7 +4,7 @@ use crate::event::notifier::Notifier;
 
 use super::error::Event;
 
-#[derive(Debug, Serialize)]
+#[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Payload {
     pub api_key: Option<String>,
