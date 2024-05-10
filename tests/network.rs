@@ -65,7 +65,7 @@ mod ureq_sync {
         
         match b.ureq().build().unwrap().send() {
             Ok(_) => (),
-            Err(e) => println!("{:?}", e),
+            Err(_) => assert!(false, "Error sending sync request."),
         }
     }
 }
