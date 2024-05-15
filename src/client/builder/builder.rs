@@ -1,6 +1,6 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use url::Url;
-use crate::{client::ClientType, error::{Error, ErrorType}, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
+use crate::{client::ClientType, event::{notifier::Notifier, error_payload::{error::Event, exception::Exception, app::App}, stack_trace::StackTrace, event_severity::EventSeverity}};
 use super::{sync_decider::SyncDeciderInternal, ureq::error_sync::ClientBuilderUreqErrorSync, BuilderOptions};
 #[cfg(feature = "ureq")]
 use ureq::AgentBuilder;
@@ -422,6 +422,12 @@ impl Deref for SessionClientBuilderInternal {
 impl DerefMut for SessionClientBuilderInternal {
     fn deref_mut(&mut self) -> &mut Self::Target {
         &mut self.builder_internal
+    }
+}
+
+impl SessionClientBuilderInternal {
+    pub fn reqwest (self) {
+
     }
 }
 

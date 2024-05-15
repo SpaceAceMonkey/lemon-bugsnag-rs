@@ -60,3 +60,13 @@ impl SyncDeciderTrait<ClientBuilderReqwestErrorAsync, ClientBuilderReqwestErrorS
         }
     }
 }
+
+pub struct ReqwestSessionDecider {
+    pub(crate) builder: ClientBuilderInternal
+}
+
+// impl SyncDeciderTrait<ClientBuilderReqwestErrorAsync, ClientBuilderReqwestErrorSync>
+//     for ReqwestSessionDecider 
+// {
+
+// }

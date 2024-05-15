@@ -4,13 +4,15 @@ version = "0.1.0"
 edition = "2021"
 
 [features]
-default = ["sync", "async", "builders-when-all-public", "mutable-getters", "reqwest", "dep:tokio", "ureq"]
+default = ["sync", "async", "builders-when-all-public", "mutable-getters", "reqwest", "dep:tokio", "ureq", "error-client", "session-client"]
 async = ["dep:tokio", "dep:async-trait"]
 builders-when-all-public = []
 mutable-getters = []
 reqwest = ["dep:reqwest"]
 sync = []
 ureq = ["dep:ureq", "sync"]
+error-client = []
+session-client = []
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
