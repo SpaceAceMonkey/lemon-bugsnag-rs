@@ -1,11 +1,14 @@
 pub mod builder;
-mod client;
-pub use self::client::{
+mod client_type;
+mod traits;
+
+pub use traits::client::{
     ClientTraitAsync,
     ClientTraitSync,
     ClientTrait,
-    ClientType
 };
+pub use client_type::ClientType;
+
 // pub mod reqwest_session;
 #[cfg(all(feature = "reqwest", feature = "async"))]
 pub mod reqwest_error_async;

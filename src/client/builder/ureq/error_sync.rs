@@ -1,6 +1,8 @@
 use ureq::AgentBuilder;
 
-use crate::{client::{builder::{builder::Cobbler, BackendBuilderTrait, BuilderOptions}, ureq_error_sync::UreqErrorSync}, error::{BuilderError, Error}, event::{error_payload::{error::Event, Payload}, notifier::Notifier}};
+use crate::{client::{builder::{BuilderOptions}, ureq_error_sync::UreqErrorSync}, error::{BuilderError, Error}, event::{error_payload::{error::Event, Payload}, notifier::Notifier}};
+use crate::client::builder::cobbler::Cobbler;
+use crate::client::builder::traits::backend_builder::BackendBuilderTrait;
 
 #[cfg(feature = "ureq")]
 pub struct ClientBuilderUreqErrorSync {

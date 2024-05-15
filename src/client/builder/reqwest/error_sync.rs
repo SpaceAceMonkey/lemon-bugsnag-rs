@@ -5,7 +5,9 @@ use reqwest::{blocking::ClientBuilder as ClientBuilderSync};
 #[cfg(all(feature = "reqwest", feature = "sync"))]
 use crate::client::reqwest_error_sync::ReqwestErrorSync;
 
-use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}}, error::{Error, BuilderError}, client::{builder::builder::{BackendBuilderTrait, BuilderOptions, Cobbler}}};
+use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}}, error::{Error, BuilderError}, client::builder::builder_options::BuilderOptions};
+use crate::client::builder::cobbler::Cobbler;
+use crate::client::builder::traits::backend_builder::BackendBuilderTrait;
 
 
 #[cfg(all(feature = "reqwest", feature = "sync"))]

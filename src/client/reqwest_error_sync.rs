@@ -1,7 +1,8 @@
 use reqwest::blocking::Client;
 use url::Url;
 use crate::{error::Error, event::error_payload::Payload};
-use super::client::{ClientTrait, ClientTraitSync};
+
+use super::{ClientTrait, ClientTraitSync};
 
 /// Synchronous Reqwest client for the BugSnag error-reporting API.
 pub struct ReqwestErrorSync {
