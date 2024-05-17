@@ -71,468 +71,491 @@ pub struct RuntimeVersionBuilder {
 }
 
 impl RuntimeVersionBuilder {   
-    pub fn set_android_api_level(
+    pub fn set_android_api_level<'a>(
         &mut self,
-        android_api_level: impl Into<Option<String>>
+        android_api_level: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.android_api_level = android_api_level.into();
+        self.runtime_version.android_api_level = 
+            android_api_level.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_bottle(
+    pub fn set_bottle<'a>(
         &mut self,
-        bottle: impl Into<Option<String>>
+        bottle: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.bottle = bottle.into();
+        self.runtime_version.bottle = bottle.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_celery(
+    pub fn set_celery<'a>(
         &mut self,
-        celery: impl Into<Option<String>>
+        celery: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.celery = celery.into();
+        self.runtime_version.celery = celery.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_clang_version(
+    pub fn set_clang_version<'a>(
         &mut self,
-        clang_version: impl Into<Option<String>>
+        clang_version: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.clang_version = clang_version.into();
+        self.runtime_version.clang_version = 
+            clang_version.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_cocos2dx(
+    pub fn set_cocos2dx<'a>(
         &mut self,
-        cocos2dx: impl Into<Option<String>>
+        cocos2dx: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.cocos2dx = cocos2dx.into();
+        self.runtime_version.cocos2dx = 
+            cocos2dx.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_delayed_job(
+    pub fn set_delayed_job<'a>(
         &mut self,
-        delayed_job: impl Into<Option<String>>
+        delayed_job: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.delayed_job = delayed_job.into();
+        self.runtime_version.delayed_job = 
+            delayed_job.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_django(
+    pub fn set_django<'a>(
         &mut self,
-        django: impl Into<Option<String>>
+        django: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.django = django.into();
+        self.runtime_version.django = django.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_dotnet(
+    pub fn set_dotnet<'a>(
         &mut self,
-        dotnet: impl Into<Option<String>>
+        dotnet: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.dotnet = dotnet.into();
+        self.runtime_version.dotnet = dotnet.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_dotnet_api_compatibility(
+    pub fn set_dotnet_api_compatibility<'a>(
         &mut self,
-        dotnet_api_compatibility: impl Into<Option<String>>
+        dotnet_api_compatibility: impl Into<Option<&'a str>>
     ) -> &mut Self {
         self.runtime_version.dotnet_api_compatibility
-            = dotnet_api_compatibility.into();
+            = dotnet_api_compatibility.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_dotnet_clr(
+    pub fn set_dotnet_clr<'a>(
         &mut self,
-        dotnet_clr: impl Into<Option<String>>
+        dotnet_clr: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.dotnet_clr = dotnet_clr.into();
+        self.runtime_version.dotnet_clr = 
+            dotnet_clr.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_dotnet_scripting_runtime(
+    pub fn set_dotnet_scripting_runtime<'a>(
         &mut self,
-        dotnet_scripting_runtime: impl Into<Option<String>>
+        dotnet_scripting_runtime: impl Into<Option<&'a str>>
     ) -> &mut Self {
         self.runtime_version.dotnet_scripting_runtime
-            = dotnet_scripting_runtime.into();
+            = dotnet_scripting_runtime.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_electron(
+    pub fn set_electron<'a>(
         &mut self,
-        electron: impl Into<Option<String>>
+        electron: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.electron = electron.into();
+        self.runtime_version.electron = 
+            electron.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_event_machine(
+    pub fn set_event_machine<'a>(
         &mut self,
-        event_machine: impl Into<Option<String>>
+        event_machine: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.event_machine = event_machine.into();
+        self.runtime_version.event_machine = 
+            event_machine.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_expo_app(
+    pub fn set_expo_app<'a>(
         &mut self,
-        expo_app: impl Into<Option<String>>
+        expo_app: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.expo_app = expo_app.into();
+        self.runtime_version.expo_app = 
+            expo_app.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_expo_sdk(
+    pub fn set_expo_sdk<'a>(
         &mut self,
-        expo_sdk: impl Into<Option<String>>
+        expo_sdk: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.expo_sdk = expo_sdk.into();
+        self.runtime_version.expo_sdk = 
+            expo_sdk.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_flask(
+    pub fn set_flask<'a>(
         &mut self,
-        flask: impl Into<Option<String>>
+        flask: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.flask = flask.into();
+        self.runtime_version.flask = flask.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_gin(&mut self, gin: impl Into<Option<String>>) -> &mut Self {
-        self.runtime_version.gin = gin.into();
-
-        self
-    }
-    
-    pub fn set_go(&mut self, go: impl Into<Option<String>>) -> &mut Self {
-        self.runtime_version.go = go.into();
-
-        self
-    }
-    
-    pub fn set_java_type(
-        &mut self,
-        java_type: impl Into<Option<String>>
+    pub fn set_gin<'a>(
+        &mut self, 
+        gin: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.java_type = java_type.into();
+        self.runtime_version.gin = gin.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_java_version(
-        &mut self,
-        java_version: impl Into<Option<String>>
+    pub fn set_go<'a>(
+        &mut self, 
+        go: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.java_version = java_version.into();
+        self.runtime_version.go = go.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_jruby(
+    pub fn set_java_type<'a>(
         &mut self,
-        jruby: impl Into<Option<String>>
+        java_type: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.jruby = jruby.into();
+        self.runtime_version.java_type = 
+            java_type.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_laravel(
+    pub fn set_java_version<'a>(
         &mut self,
-        laravel: impl Into<Option<String>>
+        java_version: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.laravel = laravel.into();
+        self.runtime_version.java_version = 
+            java_version.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_lumen(
+    pub fn set_jruby<'a>(
         &mut self,
-        lumen: impl Into<Option<String>>
+        jruby: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.lumen = lumen.into();
+        self.runtime_version.jruby = jruby.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_magento(
+    pub fn set_laravel<'a>(
         &mut self,
-        magento: impl Into<Option<String>>
+        laravel: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.magento = magento.into();
+        self.runtime_version.laravel = laravel.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_mailman(
+    pub fn set_lumen<'a>(
         &mut self,
-        mailman: impl Into<Option<String>>
+        lumen: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.mailman = mailman.into();
+        self.runtime_version.lumen = lumen.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_martini(
+    pub fn set_magento<'a>(
         &mut self,
-        martini: impl Into<Option<String>>
+        magento: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.martini = martini.into();
+        self.runtime_version.magento = magento.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_negroni(
+    pub fn set_mailman<'a>(
         &mut self,
-        negroni: impl Into<Option<String>>
+        mailman: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.negroni = negroni.into();
+        self.runtime_version.mailman = mailman.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_node(
+    pub fn set_martini<'a>(
         &mut self,
-        node: impl Into<Option<String>>
+        martini: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.node = node.into();
+        self.runtime_version.martini = martini.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_os_build(
+    pub fn set_negroni<'a>(
         &mut self,
-        os_build: impl Into<Option<String>>
+        negroni: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.os_build = os_build.into();
+        self.runtime_version.negroni = negroni.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_php(
+    pub fn set_node<'a>(
         &mut self,
-        php: impl Into<Option<String>>
+        node: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.php = php.into();
+        self.runtime_version.node = node.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_python(
+    pub fn set_os_build<'a>(
         &mut self,
-        python: impl Into<Option<String>>
+        os_build: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.python = python.into();
+        self.runtime_version.os_build = 
+            os_build.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_que(
+    pub fn set_php<'a>(
         &mut self,
-        que: impl Into<Option<String>>
+        php: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.que = que.into();
+        self.runtime_version.php = php.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_rack(
+    pub fn set_python<'a>(
         &mut self,
-        rack: impl Into<Option<String>>
+        python: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.rack = rack.into();
+        self.runtime_version.python = python.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_rails(
+    pub fn set_que<'a>(
         &mut self,
-        rails: impl Into<Option<String>>
+        que: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.rails = rails.into();
+        self.runtime_version.que = que.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_rake(
+    pub fn set_rack<'a>(
         &mut self,
-        rake: impl Into<Option<String>>
+        rack: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.rake = rake.into();
+        self.runtime_version.rack = rack.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_react_native(
+    pub fn set_rails<'a>(
         &mut self,
-        react_native: impl Into<Option<String>>
+        rails: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.react_native = react_native.into();
+        self.runtime_version.rails = rails.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_react_native_js_engine(
+    pub fn set_rake<'a>(
         &mut self,
-        react_native_js_engine: impl Into<Option<String>>
+        rake: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.runtime_version.rake = rake.into().map(|item| item.into());
+
+        self
+    }
+    
+    pub fn set_react_native<'a>(
+        &mut self,
+        react_native: impl Into<Option<&'a str>>
+    ) -> &mut Self {
+        self.runtime_version.react_native = 
+            react_native.into().map(|item| item.into());
+
+        self
+    }
+    
+    pub fn set_react_native_js_engine<'a>(
+        &mut self,
+        react_native_js_engine: impl Into<Option<&'a str>>
     ) -> &mut Self {
         self.runtime_version.react_native_js_engine
-            = react_native_js_engine.into();
+            = react_native_js_engine.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_resque(
+    pub fn set_resque<'a>(
         &mut self,
-        resque: impl Into<Option<String>>
+        resque: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.resque = resque.into();
+        self.runtime_version.resque = resque.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_revel(
+    pub fn set_revel<'a>(
         &mut self,
-        revel: impl Into<Option<String>>
+        revel: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.revel = revel.into();
+        self.runtime_version.revel = revel.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_ruby(
+    pub fn set_ruby<'a>(
         &mut self,
-        ruby: impl Into<Option<String>>
+        ruby: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.ruby = ruby.into();
+        self.runtime_version.ruby = ruby.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_shoryoken(
+    pub fn set_shoryoken<'a>(
         &mut self,
-        shoryoken: impl Into<Option<String>>
+        shoryoken: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.shoryoken = shoryoken.into();
+        self.runtime_version.shoryoken = 
+            shoryoken.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_sidekiq(
+    pub fn set_sidekiq<'a>(
         &mut self,
-        sidekiq: impl Into<Option<String>>
+        sidekiq: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.sidekiq = sidekiq.into();
+        self.runtime_version.sidekiq = sidekiq.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_silex(
+    pub fn set_silex<'a>(
         &mut self,
-        silex: impl Into<Option<String>>
+        silex: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.silex = silex.into();
+        self.runtime_version.silex = silex.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_sinatra(
+    pub fn set_sinatra<'a>(
         &mut self,
-        sinatra: impl Into<Option<String>>
+        sinatra: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.sinatra = sinatra.into();
+        self.runtime_version.sinatra = sinatra.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_spring_boot(
+    pub fn set_spring_boot<'a>(
         &mut self,
-        spring_boot: impl Into<Option<String>>
+        spring_boot: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.spring_boot = spring_boot.into();
+        self.runtime_version.spring_boot = 
+            spring_boot.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_spring_framework(
+    pub fn set_spring_framework<'a>(
         &mut self,
-        spring_framework: impl Into<Option<String>>
+        spring_framework: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.spring_framework = spring_framework.into();
+        self.runtime_version.spring_framework = 
+            spring_framework.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_swift(
+    pub fn set_swift<'a>(
         &mut self,
-        swift: impl Into<Option<String>>
+        swift: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.swift = swift.into();
+        self.runtime_version.swift = swift.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_symfony(
+    pub fn set_symfony<'a>(
         &mut self,
-        symfony: impl Into<Option<String>>
+        symfony: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.symfony = symfony.into();
+        self.runtime_version.symfony = symfony.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_tornado(
+    pub fn set_tornado<'a>(
         &mut self,
-        tornado: impl Into<Option<String>>
+        tornado: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.tornado = tornado.into();
+        self.runtime_version.tornado = tornado.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_unity(
+    pub fn set_unity<'a>(
         &mut self,
-        unity: impl Into<Option<String>>
+        unity: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.unity = unity.into();
+        self.runtime_version.unity = unity.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_unity_scripting_backend(
+    pub fn set_unity_scripting_backend<'a>(
         &mut self,
-        unity_scripting_backend: impl Into<Option<String>>
+        unity_scripting_backend: impl Into<Option<&'a str>>
     ) -> &mut Self {
         self.runtime_version.unity_scripting_backend
-            = unity_scripting_backend.into();
+            = unity_scripting_backend.into().map(|item| item.into());
 
         self
     }
     
-    pub fn set_wordpress(
+    pub fn set_wordpress<'a>(
         &mut self,
-        wordpress: impl Into<Option<String>>
+        wordpress: impl Into<Option<&'a str>>
     ) -> &mut Self {
-        self.runtime_version.wordpress = wordpress.into();
+        self.runtime_version.wordpress = 
+            wordpress.into().map(|item| item.into());
 
         self
     }

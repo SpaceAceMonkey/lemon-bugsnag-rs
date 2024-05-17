@@ -1,6 +1,6 @@
 use reqwest::{blocking::ClientBuilder as ReqwestBlockingClientBuilder, ClientBuilder as ReqwestClientBuilder};
 
-use super::{reqwest::{error_async::ClientBuilderReqwestErrorAsync, error_sync::ClientBuilderReqwestErrorSync}};
+use super::reqwest::{error_async::ClientBuilderReqwestErrorAsync, error_sync::ClientBuilderReqwestErrorSync};
 use crate::client::builder::builder::ClientBuilderInternal;
 
 

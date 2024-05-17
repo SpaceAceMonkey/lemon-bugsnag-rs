@@ -19,7 +19,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
             .set_name("Our client test")
             .set_version("2.0")
             .set_url(Url::parse("https://dev.null/").unwrap())
-            .set_dependencies( 
+            .set_dependencies(
                 Some([
                     NotifierDependency::builder()
                     .set_name("Dependency name")
