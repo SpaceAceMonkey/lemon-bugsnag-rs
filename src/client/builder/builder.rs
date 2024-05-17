@@ -32,9 +32,9 @@ impl ClientBuilder {
                 api_key: None,
                 payload_version: "5".into(),
                 payload_version_override: None,
-                notifier: None,
-                events: None
-            }
+            },
+            notifier: None,
+            events: None
         }
     }
 
@@ -58,8 +58,6 @@ impl ClientBuilder {
                 api_key: None,
                 payload_version: "1.0".into(),
                 payload_version_override: None,
-                notifier: None,
-                events: None
             }
         }
     }
@@ -77,8 +75,6 @@ pub struct  ClientBuilderInternal {
     pub(crate) api_key: Option<String>,
     pub(crate) payload_version: String,
     pub(crate) payload_version_override: Option<String>,
-    pub(crate) notifier: Option<Notifier>,
-    pub(crate) events: Option<Vec<Event>>
 }
 
 impl ClientBuilderInternal {
@@ -95,6 +91,211 @@ impl ClientBuilderInternal {
     // Getter only. This is set immutably by BsClientBuilder.
     pub fn client_type(&self) -> ClientType {
         self.options.client_type
+    }
+
+    pub fn endpoint(&self) -> Option<String> {
+        self.options.endpoint.clone()
+    }
+
+    pub fn set_endpoint<'a>(&mut self, endpoint: impl Into<Option<&'a str>>) -> &mut Self {
+        self.options.endpoint = endpoint.into().map(|s| s.to_string());
+
+        self
+    }
+
+    pub fn headers(&self) -> Option<HashMap<String, String>> {
+        self.options.headers.clone()
+    }
+
+    pub fn add_header(&mut self, header_name: impl Into<String>, header_value: impl Into<String>)
+        -> &mut Self
+    {
+        // I prefer this to making the caller check and initialize
+        // the headers map.
+        if self.options.headers.is_none() {
+            self.options.headers = Some(HashMap::new());
+        }
+
+        self.options.headers
+            .as_mut().unwrap().insert(header_name.into(), header_value.into());
+
+        self
+    }
+
+    pub fn host(&self) -> Option<String> {
+        self.options.host.clone()
+    }
+
+    pub fn set_host<'a>(&mut self, host: impl Into<Option<&'a str>>) -> &mut Self {
+        self.options.host = host.into().map(|s| s.to_string());
+
+        self
+    }
+
+    pub fn payload_version(&self) -> String {
+        if self.payload_version_override.is_some() {
+            self.payload_version_override.clone().unwrap()
+        } else {
+            self.payload_version.clone()
+        }
+    }
+
+    pub fn set_payload_version<'a>(
+        &mut self
+        , payload_version: impl Into<Option<&'a str>>) -> &mut Self
+    {
+        self.payload_version_override = payload_version.into().map(|s| s.to_string());
+
+        self
+    }
+
+    pub fn port(&self) -> Option<u16> {
+        self.options.port
+    }
+    
+    pub fn set_port(&mut self, port: impl Into<Option<u16>>) -> &mut Self {
+        self.options.port = port.into();
+
+        self
+    }
+
+    pub fn scheme(&self) -> Option<String> {
+        self.options.scheme.clone()
+    }
+
+    pub fn set_scheme<'a>(&mut self, scheme: impl Into<Option<&'a str>>) -> &mut Self {
+        self.options.scheme = scheme.into().map(|s| s.to_string());
+
+        self
+    }
+
+    pub fn url(&self) -> Option<Url> {
+        self.options.url.clone()
+    }
+
+    pub fn set_url(&mut self, url: impl Into<Option<Url>>) -> &mut Self {
+        self.options.url = url.into();
+
+        self
+    }
+}
+
+#[cfg(feature = "mutable-getters")]
+impl ClientBuilderInternal {
+    pub fn api_key_mut(&mut self) -> &mut Option<String> {
+        &mut self.api_key
+    }
+
+    pub fn endpoint_mut(&mut self) -> &mut Option<String> {
+        &mut self.options.endpoint
+    }
+
+    pub fn headers_mut(&mut self) -> &mut Option<HashMap<String, String>> {
+        &mut self.options.headers
+    }
+
+    pub fn host_mut(&mut self) -> &mut Option<String> {
+        &mut self.options.host
+    }
+
+    // This function has the side-effect of setting payload_version_override
+    // to the same value as payload_version when payload_version_override is
+    // None. This is because None is not a valid value for payload_version,
+    // but is a valid value for payload_version_override. The caller should
+    // always receive a valid String when getting the required payload field.
+    // With the getter, this is not a problem. We simply return the override
+    // when it exists, and the underlying payload value when it does not.
+    // In the case of this function, we need to return a reference to the
+    // underlying data. We could return a reference to the value inside of
+    // payload_version_override's Option<> when that Options is Some(String),
+    // and a reference to payload_version when payload_version_override is
+    // None, but we do not want the call to modify payload_version, only
+    // payload_version_override. In order to always return a valid String
+    // here, while also preventing the caller from modifying payload_version
+    // directly (which would not compile, anyway, since payload_version is
+    // not public), we first copy the value from payload_version to
+    // payload_version_override before returning the mutable reference in
+    // cases where payload_version_override is None.
+    pub fn payload_version_mut(&mut self) -> &mut String {
+        if self.payload_version_override.is_none() {
+            self.payload_version_override = Some(self.payload_version.clone());
+        }
+
+        self.payload_version_override.as_mut().unwrap()
+    }
+
+    pub fn port_mut(&mut self) -> Option<&mut u16> {
+        self.options.port.as_mut()
+    }
+
+    pub fn scheme_mut(&mut self) -> Option<&mut String> {
+        self.options.scheme.as_mut()
+    }
+
+    pub fn url_mut(&mut self) -> Option<&mut Url> {
+        self.options.url.as_mut()
+    }
+}
+
+
+/// Builder specific to the BugSnag error-reporting API
+#[derive(Clone, Debug)]
+pub struct ErrorClientBuilderInternal {
+    pub(crate) builder_internal: ClientBuilderInternal,
+    pub(crate) notifier: Option<Notifier>,
+    pub(crate) events: Option<Vec<Event>>
+}
+
+impl ErrorClientBuilderInternal {
+    #[cfg(feature = "reqwest")]
+    pub fn reqwest(self) -> ReqwestErrorDecider {
+        ReqwestErrorDecider {
+            internal: SyncDeciderInternal {
+                builder: self.clone(),
+            },
+        }
+    }
+
+    #[cfg(feature = "ureq")]
+    pub fn ureq(self) -> ClientBuilderUreqErrorSync {
+        ClientBuilderUreqErrorSync {
+            client_builder: AgentBuilder::new(),
+            options: self.options.clone(),
+            api_key: self.api_key.clone(),
+            payload_version: self.payload_version_override.clone().unwrap_or(
+                self.payload_version.clone()
+            ),
+            notifier: self.notifier.clone(),
+            events: self.events.clone()
+        }
+    }
+
+    pub fn notifier(&self) -> Option<&Notifier> {
+        self.notifier.as_ref()
+    }
+
+    pub fn set_notifier(&mut self, notifier: impl Into<Option<Notifier>>) -> &mut Self {
+        self.notifier = notifier.into();
+
+        self
+    }
+
+    pub fn events(&self) -> Option<Vec<Event>> {
+        self.events.clone()
+    }
+
+    pub fn set_events(&mut self, events: impl Into<Option<Vec<Event>>>) -> &mut Self {
+        self.events = events.into();
+
+        self
+    }
+
+    pub fn events_mut(&mut self) -> &mut Option<Vec<Event>> {
+        &mut self.events
+    }
+
+    pub fn notifier_mut(&mut self) -> &mut Option<Notifier> {
+        &mut self.notifier
     }
 
     /// Creates a valid error payload with backtrace from a minimal
@@ -186,209 +387,6 @@ impl ClientBuilderInternal {
         }
 
         self
-    }
-
-    pub fn endpoint(&self) -> Option<String> {
-        self.options.endpoint.clone()
-    }
-
-    pub fn set_endpoint<'a>(&mut self, endpoint: impl Into<Option<&'a str>>) -> &mut Self {
-        self.options.endpoint = endpoint.into().map(|s| s.to_string());
-
-        self
-    }
-
-    pub fn events(&self) -> Option<Vec<Event>> {
-        self.events.clone()
-    }
-
-    pub fn set_events(&mut self, events: impl Into<Option<Vec<Event>>>) -> &mut Self {
-        self.events = events.into();
-
-        self
-    }
-
-    pub fn headers(&self) -> Option<HashMap<String, String>> {
-        self.options.headers.clone()
-    }
-
-    pub fn add_header(&mut self, header_name: impl Into<String>, header_value: impl Into<String>)
-        -> &mut Self
-    {
-        // I prefer this to making the caller check and initialize
-        // the headers map.
-        if self.options.headers.is_none() {
-            self.options.headers = Some(HashMap::new());
-        }
-
-        self.options.headers
-            .as_mut().unwrap().insert(header_name.into(), header_value.into());
-
-        self
-    }
-
-    pub fn host(&self) -> Option<String> {
-        self.options.host.clone()
-    }
-
-    pub fn set_host<'a>(&mut self, host: impl Into<Option<&'a str>>) -> &mut Self {
-        self.options.host = host.into().map(|s| s.to_string());
-
-        self
-    }
-
-    pub fn notifier(&self) -> Option<&Notifier> {
-        self.notifier.as_ref()
-    }
-
-    pub fn set_notifier(&mut self, notifier: impl Into<Option<Notifier>>) -> &mut Self {
-        self.notifier = notifier.into();
-
-        self
-    }
-
-    pub fn payload_version(&self) -> String {
-        if self.payload_version_override.is_some() {
-            self.payload_version_override.clone().unwrap()
-        } else {
-            self.payload_version.clone()
-        }
-    }
-
-    pub fn set_payload_version<'a>(
-        &mut self
-        , payload_version: impl Into<Option<&'a str>>) -> &mut Self
-    {
-        self.payload_version_override = payload_version.into().map(|s| s.to_string());
-
-        self
-    }
-
-    pub fn port(&self) -> Option<u16> {
-        self.options.port
-    }
-    
-    pub fn set_port(&mut self, port: impl Into<Option<u16>>) -> &mut Self {
-        self.options.port = port.into();
-
-        self
-    }
-
-    pub fn scheme(&self) -> Option<String> {
-        self.options.scheme.clone()
-    }
-
-    pub fn set_scheme<'a>(&mut self, scheme: impl Into<Option<&'a str>>) -> &mut Self {
-        self.options.scheme = scheme.into().map(|s| s.to_string());
-
-        self
-    }
-
-    pub fn url(&self) -> Option<Url> {
-        self.options.url.clone()
-    }
-
-    pub fn set_url(&mut self, url: impl Into<Option<Url>>) -> &mut Self {
-        self.options.url = url.into();
-
-        self
-    }
-}
-
-#[cfg(feature = "mutable-getters")]
-impl ClientBuilderInternal {
-    pub fn api_key_mut(&mut self) -> &mut Option<String> {
-        &mut self.api_key
-    }
-
-    pub fn endpoint_mut(&mut self) -> &mut Option<String> {
-        &mut self.options.endpoint
-    }
-
-    pub fn events_mut(&mut self) -> &mut Option<Vec<Event>> {
-        &mut self.events
-    }
-
-    pub fn headers_mut(&mut self) -> &mut Option<HashMap<String, String>> {
-        &mut self.options.headers
-    }
-
-    pub fn host_mut(&mut self) -> &mut Option<String> {
-        &mut self.options.host
-    }
-
-    pub fn notifier_mut(&mut self) -> &mut Option<Notifier> {
-        &mut self.notifier
-    }
-
-    // This function has the side-effect of setting payload_version_override
-    // to the same value as payload_version when payload_version_override is
-    // None. This is because None is not a valid value for payload_version,
-    // but is a valid value for payload_version_override. The caller should
-    // always receive a valid String when getting the required payload field.
-    // With the getter, this is not a problem. We simply return the override
-    // when it exists, and the underlying payload value when it does not.
-    // In the case of this function, we need to return a reference to the
-    // underlying data. We could return a reference to the value inside of
-    // payload_version_override's Option<> when that Options is Some(String),
-    // and a reference to payload_version when payload_version_override is
-    // None, but we do not want the call to modify payload_version, only
-    // payload_version_override. In order to always return a valid String
-    // here, while also preventing the caller from modifying payload_version
-    // directly (which would not compile, anyway, since payload_version is
-    // not public), we first copy the value from payload_version to
-    // payload_version_override before returning the mutable reference in
-    // cases where payload_version_override is None.
-    pub fn payload_version_mut(&mut self) -> &mut String {
-        if self.payload_version_override.is_none() {
-            self.payload_version_override = Some(self.payload_version.clone());
-        }
-
-        self.payload_version_override.as_mut().unwrap()
-    }
-
-    pub fn port_mut(&mut self) -> Option<&mut u16> {
-        self.options.port.as_mut()
-    }
-
-    pub fn scheme_mut(&mut self) -> Option<&mut String> {
-        self.options.scheme.as_mut()
-    }
-
-    pub fn url_mut(&mut self) -> Option<&mut Url> {
-        self.options.url.as_mut()
-    }
-}
-
-
-/// Builder specific to the BugSnag error-reporting API
-#[derive(Debug)]
-pub struct ErrorClientBuilderInternal {
-    pub(crate) builder_internal: ClientBuilderInternal
-}
-
-impl ErrorClientBuilderInternal {
-    #[cfg(feature = "reqwest")]
-    pub fn reqwest(self) -> ReqwestErrorDecider {
-        ReqwestErrorDecider {
-            internal: SyncDeciderInternal {
-                builder: self.clone(),
-            },
-        }
-    }
-
-    #[cfg(feature = "ureq")]
-    pub fn ureq(self) -> ClientBuilderUreqErrorSync {
-        ClientBuilderUreqErrorSync {
-            client_builder: AgentBuilder::new(),
-            options: self.options.clone(),
-            api_key: self.api_key.clone(),
-            payload_version: self.payload_version_override.clone().unwrap_or(
-                self.payload_version.clone()
-            ),
-            notifier: self.notifier.clone(),
-            events: self.events.clone()
-        }
     }
 }
 

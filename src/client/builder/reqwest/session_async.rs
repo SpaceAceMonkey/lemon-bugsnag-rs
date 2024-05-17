@@ -1,42 +1,18 @@
 use reqwest::ClientBuilder;
 
-use crate::{client::builder::BuilderOptions, event::notifier::Notifier};
+use crate::{client::builder::{sync_decider::ReqwestSessionDecider, BuilderOptions}, error::Error, session::{app::App, device::Device, notifier::Notifier, session::Session, session_count::SessionCount}};
 
 pub struct ClientBuilderReqwestSessionAsync {
   pub client_builder: ClientBuilder,
   pub(crate) options: BuilderOptions,
   pub(crate) api_key: Option<String>,
   pub(crate) payload_version: String,
-  pub(crate) notifier: Option<Notifier>,
-  // pub(crate) events: Option<Vec<Event>>,
+  pub(crate) notifier: Notifier,
+  pub(crate) app: Option<App>,
+  pub(crate) device: Option<Device>,
+  pub(crate) sessions: Option<Vec<Session>>,
+  pub(crate) session_count: Option<Vec<SessionCount>>,
 }
 
-/* A)
-src/
-    client/
-        error/
-            notifier.rs
-            app.rs
-            ...
-        session/
-    payload/
-        error/
-        session/
-    traits/
-        traitsA.rs
-        traitsB.rs
- */
-
- /* B)
-src/
-    error/
-        notifier.rs
-        app.rs
-        ureq/
-            ureq_sync.rs
-        ...
-    session/
-        notifier.rs
-        app.rs
-        ...
- */
+// #[cfg(all(feature = "reqwest", feature = "async"))]
+// impl BackendBuilderTrait<ReqwestSessionDecider, Error> for ClientBuilderReqwestSessionAsync {}

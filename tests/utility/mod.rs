@@ -12,9 +12,9 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
      */
     let mut cb = ClientBuilder::error();
     cb.set_host("notify.bugsnag.com")
-        .set_scheme("https");
-    cb.set_api_key("API_KEY")
-    .set_notifier(
+        .set_scheme("https")
+        .set_api_key("API_KEY");
+    cb.set_notifier(
         Notifier::builder()
             .set_name("Our client test")
             .set_version("2.0")
