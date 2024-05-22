@@ -1,2 +1,2 @@
 #[cfg(feature = "sync")]
-pub mod error_sync;
+mod sync;

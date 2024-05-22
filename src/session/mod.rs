@@ -5,3 +5,5 @@ pub mod runtime_version;
 pub mod session;
 pub mod session_count;
 pub mod user;
+#[cfg(feature = "reqwest")]
+pub mod reqwest;

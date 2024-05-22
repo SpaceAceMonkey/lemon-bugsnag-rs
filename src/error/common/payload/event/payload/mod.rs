@@ -1,7 +1,7 @@
 pub mod app;
 pub mod breadcrumb;
 pub mod device;
-pub mod error;
+pub mod event;
 pub mod enums;
 pub mod exception;
 pub mod feature_flag;
