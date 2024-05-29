@@ -3,27 +3,27 @@ use serde::Serialize;
 use crate::error::BuilderError;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
-pub struct NotifierDependency {
+pub struct Dependency {
     pub name: String,
     pub version: String,
     pub url: String
 }
 
-impl NotifierDependency {
-    pub fn builder() -> NotifierDependencyBuilder {
-        NotifierDependencyBuilder::default()
+impl Dependency {
+    pub fn builder() -> DependencyBuilder {
+        DependencyBuilder::default()
     }
 }
 
 #[derive(Default)]
-pub struct NotifierDependencyBuilder {
-    dependencies: NotifierDependency,
+pub struct DependencyBuilder {
+    dependencies: Dependency,
     name: Option<String>,
     version: Option<String>,
     url: Option<String>
 }
 
-impl NotifierDependencyBuilder {
+impl DependencyBuilder {
     pub fn set_name<'a>(&mut self, name: impl Into<Option<&'a str>>) -> &mut Self {
         self.name = name.into().map(|item| item.into());
 
@@ -42,7 +42,7 @@ impl NotifierDependencyBuilder {
         self
     }
 
-    pub fn build(&mut self) -> Result<NotifierDependency, BuilderError> {
+    pub fn build(&mut self) -> Result<Dependency, BuilderError> {
         let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.name.is_none() {
@@ -56,7 +56,7 @@ impl NotifierDependencyBuilder {
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField("NotifierDependencyBuilder", missing_fields))
+            Err(BuilderError::MissingField("DependencyBuilder", missing_fields))
         } else {
             self.dependencies.name = self.name.clone().unwrap();
             self.dependencies.version = self.version.clone().unwrap();

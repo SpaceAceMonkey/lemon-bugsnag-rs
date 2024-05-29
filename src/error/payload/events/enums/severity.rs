@@ -3,13 +3,13 @@ use std::fmt;
 use serde::Serialize;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
-pub enum EventSeverity {
+pub enum Severity {
     Info,
     Warning,
     Error
 }
 
-impl fmt::Display for EventSeverity {
+impl fmt::Display for Severity {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let output = format!("{:?}", self).to_lowercase();
 
@@ -17,7 +17,7 @@ impl fmt::Display for EventSeverity {
     }
 }
 
-impl Serialize for EventSeverity {
+impl Serialize for Severity {
     fn serialize<S>(&self, serializer: S) -> std::prelude::v1::Result<S::Ok, S::Error>
     where
         S: serde::Serializer

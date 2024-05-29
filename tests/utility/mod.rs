@@ -85,7 +85,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
                     ].to_vec()
                 )
                 .set_meta_data(HashMap::from([("key", "value")]))
-                .set_severity(event::event_severity::EventSeverity::Info)
+                .set_severity(event::event_severity::Severity::Info)
                 .build().unwrap()
         ].to_vec()
     );

@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use serde::Serialize;
 
-use crate::{event::{thread::EventThread, event_severity::EventSeverity, severity_reason::SeverityReason, user::User}, error::BuilderError};
+use crate::{event::{thread::EventThread, event_severity::Severity, severity_reason::SeverityReason, user::User}, error::BuilderError};
 
 use super::{exception::Exception, breadcrumb::Breadcrumb, request::Request, app::App, device::Device, session::EventSession, feature_flag::FeatureFlag};
 
@@ -16,7 +16,7 @@ pub struct Event {
     pub context: Option<String>,
     pub grouping_hash: Option<String>,
     pub unhandled: Option<bool>,
-    pub severity: Option<EventSeverity>,
+    pub severity: Option<Severity>,
     pub severity_reason: Option<SeverityReason>,
     pub project_packages: Option<Vec<String>>,
     pub user: Option<User>,
@@ -105,7 +105,7 @@ impl EventBuilder {
 
     pub fn set_severity(
         &mut self,
-        severity: impl Into<Option<EventSeverity>>
+        severity: impl Into<Option<Severity>>
     ) -> &mut Self {
         self.error_event.severity = severity.into();
 

@@ -3,16 +3,19 @@ use crate::error::BuilderError;
 
 #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct EventSession {
+pub struct Session {
     pub id: String,
     pub started_at: String,
-    pub events: EventSessionEvent
+    pub handled: i64,
+    pub unhandled: i64
 }
 
+// TODO: We need to consider adding support for handled & unhandled fields in Session to
+// our builders below
 #[cfg(feature = "builders-when-all-public")]
-impl EventSession {
-    pub fn builder() -> EventSessionBuilder {
-        EventSessionBuilder {
+impl Session {
+    pub fn builder() -> SessionBuilder {
+        SessionBuilder {
             id: None,
             started_at: None,
             events: None,
@@ -21,14 +24,14 @@ impl EventSession {
 }
 
 #[cfg(feature = "builders-when-all-public")]
-pub struct EventSessionBuilder {
+pub struct SessionBuilder {
     pub id: Option<String>,
     pub started_at: Option<String>,
-    pub events: Option<EventSessionEvent>
+    pub events: Option<SessionEvent>
 }
 
 #[cfg(feature = "builders-when-all-public")]
-impl EventSessionBuilder {
+impl SessionBuilder {
     pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {
         self.id = id.into().map(|item| item.into());
 
@@ -41,13 +44,13 @@ impl EventSessionBuilder {
         self
     }
 
-    pub fn set_events<'a>(&mut self, events: impl Into<Option<EventSessionEvent>>) -> &mut Self {
+    pub fn set_events<'a>(&mut self, events: impl Into<Option<SessionEvent>>) -> &mut Self {
         self.events = events.into();
 
         self
     }
 
-    pub fn build(&self) -> Result<EventSession, BuilderError> {
+    pub fn build(&self) -> Result<Session, BuilderError> {
         let mut missing_fields: Vec<&str> = Vec::new();
 
         if self.id.is_none() {
@@ -63,7 +66,7 @@ impl EventSessionBuilder {
         }
 
         if missing_fields.len() == 0 {
-            Ok(EventSession {
+            Ok(Session {
                 id: self.id.clone().unwrap(),
                 started_at: self.started_at.clone().unwrap(),
                 events: self.events.clone().unwrap(),
@@ -72,10 +75,4 @@ impl EventSessionBuilder {
             Err(BuilderError::MissingField("Event Session Builder", missing_fields))
         }
     }
-}
-
-#[derive(Clone, Debug, Serialize, Eq, PartialEq)]
-pub struct EventSessionEvent {
-    pub handled: i64,
-    pub unhandled: i64
 }

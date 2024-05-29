@@ -3,7 +3,7 @@ mod utility;
 mod error_event {
     use std::collections::HashMap;
 
-    use lemon_bugsnag_rs::event::{enums::{runtime_type::RuntimeType, severity_reason_type::SeverityReasonType}, error_payload::{app::App, breadcrumb::Breadcrumb, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType}, exception::Exception, feature_flag::FeatureFlag, request::Request, session::{EventSession, EventSessionEvent}}, event_severity::EventSeverity, runtime_version::RuntimeVersion, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, stack_trace::StackTrace, stack_trace_code::StackTraceCode, thread::EventThread, user::User};
+    use lemon_bugsnag_rs::event::{enums::{runtime_type::RuntimeType, severity_reason_type::SeverityReasonType}, error_payload::{app::App, breadcrumb::Breadcrumb, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType}, exception::Exception, feature_flag::FeatureFlag, request::Request, session::{EventSession, EventSessionEvent}}, event_severity::Severity, runtime_version::RuntimeVersion, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, stack_trace::StackTrace, stack_trace_code::StackTraceCode, thread::EventThread, user::User};
 
     use crate::utility::{extract_event_at_index, get_error_client_builder, get_event_builder};
 
@@ -484,7 +484,7 @@ mod error_event {
         let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
-        let test_event_severity = EventSeverity::Error;
+        let test_event_severity = Severity::Error;
 
         event_builder.set_severity(test_event_severity.clone());
         client_builder.set_events(event_builder.build().unwrap());

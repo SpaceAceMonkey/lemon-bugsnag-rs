@@ -1,16 +1,12 @@
-#[cfg(feature = "reqwest")]
 use reqwest::header::{HeaderName, HeaderValue, HeaderMap};
-#[cfg(all(feature = "reqwest", feature = "sync"))]
-use reqwest::{blocking::ClientBuilder as ClientBuilderSync};
-#[cfg(all(feature = "reqwest", feature = "sync"))]
-use crate::client::reqwest_error_sync::ReqwestErrorSync;
+#[cfg(feature = "sync")]
+use reqwest::blocking::ClientBuilder as ClientBuilderSync;
 
-use crate::{event::{notifier::Notifier, error_payload::{error::Event, Payload}}, error::{Error, BuilderError}, client::builder::builder_options::BuilderOptions};
-use crate::client::builder::cobbler::Cobbler;
-use crate::client::builder::traits::backend_builder::BackendBuilderTrait;
+use crate::{common::{builder::builder_options::BuilderOptions, traits::backend_builder::BackendBuilderTrait}, error::{payload::{event::Event, Payload}, reqwest::client::blocking::ReqwestErrorSync, Error}, session::notifier::Notifier};
+#[cfg(feature = "sync")]
 
 
-#[cfg(all(feature = "reqwest", feature = "sync"))]
+#[cfg(feature = "sync")]
 pub struct ClientBuilderReqwestErrorSync {
     pub client_builder: ClientBuilderSync,
     pub(crate) options: BuilderOptions,
@@ -20,14 +16,14 @@ pub struct ClientBuilderReqwestErrorSync {
     pub(crate) events: Option<Vec<Event>>
 }
 
-// #[cfg(all(feature = "reqwest", feature = "sync"))]
+// #[cfg(feature = "sync")]
 // impl ClientBuilderReqwestErrorSync {
 //     pub fn set_client_builder(&mut self, client_builder: ClientBuilderSync) {
 //         self.client_builder = client_builder;
 //     }
 // }
 
-#[cfg(all(feature = "reqwest", feature = "sync"))]
+#[cfg(feature = "sync")]
 impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
     fn build(mut self) -> 
         Result<ReqwestErrorSync, Error>

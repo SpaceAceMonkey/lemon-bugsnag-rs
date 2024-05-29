@@ -1,4 +1,5 @@
 #[cfg(feature = "async")]
-mod non_blocking;
+pub mod non_blocking;
 #[cfg(feature = "sync")]
-mod blocking;
+pub mod blocking;
+pub mod decider;

@@ -4,7 +4,7 @@ use super::{stack_trace::StackTrace, enums::runtime_type::RuntimeType};
 
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
-pub struct EventThread {
+pub struct Thread {
     pub id: Option<String>,
     pub name: Option<String>,
     pub error_reporting_thread: Option<bool>,
@@ -14,24 +14,24 @@ pub struct EventThread {
     pub runtime_type: Option<RuntimeType>
 }
 
-impl EventThread {
-    pub fn builder() -> EventThreadBuilder {
-        EventThreadBuilder::default()
+impl Thread {
+    pub fn builder() -> ThreadBuilder {
+        ThreadBuilder::default()
     }
 }
 
-impl Into<Vec<EventThread>> for EventThread {
-    fn into(self) -> Vec<EventThread> {
+impl Into<Vec<Thread>> for Thread {
+    fn into(self) -> Vec<Thread> {
         [self].into()
     }
 }
 
 #[derive(Default)]
-pub struct EventThreadBuilder {
-    thread: EventThread
+pub struct ThreadBuilder {
+    thread: Thread
 }
 
-impl EventThreadBuilder {
+impl ThreadBuilder {
     pub fn set_id(&mut self, id: impl Into<String>) -> &mut Self {
         self.thread.id = Some(id.into());
 
@@ -77,7 +77,7 @@ impl EventThreadBuilder {
         self
     }
 
-    pub fn build(&self) -> EventThread {
+    pub fn build(&self) -> Thread {
         self.thread.clone()
     }
 }

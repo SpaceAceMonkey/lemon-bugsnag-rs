@@ -11,13 +11,13 @@ use crate::client::builder::cobbler::Cobbler;
 use crate::client::builder::builder_options::BuilderOptions;
 use crate::client::builder::traits::backend_builder::BackendBuilderTrait;
 
-#[cfg(all(feature = "reqwest", feature = "async"))]
+#[cfg(feature = "async")]
 use crate::client::reqwest_error_async::ReqwestErrorAsync;
 
-// #[cfg(all(feature = "reqwest", feature = "sync"))]
+// #[cfg(feature = "sync")]
 // use super::error_sync::ClientBuilderReqwestErrorSync;
 
-#[cfg(all(feature = "reqwest", feature = "async"))]
+#[cfg(feature = "async")]
 pub struct ClientBuilderReqwestErrorAsync {
     pub client_builder: ClientBuilder,
     pub(crate) options: BuilderOptions,
@@ -27,7 +27,7 @@ pub struct ClientBuilderReqwestErrorAsync {
     pub(crate) events: Option<Vec<Event>>,
 }
 
-#[cfg(all(feature = "reqwest", feature = "async"))]
+#[cfg(feature = "async")]
 impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestErrorAsync {
     fn build(mut self) -> Result<ReqwestErrorAsync, Error> {
         let mut missing_fields: Vec<&str> = Vec::new();

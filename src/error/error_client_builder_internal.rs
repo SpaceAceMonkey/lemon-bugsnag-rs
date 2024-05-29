@@ -1,7 +1,9 @@
 #[cfg(feature = "ureq")]
 use ureq::AgentBuilder;
 
-use crate::{common::builder::client_builder_internal::ClientBuilderInternal, event::notifier::Notifier};
+use crate::{common::builder::client_builder_internal::ClientBuilderInternal, session::notifier::Notifier};
+
+use super::payload::event::Event;
 
 /// Builder specific to the BugSnag error-reporting API
 #[derive(Clone, Debug)]
@@ -70,7 +72,7 @@ impl ErrorClientBuilderInternal {
         api_key: impl Into<String>,
         error_class: impl Into<String>,
         error_message: impl Into<String>,
-        severity: EventSeverity,
+        severity: Severity,
         name: impl Into<String>,
         version: impl Into<String>,
         url: impl Into<String>,
