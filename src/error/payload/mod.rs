@@ -1,5 +1,7 @@
+// mod payload;
+// pub use payload::Payload;
 mod payload;
-pub use payload::Payload;
+pub (crate) use payload::Payload;
 pub mod events;
 pub use events::event::Event;
 pub mod notifier;

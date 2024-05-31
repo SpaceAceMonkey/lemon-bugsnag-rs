@@ -1,6 +1,6 @@
 use reqwest::ClientBuilder;
 
-use crate::{client::builder::{sync_decider::ReqwestSessionDecider, BuilderOptions}, error::Error, session::{app::App, device::Device, notifier::Notifier, session::Session, session_count::SessionCount}};
+use crate::{common::builder::builder_options::BuilderOptions, session::{app::App, payload::{device::Device, notifier::Notifier, session_count::SessionCount, sessions::Session}}};
 
 pub struct ClientBuilderReqwestSessionAsync {
   pub client_builder: ClientBuilder,

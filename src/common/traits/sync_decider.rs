@@ -1,4 +1,5 @@
 use crate::{common::builder::client_builder_internal::ClientBuilderInternal, error::error_client_builder_internal::ErrorClientBuilderInternal};
+use crate::session::reqwest::builder::non_blocking::ClientBuilderReqwestSessionAsync;
 use reqwest::ClientBuilder as ReqwestClientBuilder;
 
 /// Trait to implement on clients whose networking library

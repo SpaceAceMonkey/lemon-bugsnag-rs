@@ -1,6 +1,5 @@
 use serde::Serialize;
-
-use crate::event::runtime_version::RuntimeVersion;
+use super::RuntimeVersion;
 
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]

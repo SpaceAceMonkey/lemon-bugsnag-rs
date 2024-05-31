@@ -2,8 +2,7 @@ mod utility;
 
 mod error_event {
     use std::collections::HashMap;
-
-    use lemon_bugsnag_rs::event::{enums::{runtime_type::RuntimeType, severity_reason_type::SeverityReasonType}, error_payload::{app::App, breadcrumb::Breadcrumb, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType}, exception::Exception, feature_flag::FeatureFlag, request::Request, session::{EventSession, EventSessionEvent}}, event_severity::Severity, runtime_version::RuntimeVersion, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, stack_trace::StackTrace, stack_trace_code::StackTraceCode, thread::EventThread, user::User};
+    use lemon_bugsnag_rs::error::payload::events::{app::App, breadcrumb::Breadcrumb, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity, severity_reason_type::SeverityReasonType}, exception::Exception, feature_flag::FeatureFlag, request::Request, runtime_version::RuntimeVersion, session::Session, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, stack_trace::StackTrace, stack_trace_code::StackTraceCode, thread::Thread, user::User};
 
     use crate::utility::{extract_event_at_index, get_error_client_builder, get_event_builder};
 
@@ -73,21 +72,20 @@ mod error_event {
         let mut client_builder = get_error_client_builder();
         let mut event_builder = get_event_builder();
 
-        let test_event_session = EventSession {
+        let test_event_session = Session {
             id: "2".to_string(),
             started_at: "Some date".to_string(),
-            events: EventSessionEvent {
-                handled: 32,
-                unhandled: 64,
-            },
+            handled: 32,
+            unhandled: 64,
         };
 
-        let mut event_session_builder = EventSession::builder();
+        let mut event_session_builder = Session::builder();
         event_session_builder
             .set_id(test_event_session.id.as_str())
             .set_started_at(test_event_session.started_at.as_str())
-            .set_events(test_event_session.events.clone());
-
+            .set_handled(test_event_session.handled)
+            .set_unhandled(test_event_session.unhandled);
+            
         event_builder.set_session(event_session_builder.build().unwrap());
         client_builder.set_events(event_builder.build().unwrap());
         
@@ -638,7 +636,7 @@ mod error_event {
             .build().unwrap().into()
         ;
         
-        let test_event_thread = EventThread {
+        let test_event_thread = Thread {
             id: "2".to_string().into(),
             name: "Thread name".to_string().into(),
             error_reporting_thread: true.into(),
@@ -647,7 +645,7 @@ mod error_event {
             runtime_type: RuntimeType::BrowserJs.into(),
         };
 
-        let thread: Vec<EventThread> = EventThread::builder()
+        let thread: Vec<Thread> = Thread::builder()
             .set_id(test_event_thread.id.unwrap())
             .set_name(test_event_thread.name.unwrap())
             .set_error_reporting_thread(test_event_thread.error_reporting_thread.unwrap())
@@ -848,7 +846,7 @@ mod error_event {
 }
 
 mod error_notifier {
-    use lemon_bugsnag_rs::event::{notifier::Notifier, notifier_dependencies::NotifierDependency};
+    use lemon_bugsnag_rs::error::payload::{notifier::dependency::Dependency, Notifier};
 
     use crate::utility::get_error_client_builder;
 
@@ -857,12 +855,12 @@ mod error_notifier {
         let mut client_builder = get_error_client_builder();
 
         let test_notifier_dependencies = [
-            NotifierDependency {
+            Dependency {
                 name: "Dependency 1".to_string(),
                 version: "Dependency 1 version".to_string(),
                 url: "Dependency 1 url".to_string()
             },
-            NotifierDependency {
+            Dependency {
                 name: "Dependency 2".to_string(),
                 version: "Dependency 2 Version".to_string(),
                 url: "Dependency 2 Url".to_string()
@@ -870,12 +868,12 @@ mod error_notifier {
         ].to_vec();
 
         let notifier_dependencies = [
-            NotifierDependency::builder()
+            Dependency::builder()
                 .set_name(test_notifier_dependencies[0].name.as_str())
                 .set_version(test_notifier_dependencies[0].version.as_str())
                 .set_url(test_notifier_dependencies[0].url.as_str())
                 .build().unwrap(),
-            NotifierDependency::builder()
+            Dependency::builder()
                 .set_name(test_notifier_dependencies[1].name.as_str())
                 .set_version(test_notifier_dependencies[1].version.as_str())
                 .set_url(test_notifier_dependencies[1].url.as_str())
@@ -943,7 +941,7 @@ mod error {
 }
 
 mod convenience_features {
-    use lemon_bugsnag_rs::event::{error_payload::{error::Event, exception::Exception}, stack_trace::StackTrace};
+    use lemon_bugsnag_rs::error::payload::{events::{exception::Exception, stack_trace::StackTrace}, Event};
 
     use crate::utility::get_error_client_builder;
 

@@ -1,6 +1,6 @@
 use serde::Serialize;
 
-use crate::error::BuilderError;
+use crate::common::builder::error::BuilderError;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct Notifier {

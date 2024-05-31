@@ -1,6 +1,6 @@
 use serde::Serialize;
 
-use crate::error::BuilderError;
+use crate::common::builder::error::BuilderError;
 
 // Remove Session as it's no longer no needed. It's shared elsewhere.
 // Once removed from shared code, this can be removed safely.

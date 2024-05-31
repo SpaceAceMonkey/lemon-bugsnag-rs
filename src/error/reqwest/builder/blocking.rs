@@ -2,7 +2,7 @@ use reqwest::header::{HeaderName, HeaderValue, HeaderMap};
 #[cfg(feature = "sync")]
 use reqwest::blocking::ClientBuilder as ClientBuilderSync;
 
-use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Payload}, reqwest::client::blocking::ReqwestErrorSync}, session::notifier::Notifier};
+use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Notifier, Payload}, reqwest::client::blocking::ReqwestErrorSync}};
 #[cfg(feature = "sync")]
 
 

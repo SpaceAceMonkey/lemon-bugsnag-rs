@@ -1,7 +1,5 @@
-pub mod client;
-pub mod error;
-pub mod event;
 pub mod common;
+pub mod error;
 #[cfg(feature = "session-client")]
 pub mod session;
 // mod main;
