@@ -1,10 +1,8 @@
 use ureq::AgentBuilder;
 
-use crate::{client::{builder::{BuilderOptions}, ureq_error_sync::UreqErrorSync}, error::{BuilderError, Error}, event::{error_payload::{error::Event, Payload}, notifier::Notifier}};
-use crate::client::builder::cobbler::Cobbler;
-use crate::client::builder::traits::backend_builder::BackendBuilderTrait;
+use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Notifier, Payload}, ureq::client::sync::UreqErrorSync}};
 
-#[cfg(feature = "ureq")]
+
 pub struct ClientBuilderUreqErrorSync {
   pub client_builder: AgentBuilder,
   pub(crate) options: BuilderOptions,
@@ -14,7 +12,6 @@ pub struct ClientBuilderUreqErrorSync {
   pub(crate) events: Option<Vec<Event>>,
 }
 
-#[cfg(feature = "ureq")]
 impl BackendBuilderTrait<UreqErrorSync, Error> for ClientBuilderUreqErrorSync {
   fn build(self) -> Result<UreqErrorSync, Error> {
     let mut missing_fields: Vec<&str> = Vec::new();

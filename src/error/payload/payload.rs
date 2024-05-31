@@ -1,8 +1,6 @@
 use serde::Serialize;
 
-use crate::event::notifier::Notifier;
-
-use super::error::Event;
+use super::{Event, Notifier};
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]

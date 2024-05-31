@@ -1,6 +1,6 @@
 use url::Url;
-use crate::error::ErrorType;
-use super::BuilderOptions;
+
+use super::{builder::builder_options::BuilderOptions, error::{Error, ErrorType}};
 
 /// Provides a default implementation for combining BuilderOptions with an
 /// existing URL. With this implementation, if both the url field and
@@ -24,12 +24,12 @@ use super::BuilderOptions;
 /// https://some.host.com:4000/new_endpoint.
 pub(crate) struct Cobbler {}
 impl Cobbler {
-    pub(crate) fn cobble(options: BuilderOptions) -> Result<Url, crate::error::Error> {
+    pub(crate) fn cobble(options: BuilderOptions) -> Result<Url, Error> {
         let url = if options.url.is_some() {
             let mut url = options.url.clone().unwrap();
             if options.scheme.is_some() {
                 if url.set_scheme(options.scheme.clone().unwrap().as_str()).is_err() {
-                    return Err(crate::error::Error::new(
+                    return Err(Error::new(
                         ErrorType::Unknown,
                         "Error setting URL scheme".to_string(),
                         None
@@ -43,7 +43,7 @@ impl Cobbler {
 
             if options.port.is_some() {
                 if url.set_port(options.port.clone()).is_err() {
-                    return Err(crate::error::Error::new(
+                    return Err(Error::new(
                         ErrorType::Unknown,
                         "Error setting URL port".to_string(),
                         None

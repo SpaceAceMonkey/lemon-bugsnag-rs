@@ -1,6 +1,8 @@
 use serde::Serialize;
 
-use crate::{event::{stack_trace::StackTrace, enums::runtime_type::RuntimeType}, error::BuilderError};
+use crate::common::builder::error::BuilderError;
+
+use super::{enums::runtime_type::RuntimeType, stack_trace::StackTrace};
 
 
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]

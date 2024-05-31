@@ -1,7 +1,9 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use url::Url;
-use crate::client::ClientType;
-use crate::client::builder::BuilderOptions;
+
+use crate::{common::client::client_type::ClientType, error::error_client_builder_internal::ErrorClientBuilderInternal};
+
+use super::builder_options::BuilderOptions;
 
 
 /// The top-level client builder, primarily used to stub out and return an

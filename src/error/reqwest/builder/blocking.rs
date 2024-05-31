@@ -2,7 +2,7 @@ use reqwest::header::{HeaderName, HeaderValue, HeaderMap};
 #[cfg(feature = "sync")]
 use reqwest::blocking::ClientBuilder as ClientBuilderSync;
 
-use crate::{common::{builder::builder_options::BuilderOptions, traits::backend_builder::BackendBuilderTrait}, error::{payload::{event::Event, Payload}, reqwest::client::blocking::ReqwestErrorSync, Error}, session::notifier::Notifier};
+use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Payload}, reqwest::client::blocking::ReqwestErrorSync}, session::notifier::Notifier};
 #[cfg(feature = "sync")]
 
 
@@ -15,13 +15,6 @@ pub struct ClientBuilderReqwestErrorSync {
     pub(crate) notifier: Option<Notifier>,
     pub(crate) events: Option<Vec<Event>>
 }
-
-// #[cfg(feature = "sync")]
-// impl ClientBuilderReqwestErrorSync {
-//     pub fn set_client_builder(&mut self, client_builder: ClientBuilderSync) {
-//         self.client_builder = client_builder;
-//     }
-// }
 
 #[cfg(feature = "sync")]
 impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
@@ -77,14 +70,14 @@ impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorS
                 payload_version: self.payload_version,
                 notifier: self.notifier.unwrap(),
                 events: self.events.unwrap(),
-            };            
+            };
 
             let url = Cobbler::cobble(self.options)?;
 
             Ok(ReqwestErrorSync {
                 url,
                 client,
-                payload
+                payload 
             })
         } else {
             Err(BuilderError::MissingField("BackendBuilderTrait<ReqwestErrorSync, Error>", missing_fields).into())

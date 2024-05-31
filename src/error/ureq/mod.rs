@@ -1,4 +1,4 @@
 #[cfg(feature = "ureq")]
-mod builder;
+pub mod builder;
 #[cfg(feature = "ureq")]
-mod client;
+pub mod client;

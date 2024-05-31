@@ -1,2 +1,2 @@
 #[cfg(feature = "sync")]
-mod sync;
+pub mod sync;

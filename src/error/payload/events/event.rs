@@ -2,9 +2,9 @@ use std::collections::HashMap;
 
 use serde::Serialize;
 
-use crate::{event::{thread::EventThread, event_severity::Severity, severity_reason::SeverityReason, user::User}, error::BuilderError};
+use crate::common::builder::error::BuilderError;
 
-use super::{exception::Exception, breadcrumb::Breadcrumb, request::Request, app::App, device::Device, session::EventSession, feature_flag::FeatureFlag};
+use super::{app::App, breadcrumb::Breadcrumb, device::Device, enums::severity::Severity, exception::Exception, feature_flag::FeatureFlag, request::Request, session::Session, severity_reason::SeverityReason, thread::Thread, user::User };
 
 #[derive(Debug, Default, Clone, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -12,7 +12,7 @@ pub struct Event {
     pub exceptions: Vec<Exception>,
     pub breadcrumbs: Option<Vec<Breadcrumb>>,
     pub request: Option<Request>,
-    pub threads: Option<Vec<EventThread>>,
+    pub threads: Option<Vec<Thread>>,
     pub context: Option<String>,
     pub grouping_hash: Option<String>,
     pub unhandled: Option<bool>,
@@ -22,7 +22,7 @@ pub struct Event {
     pub user: Option<User>,
     pub app: Option<App>,
     pub device: Option<Device>,
-    pub session: Option<EventSession>,
+    pub session: Option<Session>,
     pub feature_flags: Option<Vec<FeatureFlag>>,
     pub meta_data: Option<HashMap<String, String>>,
 }
@@ -69,7 +69,7 @@ impl EventBuilder {
 
     pub fn set_threads(
         &mut self,
-        threads: impl Into<Option<Vec<EventThread>>>
+        threads: impl Into<Option<Vec<Thread>>>
     ) -> &mut Self {
         self.error_event.threads = threads.into();
 
@@ -161,7 +161,7 @@ impl EventBuilder {
 
     pub fn set_session(
         &mut self,
-        session: impl Into<Option<EventSession>>
+        session: impl Into<Option<Session>>
     ) -> &mut Self {
         self.error_event.session = session.into();
 

@@ -1,15 +1,15 @@
 use serde::Serialize;
 
-use crate::error::BuilderError;
+use crate::common::builder::error::BuilderError;
 
-use super::notifier_dependencies::NotifierDependency;
+use super::dependency::Dependency;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
 pub struct Notifier {
     pub name: String,
     pub version: String,
     pub url: String,
-    pub dependencies: Option<Vec<NotifierDependency>>
+    pub dependencies: Option<Vec<Dependency>>
 }
 
 impl Notifier {
@@ -47,7 +47,7 @@ impl NotifierBuilder {
 
     pub fn set_dependencies(
         &mut self,
-        dependencies: Option<Vec<NotifierDependency>>
+        dependencies: Option<Vec<Dependency>>
     ) -> &mut Self {
         self.notifier.dependencies = dependencies;
 

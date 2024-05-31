@@ -1,3 +1,5 @@
 pub mod builder;
-pub mod traits;
 pub mod cobbler;
+pub mod client;
+pub mod error;
+pub mod traits;

@@ -1,9 +1,18 @@
+use std::ops::{Deref, DerefMut};
+
 #[cfg(feature = "ureq")]
 use ureq::AgentBuilder;
 
-use crate::{common::builder::client_builder_internal::ClientBuilderInternal, session::notifier::Notifier};
+use crate::common::builder::client_builder_internal::ClientBuilderInternal;
+use crate::common::traits::sync_decider::SyncDeciderInternal;
+use super::payload::events::app::App;
+use super::payload::events::enums::severity::Severity;
+use super::payload::events::exception::Exception;
+use super::payload::events::stack_trace::StackTrace;
+use super::reqwest::builder::decider::ReqwestErrorDecider;
+use super::ureq::builder::sync::ClientBuilderUreqErrorSync;
 
-use super::payload::event::Event;
+use super::payload::{Event, Notifier};
 
 /// Builder specific to the BugSnag error-reporting API
 #[derive(Clone, Debug)]

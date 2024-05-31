@@ -1,7 +1,9 @@
+use crate::common::client::client_type::ClientType;
+
 /// Options struct common to all BugSnag client builders in this library.
 #[derive(Clone, Debug)]
 pub struct BuilderOptions {
-    pub(crate) client_type: crate::client::ClientType,
+    pub(crate) client_type: ClientType,
     pub(crate) scheme: Option<String>,
     pub(crate) url: Option<url::Url>,
     pub(crate) host: Option<String>,

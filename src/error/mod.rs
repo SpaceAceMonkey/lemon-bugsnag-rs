@@ -1,11 +1,6 @@
-mod error;
-mod payload;
+pub mod payload;
 #[cfg(feature = "reqwest")]
-mod reqwest;
-mod ureq;
-pub use error::{
-    Error,
-    BuilderError,
-    ErrorType
-};
+pub mod reqwest;
+#[cfg(feature = "ureq")]
+pub mod ureq;
 pub mod error_client_builder_internal;

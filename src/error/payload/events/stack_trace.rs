@@ -2,10 +2,8 @@ use std::path::Path;
 
 use backtrace::{Symbol, SymbolName};
 use serde::Serialize;
-
-use crate::error::BuilderError;
-
-use super::{stack_trace_code::StackTraceCode};
+use crate::common::builder::error::BuilderError;
+use super::stack_trace_code::StackTraceCode;
 
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]

@@ -4,15 +4,7 @@ use reqwest::{
     ClientBuilder,
 };
 
-use crate::{error::{Error, BuilderError}, event::{
-    notifier::Notifier, error_payload::{error::Event, Payload},
-}};
-use crate::client::builder::cobbler::Cobbler;
-use crate::client::builder::builder_options::BuilderOptions;
-use crate::client::builder::traits::backend_builder::BackendBuilderTrait;
-
-#[cfg(feature = "async")]
-use crate::client::reqwest_error_async::ReqwestErrorAsync;
+use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Notifier, Payload}, reqwest::client::non_blocking::ReqwestErrorAsync}};
 
 // #[cfg(feature = "sync")]
 // use super::error_sync::ClientBuilderReqwestErrorSync;

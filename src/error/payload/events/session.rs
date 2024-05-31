@@ -1,5 +1,6 @@
 use serde::Serialize;
-use crate::error::BuilderError;
+
+use crate::common::builder::error::BuilderError;
 
 #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
@@ -10,15 +11,14 @@ pub struct Session {
     pub unhandled: i64
 }
 
-// TODO: We need to consider adding support for handled & unhandled fields in Session to
-// our builders below
 #[cfg(feature = "builders-when-all-public")]
 impl Session {
     pub fn builder() -> SessionBuilder {
         SessionBuilder {
             id: None,
             started_at: None,
-            events: None,
+            handled: None,
+            unhandled: None
         }
     }
 }
@@ -27,7 +27,8 @@ impl Session {
 pub struct SessionBuilder {
     pub id: Option<String>,
     pub started_at: Option<String>,
-    pub events: Option<SessionEvent>
+    pub handled: Option<i64>,
+    pub unhandled: Option<i64>
 }
 
 #[cfg(feature = "builders-when-all-public")]
@@ -44,8 +45,14 @@ impl SessionBuilder {
         self
     }
 
-    pub fn set_events<'a>(&mut self, events: impl Into<Option<SessionEvent>>) -> &mut Self {
-        self.events = events.into();
+    pub fn set_handled(&mut self, handled: impl Into<Option<i64>>) -> &mut Self {
+        self.handled = handled.into();
+
+        self
+    }
+
+    pub fn set_unhandled(&mut self, unhandled: impl Into<Option<i64>>) -> &mut Self {
+        self.unhandled = unhandled.into();
 
         self
     }
@@ -61,15 +68,20 @@ impl SessionBuilder {
             missing_fields.push("started_at");
         }
 
-        if self.events.is_none() {
-            missing_fields.push("events");
+        if self.handled.is_none() {
+            missing_fields.push("handled");
+        }
+
+        if self.unhandled.is_none() {
+            missing_fields.push("unhandled");
         }
 
         if missing_fields.len() == 0 {
             Ok(Session {
                 id: self.id.clone().unwrap(),
                 started_at: self.started_at.clone().unwrap(),
-                events: self.events.clone().unwrap(),
+                handled: self.handled.unwrap(),
+                unhandled: self.unhandled.unwrap(),
             })
         } else {
             Err(BuilderError::MissingField("Event Session Builder", missing_fields))

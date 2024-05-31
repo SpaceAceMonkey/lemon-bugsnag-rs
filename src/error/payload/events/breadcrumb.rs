@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use serde::Serialize;
-use crate::error::BuilderError;
+
+use crate::common::builder::error::BuilderError;
 
 use super::enums::breadcrumb_type::BreadcrumbType;
 

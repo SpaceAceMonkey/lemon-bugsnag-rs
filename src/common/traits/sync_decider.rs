@@ -1,5 +1,5 @@
-use super::{reqwest::{error_async::ClientBuilderReqwestErrorAsync, error_sync::ClientBuilderReqwestErrorSync, session_async::ClientBuilderReqwestSessionAsync}, ErrorClientBuilderInternal};
-use crate::client::builder::builder::ClientBuilderInternal;
+use crate::{common::builder::client_builder_internal::ClientBuilderInternal, error::error_client_builder_internal::ErrorClientBuilderInternal};
+use reqwest::ClientBuilder as ReqwestClientBuilder;
 
 /// Trait to implement on clients whose networking library
 /// supports both synchronous and asynchronous requests.
