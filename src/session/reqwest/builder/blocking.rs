@@ -1,0 +1,76 @@
+use reqwest::{blocking::ClientBuilder as ClientBuilderSync, header::{HeaderMap, HeaderName, HeaderValue}};
+
+use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, session::{payload::{notifier::Notifier, Payload}, reqwest::client::blocking::ReqwestSessionSync}};
+
+pub struct ClientBuilderReqwestSessionSync {
+    pub client_builder: ClientBuilderSync,
+    pub(crate) options: BuilderOptions,
+    pub(crate) api_key: Option<String>,
+    pub(crate) payload_version: String,
+    pub(crate) notifier: Option<Notifier>
+}
+
+impl BackendBuilderTrait<ReqwestSessionSync, Error> for ClientBuilderReqwestSessionSync {
+    fn build(mut self) -> 
+        Result<ReqwestSessionSync, Error>
+    {
+        let mut missing_fields: Vec<&str> = Vec::new();
+
+        let headers = self.options.headers.as_mut().unwrap();
+        if self.api_key.is_some() {
+            headers.insert(
+                "Bugsnag-Api-Key".to_string(),
+                self.api_key.clone().unwrap()
+            );
+        }
+
+        headers.insert("Bugsnag-Payload-Version".into(), self.payload_version.clone());
+
+        // We check the headers and not self.api_key because it is possible for
+        // the user to have directly set the API key in the headers, bypassing
+        // set_api_key().
+        if !headers.contains_key("Bugsnag-Api-Key") {
+            missing_fields.push("api_key");
+        }
+
+        if self.notifier.is_none() {
+            missing_fields.push("notifier");
+        }
+
+
+        // Self::configure_client(&self.options, &mut self.client_builder);
+        if missing_fields.len() == 0 {
+            let client =
+                self.client_builder
+                .default_headers(self.options.headers.as_ref().unwrap().into_iter().map(
+                    |(header_name, header_value)| {
+                        (
+                            HeaderName::from_bytes(
+                                header_name.as_bytes()
+                            ).unwrap(),
+                            HeaderValue::from_str(&header_value).unwrap()
+                        )
+                    }
+                ).collect::<HeaderMap>())
+                .build()?;
+
+            let payload = Payload {
+                notifier: self.notifier.unwrap(),
+                app: todo!(),
+                device: todo!(),
+                sessions: todo!(),
+                session_counts: todo!(),
+            };
+
+            let url = Cobbler::cobble(self.options)?;
+
+            Ok(ReqwestSessionSync {
+                url,
+                client,
+                payload 
+            })
+        } else {
+            Err(BuilderError::MissingField("BackendBuilderTrait<ReqwestSessionSync, Error>", missing_fields).into())
+        }
+    }
+}
