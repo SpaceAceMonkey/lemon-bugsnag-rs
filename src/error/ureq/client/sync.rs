@@ -1,7 +1,7 @@
 use ureq::{Error as UreqError, Request, Response};
 use url::Url;
 
-use crate::{common::traits::client::{ClientTrait, ClientTraitSync}, error::payload::Payload};
+use crate::{common::traits::{client_trait::ClientTrait, client_trait_sync::ClientTraitSync}, error::payload::Payload};
 
 #[derive(Debug)]
 pub struct UreqErrorSync {

@@ -1,7 +1,8 @@
-use std::{collections::HashMap, ops::{Deref, DerefMut}};
+use std::collections::HashMap;
 use url::Url;
 
 use crate::{common::client::client_type::ClientType, error::error_client_builder_internal::ErrorClientBuilderInternal};
+use crate::session::session_client_builder_internal::SessionClientBuilderInternal;
 
 use super::builder_options::BuilderOptions;
 
@@ -14,6 +15,7 @@ pub struct ClientBuilder;
 impl ClientBuilder {
     /// Return a client builder for the BugSnag error-reporting
     /// API using sane defaults.
+    #[cfg(feature = "error-client")]
     pub fn error() -> ErrorClientBuilderInternal {
         ErrorClientBuilderInternal {
             builder_internal: ClientBuilderInternal {
@@ -37,7 +39,9 @@ impl ClientBuilder {
 
     /// Return a client builder for the BugSnag session API
     /// using sane defaults.
+    #[cfg(feature = "session-client")]
     pub fn session(self) -> SessionClientBuilderInternal {
+
         let mut headers: HashMap<String, String> = HashMap::new();
         headers.insert("Bugsnag-Payload-Version".into(), "1.0".into());
 
@@ -233,38 +237,6 @@ impl ClientBuilderInternal {
         self.options.url.as_mut()
     }
 }
-
-/// Builder specific to the sessions API.
-pub struct SessionClientBuilderInternal {
-    pub(crate) builder_internal: ClientBuilderInternal
-}
-
-impl Deref for SessionClientBuilderInternal {
-    type Target = ClientBuilderInternal;
-
-    fn deref(&self) -> &Self::Target {
-        &self.builder_internal
-    }
-}
-
-impl DerefMut for SessionClientBuilderInternal {
-    fn deref_mut(&mut self) -> &mut Self::Target {
-        &mut self.builder_internal
-    }
-}
-
-impl SessionClientBuilderInternal {
-    pub fn reqwest (self) {
-
-    }
-}
-
-
-
-
-
-
-
 
 ////////////////
 // Tests

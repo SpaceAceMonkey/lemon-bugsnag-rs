@@ -1,4 +1,3 @@
-#[cfg(feature = "reqwest")]
 use reqwest::{
     header::{HeaderMap, HeaderName, HeaderValue},
     ClientBuilder,
@@ -6,10 +5,6 @@ use reqwest::{
 
 use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Notifier, Payload}, reqwest::client::non_blocking::ReqwestErrorAsync}};
 
-// #[cfg(feature = "sync")]
-// use super::error_sync::ClientBuilderReqwestErrorSync;
-
-#[cfg(feature = "async")]
 pub struct ClientBuilderReqwestErrorAsync {
     pub client_builder: ClientBuilder,
     pub(crate) options: BuilderOptions,
@@ -19,7 +14,6 @@ pub struct ClientBuilderReqwestErrorAsync {
     pub(crate) events: Option<Vec<Event>>,
 }
 
-#[cfg(feature = "async")]
 impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestErrorAsync {
     fn build(mut self) -> Result<ReqwestErrorAsync, Error> {
         let mut missing_fields: Vec<&str> = Vec::new();

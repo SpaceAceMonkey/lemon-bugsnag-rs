@@ -3,7 +3,7 @@ use utility::get_error_client_builder;
 
 #[cfg(all(feature = "reqwest", feature = "sync"))]
 mod reqwest_sync {
-    use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client::ClientTraitSync, sync_decider::SyncDeciderTrait}}, error::payload::events::enums::severity::Severity};
+    use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client_trait_sync::ClientTraitSync, sync_decider::SyncDeciderTrait}}, error::payload::events::enums::severity::Severity};
 
     use super::*;
 
@@ -45,7 +45,7 @@ mod reqwest_sync {
 }
 
 mod ureq_sync {
-    use lemon_bugsnag_rs::common::traits::{backend_builder::BackendBuilderTrait, client::ClientTraitSync};
+    use lemon_bugsnag_rs::common::traits::{backend_builder::BackendBuilderTrait, client_trait_sync::ClientTraitSync};
 
     use crate::utility::get_error_client_builder;
 

@@ -1,8 +1,6 @@
 use serde::Serialize;
 
-use crate::session::app::App;
-
-use super::{device::Device, notifier::Notifier, session_count::SessionCount, sessions::Session};
+use super::{app::App, device::Device, notifier::Notifier, session_count::SessionCount, sessions::Session};
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]

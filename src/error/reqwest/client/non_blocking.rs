@@ -1,7 +1,7 @@
 use reqwest::{Client, Response};
 use url::Url;
 
-use crate::{common::{error::Error, traits::client::{ClientTrait, ClientTraitAsync}}, error::payload::Payload};
+use crate::{common::{error::Error, traits::{client_trait::ClientTrait, client_trait_async::ClientTraitAsync}}, error::payload::Payload};
 
 
 #[derive(Debug)]

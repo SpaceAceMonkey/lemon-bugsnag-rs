@@ -2,12 +2,10 @@ use crate::common::traits::sync_decider::{SyncDeciderInternal, SyncDeciderTrait}
 use super::{blocking::ClientBuilderReqwestErrorSync, non_blocking::ClientBuilderReqwestErrorAsync};
 use reqwest::{blocking::ClientBuilder as ReqwestBlockingClientBuilder, ClientBuilder as ReqwestClientBuilder};
 
-#[cfg(feature = "reqwest")]
 pub struct ReqwestErrorDecider {
     pub(crate) internal: SyncDeciderInternal
 }
 
-#[cfg(feature = "reqwest")]
 impl SyncDeciderTrait<ClientBuilderReqwestErrorAsync, ClientBuilderReqwestErrorSync>
     for ReqwestErrorDecider
 {

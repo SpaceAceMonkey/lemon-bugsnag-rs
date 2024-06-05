@@ -2,7 +2,7 @@ mod utility;
 
 #[cfg(all(feature = "reqwest", feature = "sync"))]
 mod reqwest_sync {
-    use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client::ClientTraitSync, sync_decider::SyncDeciderTrait}}, error::payload::events::enums::severity::Severity};
+    use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client_trait_sync::ClientTraitSync, sync_decider::SyncDeciderTrait}}, error::payload::events::enums::severity::Severity};
 
     use crate::utility::get_error_client_builder;
 
@@ -45,7 +45,7 @@ mod reqwest_sync {
 
 #[cfg(all(feature = "reqwest", feature = "async"))]
 mod reqwest_async {
-    use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client::{ClientTraitAsync, ClientTraitSync}, sync_decider::SyncDeciderTrait}}, error::payload::events::{enums::severity::Severity, stack_trace::StackTrace}};
+    use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client_trait_async::ClientTraitAsync, client_trait_sync::ClientTraitSync, sync_decider::SyncDeciderTrait}}, error::payload::events::{enums::severity::Severity, stack_trace::StackTrace}};
 
     use crate::utility::get_error_client_builder;
 
