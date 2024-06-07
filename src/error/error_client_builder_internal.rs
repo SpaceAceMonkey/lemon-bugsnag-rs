@@ -1,17 +1,9 @@
 use std::ops::{Deref, DerefMut};
-
-#[cfg(feature = "ureq")]
-use ureq::AgentBuilder;
-
 use crate::common::builder::client_builder_internal::ClientBuilderInternal;
-use crate::common::traits::sync_decider::SyncDeciderInternal;
 use super::payload::events::app::App;
 use super::payload::events::enums::severity::Severity;
 use super::payload::events::exception::Exception;
 use super::payload::events::stack_trace::StackTrace;
-use super::reqwest::builder::decider::ReqwestErrorDecider;
-use super::ureq::builder::sync::ClientBuilderUreqErrorSync;
-
 use super::payload::{Event, Notifier};
 
 /// Builder specific to the BugSnag error-reporting API
@@ -23,29 +15,6 @@ pub struct ErrorClientBuilderInternal {
 }
 
 impl ErrorClientBuilderInternal {
-    #[cfg(feature = "reqwest")]
-    pub fn reqwest(self) -> ReqwestErrorDecider {
-        ReqwestErrorDecider {
-            internal: SyncDeciderInternal {
-                builder: self.clone(),
-            },
-        }
-    }
-
-    #[cfg(feature = "ureq")]
-    pub fn ureq(self) -> ClientBuilderUreqErrorSync {
-        ClientBuilderUreqErrorSync {
-            client_builder: AgentBuilder::new(),
-            options: self.options.clone(),
-            api_key: self.api_key.clone(),
-            payload_version: self.payload_version_override.clone().unwrap_or(
-                self.payload_version.clone()
-            ),
-            notifier: self.notifier.clone(),
-            events: self.events.clone()
-        }
-    }
-
     pub fn notifier(&self) -> Option<&Notifier> {
         self.notifier.as_ref()
     }

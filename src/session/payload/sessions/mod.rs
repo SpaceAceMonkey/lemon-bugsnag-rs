@@ -1,4 +1,4 @@
-mod session;
+pub mod session;
 pub use session::Session;
-mod user;
+pub mod user;
 pub use user::User;
