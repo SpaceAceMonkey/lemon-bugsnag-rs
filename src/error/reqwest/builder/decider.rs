@@ -1,9 +1,9 @@
-use crate::common::traits::sync_decider::{SyncDeciderInternal, SyncDeciderTrait};
+use crate::{common::traits::sync_decider::SyncDeciderTrait, error::error_client_builder_internal::ErrorClientBuilderInternal};
 use super::{blocking::ClientBuilderReqwestErrorSync, non_blocking::ClientBuilderReqwestErrorAsync};
 use reqwest::{blocking::ClientBuilder as ReqwestBlockingClientBuilder, ClientBuilder as ReqwestClientBuilder};
 
 pub struct ReqwestErrorDecider {
-    pub(crate) internal: SyncDeciderInternal
+    pub(crate) builder: ErrorClientBuilderInternal
 }
 
 impl SyncDeciderTrait<ClientBuilderReqwestErrorAsync, ClientBuilderReqwestErrorSync>
@@ -13,13 +13,13 @@ impl SyncDeciderTrait<ClientBuilderReqwestErrorAsync, ClientBuilderReqwestErrorS
     fn blocking(self) -> ClientBuilderReqwestErrorSync {
         ClientBuilderReqwestErrorSync {
             client_builder: ReqwestBlockingClientBuilder::default(),
-            options: self.internal.builder.options.clone(),
-            api_key: self.internal.builder.api_key.clone(),
-            payload_version: self.internal.builder.payload_version_override.clone().unwrap_or(
-                self.internal.builder.payload_version.clone()
+            options: self.builder.options.clone(),
+            api_key: self.builder.api_key.clone(),
+            payload_version: self.builder.payload_version_override.clone().unwrap_or(
+                self.builder.payload_version.clone()
             ),
-            notifier: self.internal.builder.notifier.clone(),
-            events: self.internal.builder.events.clone()
+            notifier: self.builder.notifier.clone(),
+            events: self.builder.events.clone()
         }
     }
 
@@ -27,13 +27,13 @@ impl SyncDeciderTrait<ClientBuilderReqwestErrorAsync, ClientBuilderReqwestErrorS
     fn non_blocking(self) -> ClientBuilderReqwestErrorAsync {
         ClientBuilderReqwestErrorAsync {
             client_builder: ReqwestClientBuilder::default(),
-            options: self.internal.builder.options.clone(),
-            api_key: self.internal.builder.api_key.clone(),
-            payload_version: self.internal.builder.payload_version_override.clone().unwrap_or(
-                self.internal.builder.payload_version.clone()
+            options: self.builder.options.clone(),
+            api_key: self.builder.api_key.clone(),
+            payload_version: self.builder.payload_version_override.clone().unwrap_or(
+                self.builder.payload_version.clone()
             ),
-            notifier: self.internal.builder.notifier,
-            events: self.internal.builder.events,
+            notifier: self.builder.notifier,
+            events: self.builder.events,
         }
     }
 }

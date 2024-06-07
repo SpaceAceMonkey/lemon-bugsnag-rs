@@ -14,7 +14,3 @@ pub trait SyncDeciderTrait<A, S>
     #[cfg(feature = "sync")]
     fn blocking(self) -> S;
 }
-
-pub struct SyncDeciderInternal {
-    pub(crate) builder: ErrorClientBuilderInternal
-}
