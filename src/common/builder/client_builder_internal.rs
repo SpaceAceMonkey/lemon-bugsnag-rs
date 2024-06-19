@@ -59,7 +59,12 @@ impl ClientBuilder {
                 api_key: None,
                 payload_version: "1.0".into(),
                 payload_version_override: None,
-            }
+            },
+            notifier: None,
+            app: None,
+            device: None,
+            sessions: None,
+            session_counts: None
         }
     }
 }

@@ -1,14 +1,18 @@
 use reqwest::{blocking::ClientBuilder as ClientBuilderSync, header::{HeaderMap, HeaderName, HeaderValue}};
 
-use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, session::{payload::{notifier::Notifier, Payload}, reqwest::client::blocking::ReqwestSessionSync}};
+use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, session::{payload::{app::App, device::Device, notifier::Notifier, session_count::SessionCount, sessions::Session, Payload}, reqwest::client::blocking::ReqwestSessionSync}};
 
 pub struct ClientBuilderReqwestSessionSync {
     pub client_builder: ClientBuilderSync,
     pub(crate) options: BuilderOptions,
     pub(crate) api_key: Option<String>,
     pub(crate) payload_version: String,
-    pub(crate) notifier: Option<Notifier>
-}
+    pub(crate) notifier: Option<Notifier>,
+    pub(crate) app: Option<App>,
+    pub(crate) device: Option<Device>,
+    pub(crate) sessions: Option<Vec<Session>>,
+    pub(crate) session_counts: Option<Vec<SessionCount>>
+    }
 
 impl BackendBuilderTrait<ReqwestSessionSync, Error> for ClientBuilderReqwestSessionSync {
     fn build(mut self) -> 
@@ -56,10 +60,10 @@ impl BackendBuilderTrait<ReqwestSessionSync, Error> for ClientBuilderReqwestSess
 
             let payload = Payload {
                 notifier: self.notifier.unwrap(),
-                app: todo!(),
-                device: todo!(),
-                sessions: todo!(),
-                session_counts: todo!(),
+                app: self.app,
+                device: self.device,
+                sessions: self.sessions,
+                session_counts: self.session_counts,
             };
 
             let url = Cobbler::cobble(self.options)?;

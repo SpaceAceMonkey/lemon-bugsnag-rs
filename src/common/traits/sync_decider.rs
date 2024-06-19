@@ -1,5 +1,3 @@
-use crate::error::error_client_builder_internal::ErrorClientBuilderInternal;
-
 /// Trait to implement on clients whose networking library
 /// supports both synchronous and asynchronous requests.
 /// A = Asynchronous client builder
