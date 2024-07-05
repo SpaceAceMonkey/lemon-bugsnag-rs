@@ -7,7 +7,7 @@ use crate::{common::traits::{client_trait::ClientTrait, client_trait_sync::Clien
 pub struct UreqErrorSync {
     pub url: Url,
     pub request: Request,
-    pub payload: Payload
+    pub (crate) payload: Payload
 }
 
 impl ClientTrait for UreqErrorSync {}

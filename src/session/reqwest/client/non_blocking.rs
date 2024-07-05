@@ -8,7 +8,7 @@ use crate::{common::{error::Error, traits::{client_trait::ClientTrait, client_tr
 pub struct ReqwestSessionAsync {
     pub url: Url,
     pub client: Client,
-    pub payload: Payload
+    pub (crate) payload: Payload
 }
 
 impl ClientTrait for ReqwestSessionAsync{}
