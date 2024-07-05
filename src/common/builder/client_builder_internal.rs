@@ -40,7 +40,7 @@ impl ClientBuilder {
     /// Return a client builder for the BugSnag session API
     /// using sane defaults.
     #[cfg(feature = "session-client")]
-    pub fn session(self) -> SessionClientBuilderInternal {
+    pub fn session() -> SessionClientBuilderInternal {
 
         let mut headers: HashMap<String, String> = HashMap::new();
         headers.insert("Bugsnag-Payload-Version".into(), "1.0".into());
