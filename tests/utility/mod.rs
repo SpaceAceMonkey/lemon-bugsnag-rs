@@ -16,7 +16,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
     cb.set_notifier(
         ErrorNotifier::builder()
             .set_name("Our client test")
-            .set_version("2.0")
+            .set_version("0.1.0")
             .set_url(Url::parse("https://dev.null/").unwrap())
             .set_dependencies(
                 Some([
@@ -33,7 +33,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
         [
             Event::builder()
                 .set_app(
-                    EventsApp::default()
+                    EventsApp::builder().set_version("").set_version_code(1).build()
                 )
                 .set_exceptions(
                     Exception::builder()

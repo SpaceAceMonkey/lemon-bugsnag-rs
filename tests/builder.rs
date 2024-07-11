@@ -1,19 +1,31 @@
 mod utility;
 
-#[cfg(all(feature = "reqwest", feature = "sync"))]
-mod reqwest_sync {
-    use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client_trait_sync::ClientTraitSync, sync_decider::SyncDeciderTrait}}, error::payload::events::enums::severity::Severity};
+#[cfg(all(feature = "reqwest", feature = "sync", feature = "error-client"))]
+mod reqwest_error_sync {
+    use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client_trait_sync::ClientTraitSync, sync_decider::SyncDeciderTrait}}, error::payload::events::{enums::severity::Severity, session::Session}};
 
-    use crate::utility::get_error_client_builder;
+    use crate::utility::{extract_event_at_index, get_error_client_builder};
 
     #[test]
-    pub fn test_reqwest_sync() {
-        let mut rq = get_error_client_builder().reqwest().blocking().build().unwrap();
+    pub fn test_reqwest_error_sync() {
+        // let mut rq = get_error_client_builder().reqwest().blocking().build().unwrap();
+        let mut rq = get_error_client_builder();
+        let mut event = extract_event_at_index(&get_error_client_builder(), 0);
+        let mut session = Session::builder().set_id("1234").set_started_at("123456").set_handled(0).set_unhandled(0).build().unwrap();
+        // let mut session = event.session.unwrap();
+        // session.id = "1234".to_string();
+        
+
+        // let mut app = 
+        event.session = Some(session);
+        rq.set_events(event);
+        let mut rq = rq.reqwest().blocking().build().unwrap();
+
         let result = rq.send();
 
         match result {
             Ok(_) => {
-                println!("Payload sent successfully.");
+                println!("Error Payload sent successfully.");
             }
             Err(error) => {
                 println!("Encountered error type {}", error);
@@ -43,14 +55,14 @@ mod reqwest_sync {
     }
 }
 
-#[cfg(all(feature = "reqwest", feature = "async"))]
-mod reqwest_async {
+#[cfg(all(feature = "reqwest", feature = "async", feature = "error-client"))]
+mod reqwest_error_async {
     use lemon_bugsnag_rs::{common::{builder::client_builder_internal::ClientBuilder, traits::{backend_builder::BackendBuilderTrait, client_trait_async::ClientTraitAsync, client_trait_sync::ClientTraitSync, sync_decider::SyncDeciderTrait}}, error::payload::events::{enums::severity::Severity, stack_trace::StackTrace}};
 
     use crate::utility::get_error_client_builder;
 
     #[tokio::test]
-    async fn test_request_async() {
+    async fn test_request_error_async() {
         let mut builder = get_error_client_builder();
 
         match builder.events_mut() {
@@ -122,6 +134,47 @@ mod reqwest_async {
         while let Some(_) = set.join_next().await {}
         let builder = am.lock().unwrap();
         assert_eq!(port + iterations, builder.port().unwrap())
+    }
+}
+
+#[cfg(all(feature = "reqwest", feature = "sync", feature = "session-client"))]
+mod reqwest_session_sync {
+    use lemon_bugsnag_rs::common::builder::client_builder_internal::ClientBuilder;
+    use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
+    use lemon_bugsnag_rs::common::traits::{backend_builder::BackendBuilderTrait, sync_decider::SyncDeciderTrait};
+    use lemon_bugsnag_rs::session::reqwest::client::blocking::ReqwestSessionSync;
+    use reqwest::blocking::Response;
+
+    use crate::utility::get_session_client_builder;
+
+    #[test]
+    pub fn test_request_session_sync() {
+        let cb = get_session_client_builder();
+        let mut client = cb.reqwest().blocking().build().unwrap();
+
+        match client.send() {
+            Ok(_) => {
+                println!("Session Payload sent successfully.");
+            }
+            Err(error) => {
+                println!("Encountered error type {}", error);
+            }
+        }
+    }
+
+    #[test]
+    pub fn test_configure() {
+        let mut cb = ClientBuilder::session();
+
+        cb.configure(
+            "API_KEY",
+            "Session Notifier",
+            "0.0.1"
+        );
+
+        let result = cb.reqwest().blocking().build().unwrap().send();
+
+        assert!(result.is_ok());
     }
 }
 
