@@ -4,25 +4,19 @@ use crate::common::error::{Error, ErrorType};
 
 #[derive(Debug)]
 pub enum BuilderError<'a> {
-    MissingField(&'a str, Vec<&'a str>)
+    MissingField(&'a str, Vec<&'a str>),
+    ConflictingField(&'a str, Vec<&'a str>)
 }
 
 impl<'a> Display for BuilderError<'a> {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             BuilderError::MissingField(struct_name, fields) => {
-                write!(f, "Struct {} is missing required field(s) {}", struct_name, fields.join(", "))
+                write!(f, "Struct {} is missing required field(s) {}.", struct_name, fields.join(", "))
             },
+            BuilderError::ConflictingField(struct_name, fields) => {
+                write!(f, "Struct {} has conflicting fields. You may only specify one of {}.", struct_name, fields.join(", "))
+            }
         }
     }
-}
-
-impl<'a> From<BuilderError<'a>> for Error {
-  fn from(builder_error: BuilderError) -> Self {
-      Error::new(
-          ErrorType::ClientBuildError,
-          builder_error.to_string(),
-          None
-      )
-  }
 }

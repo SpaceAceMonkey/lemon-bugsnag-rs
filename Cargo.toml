@@ -4,28 +4,29 @@ version = "0.1.0"
 edition = "2021"
 
 [features]
-default = ["sync", "async", "builders-when-all-public", "mutable-getters", "reqwest", "dep:tokio", "ureq", "error-client", "session-client"]
 async = ["dep:tokio", "dep:async-trait"]
 builders-when-all-public = []
+default = ["sync", "async", "builders-when-all-public", "mutable-getters", "reqwest", "dep:tokio", "ureq", "error-client", "session-client"]
+error-client = []
 mutable-getters = []
 reqwest = ["dep:reqwest"]
+session-client = []
 sync = []
 ureq = ["dep:ureq", "sync"]
-error-client = []
-session-client = []
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-reqwest = { version = "0.11", features = ["rustls", "json", "blocking"], optional = true }
-rustls = "0.21"
-serde_json = "1.0"
-serde = { version = "1.0", features = ["derive"] }
-url = "2.4.1"
-futures = "0.3.1"
-ureq = { version = "2.9.7", features = ["json"], optional = true }
-
-bugsnag = "0.2.1"
-tokio = { version = "1", features = ["full"], optional = true }
 async-trait = { version = "0.1.74", optional = true }
 backtrace = "0.3"
+chrono = "0.4"
+futures = "0.3.1"
+reqwest = { version = "0.11", features = ["rustls", "json", "blocking"], optional = true }
+rustls = "0.21"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"], optional = true }
+ureq = { version = "2.9.7", features = ["json"], optional = true }
+url = "2.4.1"
+
+bugsnag = "0.2.1"

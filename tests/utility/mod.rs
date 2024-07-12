@@ -97,7 +97,7 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
 
     // TODO: Using the same API key as error API here, but are keys for both API the same?
     cb
-        .set_host("https://sessions.bugsnag.com/")
+        .set_host("sessions.bugsnag.com")
         .set_scheme("https")
         .set_api_key("API_KEY");
     cb
@@ -105,18 +105,18 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
             SessionNotifier::builder()
                 .set_name("Session Notifier Test")
                 .set_url(Url::parse("https://dev.null/").unwrap().as_str())
-                .set_version("2.0")
+                .set_version("2.4.8")
                 .build().unwrap()
-        ).set_app(
+        )/*.set_app(
             SessionApp::builder()
                 .set_app_type("Rails Test App")
-                .set_bundle_version("123")
+                // .set_bundle_version("123")
                 .set_code_bundle_id("1-2-3")
-                .set_release_stage("Test")
-                .set_version("1.4.7")
+                .set_release_stage("production")
+                .set_version("1.2.4")
                 .set_version_code(123)
                 .build()
-        ).set_device(
+        )*/.set_device(
             Device::builder()
                 .set_hostname("Test host")
                 .set_id("f4sc79aC709")
@@ -195,14 +195,14 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
                     )
                     .build().unwrap()
             ].into())
-        ).set_session_counts(
+        )/*.set_session_counts(
             Some([
                 SessionCount::builder()
                     .set_sessions_started(9)
                     .set_started_at("12:00:00")
                     .build().unwrap()
             ].into())
-        )
+        )*/
     ;
 
     cb

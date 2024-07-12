@@ -11,6 +11,12 @@ pub struct ReqwestSessionAsync {
     pub (crate) payload: Payload
 }
 
+impl ReqwestSessionAsync {
+    pub fn payload(&self) -> Payload {
+        self.payload.clone()
+    }
+}
+
 impl ClientTrait for ReqwestSessionAsync{}
 
 #[async_trait::async_trait]

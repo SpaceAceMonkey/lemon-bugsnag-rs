@@ -5,6 +5,8 @@ use reqwest::Error as ReqwestError;
 
 use serde_json::Error as JsonError;
 
+use super::builder::error::BuilderError;
+
 #[derive(Debug)]
 pub enum ErrorType {
     ClientBuildError,
@@ -41,13 +43,33 @@ impl Display for Error {
 
 impl StdError for Error {}
 
+impl<'a> From<BuilderError<'a>> for Error {
+    fn from(builder_error: BuilderError) -> Self {
+        Error::new(
+            ErrorType::ClientBuildError,
+            builder_error.to_string(),
+            None
+        )
+    }
+}
+
+#[cfg(feature = "reqwest")]
+impl Into<Vec<Error>> for Error {
+    fn into(self) -> Vec<Error> {
+        let mut vector = Vec::new();
+        vector.push(self);
+
+        vector
+    }
+}
+
 #[cfg(feature = "reqwest")]
 impl From<ReqwestError> for Error {
     fn from(error: ReqwestError) -> Self {
         if error.is_builder() {
             Error::new(
                 ErrorType::ClientBuildError, 
-                error.to_string(), 
+                error.to_string(),
                 Some(Box::new(error)))
                 
         }
@@ -75,5 +97,44 @@ impl From<JsonError> for Error {
 impl From<url::ParseError> for Error {
     fn from(error: url::ParseError) -> Self {
         Error::new(ErrorType::ClientBuildError, error.to_string(), Some(Box::new(error)))
+    }
+}
+
+#[derive(Debug, Default)]
+pub struct ErrorStack {
+    pub errors: Vec<Error>
+}
+
+impl Display for ErrorStack {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        for error in &self.errors {
+            write!(f, "{}\n", error)?;
+        }
+
+        Ok(())
+    }
+}   
+
+impl StdError for ErrorStack {}
+
+impl From<Error> for ErrorStack {
+    fn from(error: Error) -> Self {
+        let mut vector = Vec::new();
+        vector.push(error);
+
+        ErrorStack { errors: vector }
+    }
+}
+
+#[cfg(feature = "reqwest")]
+impl From<ReqwestError> for ErrorStack {
+    fn from(error: ReqwestError) -> Self {
+        Error::from(error).into()
+    }
+}
+
+impl<'a> From<BuilderError<'a>> for ErrorStack {
+    fn from(builder_error: BuilderError) -> Self {
+        Error::from(builder_error).into()
     }
 }

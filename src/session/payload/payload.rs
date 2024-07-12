@@ -7,7 +7,7 @@ use super::{app::App, device::Device, notifier::Notifier, session_count::Session
 // than in the client level.
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub (crate) struct Payload {
+pub struct Payload {
   pub notifier: Notifier,
   pub app: Option<App>,
   pub device: Option<Device>,
