@@ -56,13 +56,6 @@ impl BackendBuilderTrait<ReqwestSessionAsync, ErrorStack> for ClientBuilderReqwe
             missing_fields.push("api_key");
         }
 
-        // Ideally, this would be set at the moment send() is called. However, doing that
-        // would require us to build the client inside the send() function, because once
-        // the client is built, you cannot modify the headers. This is just how Reqwest
-        // works.
-        let time = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Millis, true);
-        headers.insert("Bugsnag-Sent-At".into(), time);
-
         if self.notifier.is_none() {
             missing_fields.push("notifier");
         }

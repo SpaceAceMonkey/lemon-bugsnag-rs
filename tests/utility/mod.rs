@@ -107,7 +107,7 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
                 .set_url(Url::parse("https://dev.null/").unwrap().as_str())
                 .set_version("2.4.8")
                 .build().unwrap()
-        )/*.set_app(
+        ).set_app(
             SessionApp::builder()
                 .set_app_type("Rails Test App")
                 // .set_bundle_version("123")
@@ -116,7 +116,7 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
                 .set_version("1.2.4")
                 .set_version_code(123)
                 .build()
-        )*/.set_device(
+        ).set_device(
             Device::builder()
                 .set_hostname("Test host")
                 .set_id("f4sc79aC709")
@@ -181,28 +181,34 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
                 )
                 .set_user_agent("Fake user agent")
                 .build()
-        ).set_sessions(
-            Some([
-                Session::builder()
-                    .set_id("123abc")
-                    .set_started_at("12:00:00")
-                    .set_user(
-                        User::builder()
-                            .set_email("abc@yahoo.com")
-                            .set_id("123")
-                            .set_name("Jonh Doe")
-                            .build()
-                    )
-                    .build().unwrap()
-            ].into())
-        )/*.set_session_counts(
+        )
+        // .set_sessions(
+        //     Some([
+        //         Session::builder()
+        //             .set_id("123abc")
+        //             .set_started_at("12:00:00")
+        //             .set_user(
+        //                 User::builder()
+        //                     .set_email("abc@yahoo.com")
+        //                     .set_id("123")
+        //                     .set_name("Jonh Doe")
+        //                     .build()
+        //             )
+        //             .build().unwrap()
+        //     ].into())
+        // )
+        .set_session_counts(
             Some([
                 SessionCount::builder()
-                    .set_sessions_started(9)
+                    .set_sessions_started(7)
                     .set_started_at("12:00:00")
+                    .build().unwrap(),
+                    SessionCount::builder()
+                    .set_sessions_started(1)
+                    .set_started_at("12:10:00")
                     .build().unwrap()
             ].into())
-        )*/
+        )
     ;
 
     cb

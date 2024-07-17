@@ -140,11 +140,8 @@ mod reqwest_error_async {
 #[cfg(all(feature = "reqwest", feature = "sync", feature = "session-client"))]
 mod reqwest_session_sync {
     use lemon_bugsnag_rs::common::builder::client_builder_internal::ClientBuilder;
-    use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
     use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
     use lemon_bugsnag_rs::common::traits::{backend_builder::BackendBuilderTrait, sync_decider::SyncDeciderTrait};
-    use lemon_bugsnag_rs::session::reqwest::client::blocking::ReqwestSessionSync;
-    use reqwest::blocking::Response;
 
     use crate::utility::get_session_client_builder;
 
@@ -189,8 +186,6 @@ mod reqwest_session_async {
     pub async fn test_request_session_async() {
         let cb = get_session_client_builder();
         let mut client = cb.reqwest().non_blocking().build().unwrap();
-        println!("{}", serde_json::to_string(&client.payload()).unwrap());
-        println!("{:?}", client.client);
 
         match client.send().await {
             Ok(_) => {
