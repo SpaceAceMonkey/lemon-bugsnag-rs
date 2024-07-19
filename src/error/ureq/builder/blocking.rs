@@ -1,6 +1,6 @@
 use ureq::AgentBuilder;
 
-use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Notifier, Payload}, ureq::client::sync::UreqErrorSync}};
+use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Notifier, Payload}, ureq::client::blocking::UreqErrorSync}};
 
 
 pub struct ClientBuilderUreqErrorSync {

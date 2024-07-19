@@ -2,4 +2,4 @@
 //
 // ToDo: Think about threading. Should these or other of our structs be Sync?
 // Should we be using Arcs to wrap clients or builders?
-pub trait ClientTrait{}
+pub trait ClientTrait: Sized {}

@@ -1,7 +1,5 @@
 use std::fmt::Display;
 
-use crate::common::error::{Error, ErrorType};
-
 #[derive(Debug)]
 pub enum BuilderError<'a> {
     MissingField(&'a str, Vec<&'a str>),

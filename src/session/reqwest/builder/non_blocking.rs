@@ -7,7 +7,7 @@ use crate::{
     common::{
         builder::{builder_options::BuilderOptions, error::BuilderError},
         cobbler::Cobbler,
-        error::{Error, ErrorStack},
+        error::ErrorStack,
         traits::backend_builder::BackendBuilderTrait,
     },
     session::{

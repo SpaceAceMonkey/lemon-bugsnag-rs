@@ -182,6 +182,8 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
                 .set_user_agent("Fake user agent")
                 .build()
         )
+        // The payload can only contain one of sessions and sessiopn_counts.
+        // If both are present, no data will be registered by BugSnag.
         // .set_sessions(
         //     Some([
         //         Session::builder()
@@ -203,7 +205,7 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
                     .set_sessions_started(7)
                     .set_started_at("12:00:00")
                     .build().unwrap(),
-                    SessionCount::builder()
+                SessionCount::builder()
                     .set_sessions_started(1)
                     .set_started_at("12:10:00")
                     .build().unwrap()

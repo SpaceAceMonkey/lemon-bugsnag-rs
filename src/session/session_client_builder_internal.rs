@@ -71,6 +71,16 @@ impl SessionClientBuilderInternal {
         self
     }
 
+    pub fn add_session_count(&mut self, session_count: SessionCount) -> &mut Self {
+        if self.session_counts.is_none() {
+            self.session_counts = Some(Vec::new());
+        }
+
+        self.session_counts.as_mut().unwrap().push(session_count);
+
+        self
+    }
+    
     /// Creates a valid session payload with backtrace from a minimal
     /// configuration
     /// TODO: Barebones implementation of a configure function. Can adding

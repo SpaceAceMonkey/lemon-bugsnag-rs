@@ -45,14 +45,14 @@ mod reqwest_sync {
 }
 
 mod ureq_sync {
-    use lemon_bugsnag_rs::common::traits::{backend_builder::BackendBuilderTrait, client_trait_sync::ClientTraitSync};
+    use lemon_bugsnag_rs::{common::traits::{backend_builder::BackendBuilderTrait, client_trait_sync::ClientTraitSync}, error::payload::events::session::Session, session::payload::session_count::SessionCount};
 
-    use crate::utility::get_error_client_builder;
+    use crate::utility::{get_error_client_builder, get_session_client_builder};
 
     #[test]
-    pub fn test_sync() {
-        let mut b = get_error_client_builder();
-        match b.events_mut() {
+    pub fn ureq_sync_error() {
+        let mut cb = get_error_client_builder();
+        match cb.events_mut() {
             Some(events) => {
                 events.iter_mut().for_each(|event| {
                     event.exceptions.iter_mut().for_each(|exception| {
@@ -63,9 +63,29 @@ mod ureq_sync {
             None => ()
         }
         
-        match b.ureq().build().unwrap().send() {
+        match cb.ureq().build().unwrap().send() {
             Ok(_) => (),
             Err(_) => assert!(false, "Error sending sync request."),
         }
+    }
+
+    #[test]
+    pub fn ureq_sync_session() {
+        let mut cb = get_session_client_builder();
+
+        cb.set_session_counts(None);
+        for i in 0..4 {
+            let session_count = SessionCount::builder()
+                .set_started_at(chrono::Utc::now().to_string().as_str())
+                .set_sessions_started(i)
+                .build().unwrap();
+
+            cb.add_session_count(session_count);
+        }
+
+        assert!(
+            cb.ureq().build().unwrap().send().is_ok()
+            , "Error sending Ureq sessions payload."
+        );
     }
 }
