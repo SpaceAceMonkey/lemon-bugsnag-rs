@@ -30,3 +30,4 @@ ureq = { version = "2.9.7", features = ["json"], optional = true }
 url = "2.4.1"
 
 bugsnag = "0.2.1"
+

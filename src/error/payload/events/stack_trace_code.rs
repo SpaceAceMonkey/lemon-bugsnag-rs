@@ -240,3 +240,29 @@ where
 }
 
 
+
+
+mod tests {
+    mod error_payload {
+        use crate::error::payload::events::stack_trace_code::StackTraceCode;
+
+        #[test]
+        pub fn test_stacktrace_code_builder() {
+            let mut builder = StackTraceCode::builder();
+            builder.add(10, "PRINT HELLO")
+            .add(20, "PRINT WORLD")
+            .add(30, "GOTO 10");
+    
+            assert_eq!(builder.code().len(), 3);
+            assert_eq!("PRINT HELLO", builder.get(10).unwrap());
+            assert_eq!("PRINT WORLD", builder.get(20).unwrap());
+            assert_eq!("GOTO 10", builder.get(30).unwrap());
+    
+            builder.add(30, "The end");
+            assert_eq!(builder.code().len(), 3);
+            assert_eq!("PRINT HELLO", builder.get(10).unwrap());
+            assert_eq!("PRINT WORLD", builder.get(20).unwrap());
+            assert_eq!("The end", builder.get(30).unwrap());
+        }
+    }
+}

@@ -186,6 +186,8 @@ impl ClientBuilderInternal {
 }
 
 #[cfg(feature = "mutable-getters")]
+/// These might be going away. It turns out they don't provide as much value
+/// as we'd hoped.
 impl ClientBuilderInternal {
     pub fn api_key_mut(&mut self) -> &mut Option<String> {
         &mut self.api_key
@@ -242,9 +244,72 @@ impl ClientBuilderInternal {
     }
 }
 
+
+
+
 ////////////////
 // Tests
 ////////////////
+#[cfg(test)]
 mod test {
+    // ToDo: See hash ce3ba250b783571a9bcc3686cda9efdb5aee5743 for code
+    // and comments that illustrate the problem with moving all our
+    // structs to use &strs instead of Strings.
 
+    pub mod client_builder_internal_mutable_getters {
+        use crate::error::payload::{events::{exception::Exception, stack_trace::StackTrace}, Event};
+        use crate::test::test_utility::get_error_client_builder;
+
+        #[test]
+        pub fn test_mutable_getters() {
+            let mut builder = get_error_client_builder();
+            let from_some = "test_mutable_getters() from some";
+            let from_none: Option<String> = None;
+    
+            assert_ne!(builder.api_key(), None);
+            // match builder.api_key_mut() {
+            //     Some(api_key) => api_key = Some(from_some.to_string()),
+            //     None => (),
+            // }
+            // *endpoint = from_some.clone(),
+            //     None => {builder.set_endpoint(from_none.clone());},
+            // }
+            assert_eq!(builder.endpoint(), from_none.clone());
+    
+            *builder.endpoint_mut() = from_some.to_string().into();
+    
+            assert_eq!(builder.endpoint(), Some(from_some.into()));
+    
+            // This is not intended to be an exhaustive test. We just want to show
+            // that you can mutate pieces of the returned struct.
+            assert_ne!(builder.events(), None);
+            let exception_error_class = "test_mutable_getters() error class".to_string();
+            let event_context = "test_mutable_getters() event context";
+            let stack_trace_file = "test_mutable_getters() stack trace file".to_string();
+            let stack_trace_line_number = 128;
+            let stack_trace_method = "test_mutable_getters() stack trace method".to_string();
+            let test_events: Vec<Event> = [Event::builder().set_exceptions(
+                Exception::builder()
+                .set_error_class(exception_error_class.as_str())
+                .set_stack_trace(
+                    StackTrace::builder()
+                    .set_file(stack_trace_file.as_str())
+                    .set_line_number(stack_trace_line_number)
+                    .set_method(stack_trace_method.as_str())
+                    .build().unwrap()
+                )
+                .build().unwrap()
+            )
+            .set_context(event_context)
+            .build().unwrap()].into();
+    
+            match builder.events_mut() {
+                Some(events) => {
+                    *events = test_events.clone();
+                },
+                None => assert_eq!(true, false, "Unexpected None in events_mut().")
+            }
+            assert_eq!(builder.events(), Some(test_events))
+        }
+    }
 }
