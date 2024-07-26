@@ -240,8 +240,7 @@ where
 }
 
 
-
-
+#[cfg(test)]
 mod tests {
     mod error_payload {
         use crate::error::payload::events::stack_trace_code::StackTraceCode;

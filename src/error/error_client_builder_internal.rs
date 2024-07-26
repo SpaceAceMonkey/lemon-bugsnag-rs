@@ -45,7 +45,7 @@ impl ErrorClientBuilderInternal {
 
     /// Creates a valid error payload with backtrace from a minimal
     /// configuration.
-    pub fn configure(
+    pub fn configure<'a>(
         &mut self,
         api_key: impl Into<String>,
         error_class: impl Into<String>,
@@ -54,8 +54,8 @@ impl ErrorClientBuilderInternal {
         name: impl Into<String>,
         version: impl Into<String>,
         url: impl Into<String>,
-        app_type: Option<String>,
-        release_stage: Option<String>,
+        app_type: impl Into<Option<&'a str>>,
+        release_stage: impl Into<Option<&'a str>>,
         // Not currently used. Reserved for future implementation of
         // including/excluding paths from stack traces.
         // ToDo: Implement source directory
@@ -64,7 +64,10 @@ impl ErrorClientBuilderInternal {
         let (name, version, url)
             : (String, String, String)
             = (name.into(), version.into(), url.into());
-            
+
+        let app_type_option = app_type.into().map(|item| item.to_string());
+        let release_stage_option = release_stage.into().map(|item| item.to_string());
+
         self.api_key = Some(api_key.into());
 
         self.notifier = Some(
@@ -96,7 +99,7 @@ impl ErrorClientBuilderInternal {
             project_packages: None,
             user: None,
             app: {
-                if app_type.is_some() || release_stage.is_some() {
+                if app_type_option.is_some() || release_stage_option.is_some() {
                     Some(App {
                         id: Some(name),
                         version: Some(version),
@@ -104,8 +107,8 @@ impl ErrorClientBuilderInternal {
                         bundle_version: None,
                         code_bundle_id: None,
                         build_uuid: None,
-                        release_stage: release_stage,
-                        app_type: app_type,
+                        release_stage: release_stage_option,
+                        app_type: app_type_option,
                         dsym_uuids: None,
                         duration: None,
                         duration_in_foreground: None,
