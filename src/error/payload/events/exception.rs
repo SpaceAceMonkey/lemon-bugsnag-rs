@@ -16,18 +16,21 @@ pub struct Exception {
     pub runtime_type: Option<RuntimeType>
 }
 
+#[cfg(feature = "optional-builders")]
 impl Exception {
     pub fn builder() -> ExceptionBuilder {
         ExceptionBuilder::default()
     }
 }
 
+#[cfg(feature = "convenience-intos")]
 impl Into<Vec<Exception>> for Exception {
     fn into(self) -> Vec<Exception> {
         [self].into()
     }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Clone, Default)]
 pub struct ExceptionBuilder {
     exception: Exception,
@@ -35,6 +38,7 @@ pub struct ExceptionBuilder {
     stack_trace: Option<Vec<StackTrace>>
 }
 
+#[cfg(feature = "optional-builders")]
 impl ExceptionBuilder {
     pub fn set_error_class<'a>(&mut self, error_class: impl Into<Option<&'a str>>) -> &mut Self {
         self.error_class = error_class.into().map(|item| item.into());

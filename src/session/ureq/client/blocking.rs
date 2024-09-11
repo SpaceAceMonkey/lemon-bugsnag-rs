@@ -9,6 +9,7 @@ use crate::{
 };
 
 #[derive(Debug)]
+// Synchronous Ureq client for the BugSnag error reporting API.
 pub struct UreqSessionSync {
     pub url: Url,
     pub request: Request,

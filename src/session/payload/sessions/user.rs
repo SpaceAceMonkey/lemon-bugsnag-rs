@@ -7,7 +7,7 @@ pub struct User {
     pub email: Option<String>
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl User {
     pub fn builder() -> UserBuilder {
         UserBuilder {
@@ -20,12 +20,12 @@ impl User {
     }
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 pub struct UserBuilder {
     user: User
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl UserBuilder {
     pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {
         self.user.id = id.into().map(|item| item.into());

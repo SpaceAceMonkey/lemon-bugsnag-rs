@@ -12,7 +12,7 @@ pub struct SeverityReason {
     pub unhandled_overridden: Option<bool>
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl SeverityReason {
     pub fn builder() -> SeverityReasonBuilder {
         SeverityReasonBuilder {
@@ -25,12 +25,12 @@ impl SeverityReason {
     }
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 pub struct SeverityReasonBuilder {
     severity_reason: SeverityReason
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl SeverityReasonBuilder {
     pub fn set_severity_reason_type(
         &mut self,

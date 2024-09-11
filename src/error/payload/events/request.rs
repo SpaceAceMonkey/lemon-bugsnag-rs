@@ -13,17 +13,20 @@ pub struct Request {
     pub referer: Option<String>
 }
 
+#[cfg(feature = "optional-builders")]
 impl Request {
     pub fn builder() -> RequestBuilder {
         RequestBuilder::default()
     }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct RequestBuilder {
     request: Request
 }
 
+#[cfg(feature = "optional-builders")]
 impl RequestBuilder {
     pub fn set_client_ip<'a>(
         &mut self,

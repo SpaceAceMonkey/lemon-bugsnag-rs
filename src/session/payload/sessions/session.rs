@@ -14,12 +14,28 @@ pub struct Session {
     pub user: Option<User>
 }
 
+#[cfg(feature = "convenience-intos")]
+impl Into<Vec<Session>> for Session {
+  fn into(self) -> Vec<Session> {
+    [self].into()
+  }
+}
+
+#[cfg(feature = "convenience-intos")]
+impl Into<Option<Vec<Session>>> for Session {
+  fn into(self) -> Option<Vec<Session>> {
+    Some([self].into())
+  }
+}
+
+#[cfg(feature = "optional-builders")]
 impl Session {
   pub fn builder () -> SessionBuilder {
     SessionBuilder::default()
   }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Clone, Debug, Default)]
 pub struct SessionBuilder {
   session: Session,
@@ -27,6 +43,7 @@ pub struct SessionBuilder {
   started_at: Option<String>
 }
 
+#[cfg(feature = "optional-builders")]
 impl SessionBuilder {
   pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {
     self.id = id.into().map(|item| item.into());

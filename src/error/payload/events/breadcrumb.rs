@@ -15,18 +15,21 @@ pub struct Breadcrumb {
     pub meta_data: Option<HashMap<String, String>>
 }
 
-impl Breadcrumb {
-    pub fn builder() -> BreadcrumbBuilder {
-        BreadcrumbBuilder::default()
-    }
-}
-
+#[cfg(feature = "convenience-intos")]
 impl Into<Vec<Breadcrumb>> for Breadcrumb {
     fn into(self) -> Vec<Breadcrumb> {
         [self].into()
     }
 }
 
+#[cfg(feature = "optional-builders")]
+impl Breadcrumb {
+    pub fn builder() -> BreadcrumbBuilder {
+        BreadcrumbBuilder::default()
+    }
+}
+
+#[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct BreadcrumbBuilder {
     timestamp: String,
@@ -35,6 +38,7 @@ pub struct BreadcrumbBuilder {
     meta_data: Option<HashMap<String, String>>
 }
 
+#[cfg(feature = "optional-builders")]
 impl BreadcrumbBuilder {
     pub fn set_timestamp(
         &mut self, timestamp: impl Into<String>

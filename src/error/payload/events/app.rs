@@ -23,7 +23,7 @@ pub struct App {
     pub running_on_rosetta: Option<bool>
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl App {
     pub fn builder() -> AppBuilder {
         AppBuilder {
@@ -32,12 +32,12 @@ impl App {
     }
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 pub struct AppBuilder {
     app: App
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl AppBuilder {
     pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {
         self.app.id = id.into().map(move |item| item.into());

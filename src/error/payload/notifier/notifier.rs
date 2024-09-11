@@ -12,12 +12,14 @@ pub struct Notifier {
     pub dependencies: Option<Vec<Dependency>>
 }
 
+#[cfg(feature = "optional-builders")]
 impl Notifier {
     pub fn builder() -> NotifierBuilder {
         NotifierBuilder::default()
     }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct NotifierBuilder {
     notifier: Notifier,
@@ -26,6 +28,7 @@ pub struct NotifierBuilder {
     url: Option<String>
 }
 
+#[cfg(feature = "optional-builders")]
 impl NotifierBuilder {
     pub fn set_name(&mut self, name: impl Into<String>) -> &mut Self {
         self.name = name.into().into();

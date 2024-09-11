@@ -1,7 +1,6 @@
 use serde::Serialize;
 
-#[cfg_attr(feature = "builders-when-all-public", derive(Default))]
-#[derive(Clone, Debug, Serialize, Eq, PartialEq)]
+#[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct RuntimeVersion {
     pub android_api_level: Option<String>,
@@ -55,6 +54,7 @@ pub struct RuntimeVersion {
     pub wordpress: Option<String>
 }
 
+#[cfg(feature = "optional-builders")]
 impl RuntimeVersion {
     pub fn builder() -> RuntimeVersionBuilder {
         RuntimeVersionBuilder {
@@ -63,10 +63,12 @@ impl RuntimeVersion {
     }
 }
 
+#[cfg(feature = "optional-builders")]
 pub struct RuntimeVersionBuilder {
     runtime_version: RuntimeVersion
 }
 
+#[cfg(feature = "optional-builders")]
 impl RuntimeVersionBuilder {   
     pub fn set_android_api_level<'a>(
         &mut self,

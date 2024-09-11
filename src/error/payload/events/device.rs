@@ -25,7 +25,7 @@ pub struct Device {
     pub mac_catalyst_ios_version: Option<String>
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl Device {
     pub fn builder() -> DeviceBuilder {
         DeviceBuilder {
@@ -34,12 +34,12 @@ impl Device {
     }
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 pub struct DeviceBuilder {
     device: Device
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl DeviceBuilder {
     pub fn set_hostname(
         &mut self,

@@ -9,12 +9,14 @@ pub struct Dependency {
     pub url: String
 }
 
+#[cfg(feature = "optional-builders")]
 impl Dependency {
     pub fn builder() -> DependencyBuilder {
         DependencyBuilder::default()
     }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct DependencyBuilder {
     dependencies: Dependency,
@@ -23,6 +25,7 @@ pub struct DependencyBuilder {
     url: Option<String>
 }
 
+#[cfg(feature = "optional-builders")]
 impl DependencyBuilder {
     pub fn set_name<'a>(&mut self, name: impl Into<Option<&'a str>>) -> &mut Self {
         self.name = name.into().map(|item| item.into());

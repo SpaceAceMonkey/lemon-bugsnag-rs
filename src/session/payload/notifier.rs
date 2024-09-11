@@ -9,12 +9,14 @@ pub struct Notifier {
     pub url: Option<String>,
 }
 
+#[cfg(feature = "optional-builders")]
 impl Notifier {
     pub fn builder() -> NotifierBuilder {
         NotifierBuilder::default()
     }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct NotifierBuilder {
     notifier: Notifier,
@@ -22,6 +24,7 @@ pub struct NotifierBuilder {
     version: Option<String>
 }
 
+#[cfg(feature = "optional-builders")]
 impl NotifierBuilder {
     pub fn set_name<'a>(&mut self, name: impl Into<Option<&'a str>>) -> &mut Self {
         self.name = name.into().map(|item| item.into());

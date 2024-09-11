@@ -11,7 +11,7 @@ pub struct Session {
     pub unhandled: i64
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl Session {
     pub fn builder() -> SessionBuilder {
         SessionBuilder {
@@ -23,7 +23,7 @@ impl Session {
     }
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 pub struct SessionBuilder {
     pub id: Option<String>,
     pub started_at: Option<String>,
@@ -31,7 +31,7 @@ pub struct SessionBuilder {
     pub unhandled: Option<i64>
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl SessionBuilder {
     pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {
         self.id = id.into().map(|item| item.into());

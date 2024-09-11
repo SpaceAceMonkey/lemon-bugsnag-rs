@@ -14,23 +14,27 @@ pub struct Thread {
     pub runtime_type: Option<RuntimeType>
 }
 
+#[cfg(feature = "optional-builders")]
 impl Thread {
     pub fn builder() -> ThreadBuilder {
         ThreadBuilder::default()
     }
 }
 
+#[cfg(feature = "convenience-intos")]
 impl Into<Vec<Thread>> for Thread {
     fn into(self) -> Vec<Thread> {
         [self].into()
     }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct ThreadBuilder {
     thread: Thread
 }
 
+#[cfg(feature = "optional-builders")]
 impl ThreadBuilder {
     pub fn set_id(&mut self, id: impl Into<String>) -> &mut Self {
         self.thread.id = Some(id.into());

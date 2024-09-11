@@ -16,7 +16,7 @@ pub struct Device {
     pub runtime_versions: Option<RuntimeVersion>
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl Device {
     pub fn builder() -> DeviceBuilder {
         DeviceBuilder {
@@ -25,12 +25,12 @@ impl Device {
     }
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 pub struct DeviceBuilder {
     device: Device
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl DeviceBuilder {
     pub fn set_hostname<'a>(
         &mut self,

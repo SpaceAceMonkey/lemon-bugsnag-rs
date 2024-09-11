@@ -1,3 +1,4 @@
+use chrono::Timelike;
 use lemon_bugsnag_rs::{
     common::builder::client_builder_internal::ClientBuilder,
     error::{
@@ -23,7 +24,7 @@ use lemon_bugsnag_rs::{
             app::App as SessionApp,
             device::{Device, RuntimeVersion},
             notifier::Notifier as SessionNotifier,
-            session_count::SessionCount,
+            session_counts::session_count::SessionCount,
         },
         session_client_builder_internal::SessionClientBuilderInternal,
     },
@@ -237,21 +238,20 @@ pub fn get_session_client_builder() -> SessionClientBuilderInternal {
     //             .build().unwrap()
     //     ].into())
     // )
-    .set_session_counts(Some(
-        [
+    .set_session_counts_from_vec(
+        vec![
             SessionCount::builder()
                 .set_sessions_started(7)
-                .set_started_at("12:00:00")
+                .set_started_at(chrono::Utc::now().with_minute(10).unwrap())
                 .build()
                 .unwrap(),
             SessionCount::builder()
                 .set_sessions_started(1)
-                .set_started_at("12:10:00")
+                .set_started_at(chrono::Utc::now().with_minute(20).unwrap())
                 .build()
                 .unwrap(),
         ]
-        .into(),
-    ));
+    );
 
     cb
 }

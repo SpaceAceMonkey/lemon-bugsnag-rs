@@ -1,16 +1,33 @@
-#[cfg(any(feature = "error-client", feature = "session-client"))]
-pub mod common;
-#[cfg(feature = "error-client")]
-pub mod error;
-// pub use crate::error::payload::events::enums::severity::Severity;
-#[cfg(feature = "session-client")]
-pub mod session;
-// mod main;
+// ToDo: Document the fact that any new backends and/or clients must add
+// themselves to thos cfg() guard.
+#[cfg(any(
+    all(
+        feature = "ureq"
+        , feature = "sync"
+        , any(feature = "error-client", feature = "session-client")
+    ),
+    all(
+        feature = "reqwest"
+        , any(feature = "error-client", feature = "session-client")
+        , any(feature = "sync", feature = "async")
+        )
+))]
+#[path = ""]
+pub mod at_least_one_client {
+    pub mod common;
+    #[cfg(feature = "error-client")]
+    pub mod error;
+    #[cfg(feature = "session-client")]
+    pub mod session;
+}
+// This will break if the cfg() guard for at_least_one_client is not satisfied.
+pub use at_least_one_client::*;
 
 
-
+#[cfg(test)]
 mod test {
-    #[cfg(test)]
+    use crate::session::payload::device::RuntimeVersion;
+
     pub mod test_utility {
         use std::collections::HashMap;
         use crate::{common::builder::client_builder_internal::ClientBuilder, error::{error_client_builder_internal::ErrorClientBuilderInternal, payload::{events::{app::App as EventsApp, breadcrumb::Breadcrumb, enums::{breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity}, event::EventBuilder, exception::Exception, stack_trace::StackTrace, stack_trace_code::StackTraceCode}, notifier::dependency::Dependency, Event, Notifier as ErrorNotifier}}};
@@ -133,5 +150,12 @@ mod test {
             
             event
         }
+    }
+
+    #[test]
+    fn test_session_payload_runtimeversion() {
+        let mut rtv = RuntimeVersion::builder().build();
+        rtv.android_api_level = Some("Infinity".into());
+        println!("{}", serde_json::to_string(&rtv).unwrap());
     }
 }

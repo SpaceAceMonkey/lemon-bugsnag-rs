@@ -4,6 +4,7 @@ use url::Url;
 use crate::{common::traits::{client_trait::ClientTrait, client_trait_sync::ClientTraitSync}, error::payload::Payload};
 
 #[derive(Debug)]
+// Synchronous Ureq client for the BugSnag error reporting API.
 pub struct UreqErrorSync {
     pub url: Url,
     pub request: Request,

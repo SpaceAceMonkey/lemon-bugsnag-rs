@@ -45,12 +45,9 @@ mod reqwest_error_sync {
 
 #[cfg(all(feature = "reqwest", feature = "async", feature = "error-client"))]
 mod reqwest_error_async {
-    use lemon_bugsnag_rs::{
-        common::traits::{
-            backend_builder::BackendBuilderTrait, client_trait_async::ClientTraitAsync,
-            sync_decider::SyncDeciderTrait,
-        },
-        error::payload::events::stack_trace::StackTrace,
+    use lemon_bugsnag_rs::common::traits::{
+        backend_builder::BackendBuilderTrait, client_trait_async::ClientTraitAsync,
+        sync_decider::SyncDeciderTrait,
     };
 
     use crate::utility::get_error_client_builder;
@@ -59,30 +56,14 @@ mod reqwest_error_async {
     async fn test_reqwest_error_async() {
         let mut builder = get_error_client_builder();
 
-        match builder.events_mut() {
-            Some(events) => {
-                events.iter_mut().for_each(|event| {
-                    event.exceptions.iter_mut().for_each(|exception| {
-                        if exception.error_class == "Exception name goes here" {
-                            exception.error_class = "Updated error class".into();
-                        }
-                    })
-                });
+        let mut events = builder.events().unwrap();
+        for event in events.iter_mut() {
+            for exception in event.exceptions.iter_mut() {
+                exception.error_class = "Updated error class for test_reqwest_error_async()".into();
             }
-            None => (),
         }
 
-        builder
-            .events_mut()
-            .as_mut()
-            .unwrap()
-            .get_mut(0)
-            .unwrap()
-            .exceptions
-            .get_mut(0)
-            .unwrap()
-            .stack_trace
-            .extend(StackTrace::grab());
+        builder.set_events(events);
 
         let mut rq = builder.reqwest().non_blocking().build().unwrap();
         let result = rq.send();

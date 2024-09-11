@@ -1,11 +1,9 @@
 use std::{error::Error as StdError, fmt::Display};
+use serde_json::Error as JsonError;
+use super::builder::error::BuilderError;
 
 #[cfg(feature = "reqwest")]
 use reqwest::Error as ReqwestError;
-
-use serde_json::Error as JsonError;
-
-use super::builder::error::BuilderError;
 
 #[derive(Debug)]
 pub enum ErrorType {
@@ -53,7 +51,7 @@ impl<'a> From<BuilderError<'a>> for Error {
     }
 }
 
-#[cfg(feature = "reqwest")]
+#[cfg(all(feature = "reqwest", feature = "convenience-intos"))]
 impl Into<Vec<Error>> for Error {
     fn into(self) -> Vec<Error> {
         let mut vector = Vec::new();

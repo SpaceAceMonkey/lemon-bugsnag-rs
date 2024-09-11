@@ -23,7 +23,9 @@ impl SessionClientBuilderInternal {
             app: self.app.clone(),
             device: self.device.clone(),
             sessions: self.sessions.clone(),
-            session_counts: self.session_counts.clone(),  
+            session_counts: self.session_counts.and_then(|session_counts| {
+                Some(session_counts.values().cloned().collect())
+            }),
         }
     }
 }

@@ -1,3 +1,5 @@
+use super::client_trait::ClientTrait;
+
 
 /// Trait to be implemented by builders specific to various backend providers,
 /// such as Reqwest and Ureq. See
@@ -18,6 +20,7 @@
 /// ).
 pub trait BackendBuilderTrait<T, E>
 where
+    T: ClientTrait,
     E: std::error::Error
 {
     fn build(self) -> Result<T, E>;

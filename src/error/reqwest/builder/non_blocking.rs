@@ -3,7 +3,18 @@ use reqwest::{
     ClientBuilder,
 };
 
-use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Notifier, Payload}, reqwest::client::non_blocking::ReqwestErrorAsync}};
+use crate::{
+    common::{
+        builder::{builder_options::BuilderOptions, error::BuilderError},
+        cobbler::Cobbler,
+        error::Error,
+        traits::backend_builder::BackendBuilderTrait,
+    },
+    error::{
+        payload::{Event, Notifier, Payload},
+        reqwest::client::non_blocking::ReqwestErrorAsync,
+    },
+};
 
 pub struct ClientBuilderReqwestErrorAsync {
     pub client_builder: ClientBuilder,
@@ -79,7 +90,11 @@ impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestError
                 payload,
             })
         } else {
-            Err(BuilderError::MissingField("BackendBuilderTrait<ReqwestErrorAsync, Error>", missing_fields).into())
+            Err(BuilderError::MissingField(
+                "BackendBuilderTrait<ReqwestErrorAsync, Error>",
+                missing_fields,
+            )
+            .into())
         }
     }
 }

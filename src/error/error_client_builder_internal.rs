@@ -7,7 +7,7 @@ use super::payload::events::stack_trace::StackTrace;
 use super::payload::{Event, Notifier};
 
 /// Builder specific to the BugSnag error-reporting API
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq)]
 pub struct ErrorClientBuilderInternal {
     pub(crate) builder_internal: ClientBuilderInternal,
     pub(crate) notifier: Option<Notifier>,
@@ -33,14 +33,6 @@ impl ErrorClientBuilderInternal {
         self.events = events.into();
 
         self
-    }
-
-    pub fn events_mut(&mut self) -> &mut Option<Vec<Event>> {
-        &mut self.events
-    }
-
-    pub fn notifier_mut(&mut self) -> &mut Option<Notifier> {
-        &mut self.notifier
     }
 
     /// Creates a valid error payload with backtrace from a minimal

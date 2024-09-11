@@ -1,3 +1,4 @@
+use chrono::{DateTime, Utc};
 use serde::Serialize;
 
 use crate::common::builder::error::BuilderError;
@@ -7,25 +8,38 @@ use crate::common::builder::error::BuilderError;
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionCount {
-    pub started_at: String,
+    pub started_at: DateTime<Utc>,
     pub sessions_started: u16
 }
 
+#[cfg(feature = "convenience-intos")]
+impl Into<Vec<SessionCount>> for SessionCount {
+  fn into(self) -> Vec<SessionCount> {
+    [self].into()
+  }
+}
+
+#[cfg(feature = "optional-builders")]
 impl SessionCount {
   pub fn builder () -> SessionCountBuilder {
     SessionCountBuilder::default()
   }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Clone, Debug, Default)]
 pub struct SessionCountBuilder {
   session_count: SessionCount,
-  started_at: Option<String>,
+  started_at: Option<DateTime<Utc>>,
   sessions_started: Option<u16>
 }
 
+#[cfg(feature = "optional-builders")]
 impl SessionCountBuilder {
-  pub fn set_started_at<'a>(&mut self, started_at: impl Into<Option<&'a str>>) -> &mut Self {
+  pub fn set_started_at<'a>(
+    &mut self
+    , started_at: impl Into<Option<DateTime<Utc>>>
+  ) -> &mut Self {
     self.started_at = started_at.into().map(|item| item.into());
 
     self

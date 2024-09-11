@@ -27,7 +27,11 @@ impl SyncDeciderTrait<ClientBuilderReqwestSessionAsync, ClientBuilderReqwestSess
             app: self.builder.app.clone(),
             device: self.builder.device.clone(),
             sessions: self.builder.sessions.clone(),
-            session_counts: self.builder.session_counts.clone(),
+            session_counts: self.builder.session_counts.and_then(
+                |session_counts|
+            {
+                Some(session_counts.values().cloned().collect())
+            }),
         }
     }
 
@@ -46,7 +50,11 @@ impl SyncDeciderTrait<ClientBuilderReqwestSessionAsync, ClientBuilderReqwestSess
             app: self.builder.app.clone(),
             device: self.builder.device.clone(),
             sessions: self.builder.sessions.clone(),
-            session_counts: self.builder.session_counts.clone(),
+            session_counts: self.builder.session_counts.and_then(
+                |session_counts|
+            {
+                Some(session_counts.values().cloned().collect())
+            }),
         }
     }
 }

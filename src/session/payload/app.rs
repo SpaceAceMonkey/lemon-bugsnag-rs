@@ -12,7 +12,7 @@ pub struct App {
     pub code_bundle_id: Option<String>
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl App {
     pub fn builder() -> AppBuilder {
         AppBuilder {
@@ -21,12 +21,12 @@ impl App {
     }
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 pub struct AppBuilder {
     app: App
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl AppBuilder {
     pub fn set_app_type<'a>(&mut self, app_type: impl Into<Option<&'a str>>) -> &mut Self {
         self.app.app_type = app_type.into().map(|item| item.into());

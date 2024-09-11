@@ -12,7 +12,7 @@ pub struct SeverityReasonAttribute {
     pub exception_class: Option<String>
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl SeverityReasonAttribute {
     pub fn builder() -> SeverityReasonAttributeBuilder {
         SeverityReasonAttributeBuilder {
@@ -29,12 +29,12 @@ impl SeverityReasonAttribute {
     }
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 pub struct SeverityReasonAttributeBuilder {
     severity_reason_attribute: SeverityReasonAttribute
 }
 
-#[cfg(feature = "builders-when-all-public")]
+#[cfg(feature = "optional-builders")]
 impl SeverityReasonAttributeBuilder {
     pub fn set_error_type<'a>(
         &mut self,

@@ -7,12 +7,14 @@ pub struct FeatureFlag {
     pub variant: Option<String>
 }
 
+#[cfg(feature = "convenience-intos")]
 impl Into<Vec<FeatureFlag>> for FeatureFlag {
     fn into(self) -> Vec<FeatureFlag> {
         [self].into()
     }
 }
 
+#[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<FeatureFlag>>> for FeatureFlag {
     fn into(self) -> Option<Vec<FeatureFlag>> {
         Some([self].into())

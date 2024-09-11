@@ -27,18 +27,21 @@ pub struct Event {
     pub user: Option<User>,
 }
 
+#[cfg(feature = "optional-builders")]
 impl Event {
     pub fn builder() -> EventBuilder {
         EventBuilder::default()
     }
 }
 
+#[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct EventBuilder {
     error_event: Event,
     exceptions: Option<Vec<Exception>>
 }
 
+#[cfg(feature = "optional-builders")]
 impl EventBuilder {
     pub fn set_exceptions(
         &mut self,
@@ -213,12 +216,14 @@ impl EventBuilder {
     }
 }
 
+#[cfg(feature = "convenience-intos")]
 impl Into<Vec<Event>> for Event {
     fn into(self) -> Vec<Event> {
         [self].to_vec()
     }
 }
 
+#[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<Event>>> for Event {
     fn into(self) -> Option<Vec<Event>> {
         Some([self].into())

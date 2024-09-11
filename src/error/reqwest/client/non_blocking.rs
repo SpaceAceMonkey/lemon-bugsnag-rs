@@ -5,6 +5,7 @@ use crate::{common::{error::Error, traits::{client_trait::ClientTrait, client_tr
 
 
 #[derive(Debug)]
+// Asynchronous client for the BugSnag error API.
 pub struct ReqwestErrorAsync {
     pub url: Url,
     pub client: Client,

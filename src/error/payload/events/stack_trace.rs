@@ -27,12 +27,14 @@ pub struct StackTrace {
     pub code_identifier: Option<String>
 }
 
+#[cfg(feature = "optional-builders")]
 impl StackTrace {
     pub fn builder() -> StackTraceBuilder {
         StackTraceBuilder::default()
     }
 }
 
+#[cfg(feature = "convenience-intos")]
 impl Into<Vec<StackTrace>> for StackTrace {
     fn into(self) -> Vec<StackTrace> {
         [self].into()
@@ -91,7 +93,7 @@ impl From<&Symbol> for StackTrace {
 }
 
 
-
+#[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct StackTraceBuilder {
     pub file: Option<String>,
@@ -100,6 +102,7 @@ pub struct StackTraceBuilder {
     bs_event_stack_trace: StackTrace
 }
 
+#[cfg(feature = "optional-builders")]
 impl StackTraceBuilder {
     pub fn set_file<'a>(&mut self, file_name: impl Into<Option<&'a str>>) -> &mut Self {
         self.file = file_name.into().map(|item| item.into());

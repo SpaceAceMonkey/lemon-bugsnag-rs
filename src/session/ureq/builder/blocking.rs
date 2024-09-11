@@ -9,7 +9,7 @@ use crate::{
     },
     session::{
         payload::{
-            app::App, device::Device, notifier::Notifier, session_count::SessionCount,
+            app::App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
             sessions::Session, Payload,
         },
         ureq::client::blocking::UreqSessionSync,
