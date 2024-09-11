@@ -1,7 +1,7 @@
 use super::decider::ReqwestSessionDecider;
-use crate::session::session_client_builder_internal::SessionClientBuilderInternal;
+use crate::session::session_client_builder::SessionClientBuilder;
 
-impl SessionClientBuilderInternal {
+impl SessionClientBuilder {
     pub fn reqwest(&self) -> ReqwestSessionDecider {
         ReqwestSessionDecider {
             builder: self.clone(),

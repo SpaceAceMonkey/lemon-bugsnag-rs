@@ -1,9 +1,9 @@
-use crate::{common::traits::sync_decider::SyncDeciderTrait, error::error_client_builder_internal::ErrorClientBuilderInternal};
+use crate::{common::traits::sync_decider::SyncDeciderTrait, error::error_client_builder::ErrorClientBuilder};
 use super::{blocking::ClientBuilderReqwestErrorSync, non_blocking::ClientBuilderReqwestErrorAsync};
 use reqwest::{blocking::ClientBuilder as ReqwestBlockingClientBuilder, ClientBuilder as ReqwestClientBuilder};
 
 pub struct ReqwestErrorDecider {
-    pub(crate) builder: ErrorClientBuilderInternal
+    pub(crate) builder: ErrorClientBuilder
 }
 
 impl SyncDeciderTrait<ClientBuilderReqwestErrorAsync, ClientBuilderReqwestErrorSync>

@@ -1,6 +1,6 @@
 #[cfg(all(feature = "reqwest", feature = "sync", feature = "session-client"))]
 mod reqwest_session_sync {
-    use lemon_bugsnag_rs::common::builder::client_builder_internal::ClientBuilder;
+    use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
     use lemon_bugsnag_rs::common::traits::{backend_builder::BackendBuilderTrait, sync_decider::SyncDeciderTrait};
 

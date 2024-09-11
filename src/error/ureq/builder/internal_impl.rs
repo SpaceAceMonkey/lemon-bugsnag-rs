@@ -1,8 +1,8 @@
-use crate::error::error_client_builder_internal::ErrorClientBuilderInternal;
+use crate::error::error_client_builder::ErrorClientBuilder;
 use ureq::AgentBuilder;
 use super::blocking::ClientBuilderUreqErrorSync;
 
-impl ErrorClientBuilderInternal {
+impl ErrorClientBuilder {
   pub fn ureq(&self) -> ClientBuilderUreqErrorSync {
       ClientBuilderUreqErrorSync {
           client_builder: AgentBuilder::new(),

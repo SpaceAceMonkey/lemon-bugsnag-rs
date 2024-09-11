@@ -1,8 +1,8 @@
 use chrono::Timelike;
 use lemon_bugsnag_rs::{
-    common::builder::client_builder_internal::ClientBuilder,
+    common::builder::client_builder::ClientBuilder,
     error::{
-        error_client_builder_internal::ErrorClientBuilderInternal,
+        error_client_builder::ErrorClientBuilder,
         payload::{
             events::{
                 app::App as EventsApp,
@@ -26,14 +26,14 @@ use lemon_bugsnag_rs::{
             notifier::Notifier as SessionNotifier,
             session_counts::session_count::SessionCount,
         },
-        session_client_builder_internal::SessionClientBuilderInternal,
+        session_client_builder::SessionClientBuilder,
     },
 };
 use std::collections::HashMap;
 use url::Url;
 
 #[allow(dead_code)]
-pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
+pub fn get_error_client_builder() -> ErrorClientBuilder {
     /*
      * API keys
      * API_KEY - MerchantAccess
@@ -130,7 +130,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
 }
 
 #[allow(dead_code)]
-pub fn get_session_client_builder() -> SessionClientBuilderInternal {
+pub fn get_session_client_builder() -> SessionClientBuilder {
     let mut cb = ClientBuilder::session();
 
     // TODO: Using the same API key as error API here, but are keys for both API the same?
@@ -274,7 +274,7 @@ pub fn get_event_builder() -> EventBuilder {
 }
 
 #[allow(dead_code)]
-pub fn extract_event_at_index(client_builder: &ErrorClientBuilderInternal, index: usize) -> Event {
+pub fn extract_event_at_index(client_builder: &ErrorClientBuilder, index: usize) -> Event {
     let events = client_builder.events().unwrap();
     let event = events.get(index).unwrap().to_owned();
 

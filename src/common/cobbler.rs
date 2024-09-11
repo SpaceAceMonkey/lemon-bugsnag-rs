@@ -14,7 +14,7 @@ use super::{builder::builder_options::BuilderOptions, error::{Error, ErrorType}}
 /// 
 /// # Example:
 /// ```
-/// use lemon_bugsnag_rs::common::builder::client_builder_internal::ClientBuilder;
+/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 /// use url::Url;
 /// let mut cb = ClientBuilder::error();
 /// cb.set_url(Url::parse("https://www.example.com:4000/endpoint").unwrap());

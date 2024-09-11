@@ -1,3 +1,5 @@
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
 // ToDo: Document the fact that any new backends and/or clients must add
 // themselves to thos cfg() guard.
 #[cfg(any(
@@ -30,10 +32,10 @@ mod test {
 
     pub mod test_utility {
         use std::collections::HashMap;
-        use crate::{common::builder::client_builder_internal::ClientBuilder, error::{error_client_builder_internal::ErrorClientBuilderInternal, payload::{events::{app::App as EventsApp, breadcrumb::Breadcrumb, enums::{breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity}, event::EventBuilder, exception::Exception, stack_trace::StackTrace, stack_trace_code::StackTraceCode}, notifier::dependency::Dependency, Event, Notifier as ErrorNotifier}}};
+        use crate::{common::builder::client_builder::ClientBuilder, error::{error_client_builder::ErrorClientBuilder, payload::{events::{app::App as EventsApp, breadcrumb::Breadcrumb, enums::{breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity}, event::EventBuilder, exception::Exception, stack_trace::StackTrace, stack_trace_code::StackTraceCode}, notifier::dependency::Dependency, Event, Notifier as ErrorNotifier}}};
         use url::Url;
         
-        pub fn get_error_client_builder() -> ErrorClientBuilderInternal {
+        pub fn get_error_client_builder() -> ErrorClientBuilder {
             /*
              * API keys
              * API_KEY - MerchantAccess
@@ -142,7 +144,7 @@ mod test {
         
         #[allow(dead_code)]
         pub fn extract_event_at_index(
-            client_builder: &ErrorClientBuilderInternal,
+            client_builder: &ErrorClientBuilder,
             index: usize
         ) -> Event {
             let events = client_builder.events().unwrap();

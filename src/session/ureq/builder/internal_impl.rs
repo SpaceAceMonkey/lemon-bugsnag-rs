@@ -1,16 +1,16 @@
 use ureq::AgentBuilder;
-use crate::session::session_client_builder_internal::SessionClientBuilderInternal;
+use crate::session::session_client_builder::SessionClientBuilder;
 
 use super::blocking::ClientBuilderUreqSessionSync;
 
-/// Adds a `ureq` function` to [SessionClientBuilderInternal] which will reutn
+/// Adds a `ureq` function` to [SessionClientBuilder] which will reutn
 /// an instance of [ClientBuilderUreqSessionSync].
 /// 
 /// # Important methods
 /// 
 /// * `ureq()` - Returns a [ClientBuilderUreqSessionSync] which can be used to
 ///     configure a [crate::session::ureq::client::blocking::UreqSessionSync].
-impl SessionClientBuilderInternal {
+impl SessionClientBuilder {
     pub fn ureq(self) -> ClientBuilderUreqSessionSync {
         ClientBuilderUreqSessionSync {
             client_builder: AgentBuilder::new(),

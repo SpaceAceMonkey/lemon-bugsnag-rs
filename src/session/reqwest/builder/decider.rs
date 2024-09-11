@@ -1,12 +1,12 @@
 use super::blocking::ClientBuilderReqwestSessionSync;
 use super::non_blocking::ClientBuilderReqwestSessionAsync;
 use crate::common::traits::sync_decider::SyncDeciderTrait;
-use crate::session::session_client_builder_internal::SessionClientBuilderInternal;
+use crate::session::session_client_builder::SessionClientBuilder;
 use reqwest::blocking::ClientBuilder as BlockingClientBuilder;
 use reqwest::ClientBuilder as NonBlockingClientBuilder;
 
 pub struct ReqwestSessionDecider {
-    pub(crate) builder: SessionClientBuilderInternal,
+    pub(crate) builder: SessionClientBuilder,
 }
 
 impl SyncDeciderTrait<ClientBuilderReqwestSessionAsync, ClientBuilderReqwestSessionSync>

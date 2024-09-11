@@ -8,7 +8,7 @@ mod utility;
 // being marked by the compiler as Send + Sync.
 // #[cfg(test)]
 // mod test {
-//     use lemon_bugsnag_rs::{error::{error_client_builder_internal::ErrorClientBuilderInternal, reqwest::builder::{blocking::ClientBuilderReqwestErrorSync, non_blocking::ClientBuilderReqwestErrorAsync}, ureq::builder::blocking::ClientBuilderUreqErrorSync}, session::{reqwest::builder::{blocking::ClientBuilderReqwestSessionSync, non_blocking::ClientBuilderReqwestSessionAsync}, ureq::builder::blocking::ClientBuilderUreqSessionSync}};
+//     use lemon_bugsnag_rs::{error::{error_client_builder::ErrorClientBuilder, reqwest::builder::{blocking::ClientBuilderReqwestErrorSync, non_blocking::ClientBuilderReqwestErrorAsync}, ureq::builder::blocking::ClientBuilderUreqErrorSync}, session::{reqwest::builder::{blocking::ClientBuilderReqwestSessionSync, non_blocking::ClientBuilderReqwestSessionAsync}, ureq::builder::blocking::ClientBuilderUreqSessionSync}};
 
 //     trait IsSendSync<T> where T: Send + Sync {
 //         fn is_send_sync(arg: T) -> () {
@@ -17,7 +17,7 @@ mod utility;
 //     }
 
 //     pub struct Iss {}
-//     impl IsSendSync<ErrorClientBuilderInternal> for Iss {}
+//     impl IsSendSync<ErrorClientBuilder> for Iss {}
 //     impl IsSendSync<lemon_bugsnag_rs::error::payload::Notifier> for Iss {}
 //     impl IsSendSync<lemon_bugsnag_rs::error::payload::Event> for Iss {}
 //     impl IsSendSync<ClientBuilderReqwestErrorAsync> for Iss {}
