@@ -1,5 +1,6 @@
 use std::fmt::Display;
 
+/// Enum describing errors that can be returned from struct builders.
 #[derive(Debug)]
 pub enum BuilderError<'a> {
     MissingField(&'a str, Vec<&'a str>),
