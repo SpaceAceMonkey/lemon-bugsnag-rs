@@ -15,9 +15,9 @@ pub enum ErrorType {
 
 #[derive(Debug)]
 pub struct Error {
-    error_type: ErrorType,
-    error: String,
-    source: Option<Box<dyn StdError>>
+    pub error_type: ErrorType,
+    pub error: String,
+    pub source: Option<Box<dyn StdError>>
 }
 
 impl Error {

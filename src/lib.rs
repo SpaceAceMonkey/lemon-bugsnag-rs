@@ -1,7 +1,7 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
 // ToDo: Document the fact that any new backends and/or clients must add
-// themselves to thos cfg() guard.
+// themselves to this cfg() guard.
 #[cfg(any(
     all(
         feature = "ureq"
@@ -22,9 +22,10 @@ pub mod at_least_one_client {
     #[cfg(feature = "session-client")]
     pub mod session;
 }
+use std::thread::Builder;
+
 // This will break if the cfg() guard for at_least_one_client is not satisfied.
 pub use at_least_one_client::*;
-
 
 #[cfg(test)]
 mod test {
