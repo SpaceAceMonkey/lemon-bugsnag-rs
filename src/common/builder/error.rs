@@ -8,6 +8,7 @@ use std::fmt::Display;
 /// use lemon_bugsnag_rs::common::traits::sync_decider::SyncDeciderTrait;
 /// use lemon_bugsnag_rs::common::traits::backend_builder::BackendBuilderTrait;
 /// use lemon_bugsnag_rs::common::error::ErrorType::ClientBuildError;
+/// use lemon_bugsnag_rs::common::builder::error::BuilderError;
 ///
 /// let builder = ClientBuilder::error().reqwest().blocking();
 /// match builder.build() {
@@ -17,11 +18,21 @@ use std::fmt::Display;
 ///     },
 ///     Err(err) => {
 ///         match err.error_type {
-///             ClientBuildError => {
-///                 // Do your error handling & reporting here!
-///                 // This will output text showing that the error was
-///                 // a MissingField error.
-///                 // println!("Error: {}", err);
+///             ClientBuildError(variant) => {
+///                 // Do your error handling and reporting here.
+///                 match variant {
+///                     BuilderError::MissingField { context, fields } => {
+///                         // Handle missing fields.
+///                     },
+///                     BuilderError::ConflictingField { context, fields } => {
+///                         // Handle conflicting fields.
+///                     },
+///                     _ => {
+///                         // There are no other variants to handle. This is
+///                         // only here to demonstrate that you would continue
+///                         // adding variants as necessary.
+///                     }
+///                 }
 ///             },
 ///             _ => { 
 ///                 // There are other error types, but none relevant to
@@ -32,22 +43,34 @@ use std::fmt::Display;
 /// }
 /// ```
 #[derive(Debug)]
-pub enum BuilderError<'a> {
+pub enum BuilderError {
     /// Returned when one or more required fields are missing from a
     /// builder's configuration when build() is called.
-    MissingField(&'a str, Vec<&'a str>),
+    MissingField{
+        /// Context describing the place where the error happened. This could
+        /// be a file name or function name, for example.
+        context: String,
+        /// A list of the missing fields.
+        fields: Vec<String>
+    },
     /// Returned when the user has configured incompatible options on a builder.
-    ConflictingField(&'a str, Vec<&'a str>)
+    ConflictingField{
+        /// Context describing the place where the error happened. This could
+        /// be a file name or function name, for example.
+        context: String, 
+        /// The pair of mutually exclusive fields that triggered this error.
+        fields: Vec<String>
+    }
 }
 
-impl<'a> Display for BuilderError<'a> {
+impl Display for BuilderError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            BuilderError::MissingField(struct_name, fields) => {
-                write!(f, "Struct {} is missing required field(s) {}.", struct_name, fields.join(", "))
+            BuilderError::MissingField{context, fields} => {
+                write!(f, "Struct {} is missing required field(s) {}.", context, fields.join(", "))
             },
-            BuilderError::ConflictingField(struct_name, fields) => {
-                write!(f, "Struct {} has conflicting fields. You may only specify one of {}.", struct_name, fields.join(", "))
+            BuilderError::ConflictingField{context, fields} => {
+                write!(f, "Struct {} has conflicting fields. You may only specify one of {}.", context, fields.join(", "))
             }
         }
     }

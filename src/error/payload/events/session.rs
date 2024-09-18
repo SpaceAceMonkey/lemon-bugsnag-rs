@@ -58,22 +58,22 @@ impl SessionBuilder {
     }
 
     pub fn build(&self) -> Result<Session, BuilderError> {
-        let mut missing_fields: Vec<&str> = Vec::new();
+        let mut missing_fields: Vec<String> = Vec::new();
 
         if self.id.is_none() {
-            missing_fields.push("id");
+            missing_fields.push("id".to_string());
         }
 
         if self.started_at.is_none() {
-            missing_fields.push("started_at");
+            missing_fields.push("started_at".to_string());
         }
 
         if self.handled.is_none() {
-            missing_fields.push("handled");
+            missing_fields.push("handled".to_string());
         }
 
         if self.unhandled.is_none() {
-            missing_fields.push("unhandled");
+            missing_fields.push("unhandled".to_string());
         }
 
         if missing_fields.len() == 0 {
@@ -84,7 +84,10 @@ impl SessionBuilder {
                 unhandled: self.unhandled.unwrap(),
             })
         } else {
-            Err(BuilderError::MissingField("Event Session Builder", missing_fields))
+            Err(BuilderError::MissingField{
+                context: "Event Session Builder".to_string(),
+                fields: missing_fields
+            })
         }
     }
 }

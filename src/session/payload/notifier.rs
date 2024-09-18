@@ -45,17 +45,20 @@ impl NotifierBuilder {
     }
 
     pub fn build(&mut self) -> Result<Notifier, BuilderError> {
-        let mut missing_fields: Vec<&str> = Vec::new();
+        let mut missing_fields: Vec<String> = Vec::new();
 
         if self.name == None {
-            missing_fields.push("name");
+            missing_fields.push("name".to_string());
         }
         if self.version == None {
-            missing_fields.push("version");
+            missing_fields.push("version".to_string());
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField("NotifierBuilder", missing_fields))
+            Err(BuilderError::MissingField{
+                context: "NotifierBuilder".to_string(),
+                fields: missing_fields
+            })
         } else {
             self.notifier.name = self.name.clone().unwrap();
             self.notifier.version = self.version.clone().unwrap();

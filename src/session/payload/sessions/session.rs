@@ -64,18 +64,21 @@ impl SessionBuilder {
   }
 
   pub fn build(&mut self) -> Result<Session, BuilderError> {
-    let mut missing_fields = Vec::new();
+    let mut missing_fields: Vec<String> = Vec::new();
 
     if self.id.is_none() {
-      missing_fields.push("id");
+      missing_fields.push("id".into());
     }
 
     if self.started_at.is_none() {
-      missing_fields.push("started_at");
+      missing_fields.push("started_at".into());
     }
 
     if missing_fields.len() > 0 {
-      Err(BuilderError::MissingField("session::SessionBuilder", missing_fields))
+      Err(BuilderError::MissingField{
+        context: "session::SessionBuilder".to_string(),
+        fields: missing_fields,
+      })
     } else {
       self.session.id = self.id.clone().unwrap();
       self.session.started_at = self.started_at.clone().unwrap();

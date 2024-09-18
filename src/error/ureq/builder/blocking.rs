@@ -14,14 +14,14 @@ pub struct ClientBuilderUreqErrorSync {
 
 impl BackendBuilderTrait<UreqErrorSync, Error> for ClientBuilderUreqErrorSync {
   fn build(self) -> Result<UreqErrorSync, Error> {
-    let mut missing_fields: Vec<&str> = Vec::new();
+    let mut missing_fields: Vec<String> = Vec::new();
 
     if self.notifier.is_none() {
-      missing_fields.push("notifier");
+      missing_fields.push("notifier".to_string());
     }
 
     if self.events.is_none() {
-      missing_fields.push("events");
+      missing_fields.push("events".to_string());
     }
 
     if missing_fields.len() == 0 {
@@ -50,7 +50,10 @@ impl BackendBuilderTrait<UreqErrorSync, Error> for ClientBuilderUreqErrorSync {
           payload,
       })
     } else {
-      Err(BuilderError::MissingField("BackendBuilderTrait<UreqErrorSync, Error>", missing_fields).into())
+      Err(BuilderError::MissingField{
+        context: "BackendBuilderTrait<UreqErrorSync, Error>".to_string(),
+        fields: missing_fields,
+      }.into())
     }
   }
 }

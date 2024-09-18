@@ -31,7 +31,7 @@ pub struct ClientBuilderUreqSessionSync {
 impl BackendBuilderTrait<UreqSessionSync, ErrorStack> for ClientBuilderUreqSessionSync {
     fn build(mut self) -> Result<UreqSessionSync, ErrorStack> {
         let mut error_stack = ErrorStack::default();
-        let mut missing_fields: Vec<&str> = Vec::new();
+        let mut missing_fields: Vec<String> = Vec::new();
 
         let headers = self.options.headers.as_mut().unwrap();
         if self.api_key.is_some() {
@@ -47,32 +47,32 @@ impl BackendBuilderTrait<UreqSessionSync, ErrorStack> for ClientBuilderUreqSessi
         // the user to have directly set the API key in the headers, bypassing
         // set_api_key().
         if !headers.contains_key("Bugsnag-Api-Key") {
-            missing_fields.push("api_key");
+            missing_fields.push("api_key".to_string());
         }
 
         if self.notifier.is_none() {
-            missing_fields.push("notifier");
+            missing_fields.push("notifier".to_string());
         }
 
         if missing_fields.len() > 0 {
             error_stack.errors.push(
-                BuilderError::MissingField(
-                    "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>",
-                    missing_fields,
-                )
+                BuilderError::MissingField{
+                    context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                    fields: missing_fields,
+                }
                 .into(),
             );
         }
 
         if self.sessions.is_some() && self.session_counts.is_some() {
-            let mut conflicting_fields: Vec<&str> = Vec::new();
-            conflicting_fields.push("sessions");
-            conflicting_fields.push("session_counts");
+            let mut conflicting_fields: Vec<String> = Vec::new();
+            conflicting_fields.push("sessions".to_string());
+            conflicting_fields.push("session_counts".to_string());
             error_stack.errors.push(
-                BuilderError::ConflictingField(
-                    "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>",
-                    conflicting_fields,
-                )
+                BuilderError::ConflictingField{
+                    context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                    fields: conflicting_fields,
+                }
                 .into(),
             );
         }
@@ -80,14 +80,14 @@ impl BackendBuilderTrait<UreqSessionSync, ErrorStack> for ClientBuilderUreqSessi
         match &self.app {
             Some(app) => {
                 if app.version_code.is_some() && app.bundle_version.is_some() {
-                    let mut conflicting_fields: Vec<&str> = Vec::new();
-                    conflicting_fields.push("app.version_code");
-                    conflicting_fields.push("app.bundle_version");
+                    let mut conflicting_fields: Vec<String> = Vec::new();
+                    conflicting_fields.push("app.version_code".to_string());
+                    conflicting_fields.push("app.bundle_version".to_string());
                     error_stack.errors.push(
-                        BuilderError::ConflictingField(
-                            "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>",
-                            conflicting_fields,
-                        )
+                        BuilderError::ConflictingField{
+                            context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                            fields: conflicting_fields,
+                        }
                         .into(),
                     );
                 }

@@ -200,14 +200,17 @@ impl EventBuilder {
     }
 
     pub fn build(&mut self) -> Result<Event, BuilderError> {
-        let mut missing_fields: Vec<&str> = Vec::new();
+        let mut missing_fields: Vec<String> = Vec::new();
 
         if self.exceptions.is_none() {
-            missing_fields.push("exceptions");
+            missing_fields.push("exceptions".to_string());
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField("EventBuilder", missing_fields))
+            Err(BuilderError::MissingField {
+                context: "EventBuilder".to_string(),
+                fields: missing_fields
+            })
         } else {
             self.error_event.exceptions = self.exceptions.clone().unwrap();
 

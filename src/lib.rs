@@ -27,6 +27,14 @@ use std::thread::Builder;
 // This will break if the cfg() guard for at_least_one_client is not satisfied.
 pub use at_least_one_client::*;
 
+// pub fn test_error() -> Box<dyn std::error::Error> {
+//     let en: common::builder::error::BuilderError = common::builder::error::BuilderError::MissingField(
+//         "Just testing"
+//         , Vec::new()
+//     );
+// }
+
+
 #[cfg(test)]
 mod test {
     use crate::session::payload::device::RuntimeVersion;

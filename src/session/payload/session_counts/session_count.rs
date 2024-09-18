@@ -55,15 +55,18 @@ impl SessionCountBuilder {
     let mut missing_fields = Vec::new();
 
     if self.started_at.is_none() {
-      missing_fields.push("started_at");
+      missing_fields.push("started_at".to_string());
     }
 
     if self.sessions_started.is_none() {
-      missing_fields.push("sessions_started");
+      missing_fields.push("sessions_started".to_string());
     }
 
     if missing_fields.len() > 0 {
-      Err(BuilderError::MissingField("session::SessionCountBuilder", missing_fields))
+      Err(BuilderError::MissingField{
+        context: "session::SessionCountBuilder".to_string(), 
+        fields: missing_fields
+      })
     } else {
       self.session_count.started_at = self.started_at.clone().unwrap();
       self.session_count.sessions_started = self.sessions_started.clone().unwrap();

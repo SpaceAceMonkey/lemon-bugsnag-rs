@@ -83,18 +83,21 @@ impl ExceptionBuilder {
     }
 
     pub fn build(&mut self) -> Result<Exception, BuilderError> {
-        let mut missing_fields: Vec<&str> = Vec::new();
+        let mut missing_fields: Vec<String> = Vec::new();
 
         if self.error_class.is_none() {
-            missing_fields.push("error_class");
+            missing_fields.push("error_class".to_string());
         }
 
         if self.stack_trace.is_none() {
-            missing_fields.push("stack_trace");
+            missing_fields.push("stack_trace".to_string());
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField("ExceptionBuilder", missing_fields))
+            Err(BuilderError::MissingField{
+                context: "ExceptionBuilder".to_string(),
+                fields: missing_fields
+            })
         } else {
             self.exception.error_class = self.error_class.clone().unwrap();
             self.exception.stack_trace = self.stack_trace.clone().unwrap();

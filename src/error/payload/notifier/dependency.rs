@@ -46,20 +46,23 @@ impl DependencyBuilder {
     }
 
     pub fn build(&mut self) -> Result<Dependency, BuilderError> {
-        let mut missing_fields: Vec<&str> = Vec::new();
+        let mut missing_fields: Vec<String> = Vec::new();
 
         if self.name.is_none() {
-            missing_fields.push("name");
+            missing_fields.push("name".to_string());
         }
         if self.version.is_none() {
-            missing_fields.push("version");
+            missing_fields.push("version".to_string());
         }
         if self.url.is_none() {
-            missing_fields.push("url");
+            missing_fields.push("url".to_string());
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField("DependencyBuilder", missing_fields))
+            Err(BuilderError::MissingField{
+                context: "DependencyBuilder".to_string(),
+                fields: missing_fields
+            })
         } else {
             self.dependencies.name = self.name.clone().unwrap();
             self.dependencies.version = self.version.clone().unwrap();

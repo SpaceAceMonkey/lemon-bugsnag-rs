@@ -243,20 +243,23 @@ impl StackTraceBuilder {
     }
 
     pub fn build(&mut self) -> Result<StackTrace, BuilderError> {
-        let mut missing_fields: Vec<&str> = Vec::new();
+        let mut missing_fields: Vec<String> = Vec::new();
 
         if self.file.is_none() {
-            missing_fields.push("file");
+            missing_fields.push("file".to_string());
         }
         if self.line_number.is_none() {
-            missing_fields.push("line_number");
+            missing_fields.push("line_number".to_string());
         }
         if self.method.is_none() {
-            missing_fields.push("method");
+            missing_fields.push("method".to_string());
         }
         
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField("StackTraceBuilder", missing_fields))
+            Err(BuilderError::MissingField{
+                context: "StackTraceBuilder".to_string(),
+                fields: missing_fields
+            })
         } else {
             self.bs_event_stack_trace.file = self.file.clone().unwrap();
             self.bs_event_stack_trace.line_number = self.line_number.clone().unwrap();

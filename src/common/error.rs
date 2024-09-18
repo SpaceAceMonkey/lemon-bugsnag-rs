@@ -7,7 +7,10 @@ use reqwest::Error as ReqwestError;
 
 #[derive(Debug)]
 pub enum ErrorType {
-    ClientBuildError,
+    /// For build errors caused by our own code.
+    ClientBuildError(BuilderError),
+    /// For build errors caused by external code.
+    ClientBuildErrorForeign,
     ClientRequestError,
     SerializeError,
     Unknown
@@ -21,7 +24,7 @@ pub struct Error {
 }
 
 impl Error {
-    pub fn new(error_type: ErrorType, error: impl Into<String>, source: Option<Box<dyn StdError>>) -> Error {
+    pub fn new(error: impl Into<String>, error_type: ErrorType, source: Option<Box<dyn StdError>>) -> Error {
         Error { error_type: error_type, error: error.into(), source: source }
     }
 }
@@ -29,7 +32,8 @@ impl Error {
 impl Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let (error_type, error, source) = match self.error_type {
-            ErrorType::ClientBuildError => ("ClientBuilderError", &self.error, &self.source),
+            ErrorType::ClientBuildError(_) => ("ClientBuilderError", &self.error, &self.source),
+            ErrorType::ClientBuildErrorForeign => ("ClientBuilderErrorForeign", &self.error, &self.source),
             ErrorType::ClientRequestError => ("ClientRequestError", &self.error, &self.source),
             ErrorType::SerializeError => ("SerializeError", &self.error, &self.source),
             ErrorType::Unknown => ("Unknown", &self.error, &self.source),
@@ -41,11 +45,11 @@ impl Display for Error {
 
 impl StdError for Error {}
 
-impl<'a> From<BuilderError<'a>> for Error {
+impl From<BuilderError> for Error {
     fn from(builder_error: BuilderError) -> Self {
         Error::new(
-            ErrorType::ClientBuildError,
             builder_error.to_string(),
+            ErrorType::ClientBuildError(builder_error),
             None
         )
     }
@@ -66,21 +70,21 @@ impl From<ReqwestError> for Error {
     fn from(error: ReqwestError) -> Self {
         if error.is_builder() {
             Error::new(
-                ErrorType::ClientBuildError, 
                 error.to_string(),
+                ErrorType::ClientBuildErrorForeign,
                 Some(Box::new(error)))
                 
         }
         else if error.is_body() {
             Error::new(
-                ErrorType::ClientRequestError, 
                 error.to_string(), 
+                ErrorType::ClientRequestError, 
                 Some(Box::new(error)))
         }
         else {
             Error::new(
-                ErrorType::Unknown, 
                 error.to_string(), 
+                ErrorType::Unknown, 
                 Some(Box::new(error)))
         }
     }
@@ -88,13 +92,21 @@ impl From<ReqwestError> for Error {
 
 impl From<JsonError> for Error {
     fn from(error: JsonError) -> Self {
-        Error::new(ErrorType::SerializeError, error.to_string(), Some(Box::new(error)))
+        Error::new(
+            error.to_string()
+            , ErrorType::SerializeError
+            , Some(Box::new(error))
+        )
     }
 }
 
 impl From<url::ParseError> for Error {
     fn from(error: url::ParseError) -> Self {
-        Error::new(ErrorType::ClientBuildError, error.to_string(), Some(Box::new(error)))
+        Error::new(
+            error.to_string()
+            , ErrorType::ClientBuildErrorForeign
+            , Some(Box::new(error))
+        )
     }
 }
 
@@ -131,7 +143,7 @@ impl From<ReqwestError> for ErrorStack {
     }
 }
 
-impl<'a> From<BuilderError<'a>> for ErrorStack {
+impl From<BuilderError> for ErrorStack {
     fn from(builder_error: BuilderError) -> Self {
         Error::from(builder_error).into()
     }

@@ -30,8 +30,8 @@ impl Cobbler {
             if options.scheme.is_some() {
                 if url.set_scheme(options.scheme.clone().unwrap().as_str()).is_err() {
                     return Err(Error::new(
-                        ErrorType::Unknown,
                         "Error setting URL scheme".to_string(),
+                        ErrorType::Unknown,
                         None
                     ))
                 }
@@ -44,8 +44,8 @@ impl Cobbler {
             if options.port.is_some() {
                 if url.set_port(options.port.clone()).is_err() {
                     return Err(Error::new(
-                        ErrorType::Unknown,
                         "Error setting URL port".to_string(),
+                        ErrorType::Unknown,
                         None
                     ))
                 }
