@@ -3,6 +3,9 @@
 pub mod builder;
 /// Structs and Enums common to multiple types of client.
 pub mod client;
-pub mod cobbler;
+pub(crate) mod cobbler;
+/// Structs and code related to error-handling, with a focus on being able to
+/// consolidate mutiple types of errors from multiple sources into a single,
+/// consistent error type.
 pub mod error;
 pub mod traits;

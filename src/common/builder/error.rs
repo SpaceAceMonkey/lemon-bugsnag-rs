@@ -30,7 +30,7 @@ use std::fmt::Display;
 ///                     _ => {
 ///                         // There are no other variants to handle. This is
 ///                         // only here to demonstrate that you would continue
-///                         // adding variants as necessary.
+///                         // processing variants as necessary.
 ///                     }
 ///                 }
 ///             },

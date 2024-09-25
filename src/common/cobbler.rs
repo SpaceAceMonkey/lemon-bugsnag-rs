@@ -5,7 +5,7 @@ use super::{builder::builder_options::BuilderOptions, error::{Error, ErrorType}}
 /// Provides a default implementation for combining BuilderOptions with an
 /// existing URL. With this implementation, if both the url field and
 /// individual URL pieces, such as the host, port, etc, have been set, the
-/// individual pieces are applied to the url field.
+/// individual pieces are applied on top of the existing URL.
 /// 
 /// It is recommended that you use this cobble() function when implementing
 /// additional backends unless you have specific requirements that make doing
@@ -19,9 +19,11 @@ use super::{builder::builder_options::BuilderOptions, error::{Error, ErrorType}}
 /// let mut cb = ClientBuilder::error();
 /// cb.set_url(Url::parse("https://www.example.com:4000/endpoint").unwrap());
 /// cb.set_host("some.host.com").set_endpoint("/new_endpoint");
+/// 
+/// // The host and endopint have been overwritten, but the scheme and port
+/// // remain unchanged.
+/// assert_eq!("https://some.host.com:4000/new_endpoint", cb.url().unwrap().as_str());
 /// ```
-/// Using the code above, the final URL that data will be POSTed to is
-/// https://some.host.com:4000/new_endpoint.
 pub(crate) struct Cobbler {}
 impl Cobbler {
     pub(crate) fn cobble(options: BuilderOptions) -> Result<Url, Error> {
