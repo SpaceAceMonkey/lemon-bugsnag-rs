@@ -10,6 +10,8 @@ mod reqwest_error_sync {
 
     use crate::utility::{extract_event_at_index, get_error_client_builder};
 
+    use chrono::Timelike;
+
     #[test]
     pub fn test_reqwest_error_sync() {
         let mut rq = get_error_client_builder();
@@ -20,7 +22,7 @@ mod reqwest_error_sync {
         // set_started field and check if Bugsnag populates session information then
         let session = Session::builder()
             .set_id("1234")
-            .set_started_at("123456")
+            .set_started_at(chrono::Utc::now().with_minute(10).unwrap())
             .set_handled(0)
             .set_unhandled(0)
             .build()

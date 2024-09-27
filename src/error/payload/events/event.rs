@@ -251,6 +251,7 @@ mod test {
         use crate::error::payload::events::{app::App, breadcrumb::Breadcrumb, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity, severity_reason_type::SeverityReasonType}, exception::Exception, feature_flag::FeatureFlag, request::Request, runtime_version::RuntimeVersion, session::Session, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, stack_trace::StackTrace, stack_trace_code::StackTraceCode, thread::Thread, user::User};
     
         use crate::test::test_utility::{extract_event_at_index, get_error_client_builder, get_event_builder};
+        use chrono::Timelike;
     
         #[test]
         pub fn event_metadata() {
@@ -320,7 +321,7 @@ mod test {
     
             let test_event_session = Session {
                 id: "2".to_string(),
-                started_at: "Some date".to_string(),
+                started_at: chrono::Utc::now().with_minute(10).unwrap(),
                 handled: 32,
                 unhandled: 64,
             };
@@ -328,7 +329,7 @@ mod test {
             let mut event_session_builder = Session::builder();
             event_session_builder
                 .set_id(test_event_session.id.as_str())
-                .set_started_at(test_event_session.started_at.as_str())
+                .set_started_at(test_event_session.started_at)
                 .set_handled(test_event_session.handled)
                 .set_unhandled(test_event_session.unhandled);
                 

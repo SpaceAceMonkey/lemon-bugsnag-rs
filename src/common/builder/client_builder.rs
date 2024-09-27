@@ -529,6 +529,7 @@ mod test {
             },
         };
         use std::collections::HashMap;
+        use chrono::Timelike;
         use url::Url;
 
         #[test]
@@ -658,15 +659,15 @@ mod test {
                 builder_internal: ClientBuilderInternal {
                     options: BuilderOptions {
                         client_type: ClientType::Session,
-                        scheme: None,
-                        url: None,
-                        host: None,
-                        port: None,
-                        endpoint: None,
+                        scheme: Some("https".to_string()),
+                        url: Some(Url::parse("https://some.host/api").unwrap()),
+                        host: Some("my.host".to_string()),
+                        port: Some(128),
+                        endpoint: Some("/endpoint".to_string()),
                         headers: Some(headers),
                     },
                     api_key: Some("FakeApiKey0123".to_string()),
-                    payload_version: "5".to_string(),
+                    payload_version: "1.0".to_string(),
                     payload_version_override: Some(payload_version_override.to_string()),
                 },
                 notifier: Some(SessionNotifier {
@@ -696,10 +697,21 @@ mod test {
                 }),
                 sessions: Some(vec![Session {
                     id: "1".to_string(),
-                    started_at: "01:23:34".to_string(),
+                    started_at: chrono::Utc::now().with_minute(10).unwrap(),
                     user: None,
                 }]),
-                session_counts: None,
+                session_counts: Some((|| {
+                    let time = chrono::Utc::now();
+                    let mut session_counts = HashMap::new();
+                    let session_count = SessionCount {
+                        started_at: time,
+                        sessions_started: 2,
+                    };
+
+                    session_counts.insert(time.to_string(), session_count);
+
+                    session_counts
+                })())
             };
 
             assert_ne!(

@@ -1,3 +1,4 @@
+use chrono::{DateTime, Utc};
 use serde::Serialize;
 
 use crate::common::builder::error::BuilderError;
@@ -6,7 +7,7 @@ use crate::common::builder::error::BuilderError;
 #[serde(rename_all = "camelCase")]
 pub struct Session {
     pub id: String,
-    pub started_at: String,
+    pub started_at: DateTime<Utc>,
     pub handled: i64,
     pub unhandled: i64
 }
@@ -26,7 +27,7 @@ impl Session {
 #[cfg(feature = "optional-builders")]
 pub struct SessionBuilder {
     pub id: Option<String>,
-    pub started_at: Option<String>,
+    pub started_at: Option<DateTime<Utc>>,
     pub handled: Option<i64>,
     pub unhandled: Option<i64>
 }
@@ -39,7 +40,7 @@ impl SessionBuilder {
         self
     }
 
-    pub fn set_started_at<'a>(&mut self, started_at: impl Into<Option<&'a str>>) -> &mut Self {
+    pub fn set_started_at<'a>(&mut self, started_at: impl Into<Option<DateTime<Utc>>>) -> &mut Self {
         self.started_at = started_at.into().map(|item| item.into());
 
         self
