@@ -32,7 +32,7 @@ impl SessionClientBuilder {
         time = time
             .with_nanosecond(0).unwrap_or(time);
 
-        self.add_with_time(time, 1);
+        self.add_with_time_and_count(time, 1);
 
         self
     }
@@ -43,7 +43,7 @@ impl SessionClientBuilder {
     /// have their sessions_started keys added together and will be combined
     /// into a single SessionCount struct.
     pub fn add_session_count(&mut self, session_count: SessionCount) -> &mut Self {
-        self.add_with_time(
+        self.add_with_time_and_count(
             session_count.started_at
             , session_count.sessions_started
         );
@@ -51,7 +51,7 @@ impl SessionClientBuilder {
         self
     }
 
-    fn add_with_time(&mut self, time: DateTime<Utc>, count: u16) -> &mut Self {
+    fn add_with_time_and_count(&mut self, time: DateTime<Utc>, count: u16) -> &mut Self {
         let timestamp = time.to_rfc3339_opts(
             chrono::SecondsFormat::Millis,
             true
