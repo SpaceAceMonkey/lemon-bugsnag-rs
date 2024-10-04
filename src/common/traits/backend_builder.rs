@@ -23,5 +23,7 @@ where
     T: ClientTrait,
     E: std::error::Error
 {
+    /// Returns T on success, E on error, where T is intended to be a
+    /// fully-functional client ready to send its payload.
     fn build(self) -> Result<T, E>;
 }

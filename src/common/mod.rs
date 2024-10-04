@@ -8,4 +8,5 @@ pub(crate) mod cobbler;
 /// consolidate mutiple types of errors from multiple sources into a single,
 /// consistent error type.
 pub mod error;
+/// Contains various shared traits for clients and builders.
 pub mod traits;

@@ -1,10 +1,11 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use chrono::Utc;
 use chrono::{DateTime, Timelike};
-use super::payload::{
+use ureq::AgentBuilder;
+use super::{payload::{
     app::App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
     sessions::Session,
-};
+}, reqwest::builder::decider::ReqwestSessionDecider, ureq::builder::blocking::ClientBuilderUreqSessionSync};
 use crate::common::builder::client_builder::ClientBuilderInternal;
 
 /// Builder specific to the sessions API.
@@ -177,6 +178,40 @@ impl SessionClientBuilder {
     }
 }
 
+// Implement functions to return backend-specific client builders.
+impl SessionClientBuilder {
+    /// Adds a `ureq` function` to [SessionClientBuilder] which will reutn
+    /// an instance of [ClientBuilderUreqSessionSync].
+    /// 
+    /// # Important methods
+    /// 
+    /// * `ureq()` - Returns a [ClientBuilderUreqSessionSync] which can be used to
+    ///     configure a [crate::session::ureq::client::blocking::UreqSessionSync].
+    pub fn ureq(self) -> ClientBuilderUreqSessionSync {
+        ClientBuilderUreqSessionSync {
+            client_builder: AgentBuilder::new(),
+            options: self.options.clone(),
+            api_key: self.api_key.clone(),
+            payload_version: self.payload_version_override.clone().unwrap_or(
+                self.payload_version.clone()
+            ),
+            notifier: self.notifier.clone(),
+            app: self.app.clone(),
+            device: self.device.clone(),
+            sessions: self.sessions.clone(),
+            session_counts: self.session_counts.and_then(|session_counts| {
+                Some(session_counts.values().cloned().collect())
+            }),
+        }
+    }
+
+    pub fn reqwest(&self) -> ReqwestSessionDecider {
+        ReqwestSessionDecider {
+            builder: self.clone(),
+        }
+    }
+}
+
 impl Deref for SessionClientBuilder {
     type Target = ClientBuilderInternal;
 
@@ -258,8 +293,5 @@ mod test_session_client_builder {
         let inserted = counts.get(&key).unwrap();
         assert_eq!(inserted.started_at, time);
         assert_eq!(inserted.sessions_started, 2);
-    }
-
-
-    
+    }    
 }

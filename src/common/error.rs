@@ -201,17 +201,13 @@ impl From<url::ParseError> for Error {
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 ///
 /// let timestamp = chrono::Utc::now();
-/// let timestamp_string = timestamp.to_rfc3339_opts(
-///     chrono::SecondsFormat::Millis,
-///     true
-/// );
 ///
 /// let mut client_builder = ClientBuilder::session();
 /// 
 /// let mut session_builder = Session::builder();
 /// let session = session_builder
 ///     .set_id("0123")
-///     .set_started_at(timestamp_string.as_str())
+///     .set_started_at(timestamp)
 ///     .build().unwrap();
 ///
 /// let mut session_count_builder = SessionCount::builder();
@@ -237,16 +233,16 @@ impl From<url::ParseError> for Error {
 ///     Err(error_stack) => {
 ///         error_stack.errors.into_iter().for_each(|error| {
 ///             match error.error_type {
-///                 crate::common::error::ErrorType::ClientBuildError(builder_error) => {
+///                 lemon_bugsnag_rs::common::error::ErrorType::ClientBuildError(builder_error) => {
 ///                     match builder_error {
-///                         crate::common::builder::error::BuilderError::MissingField {context, fields } => {
+///                         lemon_bugsnag_rs::common::builder::error::BuilderError::MissingField {context, fields } => {
 ///                             // In this example, we encounter this error
 ///                             // because we did not configure all required
 ///                             // fields on the SessionBuilder.
 /// 
 ///                             // Handle MissingField error, here.
 ///                         },
-///                         crate::common::builder::error::BuilderError::ConflictingField { context, fields } => {
+///                         lemon_bugsnag_rs::common::builder::error::BuilderError::ConflictingField { context, fields } => {
 ///                             // In this example, we encounter this error
 ///                             // because we configured both the session
 ///                             // and session_counts keys, which are
@@ -259,10 +255,10 @@ impl From<url::ParseError> for Error {
 /// 
 ///                 // These are other possible errors that are not relevant
 ///                 // to the error stack example.
-///                 crate::common::error::ErrorType::ClientBuildErrorForeign => {},
-///                 crate::common::error::ErrorType::ClientRequestError => {},
-///                 crate::common::error::ErrorType::SerializeError => {},
-///                 crate::common::error::ErrorType::Unknown => {},
+///                 lemon_bugsnag_rs::common::error::ErrorType::ClientBuildErrorForeign => {},
+///                 lemon_bugsnag_rs::common::error::ErrorType::ClientRequestError => {},
+///                 lemon_bugsnag_rs::common::error::ErrorType::SerializeError => {},
+///                 lemon_bugsnag_rs::common::error::ErrorType::Unknown => {},
 ///                 // Reserved for future error types.
 ///                 _ => {}
 ///             }

@@ -1,10 +1,14 @@
 use std::ops::{Deref, DerefMut};
+use ureq::AgentBuilder;
+
 use crate::common::builder::client_builder::ClientBuilderInternal;
 use super::payload::events::app::App;
 use super::payload::events::enums::severity::Severity;
 use super::payload::events::exception::Exception;
 use super::payload::events::stack_trace::StackTrace;
 use super::payload::{Event, Notifier};
+use super::reqwest::builder::decider::ReqwestErrorDecider;
+use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 
 /// Builder specific to the BugSnag error-reporting API
 #[derive(Clone, Debug, PartialEq)]
@@ -127,6 +131,28 @@ impl ErrorClientBuilder {
         }
 
         self
+    }
+}
+
+// Implement functions to return backend-specific client builders.
+impl ErrorClientBuilder {
+    pub fn reqwest(&self) -> ReqwestErrorDecider {
+        ReqwestErrorDecider {
+            builder: self.clone(),
+        }
+    }
+
+    pub fn ureq(&self) -> ClientBuilderUreqErrorSync {
+        ClientBuilderUreqErrorSync {
+            client_builder: AgentBuilder::new(),
+            options: self.options.clone(),
+            api_key: self.api_key.clone(),
+            payload_version: self.payload_version_override.clone().unwrap_or(
+                self.payload_version.clone()
+            ),
+            notifier: self.notifier.clone(),
+            events: self.events.clone()
+        }
     }
 }
 

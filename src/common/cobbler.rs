@@ -12,18 +12,8 @@ use super::{builder::builder_options::BuilderOptions, error::{Error, ErrorType}}
 /// so impossible. That way, all backends generate the same URL given the same
 /// options.
 /// 
-/// # Example:
-/// ```
-/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-/// use url::Url;
-/// let mut cb = ClientBuilder::error();
-/// cb.set_url(Url::parse("https://www.example.com:4000/endpoint").unwrap());
-/// cb.set_host("some.host.com").set_endpoint("/new_endpoint");
-/// 
-/// // The host and endopint have been overwritten, but the scheme and port
-/// // remain unchanged.
-/// assert_eq!("https://some.host.com:4000/new_endpoint", cb.url().unwrap().as_str());
-/// ```
+/// See the `build()` function on [ClientBuilderReqwestErrorSync](crate::error::reqwest::builder::blocking::ClientBuilderReqwestErrorSync)
+/// for an example of usage.
 pub(crate) struct Cobbler {}
 impl Cobbler {
     pub(crate) fn cobble(options: BuilderOptions) -> Result<Url, Error> {

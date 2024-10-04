@@ -22,7 +22,6 @@ pub mod at_least_one_client {
     #[cfg(feature = "session-client")]
     pub mod session;
 }
-use std::thread::Builder;
 
 // This will break if the cfg() guard for at_least_one_client is not satisfied.
 pub use at_least_one_client::*;
@@ -161,12 +160,5 @@ mod test {
             
             event
         }
-    }
-
-    #[test]
-    fn test_session_payload_runtimeversion() {
-        let mut rtv = RuntimeVersion::builder().build();
-        rtv.android_api_level = Some("Infinity".into());
-        println!("{}", serde_json::to_string(&rtv).unwrap());
     }
 }
