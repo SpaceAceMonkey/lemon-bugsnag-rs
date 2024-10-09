@@ -36,8 +36,6 @@ pub use at_least_one_client::*;
 
 #[cfg(test)]
 mod test {
-    use crate::session::payload::device::RuntimeVersion;
-
     pub mod test_utility {
         use std::collections::HashMap;
         use crate::{common::builder::client_builder::ClientBuilder, error::{error_client_builder::ErrorClientBuilder, payload::{events::{app::App as EventsApp, breadcrumb::Breadcrumb, enums::{breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity}, event::EventBuilder, exception::Exception, stack_trace::StackTrace, stack_trace_code::StackTraceCode}, notifier::dependency::Dependency, Event, Notifier as ErrorNotifier}}};

@@ -1,15 +1,12 @@
 #[cfg(all(feature = "ureq", feature = "sync", feature = "error-client"))]
 mod ureq_error_sync {
-    use lemon_bugsnag_rs::{
-        common::{
+    use lemon_bugsnag_rs::common::{
             builder::client_builder::ClientBuilder,
             traits::{
                 backend_builder::BackendBuilderTrait
                 , client_trait_sync::ClientTraitSync
             },
-        },
-        error::payload::events::enums::severity::Severity,
-    };
+        };
 
     use crate::utility::get_error_client_builder;
 

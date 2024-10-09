@@ -1,4 +1,4 @@
-use lemon_bugsnag_rs::{common::builder::client_builder::ClientBuilder, error::payload::events::enums::severity::Severity};
+use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 mod utility;
 
 #[test]
