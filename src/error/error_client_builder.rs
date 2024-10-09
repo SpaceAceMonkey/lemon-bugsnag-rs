@@ -46,10 +46,8 @@ impl ErrorClientBuilder {
         api_key: impl Into<String>,
         error_class: impl Into<String>,
         error_message: impl Into<String>,
-        severity: Severity,
         name: impl Into<String>,
         version: impl Into<String>,
-        url: impl Into<String>,
         app_type: impl Into<Option<&'a str>>,
         release_stage: impl Into<Option<&'a str>>,
         // Not currently used. Reserved for future implementation of
@@ -57,9 +55,8 @@ impl ErrorClientBuilder {
         // ToDo: Implement source directory
         // source_directory: Option<String>
     ) -> &mut Self {
-        let (name, version, url)
-            : (String, String, String)
-            = (name.into(), version.into(), url.into());
+        let (name, version): (String, String)
+            = (name.into(), version.into());
 
         let app_type_option = app_type.into().map(|item| item.to_string());
         let release_stage_option = release_stage.into().map(|item| item.to_string());
@@ -70,7 +67,11 @@ impl ErrorClientBuilder {
             Notifier {
                 name: name.clone(),
                 version: version.clone(),
-                url: url.clone(),
+                // BugSnag API doumentation shows this field as "required," yet
+                // it does not seem to show up in the BugSnag error-reporting
+                // interface, and passing an empty string does not stop BugSnag
+                // from accepting the payload and recording the error.
+                url: "".into(),
                 dependencies: None
             }
         );
@@ -90,7 +91,7 @@ impl ErrorClientBuilder {
             context: None,
             grouping_hash: None,
             unhandled: None,
-            severity: Some(severity),
+            severity: Some(Severity::Error),
             severity_reason: None,
             project_packages: None,
             user: None,
