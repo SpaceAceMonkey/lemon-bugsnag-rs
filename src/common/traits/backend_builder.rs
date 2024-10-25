@@ -1,6 +1,3 @@
-use super::client_trait::ClientTrait;
-
-
 /// Trait to be implemented by builders specific to various backend providers,
 /// such as Reqwest and Ureq. See
 /// [ClientBuilderReqwestErrorSync](
@@ -20,7 +17,6 @@ use super::client_trait::ClientTrait;
 /// ).
 pub trait BackendBuilderTrait<T, E>
 where
-    T: ClientTrait,
     E: std::error::Error
 {
     /// Returns T on success, E on error, where T is intended to be a

@@ -34,6 +34,7 @@ mod ureq_error_sync {
 
     #[test]
     fn test_ureq_error_send() {
+        println!("{:?}", std::env::vars());
         let mut cb = ClientBuilder::error();
 
         let test_api_key = "API_KEY";
@@ -55,29 +56,24 @@ mod ureq_error_sync {
         );
 
         match cb.ureq().build().unwrap().send() {
-            Ok(_) => assert!(true),
+            Ok(res) => 
+            if res.status() == 200 {
+                assert!(true)
+            } else {
+                assert!(
+                    false, 
+                    "unexpected response code: {}",
+                    res.status()
+                )
+            }
+            
             Err(error) => {
-                match error {
-                    ureq::Error::Status(_, response) => {
-                        assert!(
-                            false
-                            , "status code: {}, status text: {}, response body: {}"
-                            , response.status()
-                            , response.status_text().to_string()
-                            , response.into_string().unwrap_or(
-                                "Failed to retrieve response body.".into()
-                            )
-                        );
-                    },
-                    ureq::Error::Transport(transport) => {
-                        assert!(
-                            false
-                            , "error type: {}, error message: {}"
-                            , transport.kind()
-                            , transport.message().unwrap_or("No error message provided")
-                        )
-                    },
-                }
+                assert!(
+                    false,
+                    "error_type: {:?}, error: {}",
+                    error.error_type,
+                    error.error
+                )
             },
         }
     }

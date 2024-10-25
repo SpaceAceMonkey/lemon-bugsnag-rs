@@ -2,7 +2,7 @@ use chrono::Timelike;
 use reqwest::{Client, Response};
 use url::Url;
 
-use crate::{common::{error::Error, traits::{client_trait::ClientTrait, client_trait_async::ClientTraitAsync}}, session::payload::Payload};
+use crate::{common::{error::Error, traits::client_trait_async::ClientTraitAsync}, session::payload::Payload};
 
 
 #[derive(Debug)]
@@ -18,7 +18,6 @@ impl ReqwestSessionAsync {
     }
 }
 
-impl ClientTrait for ReqwestSessionAsync{}
 
 #[async_trait::async_trait]
 impl ClientTraitAsync<Response, Error> for ReqwestSessionAsync {

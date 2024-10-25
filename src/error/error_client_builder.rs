@@ -1,4 +1,5 @@
 use std::ops::{Deref, DerefMut};
+#[cfg(feature = "ureq")]
 use ureq::AgentBuilder;
 
 use crate::common::builder::client_builder::ClientBuilderInternal;
@@ -8,6 +9,7 @@ use super::payload::events::exception::Exception;
 use super::payload::events::stack_trace::StackTrace;
 use super::payload::{Event, Notifier};
 use super::reqwest::builder::decider::ReqwestErrorDecider;
+#[cfg(feature = "ureq")]
 use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 
 /// Builder specific to the BugSnag error-reporting API
@@ -46,17 +48,13 @@ impl ErrorClientBuilder {
         api_key: impl Into<String>,
         error_class: impl Into<String>,
         error_message: impl Into<String>,
-        name: impl Into<String>,
-        version: impl Into<String>,
+        notifier_name: impl Into<String>,
+        notifier_version: impl Into<String>,
         app_type: impl Into<Option<&'a str>>,
         release_stage: impl Into<Option<&'a str>>,
-        // Not currently used. Reserved for future implementation of
-        // including/excluding paths from stack traces.
-        // ToDo: Implement source directory
-        // source_directory: Option<String>
     ) -> &mut Self {
-        let (name, version): (String, String)
-            = (name.into(), version.into());
+        let (notifier_name, notifier_version): (String, String)
+            = (notifier_name.into(), notifier_version.into());
 
         let app_type_option = app_type.into().map(|item| item.to_string());
         let release_stage_option = release_stage.into().map(|item| item.to_string());
@@ -65,8 +63,8 @@ impl ErrorClientBuilder {
 
         self.notifier = Some(
             Notifier {
-                name: name.clone(),
-                version: version.clone(),
+                name: notifier_name.clone(),
+                version: notifier_version.clone(),
                 // BugSnag API doumentation shows this field as "required," yet
                 // it does not seem to show up in the BugSnag error-reporting
                 // interface, and passing an empty string does not stop BugSnag
@@ -76,6 +74,8 @@ impl ErrorClientBuilder {
             }
         );
 
+        let app_name = notifier_name;
+        let app_version = notifier_version;
         let events: Vec<Event> = [Event {
             exceptions: [
                 Exception {
@@ -98,8 +98,8 @@ impl ErrorClientBuilder {
             app: {
                 if app_type_option.is_some() || release_stage_option.is_some() {
                     Some(App {
-                        id: Some(name),
-                        version: Some(version),
+                        id: Some(app_name),
+                        version: Some(app_version),
                         version_code: None,
                         bundle_version: None,
                         code_bundle_id: None,

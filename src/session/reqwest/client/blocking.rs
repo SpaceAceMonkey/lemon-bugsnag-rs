@@ -2,7 +2,7 @@ use chrono::Timelike;
 use reqwest::blocking::Client;
 use url::Url;
 
-use crate::{common::{error::Error, traits::{client_trait::ClientTrait, client_trait_sync::ClientTraitSync}}, session::payload::Payload};
+use crate::{common::{error::Error, traits::client_trait_sync::ClientTraitSync}, session::payload::Payload};
 
 /// Synchronous Reqwest client for the BugSnag error-reporting API.
 /// TODO: to remove warning, we can add crate visibility to payload. Shouldn't be an
@@ -13,7 +13,6 @@ pub struct ReqwestSessionSync {
     pub (crate) payload: Payload
 }
 
-impl ClientTrait for ReqwestSessionSync{}
 
 impl ClientTraitSync<reqwest::blocking::Response, Error> for ReqwestSessionSync {
     fn send(&mut self) -> Result<reqwest::blocking::Response, Error> {

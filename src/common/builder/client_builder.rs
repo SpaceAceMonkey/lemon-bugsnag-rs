@@ -1,18 +1,25 @@
 use std::collections::HashMap;
 use url::Url;
 
+#[cfg(feature = "session-client")]
 use crate::session::session_client_builder::SessionClientBuilder;
-use crate::{
-    common::client::client_type::ClientType
-    , error::error_client_builder::ErrorClientBuilder
-};
+#[cfg(feature = "error-client")]
+use crate::error::error_client_builder::ErrorClientBuilder;
 
+use crate::common::client::client_type::ClientType;
 use super::builder_options::BuilderOptions;
 
 /// The top-level client builder, primarily used to stub out and return an
 /// API-specific client builder. For example, [ClientBuilder::error()] and
 /// [ClientBuilder::session()] to retrieve builders for the BugSnag error-reporting and
 /// session APIs, respectively.
+/// ```
+/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// // Create an error builder.
+/// let mut error_client_builder = ClientBuilder::error();
+/// // Create a session builder.
+/// let mut session_client_builder = ClientBuilder::session();
+/// ```
 pub struct ClientBuilder;
 
 impl ClientBuilder {

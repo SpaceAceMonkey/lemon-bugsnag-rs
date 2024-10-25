@@ -161,16 +161,16 @@ impl SessionClientBuilder {
     pub fn configure(
         &mut self,
         api_key: impl Into<String>,
-        name: impl Into<String>,
-        version: impl Into<String>,
+        notifier_name: impl Into<String>,
+        notifier_version: impl Into<String>,
     ) -> &mut Self {
-        let (name, version): (String, String) = (name.into(), version.into());
+        let (notifier_name, notifier_version): (String, String) = (notifier_name.into(), notifier_version.into());
 
         self.api_key = Some(api_key.into());
 
         self.notifier = Some(Notifier {
-            name: name.clone(),
-            version: version.clone(),
+            name: notifier_name.clone(),
+            version: notifier_version.clone(),
             url: None,
         });
 

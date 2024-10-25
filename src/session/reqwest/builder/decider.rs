@@ -1,21 +1,25 @@
-use super::blocking::ClientBuilderReqwestSessionSync;
-use super::non_blocking::ClientBuilderReqwestSessionAsync;
-use crate::common::traits::sync_decider::SyncDeciderTrait;
+use crate::common::traits::{builder_trait_async::BuilderTraitAsync, builder_trait_sync::BuilderTraitSync};
 use crate::session::session_client_builder::SessionClientBuilder;
-use reqwest::blocking::ClientBuilder as BlockingClientBuilder;
-use reqwest::ClientBuilder as NonBlockingClientBuilder;
+
+#[cfg(all(feature = "error-client", feature = "async"))]
+use super::non_blocking::ClientBuilderReqwestSessionAsync;
+#[cfg(feature = "async")]
+use reqwest::ClientBuilder as ReqwestClientBuilder;
+
+#[cfg(all(feature = "error-client", feature = "sync"))]
+use super::blocking::ClientBuilderReqwestSessionSync;
+#[cfg(feature = "sync")]
+use reqwest::blocking::ClientBuilder as ReqwestBlockingClientBuilder;
 
 pub struct ReqwestSessionDecider {
     pub(crate) builder: SessionClientBuilder,
 }
 
-impl SyncDeciderTrait<ClientBuilderReqwestSessionAsync, ClientBuilderReqwestSessionSync>
-    for ReqwestSessionDecider
-{
-    #[cfg(feature = "sync")]
-    fn blocking(self) -> ClientBuilderReqwestSessionSync {
-        ClientBuilderReqwestSessionSync {
-            client_builder: BlockingClientBuilder::default(),
+#[cfg(feature = "async")]
+impl BuilderTraitAsync<ClientBuilderReqwestSessionAsync> for ReqwestSessionDecider {
+    fn non_blocking(self) -> ClientBuilderReqwestSessionAsync {
+        ClientBuilderReqwestSessionAsync {
+            client_builder: ReqwestClientBuilder::default(),
             options: self.builder.options.clone(),
             api_key: self.builder.api_key.clone(),
             payload_version: self
@@ -34,11 +38,13 @@ impl SyncDeciderTrait<ClientBuilderReqwestSessionAsync, ClientBuilderReqwestSess
             }),
         }
     }
+}
 
-    #[cfg(feature = "async")]
-    fn non_blocking(self) -> ClientBuilderReqwestSessionAsync {
-        ClientBuilderReqwestSessionAsync {
-            client_builder: NonBlockingClientBuilder::default(),
+#[cfg(feature = "sync")]
+impl BuilderTraitSync<ClientBuilderReqwestSessionSync> for ReqwestSessionDecider {
+    fn blocking(self) -> ClientBuilderReqwestSessionSync {
+        ClientBuilderReqwestSessionSync {
+            client_builder: ReqwestBlockingClientBuilder::default(),
             options: self.builder.options.clone(),
             api_key: self.builder.api_key.clone(),
             payload_version: self

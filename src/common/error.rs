@@ -120,6 +120,36 @@ impl From<BuilderError> for Error {
     }
 }
 
+impl From<ureq::Error> for Error {
+    fn from(error: ureq::Error) -> Self {
+        match error {
+            // We don't expect to ever enter this block, since the send()
+            // functions of the Ureq clients consume this type of error.
+            // However, we don't want to blow up the code on the off chance
+            // that this changes later. Therefore, we make a best-effort
+            // attempt to translate this error into our own Error. Note that
+            // this makes the Response that exists on the Ureq Status error
+            // essentially unreachable.
+            ureq::Error::Status(_, _) => {
+                Error::new(
+                    error.to_string()
+                    , ErrorType::ClientRequestError
+                    , Some(Box::new(error))
+                )
+            },
+            ureq::Error::Transport(transport_error) => {
+                Error::new(
+                    transport_error.message()
+                        .unwrap_or("Unknown Ureq Transport Error")
+                        .to_string(),
+                    ErrorType::ClientRequestError,
+                    Some(Box::new(transport_error))
+                )
+            }
+        }
+    }
+}
+
 #[cfg(all(feature = "reqwest", feature = "convenience-intos"))]
 impl Into<Vec<Error>> for Error {
     fn into(self) -> Vec<Error> {
@@ -228,6 +258,8 @@ impl From<url::ParseError> for Error {
 ///
 /// match result {
 ///     Ok(mut client) => {
+///         // In a production environment, you would want to gracefully
+///         // handle potential Error values when unwrapping.
 ///         client.send().unwrap();
 ///     },
 ///     Err(error_stack) => {

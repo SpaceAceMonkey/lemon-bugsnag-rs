@@ -1,7 +1,7 @@
 use reqwest::{Client, Response};
 use url::Url;
 
-use crate::{common::{error::Error, traits::{client_trait::ClientTrait, client_trait_async::ClientTraitAsync}}, error::payload::Payload};
+use crate::{common::{error::Error, traits::client_trait_async::ClientTraitAsync}, error::payload::Payload};
 
 
 #[derive(Debug)]
@@ -11,8 +11,6 @@ pub struct ReqwestErrorAsync {
     pub client: Client,
     pub (crate) payload: Payload
 }
-
-impl ClientTrait for ReqwestErrorAsync{}
 
 #[async_trait::async_trait]
 impl ClientTraitAsync<Response, Error> for ReqwestErrorAsync {
