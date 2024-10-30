@@ -16,10 +16,48 @@
 ))]
 #[path = ""]
 pub mod at_least_one_client {
+    /// Includes structs and trait common to all builders and clients.
+    ///
+    /// # Example Imports
+    /// ```
+    /// lemon_bugsnag_rs::common {
+    ///     builder,
+    ///     client,
+    ///     #// cobbler is relevant for development within the crate, however 
+    ///     #// users of the library do not need to directly use cobbler 
+    ///     #cobbler, 
+    ///     error,
+    ///     traits
+    /// }
+    /// ```
     pub mod common;
     #[cfg(feature = "error-client")]
+    /// Contains structs and enums used for BugSnag error-reporting API
+    /// builders, clients, and payloads.
+    /// 
+    /// # Example Imports
+    /// ```
+    /// lemon_bugsnag_rs::error {
+    ///     error_client_builder
+    ///     payload,
+    ///     reqwest,
+    ///     ureq
+    /// }
+    /// ```
     pub mod error;
     #[cfg(feature = "session-client")]
+    /// Contains structs and enums used for BugSnag sessions API builders,
+    /// clients, and payloads.
+    ///  
+    /// # Example Imports
+    /// ```
+    /// lemon_bugsnag_rs::session{
+    ///     payload,
+    ///     reqwest,
+    ///     session_client_builder
+    ///     ureq,
+    /// }
+    /// ```
     pub mod session;
 }
 
