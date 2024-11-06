@@ -7,10 +7,66 @@
 /// 
 /// This trait provides the blocking() function, which should return a
 /// synchronous client. See [Implementors](#implementors).
+/// 
+/// # Example
+/// ```
+/// use lemon_bugsnag_rs::common::traits::builder_trait_sync::BuilderTraitSync;
+/// 
+/// struct MySyncDecider {}
+/// // A struct implementing BackendBuilderTrait. Impl not shown here.
+/// struct MySyncBuilder {}
+/// impl BuilderTraitSync<MySyncBuilder> for MySyncDecider {
+///   fn blocking(self) -> MySyncBuilder {
+///     MySyncBuilder {}
+///   }
+/// }
+/// ```
 #[cfg(feature = "sync")]
 pub trait BuilderTraitSync<S>
 {
-    /// Returns S where S is a synchronous client.
+    /// Returns S where S is a [synchronous client](crate::common::traits::client_trait_sync::ClientTraitSync).
     /// See [ReqwestErrorDecider::blocking()](crate::error::reqwest::builder::decider::ReqwestErrorDecider::blocking()).
+    /// 
+    /// # Examples
+    /// ```
+    /// // For network backends that support both blocking and non-blocking
+    /// // requests, such as Reqwest.
+    /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::traits::{
+    ///   builder_trait_sync::BuilderTraitSync,
+    ///   backend_builder::BackendBuilderTrait
+    /// };
+    /// 
+    /// let mut cb = ClientBuilder::session();
+    /// cb.configure(
+    ///   "Fake API Key",
+    ///   "NAB BugSnag library notifier",
+    ///   "Version 2.0"
+    /// );
+    ///
+    /// // Get your blocking client using the Reqwest backend, like so:
+    /// let client = cb.reqwest().blocking().build();
+    /// ```
+    /// 
+    /// ```
+    /// // For network backends that support only a single request type,
+    /// // such as Ureq, which provides only synchronous methods, you
+    /// // do not need to use the blocking() or non_blocking() methods.
+    /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::traits::{
+    ///   builder_trait_sync::BuilderTraitSync,
+    ///   backend_builder::BackendBuilderTrait
+    /// };
+    /// 
+    /// let mut cb = ClientBuilder::session();
+    /// cb.configure(
+    ///   "Fake API Key",
+    ///   "NAB BugSnag library notifier",
+    ///   "Version 2.0"
+    /// );
+    ///
+    /// // Get your blocking client using the Ureq backend, like so:
+    /// let client = cb.ureq().build();
+    /// ```
     fn blocking(self) -> S;
 }

@@ -20,15 +20,15 @@ pub mod at_least_one_client {
     ///
     /// # Example Imports
     /// ```
-    /// lemon_bugsnag_rs::common {
+    /// use lemon_bugsnag_rs::common::{
     ///     builder,
     ///     client,
-    ///     #// cobbler is relevant for development within the crate, however 
-    ///     #// users of the library do not need to directly use cobbler 
-    ///     #cobbler, 
+    /// #    // Cobbler is relevant for development within the crate, however 
+    /// #    // users of the library do not need to directly use cobbler.
+    /// #    // cobbler, 
     ///     error,
     ///     traits
-    /// }
+    /// };
     /// ```
     pub mod common;
     #[cfg(feature = "error-client")]
@@ -37,12 +37,12 @@ pub mod at_least_one_client {
     /// 
     /// # Example Imports
     /// ```
-    /// lemon_bugsnag_rs::error {
-    ///     error_client_builder
+    /// use lemon_bugsnag_rs::error::{
+    ///     error_client_builder,
     ///     payload,
     ///     reqwest,
     ///     ureq
-    /// }
+    /// };
     /// ```
     pub mod error;
     #[cfg(feature = "session-client")]
@@ -51,12 +51,12 @@ pub mod at_least_one_client {
     ///  
     /// # Example Imports
     /// ```
-    /// lemon_bugsnag_rs::session{
+    /// use lemon_bugsnag_rs::session::{
     ///     payload,
     ///     reqwest,
-    ///     session_client_builder
+    ///     session_client_builder,
     ///     ureq,
-    /// }
+    /// };
     /// ```
     pub mod session;
 }

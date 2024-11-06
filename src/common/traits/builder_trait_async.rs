@@ -8,18 +8,40 @@
 /// ```
 /// use lemon_bugsnag_rs::common::traits::builder_trait_async::BuilderTraitAsync;
 /// 
-///
-/// struct MyAsyncClient {}
+/// struct MySyncDecider {}
+/// // A struct implementing BackendBuilderTrait. Impl not shown here.
 /// struct MyAsyncBuilder {}
-/// impl BuilderTraitAsync for MyAsyncBuilder<MyAsyncClient> {
-///   fn non_blocking() -> MyAsyncClient {
-///     MyAsyncClient {}
+/// impl BuilderTraitAsync<MyAsyncBuilder> for MySyncDecider {
+///   fn non_blocking(self) -> MyAsyncBuilder {
+///     MyAsyncBuilder {}
 ///   }
 /// }
 /// ```
 pub trait BuilderTraitAsync<A>
 {
     #[cfg(feature = "async")]
-    /// Returns A where A is an asynchronous client. See [ReqwestErrorDecider::non_blocking()](crate::error::reqwest::builder::decider::ReqwestErrorDecider::non_blocking()).
+    /// Returns A where A is an [asynchronous client](crate::common::traits::client_trait_async::ClientTraitAsync).
+    /// See [ReqwestErrorDecider::non_blocking()](crate::error::reqwest::builder::decider::ReqwestErrorDecider::non_blocking()).
+    /// 
+    /// # Examples
+    /// ```
+    /// // For network backends that support both blocking and non-blocking
+    /// // requests, such as Reqwest.
+    /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::traits::{
+    ///   builder_trait_async::BuilderTraitAsync,
+    ///   backend_builder::BackendBuilderTrait
+    /// };
+    /// 
+    /// let mut cb = ClientBuilder::session();
+    /// cb.configure(
+    ///   "Fake API Key",
+    ///   "NAB BugSnag library notifier",
+    ///   "Version 2.0"
+    /// );
+    ///
+    /// // Get your non_blocking client using the Reqwest backend, like so:
+    /// let client = cb.reqwest().non_blocking().build();
+    /// ```
     fn non_blocking(self) -> A;
 }

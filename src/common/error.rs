@@ -113,7 +113,7 @@ impl Error {
     /// 
     /// // Generate a Rust error to serve as the source error for
     /// // this example.
-    /// let std_error = "invalid".parse::<i32>();
+    /// let std_error = "invalid".parse::<i32>().unwrap();
     /// 
     /// // Create a lemon_bugsnag_rs error with a SerializeError type and
     /// // std_error as the source error. 

@@ -18,23 +18,37 @@
 /// 
 /// # Example
 /// ```
+/// struct MyAsyncSessionClientBuilder {}
+/// struct MySessionClient {}
+/// The error has to implement std:error::Error trait
+/// struct MyError {}
 /// 
+/// impl BackendBuilderTrait<MySessionClient, MyError> for MyAsyncSessionClientBuilder {
+///     fn build(self) -> Result<MySessionClient, MyError> {
+///         Result<MySessionClient, MyError>
+///     }
+/// }
 /// ```
 pub trait BackendBuilderTrait<T, E>
 where
     E: std::error::Error
 {
-    /// Returns T on success, E on error, where T is intended to be a
-    /// fully-functional client ready to send its payload.
+    /// Returns T on success, E on error, where T is a fully configured and
+    /// functional client ready to send its payload.
     ///
     /// # Example
     /// ```
     /// use lemon_bugsnag_rs::error::reqwest::builder::blocking::{
     ///     ClientBuilderReqwestErrorSync
-    /// }
-    /// impl BackendBuilderTrait <ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
-    ///     fn build() -> Result <> {}
+    /// };
+    /// use lemon_bugsnag_rs::common::traits::backend_builder::BackendBuilderTrait;
+    /// use lemon_bugsnag_rs::session::ureq::client::blocking::UreqSessionSync;
+    /// use lemon_bugsnag_rs::common::error::ErrorStack;
     /// 
+    /// impl BackendBuilderTrait <UreqSessionSync, ErrorStack> for ClientBuilderReqwestErrorSync {
+    ///     fn build() -> Result <UreqSessionSync, ErrorStack> {
+    ///       // ... 
+    ///     }
     /// }
     /// ```
     fn build(self) -> Result<T, E>;
