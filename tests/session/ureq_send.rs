@@ -2,7 +2,7 @@
 mod ureq_session_sync {
     use lemon_bugsnag_rs::{
         common::traits::{
-            backend_builder::BackendBuilderTrait, client_trait_sync::ClientTraitSync,
+            backend_builder_trait_sync::BackendBuilderTraitSync, client_trait_sync::ClientTraitSync
         },
         session::payload::session_counts::session_count::SessionCount,
     };

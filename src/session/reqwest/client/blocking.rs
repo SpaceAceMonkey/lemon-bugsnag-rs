@@ -14,8 +14,11 @@ pub struct ReqwestSessionSync {
 }
 
 
-impl ClientTraitSync<reqwest::blocking::Response, Error> for ReqwestSessionSync {
-    fn send(&mut self) -> Result<reqwest::blocking::Response, Error> {
+impl ClientTraitSync for ReqwestSessionSync {
+    type Response = reqwest::blocking::Response;
+    type Error = Error;
+
+    fn send(&mut self) -> Result<Self::Response, Self::Error> {
         let mut time = chrono::Utc::now();
         time = time.with_second(0).unwrap_or(time);
         time = time.with_nanosecond(0).unwrap_or(time);

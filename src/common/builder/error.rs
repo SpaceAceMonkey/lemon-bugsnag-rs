@@ -5,8 +5,8 @@ use std::fmt::Display;
 /// Enum describing errors that can be returned from struct builders.
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-/// use lemon_bugsnag_rs::common::traits::builder_trait_sync::BuilderTraitSync;
-/// use lemon_bugsnag_rs::common::traits::backend_builder::BackendBuilderTrait;
+/// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
+/// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
 /// use lemon_bugsnag_rs::common::error::ErrorType;
 /// use lemon_bugsnag_rs::common::builder::error::BuilderError;
 ///
@@ -17,7 +17,7 @@ use std::fmt::Display;
 ///         // all required fields, such as the notifier and events fields.
 ///     },
 ///     Err(err) => {
-///         match err.error_type {
+///         match err.error_type()   {
 ///             ErrorType::ClientBuildError(variant) => {
 ///                 // Do your error handling and reporting here.
 ///                 match variant {
@@ -42,7 +42,7 @@ use std::fmt::Display;
 ///     },
 /// }
 /// ```
-#[derive(Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub enum BuilderError {
     /// Returned when one or more required fields are missing from a
     /// builder's configuration when build() is called.

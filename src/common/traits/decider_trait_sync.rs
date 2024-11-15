@@ -3,26 +3,26 @@
 /// other, you can skip this trait and allow the user to call build() without
 /// first calling blocking() or non_blocking().
 /// 
-/// See also [BuilderTraitAsync]
+/// See also [DeciderTraitAsync](crate::common::traits::decider_trait_sync::DeciderTraitSync)
 /// 
 /// This trait provides the blocking() function, which should return a
 /// synchronous client. See [Implementors](#implementors).
 /// 
 /// # Example
 /// ```
-/// use lemon_bugsnag_rs::common::traits::builder_trait_sync::BuilderTraitSync;
+/// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
 /// 
 /// struct MySyncDecider {}
 /// // A struct implementing BackendBuilderTrait. Impl not shown here.
 /// struct MySyncBuilder {}
-/// impl BuilderTraitSync<MySyncBuilder> for MySyncDecider {
+/// impl DeciderTraitSync<MySyncBuilder> for MySyncDecider {
 ///   fn blocking(self) -> MySyncBuilder {
 ///     MySyncBuilder {}
 ///   }
 /// }
 /// ```
 #[cfg(feature = "sync")]
-pub trait BuilderTraitSync<S>
+pub trait DeciderTraitSync<S>
 {
     /// Returns S where S is a [synchronous client](crate::common::traits::client_trait_sync::ClientTraitSync).
     /// See [ReqwestErrorDecider::blocking()](crate::error::reqwest::builder::decider::ReqwestErrorDecider::blocking()).
@@ -33,8 +33,8 @@ pub trait BuilderTraitSync<S>
     /// // requests, such as Reqwest.
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::{
-    ///   builder_trait_sync::BuilderTraitSync,
-    ///   backend_builder::BackendBuilderTrait
+    ///   decider_trait_sync::DeciderTraitSync,
+    ///   backend_builder_trait_sync::BackendBuilderTraitSync
     /// };
     /// 
     /// let mut cb = ClientBuilder::session();
@@ -54,8 +54,8 @@ pub trait BuilderTraitSync<S>
     /// // do not need to use the blocking() or non_blocking() methods.
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::{
-    ///   builder_trait_sync::BuilderTraitSync,
-    ///   backend_builder::BackendBuilderTrait
+    ///   decider_trait_sync::DeciderTraitSync,
+    ///   backend_builder_trait_sync::BackendBuilderTraitSync
     /// };
     /// 
     /// let mut cb = ClientBuilder::session();

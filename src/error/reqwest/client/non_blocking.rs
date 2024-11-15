@@ -13,8 +13,11 @@ pub struct ReqwestErrorAsync {
 }
 
 #[async_trait::async_trait]
-impl ClientTraitAsync<Response, Error> for ReqwestErrorAsync {
-    async fn send(&mut self) -> Result<Response, Error> {
+impl ClientTraitAsync for ReqwestErrorAsync {
+    type Response = Response;
+    type Error = Error;
+
+    async fn send(&mut self) -> Result<Self::Response, Self::Error> {
         Ok(
             self.client.post(self.url.clone())
                 .json(&self.payload).send().await?

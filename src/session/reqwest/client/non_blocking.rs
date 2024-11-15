@@ -20,8 +20,11 @@ impl ReqwestSessionAsync {
 
 
 #[async_trait::async_trait]
-impl ClientTraitAsync<Response, Error> for ReqwestSessionAsync {
-    async fn send(&mut self) -> Result<Response, Error> {
+impl ClientTraitAsync for ReqwestSessionAsync {
+    type Response = Response;
+    type Error = Error;
+
+    async fn send(&mut self) -> Result<self::Response, self::Error> {
         let mut time = chrono::Utc::now();
         time = time.with_second(0).unwrap_or(time);
         time = time.with_nanosecond(0).unwrap_or(time);

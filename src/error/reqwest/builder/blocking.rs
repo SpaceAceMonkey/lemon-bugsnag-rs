@@ -1,6 +1,7 @@
 use reqwest::header::{HeaderName, HeaderValue, HeaderMap};
 use reqwest::blocking::ClientBuilder as ClientBuilderSync;
-use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error, traits::backend_builder::BackendBuilderTrait}, error::{payload::{Event, Notifier, Payload}, reqwest::client::blocking::ReqwestErrorSync}};
+use crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
+use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error}, error::{payload::{Event, Notifier, Payload}, reqwest::client::blocking::ReqwestErrorSync}};
 
 pub struct ClientBuilderReqwestErrorSync {
     pub client_builder: ClientBuilderSync,
@@ -11,7 +12,7 @@ pub struct ClientBuilderReqwestErrorSync {
     pub(crate) events: Option<Vec<Event>>
 }
 
-impl BackendBuilderTrait<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
+impl BackendBuilderTraitSync<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
     fn build(mut self) -> 
         Result<ReqwestErrorSync, Error>
     {

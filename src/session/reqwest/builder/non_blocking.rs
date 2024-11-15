@@ -7,8 +7,7 @@ use crate::{
     common::{
         builder::{builder_options::BuilderOptions, error::BuilderError},
         cobbler::Cobbler,
-        error::ErrorStack,
-        traits::backend_builder::BackendBuilderTrait,
+        error::ErrorStack, traits::backend_builder_trait_async::BackendBuilderTraitAsync
     },
     session::{
         payload::{
@@ -34,7 +33,7 @@ pub struct ClientBuilderReqwestSessionAsync {
 // #[cfg(all(feature = "reqwest", feature = "async"))]
 // impl BackendBuilderTrait<ReqwestSessionDecider, Error> for ClientBuilderReqwestSessionAsync {}
 
-impl BackendBuilderTrait<ReqwestSessionAsync, ErrorStack> for ClientBuilderReqwestSessionAsync {
+impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilderReqwestSessionAsync {
     fn build(mut self) -> Result<ReqwestSessionAsync, ErrorStack> {
         let mut error_stack = ErrorStack::default();
         let mut missing_fields: Vec<String> = Vec::new();

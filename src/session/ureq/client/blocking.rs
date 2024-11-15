@@ -23,13 +23,16 @@ pub struct UreqSessionSync {
     pub (crate) payload: Payload
 }
 
-impl ClientTraitSync<Response, UreqError> for UreqSessionSync {
+impl ClientTraitSync for UreqSessionSync {
+    type Response = Response;
+    type Error = UreqError;
+
     /// # Example
     /// ```
     /// use lemon_bugsnag_rs::common::{
     ///   traits::{
     ///     client_trait_sync::ClientTraitSync,
-    ///     backend_builder::BackendBuilderTrait
+    ///     backend_builder_trait_sync::BackendBuilderTraitSync
     ///   }
     ///   , builder::client_builder::ClientBuilder
     /// };
@@ -58,7 +61,7 @@ impl ClientTraitSync<Response, UreqError> for UreqSessionSync {
     ///   Err(errors) => {
     ///     errors.errors.into_iter().for_each(|error| {
     ///       // Handle builder errors.
-    ///       # assert!(false, "{}", error.error);
+    ///       # assert!(false, "{}", error.error());
     ///     })
     ///   },
     ///   Ok(mut client) => {

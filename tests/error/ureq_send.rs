@@ -3,8 +3,7 @@ mod ureq_error_sync {
     use lemon_bugsnag_rs::common::{
             builder::client_builder::ClientBuilder,
             traits::{
-                backend_builder::BackendBuilderTrait
-                , client_trait_sync::ClientTraitSync
+                backend_builder_trait_sync::BackendBuilderTraitSync, client_trait_sync::ClientTraitSync
             },
         };
 
@@ -66,13 +65,12 @@ mod ureq_error_sync {
                     res.status()
                 )
             }
-            
             Err(error) => {
                 assert!(
                     false,
                     "error_type: {:?}, error: {}",
-                    error.error_type,
-                    error.error
+                    error.error_type(),
+                    error.error()
                 )
             },
         }

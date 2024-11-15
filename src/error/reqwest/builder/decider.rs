@@ -1,4 +1,4 @@
-use crate::{common::traits::{builder_trait_async::BuilderTraitAsync, builder_trait_sync::BuilderTraitSync}, error::error_client_builder::ErrorClientBuilder};
+use crate::{common::traits::{decider_trait_async::DeciderTraitAsync, decider_trait_sync::DeciderTraitSync}, error::error_client_builder::ErrorClientBuilder};
 
 #[cfg(all(feature = "error-client", feature = "async"))]
 use super::non_blocking::ClientBuilderReqwestErrorAsync;
@@ -15,7 +15,7 @@ pub struct ReqwestErrorDecider {
 }
 
 #[cfg(feature = "async")]
-impl BuilderTraitAsync<ClientBuilderReqwestErrorAsync> for ReqwestErrorDecider {
+impl DeciderTraitAsync<ClientBuilderReqwestErrorAsync> for ReqwestErrorDecider {
     fn non_blocking(self) -> ClientBuilderReqwestErrorAsync {
         ClientBuilderReqwestErrorAsync {
             client_builder: ReqwestClientBuilder::default(),
@@ -31,7 +31,7 @@ impl BuilderTraitAsync<ClientBuilderReqwestErrorAsync> for ReqwestErrorDecider {
 }
 
 #[cfg(feature = "sync")]
-impl BuilderTraitSync<ClientBuilderReqwestErrorSync> for ReqwestErrorDecider {
+impl DeciderTraitSync<ClientBuilderReqwestErrorSync> for ReqwestErrorDecider {
     fn blocking(self) -> ClientBuilderReqwestErrorSync {
         ClientBuilderReqwestErrorSync {
             client_builder: ReqwestBlockingClientBuilder::default(),

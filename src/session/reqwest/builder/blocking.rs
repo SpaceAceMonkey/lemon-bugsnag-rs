@@ -7,8 +7,7 @@ use crate::{
     common::{
         builder::{builder_options::BuilderOptions, error::BuilderError},
         cobbler::Cobbler,
-        error::ErrorStack,
-        traits::backend_builder::BackendBuilderTrait,
+        error::ErrorStack, traits::backend_builder_trait_sync::BackendBuilderTraitSync
     },
     session::{
         payload::{
@@ -31,7 +30,7 @@ pub struct ClientBuilderReqwestSessionSync {
     pub(crate) session_counts: Option<Vec<SessionCount>>,
 }
 
-impl BackendBuilderTrait<ReqwestSessionSync, ErrorStack> for ClientBuilderReqwestSessionSync {
+impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack> for ClientBuilderReqwestSessionSync {
     fn build(mut self) -> Result<ReqwestSessionSync, ErrorStack> {
         let mut error_stack = ErrorStack::default();
         let mut missing_fields: Vec<String> = Vec::new();

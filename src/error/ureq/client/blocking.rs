@@ -12,11 +12,14 @@ pub struct UreqErrorSync {
     pub (crate) payload: Payload
 }
 
-impl ClientTraitSync<Response, Error> for UreqErrorSync {
+impl ClientTraitSync for UreqErrorSync {
+    type Response = Response;
+    type Error = Error;
+    
     /// Sends your request to Ureq's backend
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// use lemon_bugsnag_rs::common::traits::backend_builder::BackendBuilderTrait;
+    /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
     /// use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
     /// use lemon_bugsnag_rs::error::payload::Notifier;
     /// 
@@ -49,11 +52,11 @@ impl ClientTraitSync<Response, Error> for UreqErrorSync {
     ///     },
     ///     Err(error) => {
     ///         // Handle your errors here due to failure of your client being built
-    ///         # assert!(false, "{}", error.error);
+    ///         # assert!(false, "{}", error.error());
     ///     },
     /// }
     /// ```
-    fn send(&mut self) -> Result<Response, Error> {
+    fn send(&mut self) -> Result<Self::Response, Self::Error> {
         match self.request.clone().send_json(self.payload.clone()) {
             Ok(response) => Ok(response),
             Err(err) => {

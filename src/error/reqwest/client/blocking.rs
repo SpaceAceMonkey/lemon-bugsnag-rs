@@ -10,8 +10,11 @@ pub struct ReqwestErrorSync {
     pub (crate) payload: Payload
 }
 
-impl ClientTraitSync<reqwest::blocking::Response, Error> for ReqwestErrorSync {
-    fn send(&mut self) -> Result<reqwest::blocking::Response, Error> {
+impl ClientTraitSync for ReqwestErrorSync {
+    type Response = reqwest::blocking::Response;
+    type Error = Error;
+
+    fn send(&mut self) -> Result<Self::Response, Self::Error> {
         Ok(self.client.post(self.url.clone()).json(&self.payload).send()?)
     }
 }

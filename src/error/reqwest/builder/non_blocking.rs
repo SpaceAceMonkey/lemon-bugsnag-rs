@@ -8,7 +8,7 @@ use crate::{
         builder::{builder_options::BuilderOptions, error::BuilderError},
         cobbler::Cobbler,
         error::Error,
-        traits::backend_builder::BackendBuilderTrait,
+        traits::backend_builder_trait_async::BackendBuilderTraitAsync,
     },
     error::{
         payload::{Event, Notifier, Payload},
@@ -25,7 +25,7 @@ pub struct ClientBuilderReqwestErrorAsync {
     pub(crate) events: Option<Vec<Event>>,
 }
 
-impl BackendBuilderTrait<ReqwestErrorAsync, Error> for ClientBuilderReqwestErrorAsync {
+impl BackendBuilderTraitAsync<ReqwestErrorAsync, Error> for ClientBuilderReqwestErrorAsync {
     fn build(mut self) -> Result<ReqwestErrorAsync, Error> {
         let mut missing_fields: Vec<String> = Vec::new();
 

@@ -1,14 +1,29 @@
-// The backend_builder, client_trait, and sync_decider mods are Covered by the
-// at_least_one_client cfg() guard in lib.rs.
-/// Implemented for structs that return backend-specific client builders.
+#[cfg(feature = "sync")]
+/// Implemented for structs that will return synchronous client builders
+/// for specific networking backands, such as Reqwest or Ureq.
+/// 
 /// # Example import
 /// 
 /// ```
-/// use lemon_bugsnag_rs::common::traits::backend_builder::{
-///     BackendBuilderTrait,
+/// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::{
+///     BackendBuilderTraitSync,
 /// };
 /// ```
-pub mod backend_builder;
+pub mod backend_builder_trait_sync;
+
+#[cfg(feature = "async")]
+/// Implemented for structs that will return synchronous client builders
+/// for specific networking backands, such as Reqwest or Ureq.
+/// 
+/// # Example import
+/// 
+/// ```
+/// use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::{
+///     BackendBuilderTraitAsync,
+/// };
+/// ```
+pub mod backend_builder_trait_async;
+
 #[cfg(feature = "async")]
 /// Implemented for asynchronous networking clients.
 /// 
@@ -19,6 +34,7 @@ pub mod backend_builder;
 /// };
 /// ```
 pub mod client_trait_async;
+
 #[cfg(feature = "sync")]
 /// Implemented for synchronous networking clients.
 /// 
@@ -37,11 +53,12 @@ pub mod client_trait_sync;
 /// 
 /// # Example import
 /// ```
-/// use lemon_bugsnag_rs::common::traits::builder_trait_sync::{
-///     BuilderTraitSync,
+/// use lemon_bugsnag_rs::common::traits::decider_trait_sync::{
+///     DeciderTraitSync,
 /// };
 /// ```
-pub mod builder_trait_sync;
+pub mod decider_trait_sync;
+
 #[cfg(feature = "async")]
 /// Implemented for intermediate builder types for builders that offer both
 /// synchronous and asynchronous clients. See
@@ -49,8 +66,8 @@ pub mod builder_trait_sync;
 /// 
 /// # Example import
 /// ```
-/// use lemon_bugsnag_rs::common::traits::builder_trait_async::{
-///     BuilderTraitAsync,
+/// use lemon_bugsnag_rs::common::traits::decider_trait_async::{
+///     DeciderTraitAsync,
 /// };
 /// ```
-pub mod builder_trait_async;
+pub mod decider_trait_async;

@@ -2,7 +2,7 @@
 mod reqwest_error_sync {
     use lemon_bugsnag_rs::{
         common::traits::{
-            backend_builder::BackendBuilderTrait, builder_trait_sync::BuilderTraitSync, client_trait_sync::ClientTraitSync
+            backend_builder_trait_sync::BackendBuilderTraitSync, decider_trait_sync::DeciderTraitSync, client_trait_sync::ClientTraitSync
         },
         error::payload::events::session::Session,
     };
@@ -47,7 +47,7 @@ mod reqwest_error_sync {
 #[cfg(all(feature = "reqwest", feature = "async", feature = "error-client"))]
 mod reqwest_error_async {
     use lemon_bugsnag_rs::common::traits::{
-        backend_builder::BackendBuilderTrait, builder_trait_async::BuilderTraitAsync, client_trait_async::ClientTraitAsync
+        backend_builder_trait_async::BackendBuilderTraitAsync, decider_trait_async::DeciderTraitAsync, client_trait_async::ClientTraitAsync
     };
 
     use crate::utility::get_error_client_builder;

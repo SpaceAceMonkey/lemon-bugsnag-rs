@@ -1,4 +1,4 @@
-use crate::common::traits::{builder_trait_async::BuilderTraitAsync, builder_trait_sync::BuilderTraitSync};
+use crate::common::traits::{decider_trait_async::DeciderTraitAsync, decider_trait_sync::DeciderTraitSync};
 use crate::session::session_client_builder::SessionClientBuilder;
 
 #[cfg(all(feature = "error-client", feature = "async"))]
@@ -16,7 +16,7 @@ pub struct ReqwestSessionDecider {
 }
 
 #[cfg(feature = "async")]
-impl BuilderTraitAsync<ClientBuilderReqwestSessionAsync> for ReqwestSessionDecider {
+impl DeciderTraitAsync<ClientBuilderReqwestSessionAsync> for ReqwestSessionDecider {
     fn non_blocking(self) -> ClientBuilderReqwestSessionAsync {
         ClientBuilderReqwestSessionAsync {
             client_builder: ReqwestClientBuilder::default(),
@@ -41,7 +41,7 @@ impl BuilderTraitAsync<ClientBuilderReqwestSessionAsync> for ReqwestSessionDecid
 }
 
 #[cfg(feature = "sync")]
-impl BuilderTraitSync<ClientBuilderReqwestSessionSync> for ReqwestSessionDecider {
+impl DeciderTraitSync<ClientBuilderReqwestSessionSync> for ReqwestSessionDecider {
     fn blocking(self) -> ClientBuilderReqwestSessionSync {
         ClientBuilderReqwestSessionSync {
             client_builder: ReqwestBlockingClientBuilder::default(),

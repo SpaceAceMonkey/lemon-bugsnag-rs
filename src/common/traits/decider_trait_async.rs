@@ -6,18 +6,18 @@
 /// 
 /// # Example
 /// ```
-/// use lemon_bugsnag_rs::common::traits::builder_trait_async::BuilderTraitAsync;
+/// use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
 /// 
 /// struct MySyncDecider {}
 /// // A struct implementing BackendBuilderTrait. Impl not shown here.
 /// struct MyAsyncBuilder {}
-/// impl BuilderTraitAsync<MyAsyncBuilder> for MySyncDecider {
+/// impl DeciderTraitAsync<MyAsyncBuilder> for MySyncDecider {
 ///   fn non_blocking(self) -> MyAsyncBuilder {
 ///     MyAsyncBuilder {}
 ///   }
 /// }
 /// ```
-pub trait BuilderTraitAsync<A>
+pub trait DeciderTraitAsync<A>
 {
     #[cfg(feature = "async")]
     /// Returns A where A is an [asynchronous client](crate::common::traits::client_trait_async::ClientTraitAsync).
@@ -29,8 +29,8 @@ pub trait BuilderTraitAsync<A>
     /// // requests, such as Reqwest.
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::{
-    ///   builder_trait_async::BuilderTraitAsync,
-    ///   backend_builder::BackendBuilderTrait
+    ///   decider_trait_async::DeciderTraitAsync,
+    ///   backend_builder_trait_async::BackendBuilderTraitAsync
     /// };
     /// 
     /// let mut cb = ClientBuilder::session();
