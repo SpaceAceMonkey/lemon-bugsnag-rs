@@ -533,3 +533,118 @@ impl RuntimeVersionBuilder {
         self.runtime_version.clone()
     }
 }
+
+#[cfg(test)]
+mod test {
+    #[cfg(feature = "optional-builders")]
+    #[test]
+    pub fn test_runtime_version_builder() {
+        use super::RuntimeVersion;
+        let reference_runtime_version = RuntimeVersion {
+            android_api_level: Some("1.0.0".to_string()),
+            bottle: Some("2.0.0".to_string()),
+            celery: Some("3.0.0".to_string()),
+            clang_version: Some("4.0.0".to_string()),
+            cocos2dx: Some("5.0.0".to_string()),
+            delayed_job: Some("6.0.0".to_string()),
+            django: Some("7.0.0".to_string()),
+            dotnet: Some("8.0.0".to_string()),
+            dotnet_api_compatibility: Some("1.0.0".to_string()),
+            dotnet_clr: Some("9.0.0".to_string()),
+            dotnet_scripting_runtime: Some("1.0.0".to_string()),
+            event_machine: Some("10.0.0".to_string()),
+            flask: Some("11.0.0".to_string()),
+            gin: Some("12.0.0".to_string()),
+            go: Some("13.0.0".to_string()),
+            java_type: Some("14.0.0".to_string()),
+            java_version: Some("15.0.0".to_string()),
+            jruby: Some("16.0.0".to_string()),
+            laravel: Some("17.0.0".to_string()),
+            lumen: Some("18.0.0".to_string()),
+            magento: Some("19.0.0".to_string()),
+            mailman: Some("20.0.0".to_string()),
+            martini: Some("21.0.0".to_string()),
+            negroni: Some("22.0.0".to_string()),
+            node: Some("23.0.0".to_string()),
+            os_build: Some("24.0.0".to_string()),
+            php: Some("25.0.0".to_string()),
+            python: Some("26.0.0".to_string()),
+            que: Some("27.0.0".to_string()),
+            rack: Some("28.0.0".to_string()),
+            rails: Some("29.0.0".to_string()),
+            rake: Some("30.0.0".to_string()),
+            react_native: Some("31.0.0".to_string()),
+            react_native_js_engine: Some("32.0.0".to_string()),
+            resque: Some("33.0.0".to_string()),
+            revel: Some("34.0.0".to_string()),
+            ruby: Some("35.0.0".to_string()),
+            shoryoken: Some("36.0.0".to_string()),
+            sidekiq: Some("37.0.0".to_string()),
+            silex: Some("38.0.0".to_string()),
+            sinatra: Some("39.0.0".to_string()),
+            spring_boot: Some("40.0.0".to_string()),
+            spring_framework: Some("41.0.0".to_string()),
+            swift: Some("42.0.0".to_string()),
+            symfony: Some("43.0.0".to_string()),
+            tornado: Some("44.0.0".to_string()),
+            unity: Some("45.0.0".to_string()),
+            unity_scripting_backend: Some("46.0.0".to_string()),
+            wordpress: Some("47.0.0".to_string()),
+        };
+        let reference_runtime_version_clone = reference_runtime_version.clone();
+
+        let runtime_version = RuntimeVersion::builder()
+            .set_android_api_level(reference_runtime_version.android_api_level.as_deref().clone())
+            .set_bottle(reference_runtime_version.bottle.as_deref().clone())
+            .set_celery(reference_runtime_version.celery.as_deref().clone())
+            .set_clang_version(reference_runtime_version.clang_version.as_deref().clone())
+            .set_cocos2dx(reference_runtime_version.cocos2dx.as_deref().clone())
+            .set_delayed_job(reference_runtime_version.delayed_job.as_deref().clone())
+            .set_django(reference_runtime_version.django.as_deref().clone())
+            .set_dotnet(reference_runtime_version.dotnet.as_deref().clone())
+            .set_dotnet_api_compatibility(reference_runtime_version.dotnet_api_compatibility.as_deref().clone())
+            .set_dotnet_clr(reference_runtime_version.dotnet_clr.as_deref().clone())
+            .set_dotnet_scripting_runtime(reference_runtime_version.dotnet_scripting_runtime.as_deref().clone())
+            .set_event_machine(reference_runtime_version.event_machine.as_deref().clone())
+            .set_flask(reference_runtime_version.flask.as_deref().clone())
+            .set_gin(reference_runtime_version.gin.as_deref().clone())
+            .set_go(reference_runtime_version.go.as_deref().clone())
+            .set_java_type(reference_runtime_version.java_type.as_deref().clone())
+            .set_java_version(reference_runtime_version.java_version.as_deref().clone())
+            .set_jruby(reference_runtime_version.jruby.as_deref().clone())
+            .set_laravel(reference_runtime_version.laravel.as_deref().clone())
+            .set_lumen(reference_runtime_version.lumen.as_deref().clone())
+            .set_magento(reference_runtime_version.magento.as_deref().clone())
+            .set_mailman(reference_runtime_version.mailman.as_deref().clone())
+            .set_martini(reference_runtime_version.martini.as_deref().clone())
+            .set_negroni(reference_runtime_version.negroni.as_deref().clone())
+            .set_node(reference_runtime_version.node.as_deref().clone())
+            .set_os_build(reference_runtime_version.os_build.as_deref().clone())
+            .set_php(reference_runtime_version.php.as_deref().clone())
+            .set_python(reference_runtime_version.python.as_deref().clone())
+            .set_que(reference_runtime_version.que.as_deref().clone())
+            .set_rack(reference_runtime_version.rack.as_deref().clone())
+            .set_rails(reference_runtime_version.rails.as_deref().clone())
+            .set_rake(reference_runtime_version.rake.as_deref().clone())
+            .set_react_native(reference_runtime_version.react_native.as_deref().clone())
+            .set_react_native_js_engine(reference_runtime_version.react_native_js_engine.as_deref().clone())
+            .set_resque(reference_runtime_version.resque.as_deref().clone())
+            .set_revel(reference_runtime_version.revel.as_deref().clone())
+            .set_ruby(reference_runtime_version.ruby.as_deref().clone())
+            .set_shoryoken(reference_runtime_version.shoryoken.as_deref().clone())
+            .set_sidekiq(reference_runtime_version.sidekiq.as_deref().clone())
+            .set_silex(reference_runtime_version.silex.as_deref().clone())
+            .set_sinatra(reference_runtime_version.sinatra.as_deref().clone())
+            .set_spring_boot(reference_runtime_version.spring_boot.as_deref().clone())
+            .set_spring_framework(reference_runtime_version.spring_framework.as_deref().clone())
+            .set_swift(reference_runtime_version.swift.as_deref().clone())
+            .set_symfony(reference_runtime_version.symfony.as_deref().clone())
+            .set_tornado(reference_runtime_version.tornado.as_deref().clone())
+            .set_unity(reference_runtime_version.unity.as_deref().clone())
+            .set_unity_scripting_backend(reference_runtime_version.unity_scripting_backend.as_deref().clone())
+            .set_wordpress(reference_runtime_version.wordpress.as_deref().clone())
+            .build();
+
+        assert_eq!(reference_runtime_version_clone, runtime_version);
+    }
+}

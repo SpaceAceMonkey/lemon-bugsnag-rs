@@ -1,12 +1,18 @@
 use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use chrono::Utc;
 use chrono::{DateTime, Timelike};
-use ureq::AgentBuilder;
-use super::{payload::{
+use super::payload::{
     app::App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
     sessions::Session,
-}, reqwest::builder::decider::ReqwestSessionDecider, ureq::builder::blocking::ClientBuilderUreqSessionSync};
+};
 use crate::common::builder::client_builder::ClientBuilderInternal;
+
+#[cfg(feature = "reqwest")]
+use super::reqwest::builder::decider::ReqwestSessionDecider;
+#[cfg(feature = "ureq")]
+use ureq::AgentBuilder;
+#[cfg(feature = "ureq")]
+use super::ureq::builder::blocking::ClientBuilderUreqSessionSync;
 
 /// Builder specific to the sessions API.
 /// TODO: Adding optional fields like app & device here. Should we be?
@@ -180,6 +186,7 @@ impl SessionClientBuilder {
 
 // Implement functions to return backend-specific client builders.
 impl SessionClientBuilder {
+    #[cfg(feature = "ureq")]
     /// Adds a `ureq` function` to [SessionClientBuilder] which will reutn
     /// an instance of [ClientBuilderUreqSessionSync].
     /// 
@@ -205,6 +212,7 @@ impl SessionClientBuilder {
         }
     }
 
+    #[cfg(feature = "reqwest")]
     pub fn reqwest(&self) -> ReqwestSessionDecider {
         ReqwestSessionDecider {
             builder: self.clone(),

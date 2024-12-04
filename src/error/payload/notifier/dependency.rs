@@ -1,5 +1,6 @@
 use serde::Serialize;
 
+#[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
@@ -70,5 +71,42 @@ impl DependencyBuilder {
 
             Ok(self.dependencies.clone())
         }
+    }
+}
+
+#[cfg(feature = "optional-builders")]
+#[cfg(test)]
+mod tests {
+    use crate::error::payload::notifier::dependency::Dependency;
+
+    #[test]
+    pub fn test_dependency_builder() {
+        let test_notifier_dependencies = [
+            Dependency {
+                name: "Dependency 1".to_string(),
+                version: "Dependency 1 version".to_string(),
+                url: "Dependency 1 url".to_string()
+            },
+            Dependency {
+                name: "Dependency 2".to_string(),
+                version: "Dependency 2 Version".to_string(),
+                url: "Dependency 2 Url".to_string()
+            },
+        ].to_vec();
+
+        let notifier_dependencies = [
+            Dependency::builder()
+                .set_name(test_notifier_dependencies[0].name.as_str())
+                .set_version(test_notifier_dependencies[0].version.as_str())
+                .set_url(test_notifier_dependencies[0].url.as_str())
+                .build().unwrap(),
+            Dependency::builder()
+                .set_name(test_notifier_dependencies[1].name.as_str())
+                .set_version(test_notifier_dependencies[1].version.as_str())
+                .set_url(test_notifier_dependencies[1].url.as_str())
+                .build().unwrap(),
+        ].to_vec();
+
+        assert_eq!(test_notifier_dependencies, notifier_dependencies);
     }
 }

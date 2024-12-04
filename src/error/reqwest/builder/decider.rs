@@ -1,4 +1,7 @@
-use crate::{common::traits::{decider_trait_async::DeciderTraitAsync, decider_trait_sync::DeciderTraitSync}, error::error_client_builder::ErrorClientBuilder};
+use crate::{common::traits::decider_trait_sync::DeciderTraitSync, error::error_client_builder::ErrorClientBuilder};
+
+#[cfg(feature = "async")]
+use crate::common::traits::decider_trait_async::DeciderTraitAsync;
 
 #[cfg(all(feature = "error-client", feature = "async"))]
 use super::non_blocking::ClientBuilderReqwestErrorAsync;

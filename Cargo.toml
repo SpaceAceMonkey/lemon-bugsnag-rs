@@ -11,8 +11,8 @@ notifier-name = ""
 async = ["dep:tokio", "dep:async-trait"]
 convenience-intos = []
 default = [
-    "async", "dep:tokio", "error-client", "optional-builders", "reqwest"
-    , "session-client", "sync", "ureq", "convenience-intos"
+    "async", "sync", "error-client", "session-client", "dep:tokio"
+    , "optional-builders", "reqwest", "ureq", "convenience-intos"
 ]
 bdefault = ["async", "error-client", "reqwest"]
 error-client = []

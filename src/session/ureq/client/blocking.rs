@@ -29,6 +29,8 @@ impl ClientTraitSync for UreqSessionSync {
 
     /// # Example
     /// ```
+    /// // This example requires the optional-builders feature
+    ///
     /// use lemon_bugsnag_rs::common::{
     ///   traits::{
     ///     client_trait_sync::ClientTraitSync,

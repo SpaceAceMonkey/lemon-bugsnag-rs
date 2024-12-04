@@ -1,12 +1,15 @@
-use crate::common::traits::{decider_trait_async::DeciderTraitAsync, decider_trait_sync::DeciderTraitSync};
+use crate::common::traits::decider_trait_sync::DeciderTraitSync;
 use crate::session::session_client_builder::SessionClientBuilder;
 
-#[cfg(all(feature = "error-client", feature = "async"))]
+#[cfg(feature = "async")]
+use crate::common::traits::decider_trait_async::DeciderTraitAsync;
+
+#[cfg(all(feature = "session-client", feature = "async"))]
 use super::non_blocking::ClientBuilderReqwestSessionAsync;
 #[cfg(feature = "async")]
 use reqwest::ClientBuilder as ReqwestClientBuilder;
 
-#[cfg(all(feature = "error-client", feature = "sync"))]
+#[cfg(all(feature = "session-client", feature = "sync"))]
 use super::blocking::ClientBuilderReqwestSessionSync;
 #[cfg(feature = "sync")]
 use reqwest::blocking::ClientBuilder as ReqwestBlockingClientBuilder;

@@ -68,3 +68,31 @@ impl AppBuilder {
         self.app.clone()
     }
 }
+
+#[cfg(feature = "optional-builders")]
+#[cfg(test)]
+mod test {
+    use super::App;
+    #[test]
+    pub fn test_app_builder() {
+        let reference_app = App {
+            app_type: Some("Test App Type".into()),
+            release_stage: Some("Dev".into()),
+            version: Some("1.0.1".into()),
+            version_code: Some(1),
+            bundle_version: Some("1.0.2".into()),
+            code_bundle_id: Some("1.0.3".into())
+        };
+
+        let app = App::builder()
+            .set_app_type(reference_app.app_type.as_deref().unwrap())
+            .set_release_stage(reference_app.release_stage.as_deref().unwrap())
+            .set_version(reference_app.version.as_deref().unwrap())
+            .set_version_code(reference_app.version_code.unwrap())
+            .set_bundle_version(reference_app.bundle_version.as_deref().unwrap())
+            .set_code_bundle_id(reference_app.code_bundle_id.as_deref().unwrap())
+            .build();
+
+        assert_eq!(reference_app, app)
+    }
+}

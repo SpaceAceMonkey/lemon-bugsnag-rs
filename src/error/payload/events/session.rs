@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use serde::Serialize;
 
+#[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
 #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
@@ -90,5 +91,32 @@ impl SessionBuilder {
                 fields: missing_fields
             })
         }
+    }
+}
+
+#[cfg(test)]
+mod test {
+    #[cfg(feature = "optional-builders")]
+    #[test]
+     pub fn test_error_payload_event_session_builder() {
+        use super::Session;
+        use chrono::Timelike;
+
+        let reference_session = Session {
+            id: "1234".to_string(),
+            started_at: chrono::Utc::now().with_minute(10).unwrap(),
+            handled: 0,
+            unhandled: 0
+        };
+        
+        let session = Session::builder()
+            .set_id(reference_session.id.as_ref())
+            .set_started_at(reference_session.started_at)
+            .set_handled(reference_session.handled)
+            .set_unhandled(reference_session.unhandled)
+            .build()
+            .unwrap();
+
+        assert_eq!(session, reference_session);
     }
 }

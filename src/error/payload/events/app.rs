@@ -133,3 +133,54 @@ impl AppBuilder {
         self.app.clone()
     }
 }
+
+#[cfg(test)]
+mod test {
+    #[cfg(feature = "optional-builders")]
+    #[test]
+    pub fn test_error_payload_events_app_builder() {
+        use crate::error::payload::events::app::App;
+        use crate::error::payload::events::enums::binary_arch::BinaryArch;
+
+        let test_app = App {
+            id: "1".to_string().into(),
+            version: "1.0".to_string().into(),
+            version_code: 1.into(),
+            bundle_version: "1.0".to_string().into(),
+            code_bundle_id: "20".to_string().into(),
+            build_uuid: "10".to_string().into(),
+            release_stage: "15".to_string().into(),
+            app_type: "rust".to_string().into(),
+            dsym_uuids: ["acx".into(), "poi".into()].to_vec().into(),
+            duration: 90000000.into(),
+            duration_in_foreground: 800000.into(),
+            in_foreground: true.into(),
+            is_launching: true.into(),
+            binary_arch: BinaryArch::Amd64.into(),
+            running_on_rosetta: false.into(),
+        };
+
+        let mut app_builder = App::builder();
+    
+        let test_app_clone = test_app.clone();
+        let app = app_builder
+            .set_id(test_app_clone.id.as_deref())
+            .set_version(test_app_clone.version.as_deref())
+            .set_version_code(test_app_clone.version_code)
+            .set_bundle_version(test_app_clone.bundle_version.as_deref())
+            .set_code_bundle_id(test_app_clone.code_bundle_id.as_deref())
+            .set_build_uuid(test_app_clone.build_uuid.as_deref())
+            .set_release_stage(test_app_clone.release_stage.as_deref())
+            .set_app_type(test_app_clone.app_type.as_deref())
+            .set_dsym_uuids(test_app_clone.dsym_uuids)
+            .set_duration(test_app_clone.duration)
+            .set_duration_in_foreground(test_app_clone.duration_in_foreground)
+            .set_in_foreground(test_app_clone.in_foreground)
+            .set_is_launching(test_app_clone.is_launching)
+            .set_binary_arch(test_app_clone.binary_arch)
+            .set_running_on_rosetta(test_app_clone.running_on_rosetta)
+            .build();
+
+        assert_eq!(test_app, app);
+    }
+}

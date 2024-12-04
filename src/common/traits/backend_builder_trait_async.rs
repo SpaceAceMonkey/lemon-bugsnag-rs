@@ -56,6 +56,8 @@ where
     ///
     /// # Example
     /// ```
+    /// // This example requires the optional-builders feature.
+    /// 
     /// use lemon_bugsnag_rs::common::error::ErrorStack;
     /// # #[cfg(norun)]
     /// use lemon_bugsnag_rs::session::payload::{Payload, app::App, notifier::Notifier};

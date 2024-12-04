@@ -246,6 +246,7 @@ impl From<BuilderError> for Error {
     }
 }
 
+#[cfg(feature = "ureq")]
 impl From<ureq::Error> for Error {
     fn from(error: ureq::Error) -> Self {
         match error {
@@ -339,9 +340,11 @@ impl From<url::ParseError> for Error {
 ///   crate::common::builder::error::BuilderError::ConflictingField
 /// ) variants of [BuilderError] at the same
 /// time.
-
+///
 /// # Example
 /// ```
+/// // This example requires the optional-builders feature.
+/// 
 /// use chrono::DateTime;
 ///
 /// use lemon_bugsnag_rs::{
@@ -360,12 +363,12 @@ impl From<url::ParseError> for Error {
 ///
 /// let mut client_builder = ClientBuilder::session();
 /// 
-/// let mut session_builder = Session::builder();
-/// let session = session_builder
-///     .set_id("0123")
-///     .set_started_at(timestamp)
-///     .build().unwrap();
-///
+/// let session = Session {
+///     id: "0123".to_string()
+///     , started_at: timestamp
+///     , user: None
+/// };
+/// 
 /// let mut session_count_builder = SessionCount::builder();
 /// let session_count = session_count_builder
 ///     .set_started_at(timestamp)

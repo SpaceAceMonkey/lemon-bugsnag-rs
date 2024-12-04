@@ -77,3 +77,37 @@ impl RequestBuilder {
         self.request.clone()
     }
 }
+
+#[cfg(test)]
+mod test {
+    #[cfg(feature = "optional-builders")]
+    #[test]
+    pub fn test_error_payload_events_request_builder() {            
+        use std::collections::HashMap;
+        use crate::error::payload::events::request::Request;
+    
+        let test_headers: HashMap<String, String> = [(
+            "Header-name".to_string(),
+            "Header value".to_string()
+        )].into();
+        
+        let test_request = Request {
+            client_ip: "Client IP".to_string().into(),
+            headers: test_headers.into(),
+            http_method: "Http Method".to_string().into(),
+            url: "Url".to_string().into(),
+            referer: "".to_string().into(),
+        };
+
+        let mut request_builder = Request::builder();
+        request_builder
+            .set_client_ip(test_request.client_ip.clone().as_deref())
+            .set_headers(test_request.headers.clone())
+            .set_http_method(test_request.http_method.clone().as_deref())
+            .set_referer(test_request.referer.clone().as_deref())
+            .set_url(test_request.url.clone().as_deref());
+        let request = request_builder.build();
+
+        assert_eq!(test_request, request);
+    }
+}

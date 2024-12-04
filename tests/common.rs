@@ -1,6 +1,7 @@
 use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 mod utility;
 
+#[cfg(feature = "error-client")]
 #[test]
 pub fn test_error_configure() {
     let mut cb = ClientBuilder::error();
@@ -35,6 +36,7 @@ pub fn test_error_configure() {
 }
 
 #[test]
+#[cfg(feature = "session-client")]
 pub fn test_session_configure() {
     let mut cb = ClientBuilder::session();
 

@@ -66,3 +66,41 @@ impl SeverityReasonBuilder {
         self.severity_reason.clone()
     }
 }
+
+
+#[cfg(test)]
+mod test {
+    #[cfg(feature = "optional-builders")]
+    #[test]
+    pub fn test_error_payload_events_severity_reason_builder() {
+        use crate::error::payload::events::severity_reason::SeverityReason;
+        use crate::error::payload::events::enums::severity_reason_type::SeverityReasonType;
+        use crate::error::payload::events::severity_reason_attribute::SeverityReasonAttribute;
+
+        let severity_reason_attribute = SeverityReasonAttribute {
+            error_class: "Car".to_string().into(),
+            error_type: "Sparkplug".to_string().into(),
+            exception_class: "Engine".to_string().into(),
+            framework: "Unibody".to_string().into(),
+            level: "Coupe".to_string().into(),
+            signal_type: "Left".to_string().into(),
+            violation_type: "Moving".to_string().into(),
+        };
+
+        let mut severity_reason_builder = SeverityReason::builder();
+        let test_severity_reason = SeverityReason {
+            severity_reason_type: SeverityReasonType::AppHang.into(),
+            attributes: severity_reason_attribute.clone().into(),
+            unhandled_overridden: true.into(),
+        };
+        
+        let severity_reason = severity_reason_builder
+            .set_severity_reason_type(test_severity_reason.severity_reason_type.clone())
+            .set_attributes(test_severity_reason.attributes.clone())
+            .set_unhandled_overridden(test_severity_reason.unhandled_overridden.clone())
+            .build()
+        ;
+
+        assert_eq!(severity_reason, test_severity_reason);
+    }
+}

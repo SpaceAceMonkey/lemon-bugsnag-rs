@@ -1,5 +1,6 @@
 use serde::Serialize;
 
+#[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
 use super::dependency::Dependency;
@@ -90,10 +91,11 @@ impl NotifierBuilder {
 
 #[cfg(test)]
 mod tests {
+    #[cfg(feature = "optional-builders")]
     mod error_notifier {
         use crate::error::payload::{notifier::dependency::Dependency, Notifier};
     
-        use crate::test::test_utility::get_error_client_builder;
+        use crate::test::test_error_utility::get_error_client_builder;
     
         #[test]
         pub fn notifier() {
@@ -111,21 +113,6 @@ mod tests {
                     url: "Dependency 2 Url".to_string()
                 },
             ].to_vec();
-    
-            let notifier_dependencies = [
-                Dependency::builder()
-                    .set_name(test_notifier_dependencies[0].name.as_str())
-                    .set_version(test_notifier_dependencies[0].version.as_str())
-                    .set_url(test_notifier_dependencies[0].url.as_str())
-                    .build().unwrap(),
-                Dependency::builder()
-                    .set_name(test_notifier_dependencies[1].name.as_str())
-                    .set_version(test_notifier_dependencies[1].version.as_str())
-                    .set_url(test_notifier_dependencies[1].url.as_str())
-                    .build().unwrap(),
-            ].to_vec();
-    
-            assert_eq!(test_notifier_dependencies, notifier_dependencies);
     
             let test_notifier = Notifier {
                 name: "Name".to_string(),

@@ -8,6 +8,8 @@ use super::payload::events::enums::severity::Severity;
 use super::payload::events::exception::Exception;
 use super::payload::events::stack_trace::StackTrace;
 use super::payload::{Event, Notifier};
+
+#[cfg(feature = "reqwest")]
 use super::reqwest::builder::decider::ReqwestErrorDecider;
 #[cfg(feature = "ureq")]
 use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
@@ -137,12 +139,14 @@ impl ErrorClientBuilder {
 
 // Implement functions to return backend-specific client builders.
 impl ErrorClientBuilder {
+    #[cfg(feature = "reqwest")]
     pub fn reqwest(&self) -> ReqwestErrorDecider {
         ReqwestErrorDecider {
             builder: self.clone(),
         }
     }
 
+    #[cfg(feature = "ureq")]
     pub fn ureq(&self) -> ClientBuilderUreqErrorSync {
         ClientBuilderUreqErrorSync {
             client_builder: AgentBuilder::new(),

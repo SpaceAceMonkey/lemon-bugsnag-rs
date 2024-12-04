@@ -2,7 +2,9 @@
 mod reqwest_error_sync {
     use lemon_bugsnag_rs::{
         common::traits::{
-            backend_builder_trait_sync::BackendBuilderTraitSync, decider_trait_sync::DeciderTraitSync, client_trait_sync::ClientTraitSync
+            backend_builder_trait_sync::BackendBuilderTraitSync
+            , decider_trait_sync::DeciderTraitSync
+            , client_trait_sync::ClientTraitSync
         },
         error::payload::events::session::Session,
     };
@@ -14,18 +16,13 @@ mod reqwest_error_sync {
     #[test]
     pub fn test_reqwest_error_sync() {
         let mut rq = get_error_client_builder();
-        let mut event = extract_event_at_index(&get_error_client_builder(), 0);
-        // ToDo: Figure out how session data is used in BugSnag, and how to view it.
-        // NOTE: According to bugsnag: the started_at field description is as follows:
-        // The time (in ISO 8601 format) at which the session started. <= Let's format
-        // set_started field and check if Bugsnag populates session information then
-        let session = Session::builder()
-            .set_id("1234")
-            .set_started_at(chrono::Utc::now().with_minute(10).unwrap())
-            .set_handled(0)
-            .set_unhandled(0)
-            .build()
-            .unwrap();
+        let mut event = extract_event_at_index(&get_error_client_builder(), 0);        
+        let session = Session {
+            id: "1234".to_string(),
+            started_at: chrono::Utc::now().with_minute(10).unwrap(),
+            handled: 0,
+            unhandled: 0
+        };
 
         event.session = Some(session);
         rq.set_events(event);
@@ -46,9 +43,7 @@ mod reqwest_error_sync {
 
 #[cfg(all(feature = "reqwest", feature = "async", feature = "error-client"))]
 mod reqwest_error_async {
-    use lemon_bugsnag_rs::common::traits::{
-        backend_builder_trait_async::BackendBuilderTraitAsync, decider_trait_async::DeciderTraitAsync, client_trait_async::ClientTraitAsync
-    };
+    use lemon_bugsnag_rs::common::traits::{backend_builder_trait_async::BackendBuilderTraitAsync, client_trait_async::ClientTraitAsync, decider_trait_async::DeciderTraitAsync};
 
     use crate::utility::get_error_client_builder;
 

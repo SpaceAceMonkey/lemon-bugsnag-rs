@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use serde::Serialize;
 
+#[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
 use super::user::User;

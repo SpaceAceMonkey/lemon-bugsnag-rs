@@ -49,3 +49,27 @@ impl UserBuilder {
         self.user.clone()
     }
 }
+
+
+#[cfg(test)]
+mod test {
+    #[cfg(feature = "optional-builders")]
+    #[test]
+    pub fn test_error_payload_events_user_builder() {
+        use crate::error::payload::events::user::User;
+
+        let test_user = User {
+            id: "1".to_string().into(),
+            name: "John Doe".to_string().into(),
+            email: "jdoe@email.com".to_string().into()
+        };
+
+        let user = User::builder()
+            .set_id(test_user.id.clone().unwrap().as_str())
+            .set_name(test_user.name.clone().unwrap().as_str())
+            .set_email(test_user.email.clone().unwrap().as_str())
+            .build();
+
+        assert_eq!(test_user, user);
+    }
+}

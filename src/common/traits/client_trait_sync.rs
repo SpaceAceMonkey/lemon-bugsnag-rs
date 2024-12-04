@@ -31,9 +31,9 @@ pub trait ClientTraitSync
     /// The response type returned by the backend client.
     type Response;
     /// The error type to be returned from the `send()` function. In almost all
-    /// cases, this should be [crate::common::error::Error](crate::common::error::Error),
-    /// where `common::error::Error` implements `From<>` for the error type
-    /// returned by your networking library. This ensures a consistent
+    /// cases, this should be [crate::common::error::Error], where
+    /// `common::error::Error` implements `From<>` for the error type returned 
+    /// by your networking library. This ensures a consistent
     /// experience for users of `lemon-bugsnag-rs`. See the `From<>`
     /// implementations in [Error](crate::common::error::Error#trait-implementations)
     /// for examples of this being done with the Ureq and Reqwest networking

@@ -1,5 +1,6 @@
 use serde::Serialize;
 
+#[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize)]
@@ -65,5 +66,32 @@ impl NotifierBuilder {
             
             Ok(self.notifier.clone())
         }
+    }
+}
+
+#[cfg(feature = "optional-builders")]
+#[cfg(test)]
+mod test {
+    use super::Notifier;
+    use url::Url;
+
+    #[test]
+    pub fn test_notifier_builder() {
+        let reference_notifier = Notifier {
+            name: "Session Notifier Test".to_string(),
+            version: "2.4.8".to_string(),
+            url: Some(Url::parse("https://dev.null/").unwrap().to_string())
+        };
+
+        let reference_notifier_clone = reference_notifier.clone();
+
+        let notifier = Notifier::builder()
+            .set_name(reference_notifier_clone.name.as_str())
+            .set_version(reference_notifier_clone.version.as_str())
+            .set_url(reference_notifier_clone.url.unwrap().as_str())
+            .build()
+            .unwrap();
+
+        assert_eq!(reference_notifier, notifier)
     }
 }

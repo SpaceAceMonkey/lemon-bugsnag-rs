@@ -20,6 +20,7 @@ use super::builder_options::BuilderOptions;
 /// // Create a session builder.
 /// let mut session_client_builder = ClientBuilder::session();
 /// ```
+#[derive(Debug)]
 pub struct ClientBuilder;
 
 impl ClientBuilder {
@@ -437,21 +438,24 @@ impl ClientBuilderInternal {
 mod test {
     pub mod client_builder_internal_build {
         use super::super::ClientBuilder;
-        use crate::{
-            common::{
+        use crate::common::{
                 builder::{
                     builder_options::BuilderOptions
                     , client_builder::ClientBuilderInternal
                 },
                 client::client_type::ClientType,
-            },
-            error::error_client_builder::ErrorClientBuilder,
-            session::session_client_builder::SessionClientBuilder
-        };
+            };
         use std::collections::HashMap;
         use url::Url;
 
+        #[cfg(feature = "error-client")]
+        use crate::error::error_client_builder::ErrorClientBuilder;
+
+        #[cfg(feature = "session-client")]
+        use crate::session::session_client_builder::SessionClientBuilder;
+
         #[test]
+        #[cfg(feature = "error-client")]
         pub fn build_error_client_internal() {
             let builder = ClientBuilder::error();
             assert_eq!(
@@ -479,6 +483,7 @@ mod test {
             )
         }
 
+        #[cfg(feature = "session-client")]
         #[test]
         pub fn build_session_client_internal() {
             let builder = ClientBuilder::session();
@@ -513,34 +518,36 @@ mod test {
 
     pub mod client_builder_setters {
         use super::super::{ClientBuilder, ClientBuilderInternal};
-        use crate::{
-            common::{
+        use crate::common::{
                 builder::builder_options::BuilderOptions
                 , client::client_type::ClientType
-            },
-            error::{
-                error_client_builder::ErrorClientBuilder,
-                payload::{
-                    events::{exception::Exception, stack_trace::StackTrace}
-                    , Event
-                    , Notifier
-                },
-            },
-            session::{
-                payload::{
-                    app::App
-                    , device::Device
-                    , session_counts::session_count::SessionCount
-                    , sessions::Session
-                    , notifier::Notifier as SessionNotifier
-                },
-                session_client_builder::SessionClientBuilder
-            },
         };
         use std::collections::HashMap;
-        use chrono::Timelike;
         use url::Url;
 
+        #[cfg(feature = "error-client")]
+        use crate::error::{
+            error_client_builder::ErrorClientBuilder,
+            payload::{
+                events::{exception::Exception, stack_trace::StackTrace}
+                , Event
+                , Notifier
+            },
+        };
+
+        #[cfg(feature = "session-client")]
+        use crate::session::{
+            payload::{
+                app::App
+                , device::Device
+                , session_counts::session_count::SessionCount
+                , sessions::Session
+                , notifier::Notifier as SessionNotifier
+            },
+            session_client_builder::SessionClientBuilder
+        };
+
+        #[cfg(feature = "error-client")]
         #[test]
         pub fn error_client_builder() {
             let mut headers = HashMap::new();
@@ -657,7 +664,10 @@ mod test {
         }
 
         #[test]
+        #[cfg(any(feature = "session-client", feature = "optional-builders"))]
         pub fn session_client_builder() {
+            use chrono::Timelike;
+            
             let mut headers = HashMap::new();
             let header_name = "fake header name".to_string();
             let header_value = "fake header value".to_string();

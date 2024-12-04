@@ -1,37 +1,41 @@
+use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+
+#[cfg(feature = "session-client")]
 use chrono::Timelike;
-use lemon_bugsnag_rs::{
-    common::builder::client_builder::ClientBuilder,
-    error::{
-        error_client_builder::ErrorClientBuilder,
-        payload::{
-            events::{
-                app::App as EventsApp,
-                breadcrumb::Breadcrumb,
-                enums::{
-                    breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity,
-                },
-                event::EventBuilder,
-                exception::Exception,
-                stack_trace::StackTrace,
-                stack_trace_code::StackTraceCode,
-            },
-            notifier::dependency::Dependency,
-            Event, Notifier as ErrorNotifier,
-        },
+#[cfg(feature = "session-client")]
+use lemon_bugsnag_rs::session::{
+    payload::{
+        app::App as SessionApp,
+        device::{Device, RuntimeVersion},
+        notifier::Notifier as SessionNotifier,
+        session_counts::session_count::SessionCount,
     },
-    session::{
-        payload::{
-            app::App as SessionApp,
-            device::{Device, RuntimeVersion},
-            notifier::Notifier as SessionNotifier,
-            session_counts::session_count::SessionCount,
-        },
-        session_client_builder::SessionClientBuilder,
-    },
+    session_client_builder::SessionClientBuilder,
 };
-use std::collections::HashMap;
 use url::Url;
 
+#[cfg(feature = "error-client")]
+use std::collections::HashMap;
+#[cfg(feature = "error-client")]
+use lemon_bugsnag_rs::error::{
+    error_client_builder::ErrorClientBuilder,
+    payload::{
+        events::{
+            app::App as EventsApp,
+            breadcrumb::Breadcrumb,
+            enums::{
+                breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity,
+            },
+            exception::Exception,
+            stack_trace::StackTrace,
+            stack_trace_code::StackTraceCode,
+        },
+        notifier::dependency::Dependency,
+        Event, Notifier as ErrorNotifier,
+    },
+};
+
+#[cfg(feature = "error-client")]
 #[allow(dead_code)]
 pub fn get_error_client_builder() -> ErrorClientBuilder {
     /*
@@ -41,94 +45,122 @@ pub fn get_error_client_builder() -> ErrorClientBuilder {
      * API_KEY - lemon-bugsnag-rs, created specifically for this project
      */
     let mut cb = ClientBuilder::error();
+
+    // Creating Stack Trace code here as it's a HashMap
+    let mut test_code_map: HashMap<usize, String> = HashMap::new();
+    test_code_map.insert(1, "Error".into());
+    test_code_map.insert(2, "Another Error".to_string());
+
     cb.set_host("notify.bugsnag.com")
         .set_scheme("https")
         .set_api_key("API_KEY");
     cb.set_notifier(
-        ErrorNotifier::builder()
-            .set_name("Our client test")
-            .set_version("0.1.0")
-            .set_url(Url::parse("https://dev.null/").unwrap())
-            .set_dependencies(Some(
-                [Dependency::builder()
-                    .set_name("Dependency name")
-                    .set_version("Dependency version")
-                    .set_url(Url::parse("http://dependency.dev").unwrap().as_str())
-                    .build()
-                    .unwrap()]
-                .into(),
-            ))
-            .build()
-            .unwrap(),
+        // TODO: Verify the assert_eq test is good for session/payload/notifier/. It's not picked up by compiler unless optional builder flag is turned on
+        ErrorNotifier {
+            name: "Name".to_string(),
+            version: "Version".to_string(),
+            url: "Url".to_string(),
+            dependencies: Some([
+                Dependency {
+                    name: "Dependency 1".to_string(),
+                    version: "Dependency 1 version".to_string(),
+                    url: "Dependency 1 url".to_string()
+                },
+                Dependency {
+                    name: "Dependency 2".to_string(),
+                    version: "Dependency 2 Version".to_string(),
+                    url: "Dependency 2 Url".to_string()
+                },
+            ].to_vec())
+        }
     )
     .set_events(
-        [Event::builder()
-            .set_app(
-                EventsApp::builder()
-                    .set_version("")
-                    .set_version_code(1)
-                    .build(),
-            )
-            .set_exceptions(
-                Exception::builder()
-                    .set_error_class("Exception name goes here")
-                    .set_message("This is an error message")
-                    .set_stack_trace(
-                        StackTrace::builder()
-                            .set_file("this is the file the error occurred in")
-                            .set_line_number(42)
-                            .set_column_number(128)
-                            .set_method("method_name()")
-                            .set_in_project(true)
-                            .set_code(StackTraceCode::from(
-                                &[
-                                    (2, "This is the code on line 2"),
-                                    (4, "This is the code on line 4"),
-                                    (6, "This is the code on line 2"),
-                                    (8, "This is the code on line 4"),
-                                    (10, "This is the code on line 2"),
-                                    (12, "This is the code on line 4"),
-                                ][..],
-                            ))
-                            .set_frame_address("0x00BFD60000")
-                            .set_load_address("0x0000000000")
-                            .set_is_lr(false)
-                            .set_is_pc(false)
-                            .set_symbol_address("0x00bb00bbdd")
-                            .set_macho_file("we don't have this nosnense")
-                            .set_macho_load_address("0x00ffff00dd")
-                            .set_macho_uuid("asdffdsaqwerrewq")
-                            .set_macho_vm_address("Come on, now")
-                            .set_code_identifier(
-                                "this is probably going to be a hash of the binary or something",
-                            )
-                            .build()
-                            .unwrap(),
-                    )
-                    .set_runtime_type(RuntimeType::Go)
-                    .build()
-                    .unwrap(),
-            )
-            .set_breadcrumbs(
-                [Breadcrumb::builder()
-                    .set_timestamp("Right now")
-                    .set_name("This is the name of a breadcrumb")
-                    .set_breadcrumb_type(BreadcrumbType::Navigation)
-                    .set_metadata(Some(HashMap::new()))
-                    .build()
-                    .unwrap()]
-                .to_vec(),
-            )
-            .set_meta_data(HashMap::from([("key", "value")]))
-            .set_severity(Severity::Info)
-            .build()
-            .unwrap()]
-        .to_vec(),
+        [
+            Event {
+                app: Some(EventsApp {
+                    id: None
+                    , version: Some("Test Event Version 2".to_string())
+                    , version_code: Some(1)
+                    , bundle_version: None
+                    , code_bundle_id: None
+                    , build_uuid: None
+                    , release_stage: None
+                    , app_type: None
+                    , dsym_uuids: None
+                    , duration: None
+                    , duration_in_foreground: None
+                    , in_foreground: None
+                    , is_launching: None
+                    , binary_arch: None
+                    , running_on_rosetta: None 
+                })
+                , breadcrumbs: Some([Breadcrumb {
+                    timestamp: "Right now".to_string()
+                    , name: "This is the name of a breadcrumb".to_string()
+                    , breadcrumb_type: BreadcrumbType::Navigation
+                    , meta_data: Some([
+                        ("Metadata key one".to_string()
+                        , "Metadata value one".to_string()),
+                        ("Metadata key two".to_string()
+                        , "Metadata value two".to_string())
+                    ].into()) }].to_vec())
+                , context: None
+                , device: None
+                , exceptions: [Exception { error_class: "Exception name goes here".to_string()
+                , message: Some("This is an error message".to_string())
+                , stack_trace: [
+                    StackTrace {
+                    file: "this is the file the error occurred in".to_string()
+                    , line_number: 42
+                    , column_number: Some(128)
+                    , method: "method_name()".to_string()
+                    , in_project: Some(true)
+                    , code: Some(StackTraceCode { 
+                        code: [
+                            (10, "This is the code on line 2".to_string())
+                            , (2, "This is the code on line 2".to_string())
+                            , (6, "This is the code on line 2".to_string())
+                            , (4, "This is the code on line 4".to_string())
+                            , (8, "This is the code on line 4".to_string())
+                            , (12, "This is the code on line 4".to_string())
+                        ].into()
+                    })
+                    , frame_address: Some("0x00BFD60000".to_string())
+                    , load_address: Some("0x0000000000".to_string())
+                    , is_lr: Some(false)
+                    , is_pc: Some(false)
+                    , symbol_address: Some("0x00bb00bbdd".to_string())
+                    , macho_file: Some("we don't have this nosnense".to_string())
+                    , macho_load_address: Some("0x00ffff00dd".to_string())
+                    , macho_uuid: Some("asdffdsaqwerrewq".to_string())
+                    , macho_vm_address: Some("Come on, now".to_string())
+                    , code_identifier: Some("this is probably going to be a hash of the binary or something".to_string())
+                }].to_vec()
+                , runtime_type: Some(RuntimeType::Go) }].to_vec()
+                , feature_flags: None
+                , grouping_hash: None
+                , meta_data: Some([
+                    ("Metadata key one".to_string()
+                    , "Metadata value one".to_string()),
+                    ("Metadata key two".to_string()
+                    , "Metadata value two".to_string())
+                ].into())
+                , project_packages: None
+                , request: None
+                , session: None
+                , severity: Some(Severity::Info)
+                , severity_reason: None
+                , threads: None
+                , unhandled: None
+                , user: None
+            }
+        ].to_vec()
     );
 
     cb
 }
 
+#[cfg(feature = "session-client")]
 #[allow(dead_code)]
 pub fn get_session_client_builder() -> SessionClientBuilder {
     let mut cb = ClientBuilder::session();
@@ -138,90 +170,87 @@ pub fn get_session_client_builder() -> SessionClientBuilder {
         .set_scheme("https")
         .set_api_key("API_KEY");
     cb.set_notifier(
-        SessionNotifier::builder()
-            .set_name("Session Notifier Test")
-            .set_url(Url::parse("https://dev.null/").unwrap().as_str())
-            .set_version("2.4.8")
-            .build()
-            .unwrap(),
+        SessionNotifier {
+            name: "Session Notifier Test".to_string(),
+            version: "2.4.8".to_string(),
+            url: Some(Url::parse("https://dev.null/").unwrap().to_string())
+        }
     )
     .set_app(
-        SessionApp::builder()
-            .set_app_type("Rails Test App")
-            // .set_bundle_version("123")
-            .set_code_bundle_id("1-2-3")
-            .set_release_stage("production")
-            .set_version("1.2.4")
-            .set_version_code(123)
-            .build(),
+        SessionApp {
+            app_type: Some("Test App Type".into()),
+            release_stage: Some("Dev".into()),
+            version: Some("1.0.1".into()),
+            version_code: None,
+            bundle_version: Some("1.0.2".into()),
+            code_bundle_id: Some("1.0.3".into())
+        }
     )
     .set_device(
-        Device::builder()
-            .set_hostname("Test host")
-            .set_id("f4sc79aC709")
-            .set_jailbroken(true)
-            .set_manufacturer("Linux")
-            .set_model("iPad 4")
-            .set_model_number("ABC")
-            .set_os_name("iOS")
-            .set_os_version("14.4.1")
-            .set_runtime_versions(
-                RuntimeVersion::builder()
-                    .set_android_api_level("1.0.0")
-                    .set_bottle("1.0.0")
-                    .set_celery("1.0.0")
-                    .set_clang_version("1.0.0")
-                    .set_cocos2dx("1.0.0")
-                    .set_delayed_job("1.0.0")
-                    .set_django("1.0.0")
-                    .set_dotnet("1.0.0")
-                    .set_dotnet_api_compatibility("1.0.0")
-                    .set_dotnet_clr("1.0.0")
-                    .set_dotnet_scripting_runtime("1.0.0")
-                    .set_event_machine("1.0.0")
-                    .set_flask("1.0.0")
-                    .set_gin("1.0.0")
-                    .set_go("1.0.0")
-                    .set_java_type("1.0.0")
-                    .set_java_version("1.0.0")
-                    .set_jruby("1.0.0")
-                    .set_laravel("1.0.0")
-                    .set_lumen("1.0.0")
-                    .set_magento("1.0.0")
-                    .set_mailman("1.0.0")
-                    .set_martini("1.0.0")
-                    .set_negroni("1.0.0")
-                    .set_node("1.0.0")
-                    .set_os_build("1.0.0")
-                    .set_php("1.0.0")
-                    .set_python("1.0.0")
-                    .set_que("1.0.0")
-                    .set_rack("1.0.0")
-                    .set_rails("1.0.0")
-                    .set_rake("1.0.0")
-                    .set_react_native("1.0.0")
-                    .set_react_native_js_engine("1.0.0")
-                    .set_resque("1.0.0")
-                    .set_revel("1.0.0")
-                    .set_ruby("1.0.0")
-                    .set_shoryoken("1.0.0")
-                    .set_sidekiq("1.0.0")
-                    .set_silex("1.0.0")
-                    .set_sinatra("1.0.0")
-                    .set_spring_boot("1.0.0")
-                    .set_spring_framework("1.0.0")
-                    .set_swift("1.0.0")
-                    .set_symfony("1.0.0")
-                    .set_tornado("1.0.0")
-                    .set_unity("1.0.0")
-                    .set_unity_scripting_backend("1.0.0")
-                    .set_wordpress("1.0.0")
-                    .build(),
-            )
-            .set_user_agent("Fake user agent")
-            .build(),
+        Device {
+            hostname: Some("Test host".into()),
+            id: Some("f4sc79aC709".into()),
+            manufacturer: Some("Linux".into()),
+            model: Some("iPad 4".into()),
+            model_number: Some("ABC".into()),
+            jailbroken: true.into(),
+            os_name: Some("iOS".into()),
+            os_version: Some("14.4.2".into()),
+            user_agent: Some("Fake user agent".into()),
+            runtime_versions: Some(RuntimeVersion {
+                android_api_level: Some("1.0.0".to_string()),
+                bottle: Some("2.0.0".to_string()),
+                celery: Some("3.0.0".to_string()),
+                clang_version: Some("4.0.0".to_string()),
+                cocos2dx: Some("5.0.0".to_string()),
+                delayed_job: Some("6.0.0".to_string()),
+                django: Some("7.0.0".to_string()),
+                dotnet: Some("8.0.0".to_string()),
+                dotnet_api_compatibility: Some("1.0.0".to_string()),
+                dotnet_clr: Some("9.0.0".to_string()),
+                dotnet_scripting_runtime: Some("1.0.0".to_string()),
+                event_machine: Some("10.0.0".to_string()),
+                flask: Some("11.0.0".to_string()),
+                gin: Some("12.0.0".to_string()),
+                go: Some("13.0.0".to_string()),
+                java_type: Some("14.0.0".to_string()),
+                java_version: Some("15.0.0".to_string()),
+                jruby: Some("16.0.0".to_string()),
+                laravel: Some("17.0.0".to_string()),
+                lumen: Some("18.0.0".to_string()),
+                magento: Some("19.0.0".to_string()),
+                mailman: Some("20.0.0".to_string()),
+                martini: Some("21.0.0".to_string()),
+                negroni: Some("22.0.0".to_string()),
+                node: Some("23.0.0".to_string()),
+                os_build: Some("24.0.0".to_string()),
+                php: Some("25.0.0".to_string()),
+                python: Some("26.0.0".to_string()),
+                que: Some("27.0.0".to_string()),
+                rack: Some("28.0.0".to_string()),
+                rails: Some("29.0.0".to_string()),
+                rake: Some("30.0.0".to_string()),
+                react_native: Some("31.0.0".to_string()),
+                react_native_js_engine: Some("32.0.0".to_string()),
+                resque: Some("33.0.0".to_string()),
+                revel: Some("34.0.0".to_string()),
+                ruby: Some("35.0.0".to_string()),
+                shoryoken: Some("36.0.0".to_string()),
+                sidekiq: Some("37.0.0".to_string()),
+                silex: Some("38.0.0".to_string()),
+                sinatra: Some("39.0.0".to_string()),
+                spring_boot: Some("40.0.0".to_string()),
+                spring_framework: Some("41.0.0".to_string()),
+                swift: Some("42.0.0".to_string()),
+                symfony: Some("43.0.0".to_string()),
+                tornado: Some("44.0.0".to_string()),
+                unity: Some("45.0.0".to_string()),
+                unity_scripting_backend: Some("46.0.0".to_string()),
+                wordpress: Some("47.0.0".to_string()),
+            })
+        }
     )
-    // The payload can only contain one of sessions and sessiopn_counts.
+    // The payload can only contain one of sessions and session_counts.
     // If both are present, no data will be registered by BugSnag.
     // .set_sessions(
     //     Some([
@@ -240,39 +269,47 @@ pub fn get_session_client_builder() -> SessionClientBuilder {
     // )
     .set_session_counts_from_vec(
         vec![
-            SessionCount::builder()
-                .set_sessions_started(7)
-                .set_started_at(chrono::Utc::now().with_minute(10).unwrap())
-                .build()
-                .unwrap(),
-            SessionCount::builder()
-                .set_sessions_started(1)
-                .set_started_at(chrono::Utc::now().with_minute(20).unwrap())
-                .build()
-                .unwrap(),
+            SessionCount {
+                sessions_started: 7,
+                started_at: chrono::Utc::now().with_minute(10).unwrap(),
+            },
+            SessionCount {
+                sessions_started: 1,
+                started_at: chrono::Utc::now().with_minute(20).unwrap(),
+            }
         ]
     );
 
     cb
 }
 
+#[cfg(feature = "optional-builders")]
+use lemon_bugsnag_rs::error::payload::events::event::EventBuilder;
+#[cfg(all(feature = "error-client", feature = "optional-builders"))]
 #[allow(dead_code)]
 pub fn get_event_builder() -> EventBuilder {
     let mut event_builder = EventBuilder::default();
-    let mut exception_builder = Exception::builder();
-    exception_builder.set_error_class("get_event_builder exception");
 
-    let mut stack_trace_builder = StackTrace::builder();
-    stack_trace_builder.set_file("File");
-    stack_trace_builder.set_line_number(2);
-    stack_trace_builder.set_method("get_event_builder()");
-    exception_builder.set_stack_trace(stack_trace_builder.build().unwrap());
+    let stack_trace = StackTrace {
+        file: "File".into(),
+        line_number: 2,
+        method: "get_event_builder()".into(),
+        ..Default::default()
+    };
 
-    event_builder.set_exceptions(exception_builder.build().unwrap());
+    let exception = Exception {
+        error_class: "get_event_builder exception".into(),
+        message: Some("An exception has occurred.".into()),
+        stack_trace: stack_trace.into(),
+        runtime_type: None,
+    };
+
+    event_builder.set_exceptions(exception);
 
     event_builder
 }
 
+#[cfg(feature = "error-client")]
 #[allow(dead_code)]
 pub fn extract_event_at_index(client_builder: &ErrorClientBuilder, index: usize) -> Event {
     let events = client_builder.events().unwrap();

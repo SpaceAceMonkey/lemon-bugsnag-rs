@@ -7,7 +7,7 @@ mod reqwest_session_sync {
     use crate::utility::get_session_client_builder;
 
     #[test]
-    pub fn test_request_session_sync() {
+    pub fn test_reqwest_session_sync() {
         let cb = get_session_client_builder();
         let mut client = cb.reqwest().blocking().build().unwrap();
 

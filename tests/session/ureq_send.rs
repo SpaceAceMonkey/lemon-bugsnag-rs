@@ -14,13 +14,12 @@ mod ureq_session_sync {
         let mut cb = get_session_client_builder();
 
         cb.set_session_counts(None);
-        for i in 0..4 {
-            let session_count = SessionCount::builder()
-                .set_started_at(chrono::Utc::now())
-                .set_sessions_started(i)
-                .build()
-                .unwrap();
-
+        for _ in 0..4 {
+            let session_count = SessionCount {
+                started_at: chrono::Utc::now(),
+                sessions_started: 1,
+            };
+        
             cb.add_session_count(session_count);
         }
 

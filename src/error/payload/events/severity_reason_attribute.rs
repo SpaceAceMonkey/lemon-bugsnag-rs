@@ -112,3 +112,45 @@ impl SeverityReasonAttributeBuilder {
         self.severity_reason_attribute.clone()
     }
 }
+
+
+#[cfg(test)]
+mod test {
+    #[cfg(feature = "optional-builders")]
+    #[test]
+    pub fn test_error_payload_events_severity_reason_attribute_builder() {
+        use crate::error::payload::events::severity_reason_attribute::SeverityReasonAttribute;
+
+        let test_severity_reason_attribute = SeverityReasonAttribute {
+            error_class: "Car".to_string().into(),
+            error_type: "Sparkplug".to_string().into(),
+            exception_class: "Engine".to_string().into(),
+            framework: "Unibody".to_string().into(),
+            level: "Coupe".to_string().into(),
+            signal_type: "Left".to_string().into(),
+            violation_type: "Moving".to_string().into(),
+        };
+            
+       let mut severity_reason_attribute_builder =
+            SeverityReasonAttribute::builder();
+            
+        let severity_reason_attribute = severity_reason_attribute_builder
+            .set_error_class(test_severity_reason_attribute.error_class
+                .as_deref().unwrap())
+            .set_error_type(test_severity_reason_attribute.error_type
+                .as_deref().unwrap())
+            .set_exception_class(test_severity_reason_attribute.exception_class
+                .as_deref().unwrap())
+            .set_framework(test_severity_reason_attribute.framework.as_deref()
+                .unwrap())
+            .set_level(test_severity_reason_attribute.level.as_deref().unwrap())
+            .set_signal_type(test_severity_reason_attribute.signal_type
+                .as_deref().unwrap())
+            .set_violation_type(test_severity_reason_attribute.violation_type
+                .as_deref().unwrap())
+            .build()
+        ;
+
+        assert_eq!(severity_reason_attribute, test_severity_reason_attribute);
+    }
+}

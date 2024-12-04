@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 use serde::Serialize;
 
+#[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
 use super::enums::breadcrumb_type::BreadcrumbType;
@@ -100,5 +101,45 @@ impl BreadcrumbBuilder {
                 }
             )
         }
+    }
+}
+
+
+#[cfg(test)]
+mod test {
+    #[cfg(feature = "optional-builders")]
+    #[test]
+    pub fn test_error_payload_events_breadcrumb_builder() {
+        use std::collections::HashMap;
+        use crate::error::payload::events::{
+            breadcrumb::Breadcrumb
+            , enums::breadcrumb_type::BreadcrumbType
+        };
+
+        let test_metadata: HashMap<String, String> = [(
+            "Metadata key 1".to_string(),
+            "Metadata value 1".to_string()
+        ),
+        (
+            "Metadata key 2".to_string(),
+            "Metadata value 2".to_string()
+        )].into();
+
+        let test_breadcrumb = Breadcrumb {
+            timestamp: "01:02:03".to_string(),
+            name: "Breadcrumb".to_string(),
+            breadcrumb_type: BreadcrumbType::Request,
+            meta_data: test_metadata.into(),
+        };
+
+        let mut breadcrumb_builder = Breadcrumb::builder();
+        breadcrumb_builder
+            .set_breadcrumb_type(test_breadcrumb.clone().breadcrumb_type)
+            .set_metadata(test_breadcrumb.clone().meta_data)
+            .set_name(test_breadcrumb.clone().name)
+            .set_timestamp(test_breadcrumb.clone().timestamp);
+        let breadcrumb = breadcrumb_builder.build().unwrap();
+
+        assert_eq!(test_breadcrumb, breadcrumb);
     }
 }

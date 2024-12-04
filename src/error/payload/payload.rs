@@ -16,7 +16,7 @@ pub(crate) struct Payload {
 
 #[cfg(test)]
 mod error_payload {
-    use crate::test::test_utility::get_error_client_builder;
+    use crate::test::test_error_utility::get_error_client_builder;
 
     #[test]
     pub fn payload_version() {

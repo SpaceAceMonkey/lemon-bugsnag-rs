@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use serde::Serialize;
 
+#[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
 // Remove Session as it's no longer no needed. It's shared elsewhere.
@@ -73,5 +74,28 @@ impl SessionCountBuilder {
 
       Ok(self.session_count.clone())
     }
+  }
+}
+
+
+#[cfg(test)]
+mod test {
+  #[test]
+  #[cfg(feature = "optional-builders")]
+  pub fn test_session_payload_session_count_builder() {
+    use super::SessionCount;
+
+    let reference_session_count = SessionCount {
+        started_at: chrono::Utc::now(),
+        sessions_started: 1,
+    };
+
+    let session_count = SessionCount::builder()
+      .set_started_at(reference_session_count.started_at)
+      .set_sessions_started(reference_session_count.sessions_started)
+      .build()
+      .unwrap();
+
+    assert_eq!(session_count, reference_session_count);
   }
 }
