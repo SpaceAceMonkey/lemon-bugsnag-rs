@@ -235,21 +235,39 @@ impl Into<Option<Vec<Event>>> for Event {
 }
 
 
-
-
 #[cfg(test)]
 mod test {
+    #[cfg(feature = "convenience-intos")]
+    mod test_convenience_intos {
+        use crate::error::payload::Event;
+
+        #[test]
+        fn test_event_into_vec_event() {
+            let event = Event::default();
+            let vec_event: Vec<Event> = event.clone().into();
+        
+            assert_eq!(vec_event, [event].to_vec());
+        }
+
+        #[test]
+        fn test_event_into_option_vec_event() {
+            let event = Event::default();
+            let vec_event: Option<Vec<Event>> = event.clone().into();
+
+            assert_eq!(vec_event, Some([event].into()));
+        }
+    }
     /// There is debate about whether or not it is worthwhile to write tests
     /// for getters and setters, but we found it helpful during development.
     #[cfg(feature = "optional-builders")]
-    mod error_event {
+    mod error_event_builders {
         use std::collections::HashMap;
         use crate::error::payload::events::{enums::{runtime_type::RuntimeType, severity::Severity}, exception::Exception, feature_flag::FeatureFlag, stack_trace::StackTrace, stack_trace_code::StackTraceCode};    
         use crate::test::test_error_utility::{extract_event_at_index, get_error_client_builder};        
         use crate::test::test_error_utility::get_event_builder;
         use crate::error::payload::events::{app::App, breadcrumb::Breadcrumb, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType, severity_reason_type::SeverityReasonType}, request::Request, runtime_version::RuntimeVersion, session::Session, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, thread::Thread, user::User};
         use chrono::Timelike;
-    
+            
         #[test]
         pub fn test_error_payload_events_builder_metadata() {
             let mut client_builder = get_error_client_builder();
@@ -261,7 +279,7 @@ mod test {
             metadata.insert("key_two", "value 2");
     
             event_builder.set_meta_data(metadata.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
             
@@ -276,7 +294,7 @@ mod test {
             );
     
             event_builder.set_meta_data(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -294,8 +312,8 @@ mod test {
                 variant: Some("Feature Flag Variant Test".into())
             };
     
-            event_builder.set_feature_flags(feature_flag_base.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            event_builder.set_feature_flags(Some([feature_flag_base.clone()].into()));
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
             
@@ -305,7 +323,7 @@ mod test {
             assert_eq!(feature_flag, &feature_flag_base);
     
             event_builder.set_feature_flags(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -327,14 +345,14 @@ mod test {
 
             event_builder.set_session(test_event_session.clone());
                 
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
             
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(event.session.clone().unwrap(), test_event_session);
     
             event_builder.set_session(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
             
             event = extract_event_at_index(&client_builder, 0);
     
@@ -428,11 +446,11 @@ mod test {
                 get_error_client_builder();
             let mut event_builder = get_event_builder();
 
-            client_builder.set_events(
-                event_builder.set_device(
+            client_builder.set_events(Some(
+                [event_builder.set_device(
                     test_device.clone()
-                ).build().unwrap()
-            );
+                ).build().unwrap()].into()
+            ));
     
             let mut event = extract_event_at_index(
                 &client_builder
@@ -442,7 +460,7 @@ mod test {
             assert_eq!(test_device, event.device.clone().unwrap());
     
             event_builder.set_device(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -474,14 +492,14 @@ mod test {
             };
     
             event_builder.set_app(test_app.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(test_app, event.app.clone().unwrap());
     
             event_builder.set_app(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -501,14 +519,14 @@ mod test {
             };
     
             event_builder.set_user(test_user.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(test_user, event.user.clone().unwrap());
     
             event_builder.set_user(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -524,7 +542,7 @@ mod test {
             let project_package = ["package 1", "package 2"].to_vec();
     
             event_builder.set_project_packages(project_package.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
@@ -536,7 +554,7 @@ mod test {
             );
     
             event_builder.set_project_packages(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -566,14 +584,14 @@ mod test {
             };
 
             event_builder.set_severity_reason(test_severity_reason.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(event.severity_reason, test_severity_reason.into());
             
             event_builder.set_severity_reason(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -589,14 +607,14 @@ mod test {
             let test_event_severity = Severity::Error;
     
             event_builder.set_severity(test_event_severity.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(test_event_severity, event.severity.unwrap().clone());
     
             event_builder.set_severity(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -612,14 +630,14 @@ mod test {
             let test_event_unhandled = true;
     
             event_builder.set_unhandled(test_event_unhandled);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(test_event_unhandled, event.unhandled.unwrap());
     
             event_builder.set_unhandled(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -635,14 +653,14 @@ mod test {
             let test_event_grouping_hash = "Group";
     
             event_builder.set_grouping_hash(test_event_grouping_hash);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(test_event_grouping_hash, event.grouping_hash.unwrap());
     
             event_builder.set_grouping_hash(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -658,14 +676,14 @@ mod test {
             let test_event_context = "Random Context";
     
             event_builder.set_context(test_event_context);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(test_event_context, event.context.unwrap());
     
             event_builder.set_context(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -704,24 +722,24 @@ mod test {
                 code_identifier: "Code Identifier".to_string().into(),
             };
                 
-            let test_event_threads: Vec<Thread> = Thread {
+            let test_event_threads: Vec<Thread> = [Thread {
                 id: "2".to_string().into(),
                 name: "Thread name".to_string().into(),
                 error_reporting_thread: true.into(),
                 stack_trace: vec![stack_trace].into(),
                 state: "State".to_string().into(),
                 runtime_type: RuntimeType::BrowserJs.into(),
-            }.into();
+            }].into();
     
             event_builder.set_threads(test_event_threads.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(event.threads.unwrap(), test_event_threads);
     
             event_builder.set_threads(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -748,14 +766,14 @@ mod test {
             };
         
             event_builder.set_request(test_request.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!(event.request.unwrap(), test_request);
     
             event_builder.set_request(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -785,14 +803,14 @@ mod test {
             };
         
             event_builder.set_breadcrumbs([test_breadcrumb.clone()].to_vec());
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let mut event = extract_event_at_index(&client_builder, 0);
     
             assert_eq!([test_breadcrumb].to_vec(), event.breadcrumbs.unwrap());
     
             event_builder.set_breadcrumbs(None);
-            client_builder.set_events(event_builder.build().unwrap());
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             event = extract_event_at_index(&client_builder, 0);
     
@@ -834,12 +852,12 @@ mod test {
             let exception = Exception {
                 error_class: "Error Class".to_string(),
                 message: "Message".to_string().into(),
-                stack_trace: test_stack_trace.into(),
+                stack_trace: [test_stack_trace.into()].into(),
                 runtime_type: RuntimeType::BrowserJs.into()
             };
     
-            event_builder.set_exceptions(exception.clone());
-            client_builder.set_events(event_builder.build().unwrap());
+            event_builder.set_exceptions([exception.clone()]);
+            client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let event = extract_event_at_index(&client_builder, 0);
     

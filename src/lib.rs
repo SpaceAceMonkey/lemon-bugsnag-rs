@@ -225,9 +225,9 @@ mod test {
             stack_trace_builder.set_file("File");
             stack_trace_builder.set_line_number(2);
             stack_trace_builder.set_method("get_event_builder()");
-            exception_builder.set_stack_trace(stack_trace_builder.build().unwrap());
+            exception_builder.set_stack_trace([stack_trace_builder.build().unwrap()]);
         
-            event_builder.set_exceptions(exception_builder.build().unwrap());
+            event_builder.set_exceptions([exception_builder.build().unwrap()]);
             
             event_builder
         }

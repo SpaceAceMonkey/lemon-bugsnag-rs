@@ -12,7 +12,6 @@ use lemon_bugsnag_rs::session::{
     },
     session_client_builder::SessionClientBuilder,
 };
-use url::Url;
 
 #[cfg(feature = "error-client")]
 use std::collections::HashMap;
@@ -163,6 +162,8 @@ pub fn get_error_client_builder() -> ErrorClientBuilder {
 #[cfg(feature = "session-client")]
 #[allow(dead_code)]
 pub fn get_session_client_builder() -> SessionClientBuilder {
+    use url::Url;
+    
     let mut cb = ClientBuilder::session();
 
     // TODO: Using the same API key as error API here, but are keys for both API the same?
@@ -284,6 +285,7 @@ pub fn get_session_client_builder() -> SessionClientBuilder {
 }
 
 #[cfg(feature = "optional-builders")]
+#[cfg(feature = "error-client")]
 use lemon_bugsnag_rs::error::payload::events::event::EventBuilder;
 #[cfg(all(feature = "error-client", feature = "optional-builders"))]
 #[allow(dead_code)]
@@ -300,11 +302,11 @@ pub fn get_event_builder() -> EventBuilder {
     let exception = Exception {
         error_class: "get_event_builder exception".into(),
         message: Some("An exception has occurred.".into()),
-        stack_trace: stack_trace.into(),
+        stack_trace: [stack_trace].to_vec(),
         runtime_type: None,
     };
 
-    event_builder.set_exceptions(exception);
+    event_builder.set_exceptions([exception].to_vec());
 
     event_builder
 }

@@ -344,6 +344,7 @@ impl From<url::ParseError> for Error {
 /// # Example
 /// ```
 /// // This example requires the optional-builders feature.
+/// // This example requires the convenience-intos feature.
 /// 
 /// use chrono::DateTime;
 ///

@@ -517,12 +517,16 @@ mod test {
     }
 
     pub mod client_builder_setters {
+        #[cfg(feature = "error-client")]
         use super::super::{ClientBuilder, ClientBuilderInternal};
+        #[cfg(feature = "error-client")]
         use crate::common::{
                 builder::builder_options::BuilderOptions
                 , client::client_type::ClientType
         };
+        #[cfg(feature = "error-client")]
         use std::collections::HashMap;
+        #[cfg(feature = "error-client")]
         use url::Url;
 
         #[cfg(feature = "error-client")]
@@ -533,18 +537,6 @@ mod test {
                 , Event
                 , Notifier
             },
-        };
-
-        #[cfg(feature = "session-client")]
-        use crate::session::{
-            payload::{
-                app::App
-                , device::Device
-                , session_counts::session_count::SessionCount
-                , sessions::Session
-                , notifier::Notifier as SessionNotifier
-            },
-            session_client_builder::SessionClientBuilder
         };
 
         #[cfg(feature = "error-client")]
@@ -578,15 +570,15 @@ mod test {
                     dependencies: None,
                 }),
                 events: Some(
-                    Event {
+                    [Event {
                         app: None,
                         breadcrumbs: None,
                         context: None,
                         device: None,
-                        exceptions: Exception {
+                        exceptions: [Exception {
                             error_class: "Fake error class".to_string(),
                             message: None,
-                            stack_trace: StackTrace {
+                            stack_trace: [StackTrace {
                                 file: "Fake File".to_string(),
                                 line_number: 10,
                                 column_number: None,
@@ -603,11 +595,9 @@ mod test {
                                 macho_uuid: None,
                                 macho_vm_address: None,
                                 code_identifier: None,
-                            }
-                            .into(),
+                            }].into(),
                             runtime_type: None,
-                        }
-                        .into(),
+                        }].into(),
                         feature_flags: None,
                         grouping_hash: None,
                         meta_data: None,
@@ -619,8 +609,7 @@ mod test {
                         threads: None,
                         unhandled: None,
                         user: None,
-                    }
-                    .into(),
+                    }].into(),
                 ),
             };
             assert_ne!(
@@ -663,9 +652,19 @@ mod test {
             assert_eq!(test_error_builder, reference_error_builder)
         }
 
+        #[cfg(all(feature = "session-client", feature = "optional-builders"))]
         #[test]
-        #[cfg(any(feature = "session-client", feature = "optional-builders"))]
         pub fn session_client_builder() {
+            use crate::session::{
+                payload::{
+                    app::App
+                    , device::Device
+                    , session_counts::session_count::SessionCount
+                    , sessions::Session
+                    , notifier::Notifier as SessionNotifier
+                },
+                session_client_builder::SessionClientBuilder
+            };
             use chrono::Timelike;
             
             let mut headers = HashMap::new();

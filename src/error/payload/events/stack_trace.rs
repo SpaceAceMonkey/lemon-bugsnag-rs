@@ -272,61 +272,74 @@ impl StackTraceBuilder {
     }
 }
 
-#[cfg(feature = "optional-builders")]
 #[cfg(test)]
 mod tests {
-    use super::StackTrace;
-    use std::collections::HashMap;
+    #[cfg(feature = "convenience-intos")]
+    mod test_convenience_intos {
+        use crate::error::payload::events::stack_trace::StackTrace;
 
-    use crate::error::payload::events::stack_trace_code::StackTraceCode;
+        #[test]
+        fn test_stack_trace_into_vec_stack_trace() {
+            let stack_trace = StackTrace::default();
+            let vec_stack_trace: Vec<StackTrace> = stack_trace.clone().into();
+    
+            assert_eq!(vec_stack_trace, [stack_trace].to_vec());
+        }
+    }
+    
+    #[cfg(feature = "optional-builders")]
+    mod test_optional_builders {
+        use std::collections::HashMap;
+        use crate::error::payload::events::{stack_trace::StackTrace, stack_trace_code::StackTraceCode};
 
-    #[test]
-    pub fn test_stack_trace_builder() {
-        let mut test_code_map: HashMap<usize, String> = HashMap::new();
-        test_code_map.insert(1, "Error".into());
-        test_code_map.insert(2, "Another Error".to_string());
+        #[test]
+        pub fn test_stack_trace_builder() {
+            let mut test_code_map: HashMap<usize, String> = HashMap::new();
+            test_code_map.insert(1, "Error".into());
+            test_code_map.insert(2, "Another Error".to_string());
 
-        let test_stack_trace_code: StackTraceCode
-            = test_code_map.clone().into();
+            let test_stack_trace_code: StackTraceCode
+                = test_code_map.clone().into();
 
-        let reference_stack_trace = StackTrace {
-            file: "Filename".to_string(),
-            line_number: 12,
-            column_number: 24.into(),
-            method: "Function".to_string(),
-            in_project: true.into(),
-            code: test_stack_trace_code.clone().into(),
-            frame_address: "Frame Address".to_string().into(),
-            load_address: "Load Address".to_string().into(),
-            is_lr: true.into(),
-            is_pc: false.into(),
-            symbol_address: "Symbol Address".to_string().into(),
-            macho_file: "Macho File".to_string().into(),
-            macho_load_address: "Macho Load Address".to_string().into(),
-            macho_uuid: "Macho UUID".to_string().into(),
-            macho_vm_address: "Macho VM Adress".to_string().into(),
-            code_identifier: "Code Identifier".to_string().into(),
-        };
+            let reference_stack_trace = StackTrace {
+                file: "Filename".to_string(),
+                line_number: 12,
+                column_number: 24.into(),
+                method: "Function".to_string(),
+                in_project: true.into(),
+                code: test_stack_trace_code.clone().into(),
+                frame_address: "Frame Address".to_string().into(),
+                load_address: "Load Address".to_string().into(),
+                is_lr: true.into(),
+                is_pc: false.into(),
+                symbol_address: "Symbol Address".to_string().into(),
+                macho_file: "Macho File".to_string().into(),
+                macho_load_address: "Macho Load Address".to_string().into(),
+                macho_uuid: "Macho UUID".to_string().into(),
+                macho_vm_address: "Macho VM Adress".to_string().into(),
+                code_identifier: "Code Identifier".to_string().into(),
+            };
 
-        let stack_trace = StackTrace::builder()
-            .set_file(reference_stack_trace.file.as_str())
-            .set_line_number(reference_stack_trace.line_number)
-            .set_column_number(reference_stack_trace.column_number)
-            .set_method(reference_stack_trace.method.as_str())
-            .set_in_project(reference_stack_trace.in_project)
-            .set_code(reference_stack_trace.code.clone())
-            .set_frame_address(reference_stack_trace.frame_address.as_deref())
-            .set_load_address(reference_stack_trace.load_address.as_deref())
-            .set_is_lr(reference_stack_trace.is_lr)
-            .set_is_pc(reference_stack_trace.is_pc)
-            .set_symbol_address(reference_stack_trace.symbol_address.as_deref())
-            .set_macho_file(reference_stack_trace.macho_file.as_deref())
-            .set_macho_load_address(reference_stack_trace.macho_load_address.as_deref())
-            .set_macho_uuid(reference_stack_trace.macho_uuid.as_deref())
-            .set_macho_vm_address(reference_stack_trace.macho_vm_address.as_deref())
-            .set_code_identifier(reference_stack_trace.code_identifier.as_deref())
-            .build().unwrap();
+            let stack_trace = StackTrace::builder()
+                .set_file(reference_stack_trace.file.as_str())
+                .set_line_number(reference_stack_trace.line_number)
+                .set_column_number(reference_stack_trace.column_number)
+                .set_method(reference_stack_trace.method.as_str())
+                .set_in_project(reference_stack_trace.in_project)
+                .set_code(reference_stack_trace.code.clone())
+                .set_frame_address(reference_stack_trace.frame_address.as_deref())
+                .set_load_address(reference_stack_trace.load_address.as_deref())
+                .set_is_lr(reference_stack_trace.is_lr)
+                .set_is_pc(reference_stack_trace.is_pc)
+                .set_symbol_address(reference_stack_trace.symbol_address.as_deref())
+                .set_macho_file(reference_stack_trace.macho_file.as_deref())
+                .set_macho_load_address(reference_stack_trace.macho_load_address.as_deref())
+                .set_macho_uuid(reference_stack_trace.macho_uuid.as_deref())
+                .set_macho_vm_address(reference_stack_trace.macho_vm_address.as_deref())
+                .set_code_identifier(reference_stack_trace.code_identifier.as_deref())
+                .build().unwrap();
 
-        assert_eq!(reference_stack_trace, stack_trace);
+            assert_eq!(reference_stack_trace, stack_trace);
+        }
     }
 }

@@ -25,7 +25,7 @@ mod reqwest_error_sync {
         };
 
         event.session = Some(session);
-        rq.set_events(event);
+        rq.set_events([event].to_vec());
         let mut rq = rq.reqwest().blocking().build().unwrap();
 
         let result = rq.send();

@@ -20,7 +20,7 @@ optional-builders = []
 reqwest = ["dep:reqwest"]
 session-client = []
 sync = []
-ureq = ["dep:ureq", "sync"]
+ureq = ["dep:ureq"]
 
 [dependencies]
 async-trait = { version = "0.1.74", optional = true }
