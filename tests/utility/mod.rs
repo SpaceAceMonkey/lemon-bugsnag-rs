@@ -37,12 +37,6 @@ use lemon_bugsnag_rs::error::{
 #[cfg(feature = "error-client")]
 #[allow(dead_code)]
 pub fn get_error_client_builder() -> ErrorClientBuilder {
-    /*
-     * API keys
-     * API_KEY - MerchantAccess
-     * API_KEY - market-information-api-rust
-     * API_KEY - lemon-bugsnag-rs, created specifically for this project
-     */
     let mut cb = ClientBuilder::error();
 
     // Creating Stack Trace code here as it's a HashMap
@@ -52,7 +46,9 @@ pub fn get_error_client_builder() -> ErrorClientBuilder {
 
     cb.set_host("notify.bugsnag.com")
         .set_scheme("https")
-        .set_api_key("API_KEY");
+        .set_api_key(std::env::var(
+            "NAB_BUGSNAG_RS_API_KEY"
+        ).unwrap().as_str());
     cb.set_notifier(
         // TODO: Verify the assert_eq test is good for session/payload/notifier/. It's not picked up by compiler unless optional builder flag is turned on
         ErrorNotifier {
@@ -169,7 +165,9 @@ pub fn get_session_client_builder() -> SessionClientBuilder {
     // TODO: Using the same API key as error API here, but are keys for both API the same?
     cb.set_host("sessions.bugsnag.com")
         .set_scheme("https")
-        .set_api_key("API_KEY");
+        .set_api_key(std::env::var(
+            "NAB_BUGSNAG_RS_API_KEY"
+        ).unwrap().as_str());
     cb.set_notifier(
         SessionNotifier {
             name: "Session Notifier Test".to_string(),
@@ -180,7 +178,7 @@ pub fn get_session_client_builder() -> SessionClientBuilder {
     .set_app(
         SessionApp {
             app_type: Some("Test App Type".into()),
-            release_stage: Some("Dev".into()),
+            release_stage: Some("development".into()),
             version: Some("1.0.1".into()),
             version_code: None,
             bundle_version: Some("1.0.2".into()),

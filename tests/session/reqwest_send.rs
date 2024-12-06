@@ -8,31 +8,32 @@ mod reqwest_session_sync {
     use crate::utility::get_session_client_builder;
 
     #[test]
-    pub fn test_reqwest_session_sync() {
+    pub fn test_reqwest_session_send_sync() {
         let cb = get_session_client_builder();
         let mut client = cb.reqwest().blocking().build().unwrap();
 
         match client.send() {
             Ok(_) => {
-                println!("Session Payload sent successfully.");
+                assert!(true);
             }
             Err(error) => {
-                println!("Encountered error type {}", error);
+                assert!(false, "Encountered error type {}", error);
             }
         }
     }
 
     #[test]
-    pub fn test_configure() {
+    pub fn test_reqwest_session_configure_send_sync() {
         let mut cb = ClientBuilder::session();
 
         cb.configure(
-            "API_KEY",
+            std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap(),
             "Session Notifier",
             "0.0.1"
         );
 
-        let result = cb.reqwest().blocking().build().unwrap().send();
+        let result = cb.reqwest().blocking().build()
+            .unwrap().send();
 
         assert!(result.is_ok());
     }
@@ -47,16 +48,17 @@ mod reqwest_session_async {
     use crate::utility::get_session_client_builder;
 
     #[tokio::test]
-    pub async fn test_reqwest_session_async() {
+    pub async fn test_reqwest_session_send_async() {
         let cb = get_session_client_builder();
-        let mut client = cb.reqwest().non_blocking().build().unwrap();
+        let mut client = cb.reqwest().non_blocking()
+            .build().unwrap();
 
         match client.send().await {
             Ok(_) => {
-                println!("Session Payload sent successfully.");
+                assert!(true);
             }
             Err(error) => {
-                println!("Encountered error type {}", error);
+                assert!(false, "Encountered error type {}", error);
             }
         }
     }

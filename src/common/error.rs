@@ -257,6 +257,8 @@ impl From<ureq::Error> for Error {
             // attempt to translate this error into our own Error. Note that
             // this makes the Response that exists on the Ureq Status error
             // essentially unreachable.
+            //
+            // ToDo: Possibly restructure this to use unreachable/assert(false).
             ureq::Error::Status(_, _) => {
                 Error::new(
                     error.to_string()

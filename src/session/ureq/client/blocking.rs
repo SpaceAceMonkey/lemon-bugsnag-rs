@@ -1,31 +1,32 @@
 use chrono::Timelike;
-use ureq::{Error as UreqError, Request, Response};
+use ureq::{Request, Response};
 use url::Url;
 
 use crate::{
-    common::traits::client_trait_sync::ClientTraitSync, session::payload::Payload
+    common::{error::Error, traits::client_trait_sync::ClientTraitSync},
+    session::payload::Payload,
 };
 
 #[derive(Debug)]
 /// # Example
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-/// 
+///
 /// // Get a SessionClientBuilder with default options.
 /// let mut cb = ClientBuilder::session();
-/// 
+///
 /// // Get a ClientBuilderUreqSessionSync from the SessionClientBuilder.
 /// let ub = cb.ureq();
 /// ```
 pub struct UreqSessionSync {
     pub url: Url,
     pub request: Request,
-    pub (crate) payload: Payload
+    pub(crate) payload: Payload,
 }
 
 impl ClientTraitSync for UreqSessionSync {
     type Response = Response;
-    type Error = UreqError;
+    type Error = Error;
 
     /// # Example
     /// ```
@@ -39,10 +40,10 @@ impl ClientTraitSync for UreqSessionSync {
     ///   , builder::client_builder::ClientBuilder
     /// };
     /// use lemon_bugsnag_rs::session::payload::notifier::Notifier;
-    /// 
+    ///
     /// // Get a Session client builder with default options.
     /// let mut cb = ClientBuilder::session();
-    /// 
+    ///
     /// // Configure necessary portions of the Session client builder.
     /// cb.set_api_key("DD246822446688DD");
     /// cb.set_notifier(
@@ -52,10 +53,10 @@ impl ClientTraitSync for UreqSessionSync {
     ///   .build()
     ///   .unwrap()
     /// );
-    /// 
+    ///
     /// // Get a ClientBuilderUreqSessionSync from the SessionClientBuilder.
     /// let mut ub = cb.ureq();
-    /// 
+    ///
     /// // Build the UreqSessionSync client. Note that you could structure your
     /// // code to use the [?](https://doc.rust-lang.org/reference/expressions/operator-expr.html#the-question-mark-operator)
     /// // operator rather than matching on the result of build().
@@ -80,12 +81,28 @@ impl ClientTraitSync for UreqSessionSync {
     ///   }
     /// }
     /// ```
-    fn send(&mut self) -> Result<Response, UreqError> {
+    fn send(&mut self) -> Result<Self::Response, Self::Error> {
         let mut time = chrono::Utc::now();
         time = time.with_second(0).unwrap_or(time);
         time = time.with_nanosecond(0).unwrap_or(time);
-        let request = self.request.clone().set("Bugsnag-Sent-At", &time.to_string());
 
-        Ok(request.send_json(self.payload.clone())?)
+        let request = self
+            .request
+            .clone()
+            .set("Bugsnag-Sent-At", &time.to_string());
+
+        match request.send_json(self.payload.clone()) {
+            Ok(resp) => Ok(resp),
+            Err(err) => {
+                match err {
+                    ureq::Error::Status(_, resp) => {
+                        Ok(resp)
+                    }
+                    ureq::Error::Transport(_) => {
+                        Err(err.into())
+                    },
+                }
+            },
+        }
     }
 }

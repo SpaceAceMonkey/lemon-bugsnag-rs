@@ -77,7 +77,7 @@ mod test {
     pub fn test_app_builder() {
         let reference_app = App {
             app_type: Some("Test App Type".into()),
-            release_stage: Some("Dev".into()),
+            release_stage: Some("development".into()),
             version: Some("1.0.1".into()),
             version_code: Some(1),
             bundle_version: Some("1.0.2".into()),

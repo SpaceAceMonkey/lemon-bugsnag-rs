@@ -13,10 +13,10 @@ mod reqwest_session_sync {
 
         match client.send() {
             Ok(_) => {
-                println!("Session Payload sent successfully.");
+                assert!(true);
             }
             Err(error) => {
-                println!("Encountered error type {}", error);
+                assert!(false, "Encountered error type {}", error);
             }
         }
     }

@@ -108,7 +108,9 @@ mod test {
             let mut cb = ClientBuilder::error();
             cb.set_host("notify.bugsnag.com")
                 .set_scheme("https")
-                .set_api_key("API_KEY");
+                .set_api_key(std::env::var(
+                    "NAB_BUGSNAG_RS_API_KEY"
+                ).unwrap().as_str());
             cb.set_notifier(
                 ErrorNotifier {
                     name: "Name".to_string(),

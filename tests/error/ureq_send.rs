@@ -1,5 +1,5 @@
 #[cfg(all(feature = "ureq", feature = "sync", feature = "error-client"))]
-mod ureq_error_sync {
+mod ureq_error_send {
     use lemon_bugsnag_rs::common::{
             builder::client_builder::ClientBuilder,
             traits::{
@@ -10,7 +10,7 @@ mod ureq_error_sync {
     use crate::utility::get_error_client_builder;
 
     #[test]
-    fn test_ureq_error_sync() {
+    fn test_ureq_error_send() {
         let mut cb = get_error_client_builder();
 
         let mut events = cb.events().unwrap();
@@ -23,17 +23,31 @@ mod ureq_error_sync {
         cb.set_events(events);
 
         let mut rq = cb.ureq().build().unwrap();
-        let result = rq.send();
 
-        match result {
-            Ok(_) => (),
-            Err(_) => assert!(false, "Error sending Ureq sync request."),
+        match rq.send() {
+            Ok(res) => 
+            if res.status() == 200 {
+                assert!(true)
+            } else {
+                assert!(
+                    false, 
+                    "unexpected response code: {}",
+                    res.status()
+                )
+            }
+            Err(error) => {
+                assert!(
+                    false,
+                    "error_type: {:?}, error: {}",
+                    error.error_type(),
+                    error.error()
+                )
+            },
         }
     }
 
     #[test]
-    fn test_ureq_error_send() {
-        println!("{:?}", std::env::vars());
+    fn test_ureq_error_configure_send() {
         let mut cb = ClientBuilder::error();
 
         let test_api_key = "API_KEY";
