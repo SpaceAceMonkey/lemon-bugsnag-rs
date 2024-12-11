@@ -110,7 +110,10 @@ mod test {
                 .set_scheme("https")
                 .set_api_key(std::env::var(
                     "NAB_BUGSNAG_RS_API_KEY"
-                ).unwrap().as_str());
+                ).unwrap_or_else(|_| {
+                    assert!(false, "NAB_BUGSNAG_RS_API_KEY not found in environment, or contains invalid unicode");
+                    "".to_string()
+                }).as_str());
             cb.set_notifier(
                 ErrorNotifier {
                     name: "Name".to_string(),

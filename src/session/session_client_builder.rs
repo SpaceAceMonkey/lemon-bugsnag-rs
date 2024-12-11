@@ -164,11 +164,13 @@ impl SessionClientBuilder {
     /// TODO: Barebones implementation of a configure function. Can adding
     /// a single session here be a better idea?
     /// self.session = Session {...}
-    pub fn configure(
+    pub fn configure<'a>(
         &mut self,
         api_key: impl Into<String>,
         notifier_name: impl Into<String>,
         notifier_version: impl Into<String>,
+        app_release_stage: impl Into<Option<&'a str>>,
+        app_version: impl Into<Option<&'a str>>
     ) -> &mut Self {
         let (notifier_name, notifier_version): (String, String) = (notifier_name.into(), notifier_version.into());
 
@@ -178,6 +180,12 @@ impl SessionClientBuilder {
             name: notifier_name.clone(),
             version: notifier_version.clone(),
             url: None,
+        });
+
+        self.app = Some(App {
+            release_stage: app_release_stage.into().map(|val| val.into()),
+            version: app_version.into().map(|val| val.into()),
+            ..App::default()
         });
 
         self

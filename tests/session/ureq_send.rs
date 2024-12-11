@@ -47,6 +47,8 @@ mod ureq_session_send {
 
     #[test]
     fn test_ureq_session_configure_send() {
+        use lemon_bugsnag_rs::session::payload::sessions::Session;
+
         let mut cb = ClientBuilder::session();
 
         let test_api_key = std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap();
@@ -57,7 +59,22 @@ mod ureq_session_send {
             test_api_key,
             test_notifier_name,
             test_notifier_version,
+            "development",
+            "1.0.1"
         );
+
+        cb.set_sessions(Some(vec![
+            Session { 
+                id: "1".to_string(),
+                started_at: chrono::Utc::now(),
+                user: None
+            },
+            Session { 
+                id: "2".to_string(),
+                started_at: chrono::Utc::now(),
+                user: None
+            }
+        ]));
 
         match cb.ureq().build().unwrap().send() {
             Ok(res) => 

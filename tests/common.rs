@@ -46,8 +46,10 @@ pub fn test_session_configure() {
     cb.configure(
         test_api_key,
         test_name,
-        test_version
-    );
+        test_version,
+        "development",
+        "1.0.1"
+);
 
     assert_eq!(cb.api_key().unwrap(), test_api_key);
     assert_eq!(cb.notifier().clone().unwrap().name, test_name);

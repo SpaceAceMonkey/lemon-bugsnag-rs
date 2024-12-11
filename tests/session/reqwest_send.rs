@@ -29,7 +29,9 @@ mod reqwest_session_sync {
         cb.configure(
             std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap(),
             "Session Notifier",
-            "0.0.1"
+            "0.0.1",
+            "developement",
+            "1.0.1"
         );
 
         let result = cb.reqwest().blocking().build()
@@ -43,7 +45,7 @@ mod reqwest_session_sync {
 #[cfg(all(feature = "reqwest", feature = "async", feature = "session-client"))]
 mod reqwest_session_async {
 
-    use lemon_bugsnag_rs::common::traits::{backend_builder_trait_async::BackendBuilderTraitAsync, decider_trait_async::DeciderTraitAsync, client_trait_async::ClientTraitAsync};
+    use lemon_bugsnag_rs::common::{builder::client_builder::ClientBuilder, traits::{backend_builder_trait_async::BackendBuilderTraitAsync, client_trait_async::ClientTraitAsync, decider_trait_async::DeciderTraitAsync}};
 
     use crate::utility::get_session_client_builder;
 
@@ -61,5 +63,23 @@ mod reqwest_session_async {
                 assert!(false, "Encountered error type {}", error);
             }
         }
+    }
+
+    #[tokio::test]
+    pub async fn test_reqwest_session_configure_send_async() {
+        let mut cb = ClientBuilder::session();
+
+        cb.configure(
+            std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap(),
+            "Session Notifier",
+            "0.0.1",
+            "development",
+            "1.0.1"
+        ).add().add().add().add().set_app(lemon_bugsnag_rs::session::payload::app::App { release_stage: Some("development".into()), version: Some("1.0.1".into()), ..Default::default() });
+
+        let result = cb.reqwest().non_blocking().build()
+            .unwrap().send().await;
+
+        assert!(result.is_ok());
     }
 }
