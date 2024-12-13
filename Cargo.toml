@@ -26,7 +26,6 @@ ureq = ["dep:ureq"]
 async-trait = { version = "0.1.74", optional = true }
 backtrace = "0.3"
 chrono = {version = "0.4", features = ["serde"]}
-futures = "0.3.1"
 reqwest = { version = "0.11", features = ["rustls", "json", "blocking"], optional = true }
 rustls = "0.21"
 serde = { version = "1.0", features = ["derive"] }
@@ -39,3 +38,6 @@ url = "2.4.1"
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 default-target = "x86_64-unknown-linux-gnu"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(norun)', 'cfg(doctest_send)'] }

@@ -70,26 +70,28 @@ pub trait ClientTraitAsync
     /// use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
     /// 
     /// # #[cfg(feature = "async")]
-    /// async fn test_send() {
-    ///     let mut cb = ClientBuilder::error();
+    /// # tokio::runtime::Builder::new_current_thread()
+    /// # .enable_all()
+    /// # .build()
+    /// # .expect("Failed to build current-thread runtime")
+    /// # .block_on(async {
+    /// let mut cb = ClientBuilder::error();
     /// 
-    ///     cb.configure(
-    ///         "fake API key"
-    ///         , "NAB BugSnag RS Doctest Error Class"
-    ///         , "Some geeric error message"
-    ///         , "NAB BugSnag RS Doctest Notifier"
-    ///         , "0.0.2"
-    ///         , "Fake App Stage"
-    ///         , "Fake Release Stage"
-    ///     );
-    /// 
-    ///     #[cfg(doctest_send)]
-    ///     assert!(false);
-    ///     cb.reqwest().non_blocking().build().unwrap().send().await;
-    /// }
-    /// 
-    /// test_send();
+    /// cb.configure(
+    ///     std::env::var(
+    ///       "NAB_BUGSNAG_RS_API_KEY"
+    ///     ).unwrap().as_str()
+    ///     , "NAB BugSnag RS Doctest Error Class"
+    ///     , "Some geeric error message"
+    ///     , "NAB BugSnag RS Doctest Notifier"
+    ///     , "0.0.2"
+    ///     , "Fake App Stage"
+    ///     , "Fake Release Stage"
+    /// );
+    ///
+    /// # #[cfg(doctest_send)]
+    /// cb.reqwest().non_blocking().build().unwrap().send().await;
+    /// # });
     /// ```
     async fn send(&mut self) -> Result<Self::Response, Self::Error>;
 }
-

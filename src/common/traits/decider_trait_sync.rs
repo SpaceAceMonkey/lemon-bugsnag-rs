@@ -41,7 +41,9 @@ pub trait DeciderTraitSync<S>
     /// cb.configure(
     ///   "Fake API Key",
     ///   "NAB BugSnag library notifier",
-    ///   "Version 2.0"
+    ///   "Version 2.0",
+    ///   Some("development"),
+    ///   Some("1.0.0")
     /// );
     ///
     /// // Get your blocking client using the Reqwest backend, like so:
@@ -62,7 +64,9 @@ pub trait DeciderTraitSync<S>
     /// cb.configure(
     ///   "Fake API Key",
     ///   "NAB BugSnag library notifier",
-    ///   "Version 2.0"
+    ///   "Version 2.0",
+    ///   Some("development"),
+    ///   Some("1.0.0")
     /// );
     ///
     /// // Get your blocking client using the Ureq backend, like so:
