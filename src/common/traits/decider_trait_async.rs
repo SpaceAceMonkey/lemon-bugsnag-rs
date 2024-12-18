@@ -25,6 +25,8 @@ pub trait DeciderTraitAsync<A>
     /// 
     /// # Examples
     /// ```
+    /// // This example requires the session-client feature.
+    ///
     /// // For network backends that support both blocking and non-blocking
     /// // requests, such as Reqwest.
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;

@@ -14,7 +14,6 @@ default = [
     "async", "sync", "error-client", "session-client", "dep:tokio"
     , "optional-builders", "reqwest", "ureq", "convenience-intos"
 ]
-bdefault = ["async", "error-client", "reqwest"]
 error-client = []
 optional-builders = []
 reqwest = ["dep:reqwest"]

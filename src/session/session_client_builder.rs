@@ -11,7 +11,7 @@ use crate::common::builder::client_builder::ClientBuilderInternal;
 use super::reqwest::builder::decider::ReqwestSessionDecider;
 #[cfg(feature = "ureq")]
 use ureq::AgentBuilder;
-#[cfg(feature = "ureq")]
+#[cfg(all(feature = "ureq", feature = "sync"))]
 use super::ureq::builder::blocking::ClientBuilderUreqSessionSync;
 
 /// Builder specific to the sessions API.

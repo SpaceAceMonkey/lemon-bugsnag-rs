@@ -12,6 +12,8 @@ use super::client_trait_async::ClientTraitAsync;
 /// 
 /// # Example
 /// ```
+/// // This example requires the session-client feature.
+/// 
 /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
 /// use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
 /// use lemon_bugsnag_rs::common::error::Error as NabBugsnagRsError;
@@ -56,6 +58,7 @@ where
     ///
     /// # Example
     /// ```
+    /// // This example requires the ureq feature.
     /// // This example requires the optional-builders feature.
     /// 
     /// use lemon_bugsnag_rs::common::error::ErrorStack;

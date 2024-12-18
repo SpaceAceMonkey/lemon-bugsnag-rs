@@ -4,6 +4,8 @@
 /// 
 /// # Example
 /// ```
+/// // This example requires the async feature to be enabled.
+///
 /// use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
 /// use lemon_bugsnag_rs::common::error::Error;
 /// 
@@ -30,18 +32,23 @@
 pub trait ClientTraitAsync
 {
     /// The response type returned by the backend client.
+    /// 
     /// ```
+    /// // This example requires the async feature.
+    /// // This example requires the reqwest feature.
+    /// 
     /// use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
+    /// use reqwest::Response;
     /// 
     /// struct MyClient {}
-    /// # #[cfg(feature = "ureq")]
+    /// # #[cfg(feature = "reqwest")]
     /// # {
-    /// use ureq::Response;
+    ///
     /// # #[cfg(norun)]
     /// impl ClientTraitAsync for MyClient {
     ///     type Response = Response;
     /// #    type Error = lemon_bugsnag_rs::common::error::Error;
-    /// 
+    ///
     ///     // ... implement send()
     /// }
     /// # }
@@ -55,6 +62,29 @@ pub trait ClientTraitAsync
     /// implementations in [Error](crate::common::error::Error#trait-implementations)
     /// for examples of this being done with the Ureq and Reqwest networking
     /// libraries.
+    
+    /// The error type returned by the backend client.
+    /// 
+    /// ```
+    /// // This example requires the async feature.
+    /// // This example requires the reqwest feature.
+    /// 
+    /// use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
+    /// use reqwest::Response;
+    /// 
+    /// struct MyClient {}
+    /// # #[cfg(feature = "reqwest")]
+    /// # {
+    ///    
+    /// # #[cfg(norun)]
+    /// impl ClientTraitAsync for MyClient {
+    /// #    type Response = Response;
+    ///     type Error = lemon_bugsnag_rs::common::error::Error;
+    /// 
+    ///     // ... implement send()
+    /// }
+    /// # }
+    /// ```
     type Error: std::error::Error;
 
     /// Send the client's payload. Relies on the `async_trait` crate for both
@@ -64,6 +94,10 @@ pub trait ClientTraitAsync
     /// 
     /// # Example
     /// ```
+    /// // This requires the error-client feature to be enabled
+    /// // This requires the async feature to be enabled
+    /// // This requires the reqwest feature to be enabled
+    ///
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
     /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
@@ -82,7 +116,7 @@ pub trait ClientTraitAsync
     ///       "NAB_BUGSNAG_RS_API_KEY"
     ///     ).unwrap().as_str()
     ///     , "NAB BugSnag RS Doctest Error Class"
-    ///     , "Some geeric error message"
+    ///     , "Some generic error message"
     ///     , "NAB BugSnag RS Doctest Notifier"
     ///     , "0.0.2"
     ///     , "Fake App Stage"
@@ -90,7 +124,10 @@ pub trait ClientTraitAsync
     /// );
     ///
     /// # #[cfg(doctest_send)]
-    /// cb.reqwest().non_blocking().build().unwrap().send().await;
+    /// let result = cb.reqwest().non_blocking().build().unwrap().send().await;
+    /// 
+    /// // Handle result
+    /// // ...
     /// # });
     /// ```
     async fn send(&mut self) -> Result<Self::Response, Self::Error>;

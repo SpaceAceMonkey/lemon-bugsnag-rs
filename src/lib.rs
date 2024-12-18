@@ -1,76 +1,48 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
-// ToDo: Document the fact that any new backends and/or clients must add
-// themselves to this cfg() guard.
-#[cfg(any(
-    all(
-        feature = "ureq"
-        , feature = "sync"
-        , any(feature = "error-client", feature = "session-client")
-    ),
-    all(
-        feature = "reqwest"
-        , any(feature = "error-client", feature = "session-client")
-        , any(feature = "sync", feature = "async")
-        )
-))]
-#[path = ""]
-pub mod at_least_one_client {
-    /// Includes structs and trait common to all builders and clients.
-    ///
-    /// # Example Imports
-    /// ```
-    /// use lemon_bugsnag_rs::common::{
-    ///     builder,
-    ///     client,
-    /// #    // Cobbler is relevant for development within the crate, however 
-    /// #    // users of the library do not need to directly use cobbler.
-    /// #    // cobbler, 
-    ///     error,
-    ///     traits
-    /// };
-    /// ```
-    pub mod common;
-    #[cfg(feature = "error-client")]
-    /// Contains structs and enums used for BugSnag error-reporting API
-    /// builders, clients, and payloads.
-    /// 
-    /// # Example Imports
-    /// ```
-    /// use lemon_bugsnag_rs::error::{
-    ///     error_client_builder,
-    ///     payload,
-    ///     reqwest,
-    ///     ureq
-    /// };
-    /// ```
-    pub mod error;
-    #[cfg(feature = "session-client")]
-    /// Contains structs and enums used for BugSnag sessions API builders,
-    /// clients, and payloads.
-    ///  
-    /// # Example Imports
-    /// ```
-    /// use lemon_bugsnag_rs::session::{
-    ///     payload,
-    ///     reqwest,
-    ///     session_client_builder,
-    ///     ureq,
-    /// };
-    /// ```
-    pub mod session;
-}
-
-// This will break if the cfg() guard for at_least_one_client is not satisfied.
-pub use at_least_one_client::*;
-
-// pub fn test_error() -> Box<dyn std::error::Error> {
-//     let en: common::builder::error::BuilderError = common::builder::error::BuilderError::MissingField(
-//         "Just testing"
-//         , Vec::new()
-//     );
-// }
-
+/// Includes structs and trait common to all builders and clients.
+///
+/// # Example Imports
+/// ```
+/// use lemon_bugsnag_rs::common::{
+///     builder,
+///     client,
+/// #    // Cobbler is relevant for development within the crate, however 
+/// #    // users of the library do not need to directly use cobbler.
+/// #    // cobbler, 
+///     error,
+///     traits
+/// };
+/// ```
+pub mod common;
+#[cfg(feature = "error-client")]
+/// Contains structs and enums used for BugSnag error-reporting API
+/// builders, clients, and payloads.
+/// 
+/// # Example Imports
+/// ```
+/// use lemon_bugsnag_rs::error::{
+///     error_client_builder,
+///     payload,
+///     reqwest,
+///     ureq
+/// };
+/// ```
+pub mod error;
+#[cfg(feature = "session-client")]
+/// Contains structs and enums used for BugSnag sessions API builders,
+/// clients, and payloads.
+///  
+/// # Example Imports
+/// ```
+/// use lemon_bugsnag_rs::session::{
+///     payload,
+///     reqwest,
+///     session_client_builder,
+///     ureq,
+/// };
+/// ```
+pub mod session;
 
 #[cfg(test)]
 mod test {

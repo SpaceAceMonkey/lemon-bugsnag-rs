@@ -10,6 +10,8 @@ use reqwest::Error as ReqwestError;
 /// 
 /// # Example
 /// ```
+/// // This example requires the sync feature.
+/// 
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 /// use lemon_bugsnag_rs::common::error::ErrorType;
 /// use lemon_bugsnag_rs::common::builder::error::BuilderError;
@@ -347,6 +349,7 @@ impl From<url::ParseError> for Error {
 /// ```
 /// // This example requires the optional-builders feature.
 /// // This example requires the convenience-intos feature.
+/// // This example requires the session-client feature.
 /// 
 /// use chrono::DateTime;
 ///

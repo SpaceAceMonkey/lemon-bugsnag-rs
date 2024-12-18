@@ -14,6 +14,10 @@ use super::builder_options::BuilderOptions;
 /// [ClientBuilder::session()] to retrieve builders for the BugSnag error-reporting and
 /// session APIs, respectively.
 /// ```
+/// // This example requires the error-client feature to be enabled.
+/// // This example requires the session-client feature to be enabled.
+/// // This example requires the sync feature to be enabled.
+///
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 /// // Create an error builder.
 /// let mut error_client_builder = ClientBuilder::error();
@@ -128,6 +132,7 @@ impl ClientBuilder {
 /// // any of the API-specific builder structs, such as
 /// // ErrorClientBuilder and SessionClientBuilder.
 /// builder.set_endpoint("/v2/error");
+/// ```
 #[derive(Clone, Debug, PartialEq)]
 pub struct ClientBuilderInternal {
     pub(crate) options: BuilderOptions,
