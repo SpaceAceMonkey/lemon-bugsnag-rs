@@ -1,3 +1,9 @@
+/// Struct which holds the data required to populate the `events -> app` key
+/// of the BugSnag error-reporting API payload.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::payload::events::app::{App, AppBuilder};
+/// ```
 pub mod app;
 pub mod enums;
 pub mod breadcrumb;
