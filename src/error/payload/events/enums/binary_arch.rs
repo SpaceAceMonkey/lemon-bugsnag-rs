@@ -2,19 +2,51 @@ use std::fmt::{Display, Formatter, Result};
 
 use serde::Serialize;
 
+/// Struct corresponding to the `events -> app -> binary_arch` key in the
+/// BugSnag error-reporting API payload.
+/// 
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::payload::events::enums::binary_arch::BinaryArch;
+/// 
+/// let binary_arch_variant = BinaryArch::Amd64;
+///
+/// match binary_arch_variant {
+///     BinaryArch::X86 => () /* Not this one */,
+///     BinaryArch::X86_64 => () /* Not this one */,
+///     BinaryArch::Arm32 => () /* Not this one */,
+///     BinaryArch::Amd64 => {
+///         // Ah, here we go
+///         // Do stuff...
+///     },
+///     _ => () // Catch-all for remaining variants
+/// }
+/// ```
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum BinaryArch {
+    /// Represents X86 platforms
     X86,
+    /// Represents X86_64 platforms
     X86_64,
+    /// Represents Arm32 platforms
     Arm32,
+    /// Represents Arm64 platforms
     Arm64,
+    /// Represents Arm64e platforms
     Arm64e,
+    /// Represents Armv6 platforms
     Armv6,
+    /// Represents Armv7 platforms
     Armv7,
+    /// Represents Armv7f platforms
     Armv7f,
+    /// Represents Armv7k platforms
     Armv7k,
+    /// Represents Armv7s platforms
     Armv7s,
+    /// Represents Armv8 platforms
     Armv8,
+    /// Represents Amd64 platforms
     Amd64
 }
 

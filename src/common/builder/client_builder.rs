@@ -118,7 +118,7 @@ impl ClientBuilder {
 ///  * Create an error client builder and do some basic configuration on it.
 ///  */
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-/// use lemon_bugsnag_rs::error::payload::notifier::notifier::Notifier;
+/// use lemon_bugsnag_rs::error::payload::Notifier;
 ///
 /// // Create an ErrorClientBuilder with default configuration.
 /// let mut builder = ClientBuilder::error();
@@ -442,7 +442,6 @@ impl ClientBuilderInternal {
 #[cfg(test)]
 mod test {
     pub mod client_builder_internal_build {
-        use super::super::ClientBuilder;
         use crate::common::{
                 builder::{
                     builder_options::BuilderOptions
@@ -452,6 +451,7 @@ mod test {
             };
         use std::collections::HashMap;
         use url::Url;
+        use crate::common::builder::client_builder::ClientBuilder;
 
         #[cfg(feature = "error-client")]
         use crate::error::error_client_builder::ErrorClientBuilder;

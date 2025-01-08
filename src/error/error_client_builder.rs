@@ -236,8 +236,8 @@ impl ErrorClientBuilder {
 // Implement functions to return backend-specific client builders.
 impl ErrorClientBuilder {
     /// Retrieve a [ReqwestErrorDecider] which, in conjunction with the
-    /// [DeciderTraitSync](lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync)
-    /// and [DeciderTraitAsync](lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync)
+    /// [DeciderTraitSync](crate::common::traits::decider_trait_sync::DeciderTraitSync)
+    /// and [DeciderTraitAsync](crate::common::traits::decider_trait_async::DeciderTraitAsync)
     /// traits, allows you to retrieve a blocking or non-blocking client based
     /// on Reqwest.
     /// 

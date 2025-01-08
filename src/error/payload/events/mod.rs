@@ -6,7 +6,22 @@
 /// ```
 pub mod app;
 pub mod enums;
+/// Struct which holds the data required to populate the `events -> breadcrumb`
+/// key of the BugSnag error-reporting API payload.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::payload::events::breadcrumb::{
+///   Breadcrumb, 
+///   BreadcrumbBuilder
+/// };
+/// ```
 pub mod breadcrumb;
+/// Struct which holds the data required to populate the `events -> device`
+/// key of the BugSnag error-reporting API payload.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::payload::events::device::{Device, DeviceBuilder};
+/// ```
 pub mod device;
 pub mod event;
 pub mod exception;
