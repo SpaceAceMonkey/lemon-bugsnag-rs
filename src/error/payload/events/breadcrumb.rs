@@ -53,6 +53,13 @@ impl Into<Vec<Breadcrumb>> for Breadcrumb {
     }
 }
 
+#[cfg(feature = "convenience-intos")]
+impl Into<Option<Vec<Breadcrumb>>> for Breadcrumb {
+    fn into(self) -> Option<Vec<Breadcrumb>> {
+        Some([self].into())
+    }
+}
+
 #[cfg(feature = "optional-builders")]
 impl Breadcrumb {
     /// Retrieve a [BreadcrumbBuilder].

@@ -28,6 +28,13 @@ impl Into<Vec<Thread>> for Thread {
     }
 }
 
+#[cfg(feature = "convenience-intos")]
+impl Into<Option<Vec<Thread>>> for Thread {
+    fn into(self) -> Option<Vec<Thread>> {
+        Some([self].into())
+    }
+}
+
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct ThreadBuilder {

@@ -2,8 +2,9 @@ use std::fmt::{Display, Formatter, Result};
 
 use serde::Serialize;
 
-/// Struct corresponding to the `events -> app -> binary_arch` key in the
-/// BugSnag error-reporting API payload.
+/// Enum corresponding to the `events -> app -> binary_arch` key in the BugSnag
+/// error-reporting API payload. Represents the architecture of the running
+/// binary
 /// 
 /// 
 /// ```

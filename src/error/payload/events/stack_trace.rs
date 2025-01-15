@@ -43,6 +43,13 @@ impl Into<Vec<StackTrace>> for StackTrace {
     }
 }
 
+#[cfg(feature = "convenience-intos")]
+impl Into<Option<Vec<StackTrace>>> for StackTrace {
+    fn into(self) -> Option<Vec<StackTrace>> {
+        Some([self].into())
+    }
+}
+
 impl StackTrace {
     pub fn grab() -> Vec<StackTrace> {
         let mut frames: Vec<StackTrace> = Vec::new();

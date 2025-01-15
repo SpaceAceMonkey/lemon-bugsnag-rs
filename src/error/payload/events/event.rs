@@ -7,52 +7,159 @@ use crate::common::builder::error::BuilderError;
 
 use super::{app::App, breadcrumb::Breadcrumb, device::Device, enums::severity::Severity, exception::Exception, feature_flag::FeatureFlag, request::Request, session::Session, severity_reason::SeverityReason, thread::Thread, user::User };
 
+/// Holds the structure for the `event` key of the BugSnag error-reporting API
+/// payload.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::payload::events::event::Event;
+/// use lemon_bugsnag_rs::error::payload::events::app::App;
+/// use lemon_bugsnag_rs::error::payload::events::enums::severity::Severity;
+/// 
+/// let event = Event {
+///   // Fill in fields as appropriate
+///   app: Some(App::default()),
+///   severity: Some(Severity::Error),
+///   ..Default::default()
+/// };
+/// ``` 
 #[derive(Debug, Default, Clone, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Event {
+    /// Holds information about the [application](App) that generated the event.
     pub app: Option<App>,
+    /// A vector of [Breadcrumb]s providing additional information about the
+    /// code path which led to the event being reported.
     pub breadcrumbs: Option<Vec<Breadcrumb>>,
+    /// Gives additional information about where the event occurred. For
+    /// example, this could be a filename and function name.
     pub context: Option<String>,
+    /// Contains information about the [Device] hardware on which the event
+    /// occurred.
     pub device: Option<Device>,
+    /// A vector of [Exception]s that are relevant to the event being reported.
     pub exceptions: Vec<Exception>,
+    /// A vector of [FeatureFlag]s describing the state of various features
+    /// of the application which produced the event.
     pub feature_flags: Option<Vec<FeatureFlag>>,
+    /// Custom identifier used to group events in the BugSnag API. Overrides
+    /// BugSnag's defaut grouping behavior.
     pub grouping_hash: Option<String>,
+    /// A [HashMap] of key -> value pairs used to hold any additional
+    /// information about the event being reported that you would like to
+    /// record in BugSnag. The value should be a JSON string.
     pub meta_data: Option<HashMap<String, String>>,
+    /// A vector of strings giving the names of packages that BugSnag should
+    /// consider part of the main application when processing stack traces.
     pub project_packages: Option<Vec<String>>,
+    /// Information about the HTTP/S request that triggered the event. Only
+    /// relevant for web-base applications.
     pub request: Option<Request>,
+    /// Details of the user [Session] that was in progress when the event
+    /// occurred.
     pub session: Option<Session>,
+    /// Which [Severity] level applies to this event.
     pub severity: Option<Severity>,
+    /// [Information](SeverityReason) about why the chosen [Severity] level
+    /// was applied to this event.
     pub severity_reason: Option<SeverityReason>,
+    /// Information about the [Thread]s that were in use by the application
+    /// when the event occurred.
     pub threads: Option<Vec<Thread>>,
+    /// False if the event was handled by the application, true otherwise.
     pub unhandled: Option<bool>,
+    /// Information about the [User] who was affected by this event.
     pub user: Option<User>,
 }
 
 #[cfg(feature = "optional-builders")]
 impl Event {
+    /// Retrieve an [EventBuilder] for building an [Event].
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// 
+    /// let mut eb = Event::builder();
+    /// 
+    /// eb.set_unhandled(false)
+    ///     .set_grouping_hash("1234");
+    /// // ... Set other fields as appropriate.
+    /// 
+    /// let event = eb.build();
+    /// ```
     pub fn builder() -> EventBuilder {
         EventBuilder::default()
     }
 }
 
+/// Builder struct used to generate [Event]s.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::payload::events::event::EventBuilder;
+/// 
+/// let mut eb = EventBuilder::default();
+/// 
+/// eb.set_context("Inside the EventBuilder doctest.");
+/// // ... Cofigure other fields as needed.
+/// 
+/// let event = eb.build();
+/// ```
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct EventBuilder {
+    /// Holds [Event] fields used by the builder.
     error_event: Event,
+    /// Used to track whether the required Exceptions fields has
+    /// been configured before attempting to build and return
+    /// the [Exception].
     exceptions: Option<Vec<Exception>>
 }
 
 #[cfg(feature = "optional-builders")]
 impl EventBuilder {
+    /// Set a vector of [Exception]s for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
+    /// 
+    /// let mut exception = Exception::default();
+    /// exception.error_class = "doctest".to_string();
+    /// // Configure the rest of the Exception.
+    /// // ...
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_exceptions([exception].to_vec());
+    /// // With the convenience-intos feature disabled
+    /// // eb.set_exceptions([exception].to_vec());
+    /// ```
     pub fn set_exceptions(
         &mut self,
-        exceptions: impl Into<Vec<Exception>>
+        exceptions: impl Into<Option<Vec<Exception>>>
     ) -> &mut Self {
-        self.exceptions = Some(exceptions.into());
+        self.exceptions = exceptions.into();
 
         self
     }
 
+    /// Set a vector of [Breadcrumb]s for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::breadcrumb::Breadcrumb;
+    /// use lemon_bugsnag_rs::error::payload::events::enums::breadcrumb_type::BreadcrumbType;
+    /// 
+    /// let mut breadcrumb = Breadcrumb {
+    ///     timestamp: "doctest".to_string(),
+    ///     name: "make-believe event breadcrumb".to_string(),
+    ///     breadcrumb_type: BreadcrumbType::Navigation,
+    ///     meta_data: None
+    /// };
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_breadcrumbs(breadcrumb);
+    /// // With the convenience-intos feature disabled
+    /// // eb.set_breadcrumbs([breadcrumb].to_vec());
+    /// ```
     pub fn set_breadcrumbs(
         &mut self,
         breadcrumbs: impl Into<Option<Vec<Breadcrumb>>>
@@ -62,6 +169,22 @@ impl EventBuilder {
         self
     }
 
+    /// Set the [Request] information for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::request::Request;
+    /// 
+    /// let mut request = Request {
+    ///     client_ip: Some("192.168.222.200".to_string()),
+    ///     // Configure other fields as relevant
+    ///     // ...
+    ///     ..Default::default()
+    /// };
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_request(request);
+    /// ```
     pub fn set_request(
         &mut self,
         request: impl Into<Option<Request>>
@@ -71,6 +194,25 @@ impl EventBuilder {
         self
     }
 
+    /// Set the [Thread] information for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::thread::Thread;
+    /// 
+    /// let mut thread = Thread {
+    ///     id: Some("Unique thread ID".to_string()),
+    ///     name: Some("This is my name. There are many like it.".to_string()),
+    ///     // Configure other fields as relevant
+    ///     // ...
+    ///     ..Default::default()
+    /// };
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_threads(thread);
+    /// // With the convenience-intos feature disabled
+    /// // eb.set_threads([thread].to_vec());
+    /// ```
     pub fn set_threads(
         &mut self,
         threads: impl Into<Option<Vec<Thread>>>
@@ -80,6 +222,14 @@ impl EventBuilder {
         self
     }
 
+    /// Set context information for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_context("This event happened in lemon_bugsnag_rs::error::payload::events::event::EventBuilder::set_context()");
+    /// ```
     pub fn set_context<'a>(
         &mut self,
         context: impl Into<Option<&'a str>>
@@ -89,6 +239,14 @@ impl EventBuilder {
         self
     }
 
+    /// Set the grouping hash for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_grouping_hash("My unique grouping identifier");
+    /// ```
     pub fn set_grouping_hash<'a>(
         &mut self,
         grouping_hash: impl Into<Option<&'a str>>
@@ -98,6 +256,17 @@ impl EventBuilder {
         self
     }
 
+    /// Mark this event as either handled or unhandled.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// 
+    /// let mut eb = Event::builder();
+    /// // This event was handled by the application which is reporting it.
+    /// eb.set_unhandled(false);
+    /// // This event was not handled by the application which is reporting it.
+    /// // eb.set_unhandled(true);
+    /// ```
     pub fn set_unhandled(
         &mut self,
         unhandled: impl Into<Option<bool>>
@@ -107,6 +276,15 @@ impl EventBuilder {
         self
     }
 
+    /// Set the [Severity] of this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::enums::severity::Severity;
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_severity(Severity::Info);
+    /// ```
     pub fn set_severity(
         &mut self,
         severity: impl Into<Option<Severity>>
@@ -116,6 +294,19 @@ impl EventBuilder {
         self
     }
 
+    /// Set the [SeverityReason] of this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::severity_reason::SeverityReason;
+    /// 
+    /// let severity_reason = SeverityReason::default();
+    /// // Configuration of severity_reason is ommitted as it includes
+    /// // multiple complex structs.
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_severity_reason(severity_reason);
+    /// ```
     pub fn set_severity_reason(
         &mut self,
         severity_reason: impl Into<Option<SeverityReason>>
@@ -125,6 +316,17 @@ impl EventBuilder {
         self
     }
 
+    /// Set the list of packages included in your project.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_project_packages(
+    ///     ["com.some.package",
+    ///     "com.another.package"].to_vec()
+    /// );
+    /// ```
     pub fn set_project_packages<'a>(
         &mut self,
         project_packages: impl Into<Option<Vec<&'a str>>>
@@ -136,6 +338,21 @@ impl EventBuilder {
         self
     }
 
+    /// Set the [User] information for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::user::User;
+    /// 
+    /// let user = User {
+    ///     id: Some("8".to_string()),
+    ///     name: Some("Mister Eight".to_string()),
+    ///     email: Some("mr8@some.host".to_string())
+    /// };
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_user(user);
+    /// ```
     pub fn set_user(
         &mut self,
         user: impl Into<Option<User>>
@@ -145,6 +362,22 @@ impl EventBuilder {
         self
     }
 
+    /// Set [App]lication information for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// 
+    /// let app = App {
+    ///     id: Some("my-app_build-2024-12-20".to_string()),
+    ///     // Configure the rest of the App struct
+    ///     // ...
+    ///     ..Default::default()
+    /// };
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_app(app);
+    /// ```
     pub fn set_app(
         &mut self,
         app: impl Into<Option<App>>
@@ -154,6 +387,23 @@ impl EventBuilder {
         self
     }
 
+    /// Set the [Device] information for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// 
+    /// let device = Device {
+    ///     id: Some("some_id".to_string()),
+    ///     hostname: Some("my-device.host".to_string()),
+    ///     // Configure the rest of the Device fields as required
+    ///     // ...
+    ///     ..Default::default()
+    /// };
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_device(device);
+    /// ```
     pub fn set_device(
         &mut self,
         device: impl Into<Option<Device>>
@@ -163,6 +413,24 @@ impl EventBuilder {
         self
     }
 
+    /// Set the [Session] information for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::session::Session;
+    /// use chrono::{DateTime, Utc, SecondsFormat};
+    /// 
+    /// let timestamp = Utc::now();
+    /// let session = Session {
+    ///     id: "session_id".to_string(),
+    ///     started_at: timestamp,
+    ///     handled: 2,
+    ///     unhandled: 0
+    /// };
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_session(session);
+    /// ```
     pub fn set_session(
         &mut self,
         session: impl Into<Option<Session>>
@@ -172,6 +440,27 @@ impl EventBuilder {
         self
     }
 
+    /// Set the feaature flags for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::feature_flag::FeatureFlag;
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_feature_flags(
+    ///     [
+    ///         FeatureFlag {
+    ///             feature_flag: "overview dashboard".to_string(),
+    ///             variant: None
+    ///         },
+    ///         FeatureFlag {
+    ///             feature_flag: "popup alerts".to_string(),
+    ///             variant: Some("require agreement".to_string())
+    ///         }
+    /// 
+    ///     ].to_vec()
+    /// );
+    /// ```
     pub fn set_feature_flags(
         &mut self,
         feature_flags: impl Into<Option<Vec<FeatureFlag>>>
@@ -181,6 +470,19 @@ impl EventBuilder {
         self
     }
 
+    /// Set metadata for this event.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use std::collections::HashMap;
+    /// 
+    /// let mut metadata: HashMap<&str, &str> = HashMap::new();
+    /// metadata.insert("environment", r#"{"OS": "Linux", "RAM": "value2""#);
+    /// metadata.insert("environment", r#"{"key": "value", "key2": "value2""#);
+    /// 
+    /// let mut eb = Event::builder();
+    /// eb.set_grouping_hash("My unique grouping identifier");
+    /// ```
     pub fn set_meta_data<'a>(
         &mut self,
         meta_data: impl Into<Option<HashMap<&'a str, &'a str>>>
@@ -200,6 +502,35 @@ impl EventBuilder {
         self
     }
 
+    /// Build the Event struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::event::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::user::User;
+    /// 
+    /// let mut eb = Event::builder();
+    /// // Set fields as desired.
+    /// eb.set_user(
+    ///     User {
+    ///         id: Some("A1000".to_string()),
+    ///         name: Some("U. Ser".to_string()),
+    ///         email: Some("u.ser@local.mail".to_string())
+    ///     }
+    /// ).set_project_packages(
+    ///     [
+    ///         "com.andgetme.package",
+    ///         "com.andgetme.package2"
+    ///     ].to_vec()
+    /// ) /* ... */;
+    /// 
+    /// // For the sake of bevity, we are ommitting the creation
+    /// // of real exceptions for this example.
+    /// eb.set_exceptions(Vec::new());
+    /// 
+    /// // In real code, you will want to handle the possibility
+    /// // of a failed unwrap().
+    /// let event = eb.build().unwrap();
+    /// ```
     pub fn build(&mut self) -> Result<Event, BuilderError> {
         let mut missing_fields: Vec<String> = Vec::new();
 
@@ -856,7 +1187,7 @@ mod test {
                 runtime_type: RuntimeType::BrowserJs.into()
             };
     
-            event_builder.set_exceptions([exception.clone()]);
+            event_builder.set_exceptions(exception.clone());
             client_builder.set_events([event_builder.build().unwrap()].to_vec());
     
             let event = extract_event_at_index(&client_builder, 0);
