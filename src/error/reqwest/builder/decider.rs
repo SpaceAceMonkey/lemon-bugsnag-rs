@@ -14,12 +14,58 @@ use reqwest::blocking::ClientBuilder as ReqwestBlockingClientBuilder;
 #[cfg(feature = "sync")]
 use crate::common::traits::decider_trait_sync::DeciderTraitSync;
 
+/// Intermediate struct that implements [DeciderTraitAsync] and
+/// [DeciderTraitSync], allowing the user to choose between blocking and
+/// non-blocking network clients.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
+/// 
+/// let mut cb = ClientBuilder::error();
+/// 
+/// cb.configure(
+///     "YOUR_BUGSNAG_API_KEY"
+///     , "NAB BugSnag RS Doctest Error Class"
+///     , "Some generic error message"
+///     , "NAB BugSnag RS Doctest Notifier"
+///     , "0.0.2"
+///     , "dev"
+///     , "dev"
+/// );
+/// 
+/// // This section of code is broken into two pieces for demonstration
+/// // purposes. You can also call `cb.reqwest().non_blocking()` to
+/// // retrieve a client.
+/// let mut decider = cb.reqwest();
+/// let client = decider.non_blocking();
+/// ```
 pub struct ReqwestErrorDecider {
     pub(crate) builder: ErrorClientBuilder
 }
 
 #[cfg(feature = "async")]
 impl DeciderTraitAsync<ClientBuilderReqwestErrorAsync> for ReqwestErrorDecider {
+    /// Select a non-blocking backend for your request to the BugSnag API.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
+    /// 
+    /// let mut cb = ClientBuilder::error();
+    /// 
+    /// cb.configure(
+    ///     "YOUR_BUGSNAG_API_KEY"
+    ///     , "NAB BugSnag RS Doctest Error Class"
+    ///     , "Some generic error message"
+    ///     , "NAB BugSnag RS Doctest Notifier"
+    ///     , "0.0.2"
+    ///     , "dev"
+    ///     , "dev"
+    /// );
+    /// 
+    /// let client = cb.reqwest().non_blocking();
+    /// ```
     fn non_blocking(self) -> ClientBuilderReqwestErrorAsync {
         ClientBuilderReqwestErrorAsync {
             client_builder: ReqwestClientBuilder::default(),
@@ -36,6 +82,26 @@ impl DeciderTraitAsync<ClientBuilderReqwestErrorAsync> for ReqwestErrorDecider {
 
 #[cfg(feature = "sync")]
 impl DeciderTraitSync<ClientBuilderReqwestErrorSync> for ReqwestErrorDecider {
+    /// Select a blocking backend for your request to the BugSnag API.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
+    /// 
+    /// let mut cb = ClientBuilder::error();
+    /// 
+    /// cb.configure(
+    ///     "YOUR_BUGSNAG_API_KEY"
+    ///     , "NAB BugSnag RS Doctest Error Class"
+    ///     , "Some generic error message"
+    ///     , "NAB BugSnag RS Doctest Notifier"
+    ///     , "0.0.2"
+    ///     , "dev"
+    ///     , "dev"
+    /// );
+    /// 
+    /// let client = cb.reqwest().blocking();
+    /// ```
     fn blocking(self) -> ClientBuilderReqwestErrorSync {
         ClientBuilderReqwestErrorSync {
             client_builder: ReqwestBlockingClientBuilder::default(),

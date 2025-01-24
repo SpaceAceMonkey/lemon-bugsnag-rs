@@ -25,5 +25,14 @@ pub (crate) use payload::Payload;
 /// ```
 pub mod events;
 pub use events::event::Event;
+/// Struct which holds the data required to populate the `notifier`
+/// key of the BugSnag error-reporting API payload.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::payload::notifier::{
+///   dependency, 
+///   notifier
+/// };
+/// ```
 pub mod notifier;
 pub use notifier::notifier::Notifier;

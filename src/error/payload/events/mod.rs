@@ -35,7 +35,7 @@ pub mod breadcrumb;
 /// use lemon_bugsnag_rs::error::payload::events::device::{Device, DeviceBuilder};
 /// ```
 pub mod device;
-/// Struct and builder for error payload [Event]s.
+/// Struct and builder for error payload [crate::error::payload::events::event::Event]s.
 /// 
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::event::{Event, EventBuilder};

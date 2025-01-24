@@ -11,7 +11,7 @@ use serde::Serialize;
 ///     django: Some("8.0.2".to_string()),
 ///     // Configure other fields as necessary
 ///     // ...
-///     ..Default::default()
+///     ..RuntimeVersion::default()
 /// };
 /// ```
 #[cfg_attr(feature = "optional-builders", derive(Default))]
@@ -22,7 +22,7 @@ pub struct RuntimeVersion {
     pub android_api_level: Option<String>,
     /// Bottle framework version. Python only.
     pub bottle: Option<String>,
-    // Celery task queue version. Python only.
+    /// Celery task queue version. Python only.
     pub celery: Option<String>,
     /// Clang compiler version. iOS/tvOS/macOS only.
     pub clang_version: Option<String>,
@@ -561,13 +561,13 @@ impl RuntimeVersionBuilder {
         self
     }
     
-    /// Sets the [](RuntimeVersion::).
+    /// Sets the [Magento platform version](RuntimeVersion::magento).
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
     /// 
     /// let mut rb = RuntimeVersion::builder();
-    /// rb.set_android_api_level("Version goes here");
+    /// rb.set_magento("Version goes here");
     /// ```
     pub fn set_magento<'a>(
         &mut self,
@@ -578,13 +578,13 @@ impl RuntimeVersionBuilder {
         self
     }
     
-    /// Sets the [](RuntimeVersion::).
+    /// Sets the [Mailman framework version](RuntimeVersion::mailman).
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
     /// 
     /// let mut rb = RuntimeVersion::builder();
-    /// rb.set_android_api_level("Version goes here");
+    /// rb.set_mailman("Version goes here");
     /// ```
     pub fn set_mailman<'a>(
         &mut self,
@@ -595,6 +595,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Martini framework version](RuntimeVersion::martini).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_martini("Version goes here");
+    /// ```
     pub fn set_martini<'a>(
         &mut self,
         martini: impl Into<Option<&'a str>>
@@ -604,6 +612,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Negroni framework version](RuntimeVersion::negroni).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_negroni("Version goes here");
+    /// ```
     pub fn set_negroni<'a>(
         &mut self,
         negroni: impl Into<Option<&'a str>>
@@ -613,6 +629,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Node runtime version](RuntimeVersion::node).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_node("Version goes here");
+    /// ```
     pub fn set_node<'a>(
         &mut self,
         node: impl Into<Option<&'a str>>
@@ -622,6 +646,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [iOS build number](RuntimeVersion::os_build).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_os_build("Version goes here");
+    /// ```
     pub fn set_os_build<'a>(
         &mut self,
         os_build: impl Into<Option<&'a str>>
@@ -632,6 +664,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [PHP version](RuntimeVersion::php).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_php("Version goes here");
+    /// ```
     pub fn set_php<'a>(
         &mut self,
         php: impl Into<Option<&'a str>>
@@ -641,6 +681,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Python version](RuntimeVersion::python).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_python("Version goes here");
+    /// ```
     pub fn set_python<'a>(
         &mut self,
         python: impl Into<Option<&'a str>>
@@ -650,6 +698,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Que job version](RuntimeVersion::que).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_que("Version goes here");
+    /// ```
     pub fn set_que<'a>(
         &mut self,
         que: impl Into<Option<&'a str>>
@@ -659,6 +715,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Rack webserver version](RuntimeVersion::rack).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_rack("Version goes here");
+    /// ```
     pub fn set_rack<'a>(
         &mut self,
         rack: impl Into<Option<&'a str>>
@@ -668,6 +732,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Ruby on Rails version](RuntimeVersion::rails).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_rails("Version goes here");
+    /// ```
     pub fn set_rails<'a>(
         &mut self,
         rails: impl Into<Option<&'a str>>
@@ -677,6 +749,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Rake tool version](RuntimeVersion::rake).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_rake("Version goes here");
+    /// ```
     pub fn set_rake<'a>(
         &mut self,
         rake: impl Into<Option<&'a str>>
@@ -686,6 +766,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [React Native version](RuntimeVersion::react_native).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_react_native("Version goes here");
+    /// ```
     pub fn set_react_native<'a>(
         &mut self,
         react_native: impl Into<Option<&'a str>>
@@ -696,6 +784,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [React Native Javscript Engine Version](RuntimeVersion::react_native_js_engine).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_react_native_js_engine("Version goes here");
+    /// ```
     pub fn set_react_native_js_engine<'a>(
         &mut self,
         react_native_js_engine: impl Into<Option<&'a str>>
@@ -706,6 +802,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Resque library version](RuntimeVersion::resque).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_resque("Version goes here");
+    /// ```
     pub fn set_resque<'a>(
         &mut self,
         resque: impl Into<Option<&'a str>>
@@ -715,6 +819,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Revel framework version](RuntimeVersion::revel).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_revel("Version goes here");
+    /// ```
     pub fn set_revel<'a>(
         &mut self,
         revel: impl Into<Option<&'a str>>
@@ -724,6 +836,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Ruby runtime version](RuntimeVersion::ruby).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_ruby("Version goes here");
+    /// ```
     pub fn set_ruby<'a>(
         &mut self,
         ruby: impl Into<Option<&'a str>>
@@ -733,6 +853,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Shoryoken framework version](RuntimeVersion::shoryoken).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_shoryoken("Version goes here");
+    /// ```
     pub fn set_shoryoken<'a>(
         &mut self,
         shoryoken: impl Into<Option<&'a str>>
@@ -743,6 +871,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Sidekiq scheduler version](RuntimeVersion::sidekiq).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_sidekiq("Version goes here");
+    /// ```
     pub fn set_sidekiq<'a>(
         &mut self,
         sidekiq: impl Into<Option<&'a str>>
@@ -752,6 +888,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Silex framework version](RuntimeVersion::silex).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_silex("Version goes here");
+    /// ```
     pub fn set_silex<'a>(
         &mut self,
         silex: impl Into<Option<&'a str>>
@@ -761,6 +905,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Sinatra framework version](RuntimeVersion::sinatra).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_sinatra("Version goes here");
+    /// ```
     pub fn set_sinatra<'a>(
         &mut self,
         sinatra: impl Into<Option<&'a str>>
@@ -770,6 +922,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Spring Boot framework version](RuntimeVersion::spring_boot).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_spring_boot("Version goes here");
+    /// ```
     pub fn set_spring_boot<'a>(
         &mut self,
         spring_boot: impl Into<Option<&'a str>>
@@ -780,6 +940,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Spring framework version](RuntimeVersion::spring_framework).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_spring_framework("Version goes here");
+    /// ```
     pub fn set_spring_framework<'a>(
         &mut self,
         spring_framework: impl Into<Option<&'a str>>
@@ -790,6 +958,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Swift language version](RuntimeVersion::swift).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_swift("Version goes here");
+    /// ```
     pub fn set_swift<'a>(
         &mut self,
         swift: impl Into<Option<&'a str>>
@@ -799,6 +975,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Symfony framework version](RuntimeVersion::symfony).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_symfony("Version goes here");
+    /// ```
     pub fn set_symfony<'a>(
         &mut self,
         symfony: impl Into<Option<&'a str>>
@@ -808,6 +992,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Tornado framework version](RuntimeVersion::tornado).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_tornado("Version goes here");
+    /// ```
     pub fn set_tornado<'a>(
         &mut self,
         tornado: impl Into<Option<&'a str>>
@@ -817,6 +1009,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Unity version](RuntimeVersion::unity).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_unity("Version goes here");
+    /// ```
     pub fn set_unity<'a>(
         &mut self,
         unity: impl Into<Option<&'a str>>
@@ -826,6 +1026,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Unity scripting backend](RuntimeVersion::unity_scripting_backend).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_unity_scripting_backend("Version goes here");
+    /// ```
     pub fn set_unity_scripting_backend<'a>(
         &mut self,
         unity_scripting_backend: impl Into<Option<&'a str>>
@@ -836,6 +1044,14 @@ impl RuntimeVersionBuilder {
         self
     }
     
+    /// Sets the [Wordpress version](RuntimeVersion::wordpress).
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_wordpress("Version goes here");
+    /// ```
     pub fn set_wordpress<'a>(
         &mut self,
         wordpress: impl Into<Option<&'a str>>
@@ -846,6 +1062,19 @@ impl RuntimeVersionBuilder {
         self
     }
 
+    /// Generates a [RuntimeVersion] struct from the builder.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// 
+    /// let mut rb = RuntimeVersion::builder();
+    /// rb.set_unity("6.x.y").set_unity_scripting_backend("Mono");
+    /// 
+    /// let runtime_version = rb.build();
+    /// 
+    /// # assert_eq!(runtime_version.unity.unwrap(), "6.x.y".to_string());
+    /// # assert_eq!(runtime_version.unity_scripting_backend.unwrap(), "Mono".to_string());
+    /// ```
     pub fn build(&self) -> RuntimeVersion {
         self.runtime_version.clone()
     }

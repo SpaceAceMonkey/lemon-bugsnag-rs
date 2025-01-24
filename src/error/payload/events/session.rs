@@ -5,7 +5,7 @@ use serde::Serialize;
 use crate::common::builder::error::BuilderError;
 
 /// Struct corresponding to the `events -> session` key in the BugSnag
-/// error-reporting API payload. Detauls about web request from the client
+/// error-reporting API payload. Details about web request from the client
 /// experiencing the error
 /// 
 /// ```
@@ -38,7 +38,7 @@ pub struct Session {
 
 #[cfg(feature = "optional-builders")]
 impl Session {
-    /// Retrieve an [SessionBuilder].
+    /// Retrieve a [SessionBuilder].
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::session::Session;
@@ -55,7 +55,7 @@ impl Session {
     }
 }
 
-/// Builder used to generate an [Session] struct.
+/// Builder used to generate a [Session] struct.
 /// 
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::session::Session;
@@ -80,7 +80,7 @@ pub struct SessionBuilder {
 
 #[cfg(feature = "optional-builders")]
 impl SessionBuilder {
-    /// Set the id field of the Request struct.
+    /// Set the id field of the Session struct.
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::session::Session;
@@ -98,7 +98,7 @@ impl SessionBuilder {
         self
     }
 
-    /// Set the started_at field of the Request struct.
+    /// Set the started_at field of the Session struct.
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::session::Session;
@@ -119,7 +119,7 @@ impl SessionBuilder {
         self
     }
 
-    /// Set the handled field of the Request struct.
+    /// Set the handled field of the Session struct.
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::session::Session;
@@ -137,7 +137,7 @@ impl SessionBuilder {
         self
     }
 
-    /// Set the unhandled field of the Request struct.
+    /// Set the unhandled field of the Session struct.
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::session::Session;
@@ -169,6 +169,8 @@ impl SessionBuilder {
     ///     .set_started_at(timestamp)
     ///     .set_handled(1)
     ///     .set_unhandled(2);
+    /// 
+    /// let session = sb.build();
     /// ```
     pub fn build(&self) -> Result<Session, BuilderError> {
         let mut missing_fields: Vec<String> = Vec::new();

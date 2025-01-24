@@ -16,7 +16,11 @@ use crate::{
     },
 };
 
+/// Used to build a Ureq client for the BugSnag error-reporting API. This
+/// struct is not created directly by you, the user, but rather is returned
+/// by the `ureq()` function on [crate::error::error_client_builder::ErrorClientBuilder].
 pub struct ClientBuilderUreqSessionSync {
+    /// The Ureq AgentBuilder, used to generate a Ureq network client.
     pub client_builder: AgentBuilder,
     pub(crate) options: BuilderOptions,
     pub(crate) api_key: Option<String>,
@@ -28,14 +32,33 @@ pub struct ClientBuilderUreqSessionSync {
     pub(crate) session_counts: Option<Vec<SessionCount>>,
 }
 
-impl BackendBuilderTraitSync<UreqSessionSync, ErrorStack> for ClientBuilderUreqSessionSync {
+impl BackendBuilderTraitSync<
+    UreqSessionSync
+    , ErrorStack
+> for ClientBuilderUreqSessionSync {
+    /// Build and return a Ureq client for the BugSnag error-reporting API.
+    /// Returns a [Result] with an [ErrorStack] as the `Err` variant.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::common::client_builder::ClientBuilder;
+    /// 
+    /// // Start by retreiving the builder for the BugSnag error-reporting
+    /// /// API.
+    /// let mut cb = ClientBuilder::error();
+    /// 
+    /// 
+    /// ```
     fn build(mut self) -> Result<UreqSessionSync, ErrorStack> {
         let mut error_stack = ErrorStack::default();
         let mut missing_fields: Vec<String> = Vec::new();
 
-        let headers = self.options.headers.as_mut().unwrap();
+        let headers =
+            self.options.headers.as_mut().unwrap();
         if self.api_key.is_some() {
-            headers.insert("Bugsnag-Api-Key".to_string(), self.api_key.clone().unwrap());
+            headers.insert(
+                "Bugsnag-Api-Key".to_string()
+                , self.api_key.clone().unwrap()
+            );
         }
 
         headers.insert(

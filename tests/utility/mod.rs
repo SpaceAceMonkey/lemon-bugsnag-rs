@@ -294,7 +294,7 @@ pub fn get_event_builder() -> EventBuilder {
         file: "File".into(),
         line_number: 2,
         method: "get_event_builder()".into(),
-        ..Default::default()
+        ..StackTrace::default()
     };
 
     let exception = Exception {

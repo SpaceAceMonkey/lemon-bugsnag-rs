@@ -19,7 +19,7 @@ use super::{app::App, breadcrumb::Breadcrumb, device::Device, enums::severity::S
 ///   // Fill in fields as appropriate
 ///   app: Some(App::default()),
 ///   severity: Some(Severity::Error),
-///   ..Default::default()
+///   ..Event::default()
 /// };
 /// ``` 
 #[derive(Debug, Default, Clone, Serialize, Eq, PartialEq)]
@@ -179,7 +179,7 @@ impl EventBuilder {
     ///     client_ip: Some("192.168.222.200".to_string()),
     ///     // Configure other fields as relevant
     ///     // ...
-    ///     ..Default::default()
+    ///     ..Request::default()
     /// };
     /// 
     /// let mut eb = Event::builder();
@@ -205,7 +205,7 @@ impl EventBuilder {
     ///     name: Some("This is my name. There are many like it.".to_string()),
     ///     // Configure other fields as relevant
     ///     // ...
-    ///     ..Default::default()
+    ///     ..Thread::default()
     /// };
     /// 
     /// let mut eb = Event::builder();
@@ -372,7 +372,7 @@ impl EventBuilder {
     ///     id: Some("my-app_build-2024-12-20".to_string()),
     ///     // Configure the rest of the App struct
     ///     // ...
-    ///     ..Default::default()
+    ///     ..App::default()
     /// };
     /// 
     /// let mut eb = Event::builder();
@@ -398,7 +398,7 @@ impl EventBuilder {
     ///     hostname: Some("my-device.host".to_string()),
     ///     // Configure the rest of the Device fields as required
     ///     // ...
-    ///     ..Default::default()
+    ///     ..Device::default()
     /// };
     /// 
     /// let mut eb = Event::builder();

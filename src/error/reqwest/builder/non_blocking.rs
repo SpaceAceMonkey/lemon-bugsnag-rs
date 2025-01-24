@@ -16,16 +16,74 @@ use crate::{
     },
 };
 
+/// The client builder containing information needed to build the 
+/// [ClientBuilder] which sends the asynchronous request to Bugsnag's error 
+/// reporting API
+///
+/// ```
+/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
+///
+/// let mut error_builder = ClientBuilder::error();
+///
+/// let configured_builder = error_builder.configure(
+///     "Fake API Key",
+///     "Doctest configure example error class",
+///     "It's not really an error, per se...",
+///     "ErrorClientBuilder documentation test notifier",
+///     "1.0.0",
+///     "Doctest app type",
+///     "Production, of course"
+/// );
+///
+/// // This is the client_builder, which will be used to build the asynchronous 
+/// // client that sends the request to Bugsnags Error-Reporting API
+/// let client_builder = configured_builder.reqwest().non_blocking();
+/// ```
 pub struct ClientBuilderReqwestErrorAsync {
+    /// Reqwest backend client used to send asynchronous requests to Bugsnag
+    /// Error reporting API
     pub client_builder: ClientBuilder,
+    /// Options struct common to all BugSnag client builders in this library.
     pub(crate) options: BuilderOptions,
+    /// The API Key associated with the project. Informs Bugsnag which project 
+    /// has generated this error.
     pub(crate) api_key: Option<String>,
+    /// The version number of the payload. The Bugsnag-Payload-Version header 
+    /// should be included as well, for compatibility reasons.
     pub(crate) payload_version: String,
+    /// Describes the notifier itself. These properties are used within Bugsnag 
+    /// to track error rates from a notifier.
     pub(crate) notifier: Option<Notifier>,
-    pub(crate) events: Option<Vec<Event>>,
+    /// An array of error events Bugsnag is notified of. A notifier can choose
+    /// to group notices into an array to minimize network traffic, or notifies
+    /// Bugsnag each time an event occurs. Should contain at least 1 event.
+    pub(crate) events: Option<Vec<Event>>,    
 }
 
 impl BackendBuilderTraitAsync<ReqwestErrorAsync, Error> for ClientBuilderReqwestErrorAsync {
+    /// Builds the reqwest client that sends asyncronous requests after checking
+    /// for missing fields needed to properly send the requests.
+    ///
+    /// ```
+    /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
+    /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
+    ///
+    /// let mut error_builder = ClientBuilder::error();
+    ///
+    /// let configured_builder = error_builder.configure(
+    ///     "Fake API Key",
+    ///     "Doctest configure example error class",
+    ///     "It's not really an error, per se...",
+    ///     "ErrorClientBuilder documentation test notifier",
+    ///     "1.0.0",
+    ///     "Doctest app type",
+    ///     "Production, of course"
+    /// );
+    /// 
+    /// let client_builder = configured_builder.reqwest().non_blocking().build().unwrap();
+    /// ```
     fn build(mut self) -> Result<ReqwestErrorAsync, Error> {
         let mut missing_fields: Vec<String> = Vec::new();
 
