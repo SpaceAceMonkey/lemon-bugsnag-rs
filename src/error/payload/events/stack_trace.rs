@@ -70,6 +70,7 @@ pub struct StackTrace {
     pub code_identifier: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl StackTrace {
     /// Returns a [StackTraceBuilder] for configuring and building
@@ -85,6 +86,7 @@ impl StackTrace {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<StackTrace>> for StackTrace {
     fn into(self) -> Vec<StackTrace> {
@@ -92,6 +94,7 @@ impl Into<Vec<StackTrace>> for StackTrace {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<StackTrace>>> for StackTrace {
     fn into(self) -> Option<Vec<StackTrace>> {
@@ -171,6 +174,7 @@ impl From<&Symbol> for StackTrace {
 /// 
 /// let stack_trace = sb.build();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct StackTraceBuilder {
@@ -184,6 +188,7 @@ pub struct StackTraceBuilder {
     bs_event_stack_trace: StackTrace
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl StackTraceBuilder {
     /// Set the [file location](StackTrace::file) corresponding to

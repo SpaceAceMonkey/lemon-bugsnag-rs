@@ -15,6 +15,7 @@
 /// };
 /// ```
 pub mod common;
+#[cfg_attr(docsrs, doc(cfg(feature = "error-client")))]
 #[cfg(feature = "error-client")]
 /// Contains structs and enums used for BugSnag error-reporting API
 /// builders, clients, and payloads.
@@ -29,6 +30,7 @@ pub mod common;
 /// };
 /// ```
 pub mod error;
+#[cfg_attr(docsrs, doc(cfg(feature = "session-client")))]
 #[cfg(feature = "session-client")]
 /// Contains structs and enums used for BugSnag sessions API builders,
 /// clients, and payloads.

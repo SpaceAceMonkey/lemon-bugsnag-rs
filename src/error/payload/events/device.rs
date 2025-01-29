@@ -52,6 +52,7 @@ pub struct Device {
     pub mac_catalyst_ios_version: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Device {
     /// Returns a builder used to create [Device]s.
@@ -83,12 +84,14 @@ impl Device {
 ///     // Configure other fields as desired.
 ///     .build();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct DeviceBuilder {
     /// The [Device] struct being built by this builder.
     device: Device
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl DeviceBuilder {
     /// Set the [hostname](Device::hostname) of the device.

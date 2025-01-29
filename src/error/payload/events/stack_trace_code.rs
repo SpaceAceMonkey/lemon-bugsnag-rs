@@ -13,12 +13,14 @@ use serde::Serialize;
 /// 
 /// let stack_trace = sb.build();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Debug)]
 pub struct StackTraceCodeBuilder {
     code: HashMap<usize, String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl StackTraceCodeBuilder {
     /// Add an entry to the stack trace code context.
@@ -153,6 +155,7 @@ pub struct StackTraceCode {
     pub code: HashMap<usize, String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl StackTraceCode {
     /// Retrieve a [StackTraceCodeBuilder] to use for configuring and

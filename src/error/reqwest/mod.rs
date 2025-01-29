@@ -1,6 +1,6 @@
-/// Contains the [blocking](lemon_bugsnag_rs::error::reqwest::builder::blocking::ClientBuilderReqwestErrorSync),
-/// [non-blocking](lemon_bugsnag_rs::error::reqwest::builder::non_blocking::ClientBuilderReqwestErrorAsync), and
-/// [decider](lemon_bugsnag_rs::error::reqwest::builder::decider::ReqwestErrorDecider) modules,
+/// Contains the [blocking](crate::error::reqwest::builder::blocking::ClientBuilderReqwestErrorSync),
+/// [non-blocking](crate::error::reqwest::builder::non_blocking::ClientBuilderReqwestErrorAsync), and
+/// [decider](crate::error::reqwest::builder::decider::ReqwestErrorDecider) modules,
 /// allowing the user to select whether they want to use synchronous or
 /// asynchronous networking operations for sending data to the BugSnag API.
 /// 

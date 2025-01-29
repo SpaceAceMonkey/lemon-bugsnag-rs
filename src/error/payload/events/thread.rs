@@ -31,6 +31,7 @@ pub struct Thread {
     pub runtime_type: Option<RuntimeType>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Thread {
     /// Retrieve a [ThreadBuilder].
@@ -45,6 +46,7 @@ impl Thread {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<Thread>> for Thread {
     fn into(self) -> Vec<Thread> {
@@ -52,6 +54,7 @@ impl Into<Vec<Thread>> for Thread {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<Thread>>> for Thread {
     fn into(self) -> Option<Vec<Thread>> {
@@ -68,6 +71,7 @@ impl Into<Option<Vec<Thread>>> for Thread {
 /// // ThreadBuilder struct manually.
 /// let mut sb = Thread::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct ThreadBuilder {
@@ -75,6 +79,7 @@ pub struct ThreadBuilder {
     thread: Thread
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl ThreadBuilder {
         /// Set the id field of the Thread struct.

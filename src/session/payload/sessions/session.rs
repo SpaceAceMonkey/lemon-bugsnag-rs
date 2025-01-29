@@ -16,6 +16,7 @@ pub struct Session {
     pub user: Option<User>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<Session>> for Session {
   fn into(self) -> Vec<Session> {
@@ -23,6 +24,7 @@ impl Into<Vec<Session>> for Session {
   }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<Session>>> for Session {
   fn into(self) -> Option<Vec<Session>> {
@@ -30,6 +32,7 @@ impl Into<Option<Vec<Session>>> for Session {
   }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Session {
   pub fn builder () -> SessionBuilder {
@@ -37,6 +40,7 @@ impl Session {
   }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Clone, Debug, Default)]
 pub struct SessionBuilder {
@@ -45,6 +49,7 @@ pub struct SessionBuilder {
   started_at: Option<DateTime<Utc>>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SessionBuilder {
   pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {

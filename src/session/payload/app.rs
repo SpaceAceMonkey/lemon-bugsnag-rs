@@ -12,6 +12,7 @@ pub struct App {
     pub code_bundle_id: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl App {
     pub fn builder() -> AppBuilder {
@@ -21,11 +22,13 @@ impl App {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct AppBuilder {
     app: App
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl AppBuilder {
     pub fn set_app_type<'a>(&mut self, app_type: impl Into<Option<&'a str>>) -> &mut Self {

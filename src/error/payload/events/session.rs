@@ -36,6 +36,7 @@ pub struct Session {
     pub unhandled: i64
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Session {
     /// Retrieve a [SessionBuilder].
@@ -64,6 +65,7 @@ impl Session {
 /// // ExceptionBuilder struct manually.
 /// let mut sb = Session::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct SessionBuilder {
     /// The unique session identifier
@@ -78,6 +80,7 @@ pub struct SessionBuilder {
     pub unhandled: Option<i64>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SessionBuilder {
     /// Set the id field of the Session struct.

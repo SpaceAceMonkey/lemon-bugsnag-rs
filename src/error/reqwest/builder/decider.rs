@@ -44,6 +44,7 @@ pub struct ReqwestErrorDecider {
     pub(crate) builder: ErrorClientBuilder
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "async")))]
 #[cfg(feature = "async")]
 impl DeciderTraitAsync<ClientBuilderReqwestErrorAsync> for ReqwestErrorDecider {
     /// Select a non-blocking backend for your request to the BugSnag API.
@@ -80,6 +81,7 @@ impl DeciderTraitAsync<ClientBuilderReqwestErrorAsync> for ReqwestErrorDecider {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "sync")))]
 #[cfg(feature = "sync")]
 impl DeciderTraitSync<ClientBuilderReqwestErrorSync> for ReqwestErrorDecider {
     /// Select a blocking backend for your request to the BugSnag API.

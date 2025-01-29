@@ -194,6 +194,7 @@ impl SessionClientBuilder {
 
 // Implement functions to return backend-specific client builders.
 impl SessionClientBuilder {
+    #[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]
     #[cfg(feature = "ureq")]
     /// Adds a `ureq` function` to [SessionClientBuilder] which will reutn
     /// an instance of [ClientBuilderUreqSessionSync].
@@ -220,6 +221,7 @@ impl SessionClientBuilder {
         }
     }
 
+    #[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
     #[cfg(feature = "reqwest")]
     pub fn reqwest(&self) -> ReqwestSessionDecider {
         ReqwestSessionDecider {

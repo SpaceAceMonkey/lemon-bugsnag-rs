@@ -24,6 +24,7 @@ pub struct SeverityReason {
     pub unhandled_overridden: Option<bool>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SeverityReason {
     /// Retrieve a [SeverityReasonBuilder].
@@ -53,12 +54,14 @@ impl SeverityReason {
 /// // ExceptionBuilder struct manually.
 /// let mut sb = SeverityReason::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct SeverityReasonBuilder {
     /// The severity reason
     severity_reason: SeverityReason
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SeverityReasonBuilder {
     /// Set the severity_reason_type field of the SeverityReason struct.

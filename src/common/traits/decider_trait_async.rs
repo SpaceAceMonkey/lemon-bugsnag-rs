@@ -19,6 +19,7 @@
 /// ```
 pub trait DeciderTraitAsync<A>
 {
+    #[cfg_attr(docsrs, doc(cfg(feature = "async")))]
     #[cfg(feature = "async")]
     /// Returns A where A is an [asynchronous client](crate::common::traits::client_trait_async::ClientTraitAsync).
     /// See [ReqwestErrorDecider::non_blocking()](crate::error::reqwest::builder::decider::ReqwestErrorDecider::non_blocking()).

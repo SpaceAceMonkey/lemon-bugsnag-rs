@@ -8,8 +8,20 @@
 /// use lemon_bugsnag_rs::error::payload::Payload;
 /// ```
 pub mod payload;
+/// Contains builders and clients for the Reqwest networking back-end.
+/// See [builder](crate::error::reqwest::builder) and 
+/// [client](crate::error::reqwest::client) for additional details.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::reqwest::{
+///     builder,
+///     client
+/// };
+/// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
 #[cfg(feature = "reqwest")]
 pub mod reqwest;
+#[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]
 #[cfg(feature = "ureq")]
 pub mod ureq;
 /// Contains structs and impls for communicating with the BugSnag

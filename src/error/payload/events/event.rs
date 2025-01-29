@@ -2,6 +2,7 @@ use std::collections::HashMap;
 
 use serde::Serialize;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
@@ -71,6 +72,7 @@ pub struct Event {
     pub user: Option<User>,
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Event {
     /// Retrieve an [EventBuilder] for building an [Event].
@@ -103,6 +105,7 @@ impl Event {
 /// 
 /// let event = eb.build();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct EventBuilder {
@@ -114,6 +117,7 @@ pub struct EventBuilder {
     exceptions: Option<Vec<Exception>>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl EventBuilder {
     /// Set a vector of [Exception]s for this event.
@@ -551,6 +555,7 @@ impl EventBuilder {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<Event>> for Event {
     fn into(self) -> Vec<Event> {
@@ -558,6 +563,7 @@ impl Into<Vec<Event>> for Event {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<Event>>> for Event {
     fn into(self) -> Option<Vec<Event>> {

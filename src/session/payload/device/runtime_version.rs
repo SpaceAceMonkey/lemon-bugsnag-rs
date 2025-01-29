@@ -54,6 +54,7 @@ pub struct RuntimeVersion {
     pub wordpress: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl RuntimeVersion {
     pub fn builder() -> RuntimeVersionBuilder {
@@ -63,11 +64,13 @@ impl RuntimeVersion {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct RuntimeVersionBuilder {
     runtime_version: RuntimeVersion
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl RuntimeVersionBuilder {   
     pub fn set_android_api_level<'a>(

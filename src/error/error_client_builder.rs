@@ -253,6 +253,7 @@ impl ErrorClientBuilder {
     /// // on your needs.
     /// let mut decider = cb.reqwest();
     /// ```
+    #[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
     #[cfg(feature = "reqwest")]
     pub fn reqwest(&self) -> ReqwestErrorDecider {
         ReqwestErrorDecider {
@@ -274,6 +275,7 @@ impl ErrorClientBuilder {
     /// // on your needs.
     /// let mut decider = cb.reqwest();
     /// ```
+    #[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]
     #[cfg(feature = "ureq")]
     pub fn ureq(&self) -> ClientBuilderUreqErrorSync {
         ClientBuilderUreqErrorSync {

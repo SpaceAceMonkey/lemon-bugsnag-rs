@@ -23,6 +23,7 @@ pub struct Dependency {
     pub url: String
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Dependency {
     /// Retrieve a [DependencyBuilder].
@@ -37,6 +38,7 @@ impl Dependency {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<Dependency>> for Dependency {
     fn into(self) -> Vec<Dependency> {
@@ -44,6 +46,7 @@ impl Into<Vec<Dependency>> for Dependency {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<Dependency>>> for Dependency {
     fn into(self) -> Option<Vec<Dependency>> {
@@ -60,6 +63,7 @@ impl Into<Option<Vec<Dependency>>> for Dependency {
 /// // DependencyBuilder struct manually.
 /// let db = Dependency::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct DependencyBuilder {
@@ -73,6 +77,7 @@ pub struct DependencyBuilder {
     url: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl DependencyBuilder {
     /// Set the name field of the Dependency struct.

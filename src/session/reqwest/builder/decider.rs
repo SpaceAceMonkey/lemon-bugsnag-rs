@@ -18,6 +18,7 @@ pub struct ReqwestSessionDecider {
     pub(crate) builder: SessionClientBuilder,
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "async")))]
 #[cfg(feature = "async")]
 impl DeciderTraitAsync<ClientBuilderReqwestSessionAsync> for ReqwestSessionDecider {
     fn non_blocking(self) -> ClientBuilderReqwestSessionAsync {
@@ -43,6 +44,7 @@ impl DeciderTraitAsync<ClientBuilderReqwestSessionAsync> for ReqwestSessionDecid
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "sync")))]
 #[cfg(feature = "sync")]
 impl DeciderTraitSync<ClientBuilderReqwestSessionSync> for ReqwestSessionDecider {
     fn blocking(self) -> ClientBuilderReqwestSessionSync {

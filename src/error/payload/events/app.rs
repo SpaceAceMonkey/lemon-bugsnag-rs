@@ -52,6 +52,7 @@ pub struct App {
     pub running_on_rosetta: Option<bool>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl App {
     /// Retrieve an [AppBuilder].
@@ -77,11 +78,13 @@ impl App {
 /// // AppBuilder struct manually.
 /// let ab = App::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct AppBuilder {
     app: App
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl AppBuilder {
     /// Set the ID field of the App struct.

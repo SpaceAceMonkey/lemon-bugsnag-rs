@@ -38,6 +38,7 @@ pub struct SeverityReasonAttribute {
     pub exception_class: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SeverityReasonAttribute {
     /// Retrieve a [SeverityReasonAttributeBuilder].
@@ -73,12 +74,14 @@ impl SeverityReasonAttribute {
 /// // ExceptionBuilder struct manually.
 /// let mut sb = SeverityReasonAttribute::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct SeverityReasonAttributeBuilder {
     /// The severity reason attribute
     severity_reason_attribute: SeverityReasonAttribute
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SeverityReasonAttributeBuilder {
     /// Set the error_type field of the SeverityReasonAttribute struct.

@@ -3,7 +3,7 @@ use reqwest::blocking::ClientBuilder as ClientBuilderSync;
 use crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
 use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderError}, cobbler::Cobbler, error::Error}, error::{payload::{Event, Notifier, Payload}, reqwest::client::blocking::ReqwestErrorSync}};
 
-/// The client builder containing information needed to build the 
+/// The client builder for reqwest containing information needed to build the 
 /// [ClientBuilderSync] which sends the synchronous request to Bugsnag's error 
 /// reporting API
 ///
@@ -24,12 +24,12 @@ use crate::{common::{builder::{builder_options::BuilderOptions, error::BuilderEr
 /// );
 ///
 /// // This is the client_builder, which will be used to build the synchronous 
-/// // client that sends the request to Bugsnags Error-Reporting API
+/// // client that sends the request to Bugsnag's Error-Reporting API
 /// let client_builder = configured_builder.reqwest().blocking();
 /// ```
 pub struct ClientBuilderReqwestErrorSync {
-    /// Reqwest backend client used to send synchronous requests to Bugsnag
-    /// Error reporting API
+    /// Reqwest backend client builder that builds the client which sends 
+    /// synchronous requests to Bugsnag Error reporting API
     pub client_builder: ClientBuilderSync,
     /// Options struct common to all BugSnag client builders in this library.
     pub(crate) options: BuilderOptions,
@@ -49,7 +49,7 @@ pub struct ClientBuilderReqwestErrorSync {
 }
 
 impl BackendBuilderTraitSync<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
-    /// Builds the reqwest client that sends asyncronous requests after checking
+    /// Builds the reqwest client that sends synchronous requests after checking
     /// for missing fields needed to properly send the requests.
     ///
     /// ```

@@ -10,6 +10,7 @@ pub struct Notifier {
     pub url: Option<String>,
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Notifier {
     pub fn builder() -> NotifierBuilder {
@@ -17,6 +18,7 @@ impl Notifier {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct NotifierBuilder {
@@ -25,6 +27,7 @@ pub struct NotifierBuilder {
     version: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl NotifierBuilder {
     pub fn set_name<'a>(&mut self, name: impl Into<Option<&'a str>>) -> &mut Self {

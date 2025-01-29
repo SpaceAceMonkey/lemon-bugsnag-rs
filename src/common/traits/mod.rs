@@ -1,3 +1,4 @@
+#[cfg_attr(docsrs, doc(cfg(feature = "sync")))]
 #[cfg(feature = "sync")]
 /// Implemented for structs that will return synchronous client builders
 /// for specific networking backands, such as Reqwest or Ureq.
@@ -11,6 +12,7 @@
 /// ```
 pub mod backend_builder_trait_sync;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "async")))]
 #[cfg(feature = "async")]
 /// Implemented for structs that will return synchronous client builders
 /// for specific networking backands, such as Reqwest or Ureq.
@@ -24,6 +26,7 @@ pub mod backend_builder_trait_sync;
 /// ```
 pub mod backend_builder_trait_async;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "async")))]
 #[cfg(feature = "async")]
 /// Implemented for asynchronous networking clients.
 /// 
@@ -35,6 +38,7 @@ pub mod backend_builder_trait_async;
 /// ```
 pub mod client_trait_async;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "sync")))]
 #[cfg(feature = "sync")]
 /// Implemented for synchronous networking clients.
 /// 
@@ -46,6 +50,7 @@ pub mod client_trait_async;
 /// ```
 pub mod client_trait_sync;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "sync")))]
 #[cfg(feature = "sync")]
 /// Implemented for intermediate builder types for builders that offer both
 /// synchronous and asynchronous clients. See
@@ -59,6 +64,7 @@ pub mod client_trait_sync;
 /// ```
 pub mod decider_trait_sync;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "async")))]
 #[cfg(feature = "async")]
 /// Implemented for intermediate builder types for builders that offer both
 /// synchronous and asynchronous clients. See

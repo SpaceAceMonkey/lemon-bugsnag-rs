@@ -40,7 +40,7 @@ impl BackendBuilderTraitSync<
     /// Returns a [Result] with an [ErrorStack] as the `Err` variant.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::common::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// 
     /// // Start by retreiving the builder for the BugSnag error-reporting
     /// /// API.

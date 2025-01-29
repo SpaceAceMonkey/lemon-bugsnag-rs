@@ -46,6 +46,7 @@ pub struct Breadcrumb {
     pub meta_data: Option<HashMap<String, String>>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<Breadcrumb>> for Breadcrumb {
     fn into(self) -> Vec<Breadcrumb> {
@@ -53,6 +54,7 @@ impl Into<Vec<Breadcrumb>> for Breadcrumb {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<Breadcrumb>>> for Breadcrumb {
     fn into(self) -> Option<Vec<Breadcrumb>> {
@@ -60,6 +62,7 @@ impl Into<Option<Vec<Breadcrumb>>> for Breadcrumb {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Breadcrumb {
     /// Retrieve a [BreadcrumbBuilder].
@@ -83,6 +86,7 @@ impl Breadcrumb {
 /// // BreadcrumbBuilder struct manually.
 /// let ab = Breadcrumb::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct BreadcrumbBuilder {
@@ -92,6 +96,7 @@ pub struct BreadcrumbBuilder {
     meta_data: Option<HashMap<String, String>>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl BreadcrumbBuilder {
     /// Set the timestamp field of the Breadcrumb struct.

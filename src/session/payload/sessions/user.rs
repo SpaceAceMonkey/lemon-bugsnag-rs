@@ -7,6 +7,7 @@ pub struct User {
     pub email: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl User {
     pub fn builder() -> UserBuilder {
@@ -20,11 +21,13 @@ impl User {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct UserBuilder {
     user: User
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl UserBuilder {
     pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {

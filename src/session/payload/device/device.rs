@@ -16,6 +16,7 @@ pub struct Device {
     pub runtime_versions: Option<RuntimeVersion>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Device {
     pub fn builder() -> DeviceBuilder {
@@ -25,11 +26,13 @@ impl Device {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct DeviceBuilder {
     device: Device
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl DeviceBuilder {
     pub fn set_hostname<'a>(

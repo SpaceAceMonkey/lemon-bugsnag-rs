@@ -1,11 +1,12 @@
 /// Provides [crate::error::reqwest::builder::blocking::ClientBuilderReqwestErrorSync],
-/// which implements [BackendBuilderTraitAsync](crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync),
+/// which implements [BackendBuilderTraitSync](crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync),
 /// allowing the user to retrieve a blocking network client for use with the
 /// BugSnag API.
 /// 
 /// ```
 /// use lemon_bugsnag_rs::error::reqwest::builder::blocking::ClientBuilderReqwestErrorSync;
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "sync")))]
 #[cfg(feature = "sync")]
 pub mod blocking;
 /// Contains the [crate::error::reqwest::builder::decider::ReqwestErrorDecider]
@@ -24,5 +25,6 @@ pub mod decider;
 /// ```
 /// use lemon_bugsnag_rs::error::reqwest::builder::non_blocking::ClientBuilderReqwestErrorAsync;
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "async")))]
 #[cfg(feature = "async")]
 pub mod non_blocking;

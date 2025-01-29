@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 use serde::Serialize;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
@@ -13,6 +14,7 @@ pub struct SessionCount {
     pub sessions_started: u16
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<SessionCount>> for SessionCount {
   fn into(self) -> Vec<SessionCount> {
@@ -20,6 +22,7 @@ impl Into<Vec<SessionCount>> for SessionCount {
   }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SessionCount {
   pub fn builder () -> SessionCountBuilder {
@@ -27,6 +30,7 @@ impl SessionCount {
   }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Clone, Debug, Default)]
 pub struct SessionCountBuilder {
@@ -35,6 +39,7 @@ pub struct SessionCountBuilder {
   sessions_started: Option<u16>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SessionCountBuilder {
   pub fn set_started_at<'a>(

@@ -22,6 +22,7 @@ pub struct User {
     pub email: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl User {
     /// Retrieve a [UserBuilder].
@@ -51,12 +52,14 @@ impl User {
 /// // UserBuilder struct manually.
 /// let mut ub = User::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct UserBuilder {
     /// The user struct
     user: User
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl UserBuilder {
     /// Set the id field of the User struct.

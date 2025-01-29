@@ -21,6 +21,7 @@ pub struct FeatureFlag {
     pub variant: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<FeatureFlag>> for FeatureFlag {
     fn into(self) -> Vec<FeatureFlag> {
@@ -28,6 +29,7 @@ impl Into<Vec<FeatureFlag>> for FeatureFlag {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<FeatureFlag>>> for FeatureFlag {
     fn into(self) -> Option<Vec<FeatureFlag>> {

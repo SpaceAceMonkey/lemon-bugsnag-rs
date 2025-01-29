@@ -26,6 +26,7 @@ pub struct Request {
     pub referer: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Request {
     /// Retrieve an [RequestBuilder].
@@ -49,12 +50,14 @@ impl Request {
 /// // ExceptionBuilder struct manually.
 /// let mut rb = Request::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct RequestBuilder {
     request: Request
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl RequestBuilder {
     /// Set the client_ip field of the Request struct.

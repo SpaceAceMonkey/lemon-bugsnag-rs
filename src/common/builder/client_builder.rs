@@ -1,8 +1,10 @@
 use std::collections::HashMap;
 use url::Url;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "session-client")))]
 #[cfg(feature = "session-client")]
 use crate::session::session_client_builder::SessionClientBuilder;
+#[cfg_attr(docsrs, doc(cfg(feature = "error-client")))]
 #[cfg(feature = "error-client")]
 use crate::error::error_client_builder::ErrorClientBuilder;
 

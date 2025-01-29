@@ -27,6 +27,7 @@ pub struct Notifier {
     pub dependencies: Option<Vec<Dependency>>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Notifier {
     /// Retrieve a [NotifierBuilder].
@@ -50,6 +51,7 @@ impl Notifier {
 /// // DependencyBuilder struct manually.
 /// let nb = Notifier::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Default)]
 pub struct NotifierBuilder {
@@ -62,6 +64,7 @@ pub struct NotifierBuilder {
     url: Option<String>    
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl NotifierBuilder {
     /// Set the name field of the Notifier struct.

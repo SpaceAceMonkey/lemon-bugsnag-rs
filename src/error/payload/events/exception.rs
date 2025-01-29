@@ -28,6 +28,7 @@ pub struct Exception {
     pub runtime_type: Option<RuntimeType>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Exception {
     /// Retrieve an [ExceptionBuilder].
@@ -42,6 +43,7 @@ impl Exception {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Vec<Exception>> for Exception {
     fn into(self) -> Vec<Exception> {
@@ -49,6 +51,7 @@ impl Into<Vec<Exception>> for Exception {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(feature = "convenience-intos")]
 impl Into<Option<Vec<Exception>>> for Exception {
     fn into(self) -> Option<Vec<Exception>> {
@@ -65,6 +68,7 @@ impl Into<Option<Vec<Exception>>> for Exception {
 /// // ExceptionBuilder struct manually.
 /// let mut eb = Exception::builder();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Clone, Default)]
 pub struct ExceptionBuilder {
@@ -73,6 +77,7 @@ pub struct ExceptionBuilder {
     stack_trace: Option<Vec<StackTrace>>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl ExceptionBuilder {
     /// Set the error_class field of the Exception struct.

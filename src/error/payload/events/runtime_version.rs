@@ -124,6 +124,7 @@ pub struct RuntimeVersion {
     pub wordpress: Option<String>
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl RuntimeVersion {
     /// Retrieve a builer for creating [RuntimeVersion] structs.
@@ -150,11 +151,13 @@ impl RuntimeVersion {
 /// // ...
 /// let rv = rb.build();
 /// ```
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct RuntimeVersionBuilder {
     runtime_version: RuntimeVersion
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl RuntimeVersionBuilder {   
     /// Sets the [Android API level](RuntimeVersion::android_api_level).

@@ -2,6 +2,7 @@ use serde_json::Error as JsonError;
 use std::{error::Error as StdError, fmt::Display};
 use super::builder::error::BuilderError;
 
+#[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
 #[cfg(feature = "reqwest")]
 use reqwest::Error as ReqwestError;
 
@@ -248,6 +249,7 @@ impl From<BuilderError> for Error {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]
 #[cfg(feature = "ureq")]
 impl From<ureq::Error> for Error {
     fn from(error: ureq::Error) -> Self {
@@ -281,6 +283,7 @@ impl From<ureq::Error> for Error {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
 #[cfg(all(feature = "reqwest", feature = "convenience-intos"))]
 impl Into<Vec<Error>> for Error {
     fn into(self) -> Vec<Error> {
@@ -291,6 +294,7 @@ impl Into<Vec<Error>> for Error {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
 #[cfg(feature = "reqwest")]
 impl From<ReqwestError> for Error {
     fn from(error: ReqwestError) -> Self {
@@ -460,6 +464,7 @@ impl From<Error> for ErrorStack {
     }
 }
 
+#[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
 #[cfg(feature = "reqwest")]
 impl From<ReqwestError> for ErrorStack {
     fn from(error: ReqwestError) -> Self {
