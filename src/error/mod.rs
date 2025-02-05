@@ -21,6 +21,16 @@ pub mod payload;
 #[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
 #[cfg(feature = "reqwest")]
 pub mod reqwest;
+/// Contains builders and clients for the Ureq networking back-end.
+/// See [builder](crate::error::ureq::builder) and 
+/// [client](crate::error::ureq::client) for additional details.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::error::ureq:: {
+///     builder,
+///     client
+/// };
+/// ```
 #[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]
 #[cfg(feature = "ureq")]
 pub mod ureq;

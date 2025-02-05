@@ -4,10 +4,33 @@ use url::Url;
 use crate::{common::{error::Error, traits::client_trait_sync::ClientTraitSync}, error::payload::Payload};
 
 
-/// Enum describing errors that can be returned from struct builders.
+/// Synchronous Ureq client for the BugSnag error-reporting API.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
+/// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
+///
+/// let mut error_builder = ClientBuilder::error();
+///
+/// let configured_builder = error_builder.configure(
+///     "Fake API Key",
+///     "Doctest configure example error class",
+///     "It's not really an error, per se...",
+///     "ErrorClientBuilder documentation test notifier",
+///     "1.0.0",
+///     "Doctest app type",
+///     "Production, of course"
+/// );
+/// 
+/// // Retrieve a UreqErrorSync.
+/// let client = configured_builder.ureq().build().unwrap();
+/// ```
 #[derive(Debug)]
 pub struct UreqErrorSync {
+    /// The API endpiont URL. 
     pub url: Url,
+    ///  A synchronous Ureq client.
     pub request: Request,
     pub (crate) payload: Payload
 }

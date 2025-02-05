@@ -5,12 +5,20 @@ use serde::Serialize;
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
-// Remove Session as it's no longer no needed. It's shared elsewhere.
-// Once removed from shared code, this can be removed safely.
+/// Struct corresponding to the `session_counts` key in the BugSnag session API
+/// payload.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::session::payload::session_counts::session_count::SessionCount;
+/// 
+/// let session_count = SessionCount::default();
+/// ```
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct SessionCount {
+    /// The times at which the session started
     pub started_at: DateTime<Utc>,
+    /// The amount of sessions started within a timeframe
     pub sessions_started: u16
 }
 
@@ -25,11 +33,27 @@ impl Into<Vec<SessionCount>> for SessionCount {
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SessionCount {
+    /// Retrieve an [SessionCountBuilder].
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::session_counts::session_count::SessionCount;
+    /// 
+    /// let mut scb = SessionCount::builder();
+    /// ```
   pub fn builder () -> SessionCountBuilder {
     SessionCountBuilder::default()
   }
 }
 
+/// Builder used to generate an [SessionCount] struct.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::session::payload::session_counts::session_count::SessionCount;
+/// 
+/// // Generally, you get the builder this way, rather than creating an
+/// // AppBuilder struct manually.
+/// let mut scb = SessionCount::builder();
+/// ```
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 #[derive(Clone, Debug, Default)]
@@ -42,6 +66,21 @@ pub struct SessionCountBuilder {
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl SessionCountBuilder {
+  /// Set the started_at field of the SessionCount struct.
+  /// 
+  /// ```
+  /// use lemon_bugsnag_rs::session::payload::session_counts::session_count::SessionCount;
+  /// use chrono::Utc;
+  /// 
+  /// let timestamp = Utc::now();
+  /// let mut scb = SessionCount::builder();
+  /// 
+  /// // Give the started_at a value.
+  /// scb.set_started_at(timestamp);
+  /// 
+  /// // Unset the started_at.
+  /// scb.set_started_at(None);
+  /// ```
   pub fn set_started_at<'a>(
     &mut self
     , started_at: impl Into<Option<DateTime<Utc>>>
@@ -51,12 +90,43 @@ impl SessionCountBuilder {
     self
   }
 
-  pub fn set_sessions_started(&mut self, sessions_started: impl Into<Option<u16>>) -> &mut Self {
+  /// Set the session_started field of the SessionCount struct.
+  /// 
+  /// ```
+  /// use lemon_bugsnag_rs::session::payload::session_counts::session_count::SessionCount;
+  /// 
+  /// let mut scb = SessionCount::builder();
+  /// 
+  /// // Give the session_started a value.
+  /// scb.set_sessions_started(12);
+  /// 
+  /// // Unset the session_started.
+  /// scb.set_sessions_started(None);
+  /// ```
+  pub fn set_sessions_started(
+    &mut self
+    , sessions_started: impl Into<Option<u16>>
+  ) -> &mut Self {
     self.sessions_started = sessions_started.into();
 
     self
   }
 
+  /// Generate an [SessionCount] struct using the options you set using the 
+  /// builder
+  /// 
+  /// ```
+  /// use lemon_bugsnag_rs::session::payload::session_counts::session_count::SessionCount;
+  /// use chrono::Utc;
+  /// 
+  /// let timestamp = Utc::now();
+  /// let mut scb = SessionCount::builder();
+  /// 
+  /// scb.set_started_at(timestamp)
+  ///     .set_sessions_started(5);
+  /// 
+  /// let session_counts = scb.build().unwrap();
+  /// ```
   pub fn build(&mut self) -> Result<SessionCount, BuilderError> {
     let mut missing_fields = Vec::new();
 

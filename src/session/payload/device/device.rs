@@ -1,24 +1,50 @@
 use serde::Serialize;
 use super::RuntimeVersion;
 
+/// Struct corresponding to the `device` key in the BugSnag
+/// session API payload.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::session::payload::device::Device;
+/// 
+/// let device = Device::default();
+/// ```
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Device {
+    /// The local network name the session started on (Server only)
     pub hostname: Option<String>,
+    /// Unique ID of the device
     pub id: Option<String>,
+    /// Manufacturer of the device (Mobile only)
     pub manufacturer: Option<String>,
+    /// Model name of the device (Mobile only)
     pub model: Option<String>,
+    /// Model number of the device (Mobile only)
     pub model_number: Option<String>,
+    /// Whether the device has been jailbroken (Mobile only)
     pub jailbroken: Option<bool>,
+    /// Name of Operating System (Mobile & Server only)
     pub os_name: Option<String>,
+    /// Version of Operating System (Mobile & Server only)
     pub os_version: Option<String>,
+    /// The user agent of the browser the session started on (Browser only)
     pub user_agent: Option<String>,
+    /// The versions of the relevant runtimes, languages and/or frameworks for 
+    /// the platform.
     pub runtime_versions: Option<RuntimeVersion>
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Device {
+    /// Retrieve an [DeviceBuilder].
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// ```
     pub fn builder() -> DeviceBuilder {
         DeviceBuilder {
             device: Device::default()
@@ -26,6 +52,15 @@ impl Device {
     }
 }
 
+/// Builder used to generate an [Device] struct.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::session::payload::device::Device;
+/// 
+/// // Generally, you get the builder this way, rather than creating an
+/// // AppBuilder struct manually.
+/// let mut db = Device::builder();
+/// ```
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 pub struct DeviceBuilder {
@@ -35,6 +70,19 @@ pub struct DeviceBuilder {
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl DeviceBuilder {
+    /// Set the hostname field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the hostname a value.
+    /// db.set_hostname("mailer-1");
+    /// 
+    /// // Unset the hostname.
+    /// db.set_hostname(None);
+    /// ```
     pub fn set_hostname<'a>(
         &mut self,
         hostname: impl Into<Option<&'a str>>
@@ -44,6 +92,19 @@ impl DeviceBuilder {
         self
     }
 
+    /// Set the id field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the ID a value.
+    /// db.set_id("sd423e234xd");
+    /// 
+    /// // Unset the ID.
+    /// db.set_id(None);
+    /// ```
     pub fn set_id<'a>(
         &mut self,
         id: impl Into<Option<&'a str>>
@@ -53,6 +114,19 @@ impl DeviceBuilder {
         self
     }
 
+    /// Set the manufacturer field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the manufacturer a value.
+    /// db.set_manufacturer("Samsung");
+    /// 
+    /// // Unset the manufacturer.
+    /// db.set_manufacturer(None);
+    /// ```
     pub fn set_manufacturer<'a>(
         &mut self,
         manufacturer: impl Into<Option<&'a str>>
@@ -62,6 +136,19 @@ impl DeviceBuilder {
         self
     }
 
+    /// Set the model field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the model a value.
+    /// db.set_model("Galaxy S24");
+    /// 
+    /// // Unset the model.
+    /// db.set_model(None);
+    /// ```
     pub fn set_model<'a>(
         &mut self,
         model: impl Into<Option<&'a str>>
@@ -71,6 +158,19 @@ impl DeviceBuilder {
         self
     }
 
+    /// Set the model_number field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the model_number a value.
+    /// db.set_model_number("JK03D");
+    /// 
+    /// // Unset the model_number.
+    /// db.set_model_number(None);
+    /// ```
     pub fn set_model_number<'a>(
         &mut self,
         model_number: impl Into<Option<&'a str>>
@@ -80,6 +180,19 @@ impl DeviceBuilder {
         self
     }
 
+    /// Set the jailbroken field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the jailbroken a value.
+    /// db.set_jailbroken(true);
+    /// 
+    /// // Unset the jailbroken.
+    /// db.set_jailbroken(None);
+    /// ```
     pub fn set_jailbroken(
       &mut self,
       jailbroken: impl Into<Option<bool>>
@@ -89,6 +202,19 @@ impl DeviceBuilder {
       self
   }
 
+    /// Set the os_name field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the os_name a value.
+    /// db.set_os_name("OS X");
+    /// 
+    /// // Unset the os_name.
+    /// db.set_os_name(None);
+    /// ```
     pub fn set_os_name<'a>(
         &mut self,
         os_name: impl Into<Option<&'a str>>
@@ -98,6 +224,19 @@ impl DeviceBuilder {
         self
     }
 
+    /// Set the os_version field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the os_version a value.
+    /// db.set_os_version("13.2.4");
+    /// 
+    /// // Unset the os_version.
+    /// db.set_os_version(None);
+    /// ```
     pub fn set_os_version<'a>(
         &mut self,
         os_version: impl Into<Option<&'a str>>
@@ -107,6 +246,23 @@ impl DeviceBuilder {
         self
     }
 
+    /// Set the user_agent field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the user_agent a value.
+    /// db.set_user_agent(
+    ///     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) 
+    ///     AppleWebKit/537.36 (KHTML, like Gecko) Chrome/54.0.2840.98 
+    ///     Safari/537.36"
+    /// );
+    /// 
+    /// // Unset the user_agent.
+    /// db.set_user_agent(None);
+    /// ```
     pub fn set_user_agent<'a>(
       &mut self,
       user_agent: impl Into<Option<&'a str>>
@@ -116,6 +272,20 @@ impl DeviceBuilder {
       self
   }
 
+    /// Set the runtime_versions field of the Device struct.
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// use lemon_bugsnag_rs::session::payload::device::RuntimeVersion;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// // Give the runtime_versions a value.
+    /// db.set_runtime_versions(RuntimeVersion::default());
+    /// 
+    /// // Unset the runtime_versions.
+    /// db.set_runtime_versions(None);
+    /// ```
     pub fn set_runtime_versions(
       &mut self,
       runtime_versions: impl Into<Option<RuntimeVersion>>
@@ -125,6 +295,31 @@ impl DeviceBuilder {
       self
   }
 
+    /// Generate an [Device] struct using the options you set using the builder
+    /// 
+    /// ```
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
+    /// use lemon_bugsnag_rs::session::payload::device::RuntimeVersion;
+    /// 
+    /// let mut db = Device::builder();
+    /// 
+    /// db.set_hostname("mailer-1")
+    ///     .set_id("fd124e87760c4281aef")
+    ///     .set_manufacturer("Apple")
+    ///     .set_model("iPad4,4")
+    ///     .set_model_number("J85AP")
+    ///     .set_jailbroken(false)
+    ///     .set_os_name("OpenBSD")
+    ///     .set_os_version("10.12.2")
+    ///     .set_user_agent("
+    ///         Mozilla/5.0 (Macintosh; Intel Mac OS X 10_12_1) 
+    ///         AppleWebKit/537.36 (KHTML, like Gecko) Chrome/54.0.2840.98 
+    ///         Safari/537.36
+    ///     ")
+    ///     .set_runtime_versions(RuntimeVersion::default());
+    /// 
+    /// let device = db.build();
+    /// ```
     pub fn build(&self) -> Device {
         self.device.clone()
     }
