@@ -10,9 +10,27 @@
 /// };
 /// ```
 pub mod payload;
+/// Provides the Reqwest sessions API [builder](crate::session::reqwest::builder)
+/// and [client](crate::session::reqwest::client) modules.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::session::reqwest::{
+///     builder
+///     , client
+/// };
+/// ```
 #[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
 #[cfg(feature = "reqwest")]
 pub mod reqwest;
+/// Provides the [session_client_builder]
+/// module, which contains the [SessionClientBuilder](crate::session::session_client_builder::SessionClientBuilder)
+/// struct.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::session::session_client_builder::{
+///     SessionClientBuilder
+///  };
+/// ```
 pub mod session_client_builder;
 #[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]
 #[cfg(feature = "ureq")]

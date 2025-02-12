@@ -14,6 +14,30 @@ use reqwest::blocking::ClientBuilder as ReqwestBlockingClientBuilder;
 #[cfg(feature = "sync")]
 use crate::common::traits::decider_trait_sync::DeciderTraitSync;
 
+/// Intermediate struct that implements [DeciderTraitAsync] and
+/// [DeciderTraitSync], allowing the user to choose between blocking and
+/// non-blocking network clients.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
+/// 
+/// let mut cb = ClientBuilder::session();
+/// 
+/// cb.configure(
+///     "YOUR_BUGSNAG_API_KEY"
+///     , "NAB BugSnag RS Doctest Notifier"
+///     , "0.0.2"
+///     , "dev"
+///     , "0.2 alpha"
+/// );
+/// 
+/// // This section of code is broken into two pieces for demonstration
+/// // purposes. You can also chain the calls to retrieve a client.
+/// // `cb.reqwest().blocking()`
+/// let mut decider = cb.reqwest();
+/// let client = decider.blocking();
+/// ```
 pub struct ReqwestSessionDecider {
     pub(crate) builder: SessionClientBuilder,
 }

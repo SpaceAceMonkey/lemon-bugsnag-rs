@@ -18,15 +18,56 @@ use crate::{
     },
 };
 
+/// The client builder for reqwest containing information needed to build the 
+/// [ReqwestSessionAsync] struct which sends asynchronous requests to Bugsnag's
+/// sessions API
+///
+/// ```
+/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
+///
+/// let mut session_client_builder = ClientBuilder::session();
+///
+/// let configured_builder = session_client_builder.configure(
+///     "Fake API Key",
+///     "Fake Notifier",
+///     "1.3.2",
+///     "Production",
+///     "1.0.0"
+/// );
+///
+/// // This client_builder will build the asynchronous client that sends the
+/// // request to Bugsnag's Session API
+/// let client_builder = configured_builder.reqwest().non_blocking();
+/// ```
 pub struct ClientBuilderReqwestSessionAsync {
+    /// Reqwest backend client builder that builds the client which sends 
+    /// asynchronous requests to Bugsnag Session API
     pub client_builder: ClientBuilder,
+    /// Options struct common to all BugSnag client builders in this library.
     pub(crate) options: BuilderOptions,
+    /// The API Key associated with the project. Informs Bugsnag which project 
+    /// has generated this error.
     pub(crate) api_key: Option<String>,
+    /// The version number of the payload. The Bugsnag-Payload-Version header 
+    /// should be included as well, for compatibility reasons.
     pub(crate) payload_version: String,
+    /// Information about the notifier used to send the session information
     pub(crate) notifier: Option<Notifier>,
+    /// Information about the running app that the session started on
     pub(crate) app: Option<App>,
+    /// Information about the host device running the application that the 
+    /// session started on
     pub(crate) device: Option<Device>,
+    /// Details of the sessions that have started. Multiple sessions on the same
+    /// app and device can be batched together to minimize network traffic. 
+    /// 
+    /// This field is required unless sessionsCounts are being used.
     pub(crate) sessions: Option<Vec<Session>>,
+    /// Summary counts of the number of sessions started in a minute.
+    /// 
+    /// This can be used instead of sessions for server side applications to 
+    /// provide a session count summary and reduce the payload's size being sent
     pub(crate) session_counts: Option<Vec<SessionCount>>,
 }
 
@@ -34,6 +75,31 @@ pub struct ClientBuilderReqwestSessionAsync {
 // impl BackendBuilderTrait<ReqwestSessionDecider, Error> for ClientBuilderReqwestSessionAsync {}
 
 impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilderReqwestSessionAsync {
+    /// Builds the reqwest client that sends synchronous requests to the Bugsnag
+    /// Session API validating fields needed to send the requests.
+    ///
+    /// ```
+    /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::traits::decider_trait_async::{
+    ///     DeciderTraitAsync
+    /// };
+    /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::{
+    ///     BackendBuilderTraitAsync
+    /// };
+    ///
+    /// let mut session_client_builder = ClientBuilder::session();
+    ///
+    /// let configured_builder = session_client_builder.configure(
+    ///     "Fake API Key",
+    ///     "Fake Notifier",
+    ///     "1.3.2",
+    ///     "Production",
+    ///     "1.0.0"
+    /// );
+    /// 
+    /// let client_builder = configured_builder.reqwest().non_blocking().build()
+    ///     .unwrap();
+    /// ```
     fn build(mut self) -> Result<ReqwestSessionAsync, ErrorStack> {
         let mut error_stack = ErrorStack::default();
         let mut missing_fields: Vec<String> = Vec::new();

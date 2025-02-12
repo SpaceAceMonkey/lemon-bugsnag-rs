@@ -9,8 +9,10 @@ use crate::{
     },
     session::{
         payload::{
-            app::App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
-            sessions::Session, Payload,
+            app::App, device::Device, notifier::Notifier
+            , session_counts::session_count::SessionCount
+            , sessions::Session
+            , Payload,
         },
         ureq::client::blocking::UreqSessionSync,
     },
@@ -18,7 +20,25 @@ use crate::{
 
 /// Used to build a Ureq client for the BugSnag error-reporting API. This
 /// struct is not created directly by you, the user, but rather is returned
-/// by the `ureq()` function on [crate::error::error_client_builder::ErrorClientBuilder].
+/// by the `ureq()` function on
+/// [ErrorClientBuilder](crate::error::error_client_builder::ErrorClientBuilder).
+/// 
+/// ```
+/// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// 
+/// let mut cb = ClientBuilder::session();
+/// cb.configure(
+///     "api_key"
+///     , "notifier_name"
+///     , "notifier_version"
+///     , "app_release_stage"
+///     , "app_version"
+/// );
+///
+/// // Obtain a ClientBuilderUreqSessionSync.
+/// let cbuss = cb.ureq();
+/// ```
+
 pub struct ClientBuilderUreqSessionSync {
     /// The Ureq AgentBuilder, used to generate a Ureq network client.
     pub client_builder: AgentBuilder,
@@ -37,16 +57,26 @@ impl BackendBuilderTraitSync<
     , ErrorStack
 > for ClientBuilderUreqSessionSync {
     /// Build and return a Ureq client for the BugSnag error-reporting API.
-    /// Returns a [Result] with an [ErrorStack] as the `Err` variant.
+    /// Returns a [Result] with [UreqSessionSync] as the `Ok` variant, and an
+    /// [ErrorStack] as the `Err` variant.
     /// 
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
     /// 
-    /// // Start by retreiving the builder for the BugSnag error-reporting
-    /// /// API.
-    /// let mut cb = ClientBuilder::error();
+    /// // Start by retreiving the builder for the BugSnag session API.
+    /// let mut cb = ClientBuilder::session();
+    /// // Configure the builder to suit your needs. For this example, we will
+    /// // use the `configure()` helper function.
+    /// cb.configure(
+    ///     "Your API key goes here",
+    ///     "A name to identify your application",
+    ///     "Notifier version",
+    ///     "dev",
+    ///     "Application version",
+    /// );
     /// 
-    /// 
+    /// let client = cb.ureq().build();
     /// ```
     fn build(mut self) -> Result<UreqSessionSync, ErrorStack> {
         let mut error_stack = ErrorStack::default();

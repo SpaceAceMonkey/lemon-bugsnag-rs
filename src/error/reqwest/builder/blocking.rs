@@ -49,13 +49,17 @@ pub struct ClientBuilderReqwestErrorSync {
 }
 
 impl BackendBuilderTraitSync<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
-    /// Builds the reqwest client that sends synchronous requests after checking
-    /// for missing fields needed to properly send the requests.
+    /// Builds the reqwest client that sends synchronous requests to the Bugsnag
+    /// Error-Reporting API validating fields needed to send the requests.
     ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
-    /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
+    /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::{
+    ///     DeciderTraitSync
+    /// };
+    /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::{
+    ///     BackendBuilderTraitSync
+    /// };
     ///
     /// let mut error_builder = ClientBuilder::error();
     ///

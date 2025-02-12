@@ -30,7 +30,7 @@ use super::user::User;
 pub struct Session {
     /// A string to identify this session.
     pub id: String,
-    /// [DateTime<Utc>] to mark the start of the session.
+    /// [DateTime] to mark the start of the session.
     pub started_at: DateTime<Utc>,
     /// A [User] struct with additional information about the user attached to
     /// this session.

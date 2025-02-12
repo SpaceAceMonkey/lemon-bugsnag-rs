@@ -18,6 +18,8 @@ use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 /// 
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// use lemon_bugsnag_rs::error::payload::Notifier;
+/// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
 /// 
 /// // Obtain an ErrorClientBuilder
 /// let mut cb = ClientBuilder::error();
@@ -27,6 +29,38 @@ use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 ///   "This is a fake API key"
 /// ); // This function exists on the underlying ClientBuilderInternal struct
 ///    // which is the Deref target for ErrorClientBuilder.
+/// cb.set_notifier(
+///     Notifier {
+///         name: "Notifier name".to_string()
+///         , version: "Notifier version".to_string()
+///         , url: "https://some.notifier.url/".to_string()
+///         , dependencies: None
+///     }
+/// );  // This function is specific to the ErrorClientBuilder, and exists on
+///     // that struct, and not on ClientBuilderInternal.
+/// 
+/// // Continue configuring the builder to suit your needs.
+/// // ...
+/// # cb.configure(
+/// # "Fake API Key",
+/// # "Doctest configure example error class",
+/// # "It's not really an error, per se...",
+/// # "ErrorClientBuilder documentation test notifier",
+/// # "1.0.0",
+/// # "Doctest app type",
+/// # "Production, of course"
+/// # );
+/// 
+/// // Now that you've set your options, fetch a client for making requests to
+/// // the BugSnag API.
+/// // Note that `unwrap()` needs to be handled gracefully in real-life usage.
+/// let client =
+///     cb.ureq()
+///     .build()
+///     .unwrap();
+/// // You could also choose to use the Reqwest networking back-end by replacing
+/// // `ureq()` with `reqwest()`. If and when other networking back-ends are
+/// // implemented, this is where you will select the on you want.
 /// ```
 #[derive(Clone, Debug, PartialEq)]
 pub struct ErrorClientBuilder {
@@ -270,9 +304,10 @@ impl ErrorClientBuilder {
     /// let mut cb = ClientBuilder::error();
     /// // Configuration of builder ommitted for brevity.
     /// 
-    /// // Select the Reqwest back-end. With the proper traits in scope, you
+    /// // Select the Ureq back-end. With the proper traits in scope, you
     /// // can now call decider.blocking() or decider.non_blocking(), depending
-    /// // on your needs.
+    /// // on your needs. In the case of `Ureq`, only the `blocking` back-end
+    /// // is available.
     /// let mut decider = cb.reqwest();
     /// ```
     #[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]

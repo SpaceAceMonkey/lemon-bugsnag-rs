@@ -259,14 +259,13 @@
 //! 
 //! cb.configure(
 //!     "Your API key goes here",
-//!                 // A string to identify the source of the error report. For example,
-//!                 // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
-//!                 // on how you want to track errors.
-//! "A name to identify your application",
+//!     // A string to identify the source of the error report. For example,
+//!     // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
+//!     // on how you want to track errors.
+//!     "A name to identify your application",
 //!     "Notifier version",
-//!     
-//!              // Release stage of application reporting the error.
-//!             "dev",
+//!     // Release stage of application reporting the error.
+//!     "dev",
 //!     "Application version",
 //! );
 //! 
@@ -291,80 +290,7 @@
 //!     // A bummer has happened. Handle it.
 //! }
 //! ```
-#[test]
-pub fn blahtest() {
-use crate::common::builder::client_builder::ClientBuilder;
-// This brings the `non_blocking()` function  of DeciderTraitAsync into
-// scope. DeciderTraitSync and DeciderTraitAsync are the functions that
-// allow you to choose whether you want a blocking or non-blocking client.
-// This is required even if your chosen networking backend only offers one
-// or the other.
-use crate::common::traits::decider_trait_sync::DeciderTraitSync;
-// This brings into scope the `build()` function of
-// `BackendBuilderTraitAsync,` which is implemented by the builders that
-// create and configure the networking client you will use to send your
-// BugSnag payload.
-use crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
-// Provides the `send()` function for asynchronous backend clients.
-use crate::common::traits::client_trait_sync::ClientTraitSync;
 
-// Start by retrieving a builder for BugSnag error-reporting API clients.
-let mut cb = ClientBuilder::session();
-
-cb.configure(
-    "Your API key goes here",
-                // A string to identify the source of the error report. For example,
-                // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
-                // on how you want to track errors.
-"A name to identify your application",
-    "Notifier version",
-    
-             // Release stage of application reporting the error.
-            "dev",
-    "Application version",
-);
-
-// Choose the `Reqwest` backend, which supports asynchromous operations. If
-// additional asynchronous backends are implemented in the future, you could
-// select one of them by replacing reqwest() with the appropriate backend name.
-let mut client = cb.reqwest().blocking().build().unwrap();
-
-let result = client.send();
-if result.is_ok() {
-    let response = result.unwrap();
-    // Due to the way the Ureq clients are implemented, you will want to
-    // check the HTTP response code to ensure you received the expected result.
-    if response.status() != 200 {
-        // Looks good. Do stuff.
-    } else {
-        // Possible 40x or 50x. Process as appropriate.
-    }
-} else {
-    // A bummer has happened. Handle it.
-}
-
-// // Send your payload. This must be done from an async context, such as
-// // an async function, or using `block_on()` or the equivalent from an
-// // async runtime.
-//    tokio::runtime::Builder::new_current_thread()
-//    .enable_all()
-//    .build()
-//    .expect("Failed to build current-thread runtime")
-//    .block_on(async {
-//         match client.send().await {
-//             Ok(response) => {
-//                 if response.status() != 200 {
-//                     // Looks good. Do stuff.
-//                 } else {
-//                     // Req
-//                 }
-//             },
-//             Err(error) => {
-//                 // A bummer has happened. Handle it.
-//             },
-//         }
-//    });
-}
 /// Includes structs and trait common to all builders and clients.
 ///
 /// # Example Imports

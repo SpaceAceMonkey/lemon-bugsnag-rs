@@ -30,13 +30,13 @@ use crate::common::traits::decider_trait_sync::DeciderTraitSync;
 ///     , "Some generic error message"
 ///     , "NAB BugSnag RS Doctest Notifier"
 ///     , "0.0.2"
-///     , "dev"
+///     , "Your application type"
 ///     , "dev"
 /// );
 /// 
 /// // This section of code is broken into two pieces for demonstration
-/// // purposes. You can also call `cb.reqwest().non_blocking()` to
-/// // retrieve a client.
+/// // purposes. You can also chain the calls to retrieve a client.
+/// // `cb.reqwest().non_blocking()`
 /// let mut decider = cb.reqwest();
 /// let client = decider.non_blocking();
 /// ```
@@ -61,7 +61,7 @@ impl DeciderTraitAsync<ClientBuilderReqwestErrorAsync> for ReqwestErrorDecider {
     ///     , "Some generic error message"
     ///     , "NAB BugSnag RS Doctest Notifier"
     ///     , "0.0.2"
-    ///     , "dev"
+    ///     , "Your application type"
     ///     , "dev"
     /// );
     /// 
@@ -98,7 +98,7 @@ impl DeciderTraitSync<ClientBuilderReqwestErrorSync> for ReqwestErrorDecider {
     ///     , "Some generic error message"
     ///     , "NAB BugSnag RS Doctest Notifier"
     ///     , "0.0.2"
-    ///     , "dev"
+    ///     , "Your application type"
     ///     , "dev"
     /// );
     /// 
