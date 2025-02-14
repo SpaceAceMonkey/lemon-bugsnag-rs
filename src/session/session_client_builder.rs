@@ -44,6 +44,7 @@ impl SessionClientBuilder {
     /// // Obtain a SessionClientBuilder
     /// let mut cb = ClientBuilder::session();
     /// 
+    /// // Call add() to add a session to the builder.
     /// cb.add();
     /// 
     /// // Assert that one session was added
@@ -192,6 +193,7 @@ impl SessionClientBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::session::payload::device::Device;
     /// 
     /// let mut cb = ClientBuilder::session();
     /// cb.configure(
@@ -201,8 +203,12 @@ impl SessionClientBuilder {
     ///   Some("development"),
     ///   Some("1.0.0")
     /// );
+    /// 
+    /// // Create a device and add it to the builder.
+    /// let device = Device::default();
+    /// cb.set_device(device);
     ///
-    /// assert!(cb.device().is_some());
+    /// # assert!(cb.device().is_some());
     /// cb.device().unwrap();
     /// ```
     pub fn device(&self) -> Option<&Device> {
@@ -297,6 +303,7 @@ impl SessionClientBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+    /// use lemon_bugsnag_rs::session::payload::sessions::Session;
     /// 
     /// let mut cb = ClientBuilder::session();
     /// cb.configure(
@@ -306,9 +313,16 @@ impl SessionClientBuilder {
     ///   Some("development"),
     ///   Some("1.0.0")
     /// );
+    /// 
+    /// let session = Session::default();
+    /// cb.set_sessions(session);
+    /// // If convenience-intos feature is disabled, you must manually create
+    /// // a vector of sessions.
+    /// // cb.set_sessions(vec![session]);
     ///
-    /// assert!(cb.sessions().is_some());
+    /// # assert!(cb.sessions().is_some());
     /// cb.sessions().unwrap();
+    /// 
     /// ```
     pub fn sessions(&self) -> Option<&Vec<Session>> {
         self.sessions.as_ref()
@@ -350,7 +364,10 @@ impl SessionClientBuilder {
     ///   Some("1.0.0")
     /// );
     ///
-    /// assert!(cb.session_counts().is_some());
+    /// // Call add() to add a session to the builder.
+    /// cb.add();
+    ///
+    /// # assert!(cb.session_counts().is_some());
     /// cb.session_counts().unwrap();
     /// ```
     pub fn session_counts(&self) -> Option<&HashMap<String, SessionCount>> {
@@ -362,12 +379,31 @@ impl SessionClientBuilder {
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::session::payload::session_counts::SessionCount;
+    /// use std::collections::HashMap;
+    /// use chrono::{ Utc, Timelike };
     /// 
     /// let mut cb = ClientBuilder::session();
-    /// let session_count = SessionCount::default();
-    ///
+    /// let mut session_count = SessionCount::default();
+    /// // Get the current time.
+    /// let mut timestamp = Utc::now();
+    /// // Create a SessionCount using the current time, truncated to minutes.
+    /// timestamp = timestamp.with_second(0).unwrap_or(timestamp);
+    /// timestamp = timestamp.with_nanosecond(0).unwrap_or(timestamp);
+    /// let time = timestamp.to_rfc3339_opts(
+    ///     chrono::SecondsFormat::Millis,
+    ///     true
+    /// );
+    /// session_count.started_at = timestamp;
+    /// session_count.sessions_started = 4;
+    /// 
+    /// // Create a HashMap with a String keys to hold timestamps, and
+    /// // SessionCount values.
+    /// let mut map: HashMap<String, SessionCount> = HashMap::new();
+    /// // Insert our newly-created SessionCount.
+    /// map.insert(time, session_count);
+    /// 
     /// // Give the session_counts a value.
-    /// cb.set_session_counts(session_count);
+    /// cb.set_session_counts(map);
     /// 
     /// // Unset the session_counts.
     /// cb.set_session_counts(None);

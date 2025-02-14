@@ -19,7 +19,9 @@ use crate::{
 /// let ub = cb.ureq();
 /// ```
 pub struct UreqSessionSync {
+    /// The UFL of the API endpoint.
     pub url: Url,
+    /// The Ureq Request struct that will make the network request.
     pub request: Request,
     pub(crate) payload: Payload,
 }

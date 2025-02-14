@@ -32,6 +32,15 @@ pub mod reqwest;
 ///  };
 /// ```
 pub mod session_client_builder;
+/// Provides the Ureq sessions API [builder](crate::session::ureq::builder)
+/// and [client](crate::session::ureq::client) modules.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::session::ureq::{
+///     builder
+///     , client
+/// };
+/// ```
 #[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]
 #[cfg(feature = "ureq")]
 pub mod ureq;
