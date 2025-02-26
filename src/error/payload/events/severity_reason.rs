@@ -1,6 +1,6 @@
 use serde::Serialize;
 
-use super::{enums::severity_reason_type::SeverityReasonType, severity_reason_attribute::SeverityReasonAttribute};
+use super::{enums::SeverityReasonType, severity_reason_attribute::SeverityReasonAttribute};
 
 /// Struct corresponding to the `events -> severity_reason` key in the BugSnag
 /// error-reporting API payload. Contains information about why a specific 
@@ -69,7 +69,7 @@ impl SeverityReasonBuilder {
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     severity_reason::SeverityReason,
-    ///     enums::severity_reason_type::SeverityReasonType
+    ///     enums::SeverityReasonType
     /// };
     /// 
     /// let mut sb = SeverityReason::builder();
@@ -149,7 +149,7 @@ impl SeverityReasonBuilder {
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     severity_reason::SeverityReason,
     ///     severity_reason_attribute::SeverityReasonAttribute,
-    ///     enums::severity_reason_type::SeverityReasonType
+    ///     enums::SeverityReasonType
     /// };
     /// 
     /// let mut sb = SeverityReason::builder();
@@ -173,7 +173,7 @@ mod test {
     #[test]
     pub fn test_error_payload_events_severity_reason_builder() {
         use crate::error::payload::events::severity_reason::SeverityReason;
-        use crate::error::payload::events::enums::severity_reason_type::SeverityReasonType;
+        use crate::error::payload::events::enums::SeverityReasonType;
         use crate::error::payload::events::severity_reason_attribute::SeverityReasonAttribute;
 
         let severity_reason_attribute = SeverityReasonAttribute {

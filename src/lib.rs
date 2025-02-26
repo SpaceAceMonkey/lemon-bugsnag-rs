@@ -341,16 +341,16 @@ pub mod session;
 mod test {
     #[cfg(feature = "error-client")]
     pub mod test_error_utility {
-        use crate::{common::builder::client_builder::ClientBuilder, error::payload::events::app::App};
+        use crate::{common::builder::client_builder::ClientBuilder, error::payload::events::App};
         use crate::error::{
             error_client_builder::ErrorClientBuilder
             , payload::{
                 events::{
-                    breadcrumb::Breadcrumb
+                    Breadcrumb
                     , enums::{
-                        breadcrumb_type::BreadcrumbType
-                        , runtime_type::RuntimeType
-                        , severity::Severity
+                        BreadcrumbType
+                        , RuntimeType
+                        , Severity
                     }
                     , exception::Exception
                     , stack_trace::StackTrace

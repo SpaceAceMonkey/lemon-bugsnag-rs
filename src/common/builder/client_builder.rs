@@ -664,7 +664,7 @@ mod test {
         pub fn session_client_builder() {
             use crate::session::{
                 payload::{
-                    app::App
+                    App
                     , device::Device
                     , session_counts::session_count::SessionCount
                     , sessions::Session

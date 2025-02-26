@@ -2,19 +2,21 @@
 /// of the BugSnag error-reporting API payload.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::app::{App, AppBuilder};
+/// use lemon_bugsnag_rs::error::payload::events::{App, AppBuilder};
 /// ```
 pub mod app;
+pub use app::{App, AppBuilder};
+
 /// Struct which holds the enums required for various fields for the BugSnag 
 /// error-reporting API payload.
 /// 
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::enums::{
-///   binary_arch::BinaryArch,
-///   breadcrumb_type::BreadcrumbType,
-///   runtime_type::RuntimeType,
-///   severity_reason_type::SeverityReasonType,
-///   severity::Severity
+///   BinaryArch,
+///   BreadcrumbType,
+///   RuntimeType,
+///   SeverityReasonType,
+///   Severity
 /// };
 /// ```
 pub mod enums;
@@ -28,6 +30,7 @@ pub mod enums;
 /// };
 /// ```
 pub mod breadcrumb;
+pub use breadcrumb::{Breadcrumb, BreadcrumbBuilder};
 /// Struct which holds the data required to populate the `events -> device`
 /// key of the BugSnag error-reporting API payload.
 /// 

@@ -1,6 +1,6 @@
 use serde::Serialize;
 
-use super::{stack_trace::StackTrace, enums::runtime_type::RuntimeType};
+use super::{stack_trace::StackTrace, enums::RuntimeType};
 
 /// Struct corresponding to the `events -> threads` key in the BugSnag 
 /// error-reporting API payload. A list of background threads. Recommendeded
@@ -205,7 +205,7 @@ impl ThreadBuilder {
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     thread::Thread,
-    ///     enums::runtime_type::RuntimeType
+    ///     enums::RuntimeType
     /// };
     /// 
     /// let mut tb = Thread::builder();
@@ -232,7 +232,7 @@ impl ThreadBuilder {
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     thread::Thread,
     ///     stack_trace::StackTrace,
-    ///     enums::runtime_type::RuntimeType
+    ///     enums::RuntimeType
     /// };
     /// 
     /// let mut tb = Thread::builder();
@@ -262,7 +262,7 @@ mod test {
             stack_trace::StackTrace
             , stack_trace_code::StackTraceCode
         };
-        use crate::error::payload::events::enums::runtime_type::RuntimeType;
+        use crate::error::payload::events::enums::RuntimeType;
         use super::Thread;
                 
         let stack_trace_code: StackTraceCode = (

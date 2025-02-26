@@ -76,7 +76,7 @@ mod reqwest_error_send_sync {
 mod reqwest_error_send_async {
     use std::env::var;
 
-    use lemon_bugsnag_rs::common::{builder::client_builder::ClientBuilder, traits::{backend_builder_trait_async::BackendBuilderTraitAsync, client_trait_async::ClientTraitAsync, decider_trait_async::DeciderTraitAsync}};
+    use lemon_bugsnag_rs::common::bundle::*;
     use crate::utility::get_error_client_builder;
 
     #[tokio::test]

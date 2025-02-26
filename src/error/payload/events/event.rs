@@ -6,15 +6,15 @@ use serde::Serialize;
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
-use super::{app::App, breadcrumb::Breadcrumb, device::Device, enums::severity::Severity, exception::Exception, feature_flag::FeatureFlag, request::Request, session::Session, severity_reason::SeverityReason, thread::Thread, user::User };
+use super::{App, breadcrumb::Breadcrumb, device::Device, enums::Severity, exception::Exception, feature_flag::FeatureFlag, request::Request, session::Session, severity_reason::SeverityReason, thread::Thread, user::User };
 
 /// Holds the structure for the `event` key of the BugSnag error-reporting API
 /// payload.
 /// 
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::event::Event;
-/// use lemon_bugsnag_rs::error::payload::events::app::App;
-/// use lemon_bugsnag_rs::error::payload::events::enums::severity::Severity;
+/// use lemon_bugsnag_rs::error::payload::events::App;
+/// use lemon_bugsnag_rs::error::payload::events::enums::Severity;
 /// 
 /// let event = Event {
 ///   // Fill in fields as appropriate
@@ -149,8 +149,8 @@ impl EventBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::event::Event;
-    /// use lemon_bugsnag_rs::error::payload::events::breadcrumb::Breadcrumb;
-    /// use lemon_bugsnag_rs::error::payload::events::enums::breadcrumb_type::BreadcrumbType;
+    /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
+    /// use lemon_bugsnag_rs::error::payload::events::enums::BreadcrumbType;
     /// 
     /// let mut breadcrumb = Breadcrumb {
     ///     timestamp: "doctest".to_string(),
@@ -284,7 +284,7 @@ impl EventBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::event::Event;
-    /// use lemon_bugsnag_rs::error::payload::events::enums::severity::Severity;
+    /// use lemon_bugsnag_rs::error::payload::events::enums::Severity;
     /// 
     /// let mut eb = Event::builder();
     /// eb.set_severity(Severity::Info);
@@ -370,7 +370,7 @@ impl EventBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::event::Event;
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let app = App {
     ///     id: Some("my-app_build-2024-12-20".to_string()),
@@ -599,10 +599,10 @@ mod test {
     #[cfg(feature = "optional-builders")]
     mod error_event_builders {
         use std::collections::HashMap;
-        use crate::error::payload::events::{enums::{runtime_type::RuntimeType, severity::Severity}, exception::Exception, feature_flag::FeatureFlag, stack_trace::StackTrace, stack_trace_code::StackTraceCode};    
+        use crate::error::payload::events::{enums::{RuntimeType, Severity}, exception::Exception, feature_flag::FeatureFlag, stack_trace::StackTrace, stack_trace_code::StackTraceCode};    
         use crate::test::test_error_utility::{extract_event_at_index, get_error_client_builder};        
         use crate::test::test_error_utility::get_event_builder;
-        use crate::error::payload::events::{app::App, breadcrumb::Breadcrumb, device::Device, enums::{binary_arch::BinaryArch, breadcrumb_type::BreadcrumbType, severity_reason_type::SeverityReasonType}, request::Request, runtime_version::RuntimeVersion, session::Session, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, thread::Thread, user::User};
+        use crate::error::payload::events::{App, breadcrumb::Breadcrumb, device::Device, enums::{BinaryArch, BreadcrumbType, SeverityReasonType}, request::Request, runtime_version::RuntimeVersion, session::Session, severity_reason::SeverityReason, severity_reason_attribute::SeverityReasonAttribute, thread::Thread, user::User};
         use chrono::Timelike;
             
         #[test]

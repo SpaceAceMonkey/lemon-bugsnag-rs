@@ -44,3 +44,38 @@ pub mod error;
 /// };
 /// ```
 pub mod traits;
+
+/// Convenient bundle of traits necessary for building API clients.
+/// 
+/// ```
+/// use lemon_bugsnag_rs::common::bundle::*;
+///
+/// // You can also choose to individually import the items found in the
+/// // bundle
+/// //
+/// // use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
+/// // use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
+/// // use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
+/// // use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
+/// //
+/// // use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
+/// // use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
+/// // use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
+/// ```
+pub mod bundle {
+    pub use crate::common::builder::client_builder::ClientBuilder;
+
+    #[cfg(feature = "async")]
+    pub use crate::common::traits::decider_trait_async::DeciderTraitAsync;
+    #[cfg(feature = "async")]
+    pub use crate::common::traits::client_trait_async::ClientTraitAsync;
+    #[cfg(feature = "async")]
+    pub use crate::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
+
+    #[cfg(feature = "sync")]
+    pub use crate::common::traits::decider_trait_sync::DeciderTraitSync;
+    #[cfg(feature = "sync")]
+    pub use crate::common::traits::client_trait_sync::ClientTraitSync;
+    #[cfg(feature = "sync")]
+    pub use crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
+}

@@ -11,7 +11,7 @@ use crate::{
     },
     session::{
         payload::{
-            app::App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
+            App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
             sessions::Session, Payload,
         },
         reqwest::client::non_blocking::ReqwestSessionAsync,

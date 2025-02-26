@@ -4,7 +4,7 @@ use serde::Serialize;
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
-use super::enums::breadcrumb_type::BreadcrumbType;
+use super::enums::BreadcrumbType;
 
 /// Struct corresponding to the `events -> breadcrumb` key in the BugSnag
 /// error-reporting API payload.
@@ -13,7 +13,7 @@ use super::enums::breadcrumb_type::BreadcrumbType;
 /// use std::collections::HashMap;
 /// use lemon_bugsnag_rs::error::payload::events::{
 ///     breadcrumb::Breadcrumb,
-///     enums::breadcrumb_type::BreadcrumbType
+///     enums::BreadcrumbType
 /// };
 /// 
 /// let test_metadata: HashMap<String, String> = [(
@@ -68,7 +68,7 @@ impl Breadcrumb {
     /// Retrieve a [BreadcrumbBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::breadcrumb::Breadcrumb;
+    /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
     /// 
     /// let mut ab = Breadcrumb::builder();
     /// ```
@@ -80,7 +80,7 @@ impl Breadcrumb {
 /// Builder used to generate a [Breadcrumb] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::breadcrumb::Breadcrumb;
+/// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // BreadcrumbBuilder struct manually.
@@ -102,7 +102,7 @@ impl BreadcrumbBuilder {
     /// Set the timestamp field of the Breadcrumb struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::breadcrumb::Breadcrumb;
+    /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
     /// 
     /// let mut breadcrumb_builder = Breadcrumb::builder();
     /// 
@@ -120,7 +120,7 @@ impl BreadcrumbBuilder {
     /// Set the name field of the Breadcrumb struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::breadcrumb::Breadcrumb;
+    /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
     /// 
     /// let mut breadcrumb_builder = Breadcrumb::builder();
     /// 
@@ -140,7 +140,7 @@ impl BreadcrumbBuilder {
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     breadcrumb::Breadcrumb,
-    ///     enums::breadcrumb_type::BreadcrumbType
+    ///     enums::BreadcrumbType
     /// };
     /// 
     /// let mut breadcrumb_builder = Breadcrumb::builder();
@@ -160,7 +160,7 @@ impl BreadcrumbBuilder {
     /// 
     /// ```
     /// use std::collections::HashMap;
-    /// use lemon_bugsnag_rs::error::payload::events::breadcrumb::Breadcrumb;
+    /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
     /// 
     /// let mut breadcrumb_builder = Breadcrumb::builder();
     /// 
@@ -193,7 +193,7 @@ impl BreadcrumbBuilder {
     /// use std::collections::HashMap;
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     breadcrumb::Breadcrumb
-    ///     , enums::breadcrumb_type::BreadcrumbType
+    ///     , enums::BreadcrumbType
     /// };
     /// 
     /// let mut breadcrumb_builder = Breadcrumb::builder();
@@ -254,8 +254,8 @@ mod test {
     pub fn test_error_payload_events_breadcrumb_builder() {
         use std::collections::HashMap;
         use crate::error::payload::events::{
-            breadcrumb::Breadcrumb
-            , enums::breadcrumb_type::BreadcrumbType
+            Breadcrumb
+            , enums::BreadcrumbType
         };
 
         let test_metadata: HashMap<String, String> = [(

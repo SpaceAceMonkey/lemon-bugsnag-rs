@@ -45,7 +45,7 @@ mod reqwest_session_sync {
 #[cfg(all(feature = "reqwest", feature = "async", feature = "session-client"))]
 mod reqwest_session_async {
 
-    use lemon_bugsnag_rs::common::{builder::client_builder::ClientBuilder, traits::{backend_builder_trait_async::BackendBuilderTraitAsync, client_trait_async::ClientTraitAsync, decider_trait_async::DeciderTraitAsync}};
+    use lemon_bugsnag_rs::common::bundle::*;
 
     use crate::utility::get_session_client_builder;
 
@@ -75,7 +75,7 @@ mod reqwest_session_async {
             "0.0.1",
             "development",
             "1.0.1"
-        ).add().add().add().add().set_app(lemon_bugsnag_rs::session::payload::app::App { release_stage: Some("development".into()), version: Some("1.0.1".into()), ..Default::default() });
+        ).add().add().add().add().set_app(lemon_bugsnag_rs::session::payload::App { release_stage: Some("development".into()), version: Some("1.0.1".into()), ..Default::default() });
 
         let result = cb.reqwest().non_blocking().build()
             .unwrap().send().await;

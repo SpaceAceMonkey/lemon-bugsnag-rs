@@ -8,7 +8,7 @@ use serde::Serialize;
 /// 
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::enums::severity_reason_type::SeverityReasonType;
+/// use lemon_bugsnag_rs::error::payload::events::enums::SeverityReasonType;
 /// 
 /// let severity_reason_type_variant = SeverityReasonType::StrictMode;
 ///

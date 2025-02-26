@@ -5,7 +5,7 @@ use chrono::Timelike;
 #[cfg(feature = "session-client")]
 use lemon_bugsnag_rs::session::{
     payload::{
-        app::App as SessionApp,
+        App as SessionApp,
         device::{Device, RuntimeVersion},
         notifier::Notifier as SessionNotifier,
         session_counts::session_count::SessionCount,
@@ -20,10 +20,10 @@ use lemon_bugsnag_rs::error::{
     error_client_builder::ErrorClientBuilder,
     payload::{
         events::{
-            app::App as EventsApp,
+            App as EventsApp,
             breadcrumb::Breadcrumb,
             enums::{
-                breadcrumb_type::BreadcrumbType, runtime_type::RuntimeType, severity::Severity,
+                BreadcrumbType, RuntimeType, Severity,
             },
             exception::Exception,
             stack_trace::StackTrace,

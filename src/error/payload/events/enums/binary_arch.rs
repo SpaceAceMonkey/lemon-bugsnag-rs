@@ -8,7 +8,7 @@ use serde::Serialize;
 /// 
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::enums::binary_arch::BinaryArch;
+/// use lemon_bugsnag_rs::error::payload::events::enums::BinaryArch;
 /// 
 /// let binary_arch_variant = BinaryArch::Amd64;
 ///

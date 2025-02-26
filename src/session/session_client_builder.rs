@@ -2,7 +2,7 @@ use std::{collections::HashMap, ops::{Deref, DerefMut}};
 use chrono::Utc;
 use chrono::{DateTime, Timelike};
 use super::payload::{
-    app::App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
+    App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
     sessions::Session,
 };
 use crate::common::builder::client_builder::ClientBuilderInternal;

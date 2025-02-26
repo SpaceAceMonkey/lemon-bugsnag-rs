@@ -3,7 +3,7 @@ use serde::Serialize;
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
-use super::{enums::runtime_type::RuntimeType, stack_trace::StackTrace};
+use super::{enums::RuntimeType, stack_trace::StackTrace};
 
 /// Struct corresponding to the `events -> exceptions` key in the BugSnag
 /// error-reporting API payload.
@@ -187,7 +187,7 @@ impl ExceptionBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
-    /// use lemon_bugsnag_rs::error::payload::events::enums::runtime_type::RuntimeType;
+    /// use lemon_bugsnag_rs::error::payload::events::enums::RuntimeType;
     /// 
     /// let mut eb = Exception::builder();
     /// 
@@ -208,7 +208,7 @@ impl ExceptionBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
-    /// use lemon_bugsnag_rs::error::payload::events::enums::runtime_type::RuntimeType;
+    /// use lemon_bugsnag_rs::error::payload::events::enums::RuntimeType;
     /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
     /// 
     /// let mut eb = Exception::builder();
@@ -270,7 +270,7 @@ mod test {
     #[cfg(feature = "optional-builders")]
     mod test_optional_builders {
         use std::collections::HashMap;
-        use crate::error::payload::events::{enums::runtime_type::RuntimeType, exception::Exception, stack_trace::StackTrace, stack_trace_code::StackTraceCode};
+        use crate::error::payload::events::{enums::RuntimeType, exception::Exception, stack_trace::StackTrace, stack_trace_code::StackTraceCode};
 
         #[test]
         pub fn test_event_exceptions() {

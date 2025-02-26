@@ -1,7 +1,7 @@
 use serde::Serialize;
 
 use super::{
-    app::App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
+    App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
     sessions::Session,
 };
 

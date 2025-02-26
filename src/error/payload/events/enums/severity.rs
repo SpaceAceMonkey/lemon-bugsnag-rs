@@ -6,7 +6,7 @@ use serde::Serialize;
 /// error-reporting API payload. Represents the severity of the error
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::enums::severity::Severity;
+/// use lemon_bugsnag_rs::error::payload::events::enums::Severity;
 /// 
 /// let severity_variant = Severity::Error;
 ///

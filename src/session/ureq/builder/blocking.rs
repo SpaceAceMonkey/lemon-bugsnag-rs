@@ -9,7 +9,7 @@ use crate::{
     },
     session::{
         payload::{
-            app::App, device::Device, notifier::Notifier
+            App, device::Device, notifier::Notifier
             , session_counts::session_count::SessionCount
             , sessions::Session
             , Payload,

@@ -1,11 +1,11 @@
 use serde::Serialize;
-use super::enums::binary_arch::BinaryArch;
+use super::enums::BinaryArch;
 
 /// Struct corresponding to the `events -> app` key in the BugSnag
 /// error-reporting API payload.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::app::App;
+/// use lemon_bugsnag_rs::error::payload::events::App;
 /// 
 /// let app = App::default();
 /// ```
@@ -58,7 +58,7 @@ impl App {
     /// Retrieve an [AppBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// ```
@@ -72,7 +72,7 @@ impl App {
 /// Builder used to generate an [App] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::app::App;
+/// use lemon_bugsnag_rs::error::payload::events::App;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // AppBuilder struct manually.
@@ -90,7 +90,7 @@ impl AppBuilder {
     /// Set the ID field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -109,7 +109,7 @@ impl AppBuilder {
     /// Set the version field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -128,7 +128,7 @@ impl AppBuilder {
     /// Set the version_code field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -147,7 +147,7 @@ impl AppBuilder {
     /// Set the bundle_version field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -166,7 +166,7 @@ impl AppBuilder {
     /// Set the code_bundle_id field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -185,7 +185,7 @@ impl AppBuilder {
     /// Set the build_uuid field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -204,7 +204,7 @@ impl AppBuilder {
     /// Set the release_stage field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -223,7 +223,7 @@ impl AppBuilder {
     /// Set the app_type field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -242,7 +242,7 @@ impl AppBuilder {
     /// Set the dsym_uuids field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -266,7 +266,7 @@ impl AppBuilder {
     /// Set the duration field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -285,7 +285,7 @@ impl AppBuilder {
     /// Set the duration_in_foreground field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -304,7 +304,7 @@ impl AppBuilder {
     /// Set the in_foreground field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -323,7 +323,7 @@ impl AppBuilder {
     /// Set the is_launching field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -342,8 +342,8 @@ impl AppBuilder {
     /// Set the binary_arch field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
-    /// use lemon_bugsnag_rs::error::payload::events::enums::binary_arch::BinaryArch;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
+    /// use lemon_bugsnag_rs::error::payload::events::enums::BinaryArch;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -362,7 +362,7 @@ impl AppBuilder {
     /// Set the running_on_rosetta field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -381,8 +381,8 @@ impl AppBuilder {
     /// Generate an [App] struct using the options you set using the builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::app::App;
-    /// use lemon_bugsnag_rs::error::payload::events::enums::binary_arch::BinaryArch;
+    /// use lemon_bugsnag_rs::error::payload::events::App;
+    /// use lemon_bugsnag_rs::error::payload::events::enums::BinaryArch;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -403,8 +403,8 @@ mod test {
     #[cfg(feature = "optional-builders")]
     #[test]
     pub fn test_error_payload_events_app_builder() {
-        use crate::error::payload::events::app::App;
-        use crate::error::payload::events::enums::binary_arch::BinaryArch;
+        use crate::error::payload::events::App;
+        use crate::error::payload::events::enums::BinaryArch;
 
         let test_app = App {
             id: "1".to_string().into(),

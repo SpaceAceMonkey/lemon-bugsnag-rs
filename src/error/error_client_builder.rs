@@ -3,8 +3,8 @@ use std::ops::{Deref, DerefMut};
 use ureq::AgentBuilder;
 
 use crate::common::builder::client_builder::ClientBuilderInternal;
-use super::payload::events::app::App;
-use super::payload::events::enums::severity::Severity;
+use super::payload::events::App;
+use super::payload::events::enums::Severity;
 use super::payload::events::exception::Exception;
 use super::payload::events::stack_trace::StackTrace;
 use super::payload::{Event, Notifier};

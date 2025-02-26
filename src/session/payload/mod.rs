@@ -2,9 +2,10 @@
 /// BugSnag session API payload.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::session::payload::app::{App, AppBuilder};
+/// use lemon_bugsnag_rs::session::payload::{App, AppBuilder};
 /// ```
 pub mod app;
+pub use app::{App, AppBuilder};
 /// Struct which holds the data required to populate the `device` key of the 
 /// BugSnag session API payload.
 /// 

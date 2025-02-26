@@ -8,7 +8,7 @@ use serde::Serialize;
 /// 
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::enums::runtime_type::RuntimeType;
+/// use lemon_bugsnag_rs::error::payload::events::enums::RuntimeType;
 /// 
 /// let runtime_type_variant = RuntimeType::NodeJs;
 ///

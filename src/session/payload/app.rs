@@ -4,7 +4,7 @@ use serde::Serialize;
 /// payload.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::session::payload::app::App;
+/// use lemon_bugsnag_rs::session::payload::App;
 /// 
 /// let app = App::default();
 /// ```
@@ -34,7 +34,7 @@ impl App {
     /// Retrieve an [AppBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::app::App;
+    /// use lemon_bugsnag_rs::session::payload::App;
     /// 
     /// let mut ab = App::builder();
     /// ```
@@ -48,7 +48,7 @@ impl App {
 /// Builder used to generate an [App] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::session::payload::app::App;
+/// use lemon_bugsnag_rs::session::payload::App;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // AppBuilder struct manually.
@@ -66,7 +66,7 @@ impl AppBuilder {
     /// Set the app_type field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::app::App;
+    /// use lemon_bugsnag_rs::session::payload::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -85,7 +85,7 @@ impl AppBuilder {
     /// Set the release_stage field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::app::App;
+    /// use lemon_bugsnag_rs::session::payload::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -104,7 +104,7 @@ impl AppBuilder {
     /// Set the version field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::app::App;
+    /// use lemon_bugsnag_rs::session::payload::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -123,7 +123,7 @@ impl AppBuilder {
     /// Set the version_code field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::app::App;
+    /// use lemon_bugsnag_rs::session::payload::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -142,7 +142,7 @@ impl AppBuilder {
     /// Set the bundle_version field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::app::App;
+    /// use lemon_bugsnag_rs::session::payload::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -161,7 +161,7 @@ impl AppBuilder {
     /// Set the code_bundle_id field of the App struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::app::App;
+    /// use lemon_bugsnag_rs::session::payload::App;
     /// 
     /// let mut ab = App::builder();
     /// 
@@ -180,7 +180,7 @@ impl AppBuilder {
     /// Generate an [App] struct using the options you set using the builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::app::App;
+    /// use lemon_bugsnag_rs::session::payload::App;
     /// 
     /// let mut ab = App::builder();
     /// 
