@@ -70,6 +70,7 @@
 //! Error API, asynchronous client.
 //! 
 //! ```
+//! // The ClientBuilder is the basis for most operations in this library.
 //! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 //! // This brings the `non_blocking()` function  of DeciderTraitAsync into
 //! // scope. DeciderTraitSync and DeciderTraitAsync are the functions that
@@ -85,6 +86,9 @@
 //! // Provides the `send()` function for asynchronous backend clients.
 //! use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
 //! 
+//! // To use the bundle rather than import each item separately:
+//! // use lemon_bugsnag_rs::common::bundle::*;
+//!
 //! // Start by retrieving a builder for BugSnag error-reporting API clients.
 //! let mut cb = ClientBuilder::error();
 //! 
@@ -106,7 +110,7 @@
 //! );
 //! 
 //! // Choose the `Reqwest` backend, which is the only currently-implemented
-//! // networking backend that supports asynchromous operations. If additional
+//! // networking backend that supports asynchronous operations. If additional
 //! // asynchronous backends are implemented in the future, you would select
 //! // one of them by replacing reqwest() with the appropriate backend name.
 //! let mut client = cb.reqwest().non_blocking().build().unwrap();
@@ -125,23 +129,10 @@
 //! }
 //! ```
 //! 
-//! Error API, synchronous client.
+//! Error API, synchronous Reqwest client.
 //! 
 //! ```
-//! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-//! // This brings the `non_blocking()` function  of DeciderTraitSync into
-//! // scope. DeciderTraitSync and DeciderTraitAsync are the functions that
-//! // allow you to choose whether you want a blocking or non-blocking client.
-//! // This is required even if your chosen networking backend only offers one
-//! // or the other.
-//! use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
-//! // This brings into scope the `build()` function of
-//! // `BackendBuilderTraitSync,` which is implemented by the builders that
-//! // create and configure the synchronous networking client you will use to
-//! // send your BugSnag payload.
-//! use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
-//! // Provides the `send()` function for synchronous backend clients.
-//! use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
+//! use lemon_bugsnag_rs::common::bundle::*;
 //! 
 //! // Start by retrieving a builder for BugSnag error-reporting API clients.
 //! let mut cb = ClientBuilder::error();
@@ -189,20 +180,7 @@
 //! Sessions API, asynchronous client
 //! 
 //! ```
-//! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-//! // This brings the `non_blocking()` function  of DeciderTraitAsync into
-//! // scope. DeciderTraitSync and DeciderTraitAsync are the functions that
-//! // allow you to choose whether you want a blocking or non-blocking client.
-//! // This is required even if your chosen networking backend only offers one
-//! // or the other.
-//! use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
-//! // This brings into scope the `build()` function of
-//! // `BackendBuilderTraitAsync,` which is implemented by the builders that
-//! // create and configure the networking client you will use to send your
-//! // BugSnag payload.
-//! use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
-//! // Provides the `send()` function for asynchronous backend clients.
-//! use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
+//! use lemon_bugsnag_rs::common::bundle::*;
 //! 
 //! // Start by retrieving a builder for BugSnag error-reporting API clients.
 //! let mut cb = ClientBuilder::session();
@@ -219,7 +197,7 @@
 //!     "Application version",
 //! );
 //! 
-//! // Choose the `Reqwest` backend, which supports asynchromous operations. If
+//! // Choose the `Reqwest` backend, which supports asynchronous operations. If
 //! // additional asynchronous backends are implemented in the future, you could
 //! // select one of them by replacing reqwest() with the appropriate backend
 //! // name.
@@ -240,16 +218,6 @@
 //! 
 //! ```
 //! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-//! // This brings the `blocking()` function  of DeciderTraitSync into
-//! // scope. DeciderTraitSync and DeciderTraitAsync are the functions that
-//! // allow you to choose whether you want a blocking or non-blocking client.
-//! // This is required even if your chosen networking backend only offers one
-//! // or the other.
-//! use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
-//! // This brings into scope the `build()` function of
-//! // `BackendBuilderTraitSync,` which is implemented by the builders that
-//! // create and configure the networking client you will use to send your
-//! // BugSnag payload.
 //! use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
 //! // Provides the `send()` function for synchronous backend clients.
 //! use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
@@ -269,10 +237,8 @@
 //!     "Application version",
 //! );
 //! 
-//! // Choose the `Reqwest` backend, which supports asynchromous operations. If
-//! // additional asynchronous backends are implemented in the future, you could
-//! // select one of them by replacing reqwest() with the appropriate backend name.
-//! let mut client = cb.reqwest().blocking().build().unwrap();
+//! // Choose the `Ureq` backend.
+//! let mut client = cb.ureq().build().unwrap();
 //! 
 //! # #[cfg(norun)]
 //! let result = client.send();

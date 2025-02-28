@@ -48,6 +48,8 @@ pub mod traits;
 /// Convenient bundle of traits necessary for building API clients.
 /// 
 /// ```
+/// // This will import all of the traits and structs you need to get started
+/// // building and sending a payload.
 /// use lemon_bugsnag_rs::common::bundle::*;
 ///
 /// // You can also choose to individually import the items found in the
