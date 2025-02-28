@@ -4,7 +4,7 @@ use serde::Serialize;
 /// error-reporting API payload. Information about effected user.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::user::User;
+/// use lemon_bugsnag_rs::error::payload::events::User;
 /// 
 /// let user = User {
 ///     id: "1".to_string().into(),
@@ -28,7 +28,7 @@ impl User {
     /// Retrieve a [UserBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::user::User;
+    /// use lemon_bugsnag_rs::error::payload::events::User;
     /// 
     /// let mut ub = User::builder();
     /// ```
@@ -46,7 +46,7 @@ impl User {
 /// Builder used to generate a [User] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::user::User;
+/// use lemon_bugsnag_rs::error::payload::events::User;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // UserBuilder struct manually.
@@ -65,7 +65,7 @@ impl UserBuilder {
     /// Set the id field of the User struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::user::User;
+    /// use lemon_bugsnag_rs::error::payload::events::User;
     /// 
     /// let mut tb = User::builder();
     /// 
@@ -84,7 +84,7 @@ impl UserBuilder {
     /// Set the name field of the User struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::user::User;
+    /// use lemon_bugsnag_rs::error::payload::events::User;
     /// 
     /// let mut tb = User::builder();
     /// 
@@ -103,7 +103,7 @@ impl UserBuilder {
     /// Set the email field of the User struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::user::User;
+    /// use lemon_bugsnag_rs::error::payload::events::User;
     /// 
     /// let mut tb = User::builder();
     /// 
@@ -123,7 +123,7 @@ impl UserBuilder {
     /// builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::user::User;
+    /// use lemon_bugsnag_rs::error::payload::events::User;
     /// 
     /// let mut ub = User::builder();
     ///
@@ -144,7 +144,7 @@ mod test {
     #[cfg(feature = "optional-builders")]
     #[test]
     pub fn test_error_payload_events_user_builder() {
-        use crate::error::payload::events::user::User;
+        use crate::error::payload::events::User;
 
         let test_user = User {
             id: "1".to_string().into(),

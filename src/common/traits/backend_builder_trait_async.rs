@@ -63,13 +63,13 @@ where
     /// 
     /// use lemon_bugsnag_rs::common::error::ErrorStack;
     /// # #[cfg(norun)]
-    /// use lemon_bugsnag_rs::session::payload::{Payload, App, notifier::Notifier};
-    /// # use lemon_bugsnag_rs::session::payload::{App, notifier::Notifier};
+    /// use lemon_bugsnag_rs::session::payload::{Payload, App, notifier::Notifier, device::Device};
+    /// # use lemon_bugsnag_rs::session::payload::{App, notifier::Notifier, device::Device};
     /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
     /// use ureq::{AgentBuilder, Response};
     /// 
     /// # use lemon_bugsnag_rs::session::payload::{
-    /// #     device::Device,
+    /// #     
     /// #     sessions::Session,
     /// #     session_counts::session_count::SessionCount
     /// # };

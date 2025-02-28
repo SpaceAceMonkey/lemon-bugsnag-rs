@@ -352,13 +352,13 @@ mod test {
                         , RuntimeType
                         , Severity
                     }
-                    , exception::Exception
-                    , stack_trace::StackTrace
-                    , stack_trace_code::StackTraceCode
+                    , Exception
+                    , StackTrace
+                    , StackTraceCode
+                    , Event
                 }
-                , notifier::dependency::Dependency
-                , Event
-                , Notifier as ErrorNotifier
+                , notifier::Dependency
+                , notifier::Notifier as ErrorNotifier
             }
         };
         #[cfg(feature = "optional-builders")]

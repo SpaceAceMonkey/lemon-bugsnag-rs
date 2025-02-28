@@ -11,8 +11,8 @@ pub use app::{App, AppBuilder};
 /// 
 /// ```
 /// use lemon_bugsnag_rs::session::payload::device::{
-///   device::{Device, DeviceBuilder}, 
-///   runtime_version::{RuntimeVersion, RuntimeVersionBuilder}
+///   Device, DeviceBuilder, 
+///   RuntimeVersion, RuntimeVersionBuilder
 /// };
 /// ```
 pub mod device;

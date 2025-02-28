@@ -9,7 +9,7 @@ use crate::common::builder::error::BuilderError;
 /// experiencing the error
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::session::Session;
+/// use lemon_bugsnag_rs::error::payload::events::Session;
 /// use chrono::Utc;
 /// 
 /// let timestamp = Utc::now();
@@ -42,7 +42,7 @@ impl Session {
     /// Retrieve a [SessionBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::session::Session;
+    /// use lemon_bugsnag_rs::error::payload::events::Session;
     /// 
     /// let mut sb = Session::builder();
     /// ```
@@ -59,7 +59,7 @@ impl Session {
 /// Builder used to generate a [Session] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::session::Session;
+/// use lemon_bugsnag_rs::error::payload::events::Session;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // ExceptionBuilder struct manually.
@@ -86,7 +86,7 @@ impl SessionBuilder {
     /// Set the id field of the Session struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::session::Session;
+    /// use lemon_bugsnag_rs::error::payload::events::Session;
     /// let mut sb = Session::builder();
     /// 
     /// // Give the id a value.
@@ -104,7 +104,7 @@ impl SessionBuilder {
     /// Set the started_at field of the Session struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::session::Session;
+    /// use lemon_bugsnag_rs::error::payload::events::Session;
     /// use chrono::Utc;
     /// 
     /// let timestamp = Utc::now();
@@ -125,7 +125,7 @@ impl SessionBuilder {
     /// Set the handled field of the Session struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::session::Session;
+    /// use lemon_bugsnag_rs::error::payload::events::Session;
     /// let mut sb = Session::builder();
     /// 
     /// // Give the handled a value.
@@ -143,7 +143,7 @@ impl SessionBuilder {
     /// Set the unhandled field of the Session struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::session::Session;
+    /// use lemon_bugsnag_rs::error::payload::events::Session;
     /// let mut sb = Session::builder();
     /// 
     /// // Give the unhandled a value.
@@ -162,7 +162,7 @@ impl SessionBuilder {
     /// builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::session::Session;
+    /// use lemon_bugsnag_rs::error::payload::events::Session;
     /// use chrono::Utc;
     /// 
     /// let timestamp = Utc::now();

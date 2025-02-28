@@ -5,7 +5,7 @@ use serde::Serialize;
 /// and variants when the error occured.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::feature_flag::FeatureFlag;
+/// use lemon_bugsnag_rs::error::payload::events::FeatureFlag;
 /// 
 /// let feature_flag = FeatureFlag {
 ///     feature_flag: "Feature Flag Test".into(),

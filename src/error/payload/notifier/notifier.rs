@@ -10,7 +10,7 @@ use super::dependency::Dependency;
 /// bugsnag to track the error
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::notifier::notifier::Notifier;
+/// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
 /// 
 /// let notifier = Notifier::default();
 /// ```
@@ -33,7 +33,7 @@ impl Notifier {
     /// Retrieve a [NotifierBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::notifier::Notifier;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
     /// 
     /// let dnb = Notifier::builder();
     /// ```
@@ -45,7 +45,7 @@ impl Notifier {
 /// Builder used to generate a [Notifier] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::notifier::notifier::Notifier;
+/// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // DependencyBuilder struct manually.
@@ -70,7 +70,7 @@ impl NotifierBuilder {
     /// Set the name field of the Notifier struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::notifier::Notifier;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
     /// 
     /// let mut nb = Notifier::builder();
     /// 
@@ -89,7 +89,7 @@ impl NotifierBuilder {
     /// Set the version field of the Notifier struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::notifier::Notifier;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
     /// 
     /// let mut nb = Notifier::builder();
     /// 
@@ -108,7 +108,7 @@ impl NotifierBuilder {
     /// Set the url field of the Notifier struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::notifier::Notifier;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
     /// 
     /// let mut nb = Notifier::builder();
     /// 
@@ -204,7 +204,7 @@ impl NotifierBuilder {
 mod tests {
     #[cfg(feature = "optional-builders")]
     mod error_notifier {
-        use crate::error::payload::{notifier::dependency::Dependency, Notifier};
+        use crate::error::payload::{notifier::Dependency, notifier::Notifier};
     
         use crate::test::test_error_utility::get_error_client_builder;
     

@@ -2,7 +2,7 @@ use std::path::Path;
 
 use backtrace::{Symbol, SymbolName};
 use serde::Serialize;
-use super::stack_trace_code::StackTraceCode;
+use super::StackTraceCode;
 
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
@@ -11,7 +11,7 @@ use crate::common::builder::error::BuilderError;
 /// from a stack trace.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+/// use lemon_bugsnag_rs::error::payload::events::StackTrace;
 /// 
 /// let stack_trace = StackTrace {
 ///     file: "/path/to/a/file".to_string(),
@@ -77,7 +77,7 @@ impl StackTrace {
     /// a [StackTrace] struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// ```
@@ -107,7 +107,7 @@ impl StackTrace {
     /// vector of [StackTrace]s.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let frames = StackTrace::grab();
     /// ```
@@ -163,7 +163,7 @@ impl From<&Symbol> for StackTrace {
 /// 
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+/// use lemon_bugsnag_rs::error::payload::events::StackTrace;
 /// 
 /// let mut sb = StackTrace::builder();
 /// sb.set_file("/path/to/source/file.rs")
@@ -195,7 +195,7 @@ impl StackTraceBuilder {
     /// this stack frame.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_file("/path/to/source/file.ext");
@@ -210,7 +210,7 @@ impl StackTraceBuilder {
     /// this stack frame.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_line_number(42);
@@ -225,7 +225,7 @@ impl StackTraceBuilder {
     /// code related to this stack frame.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_column_number(24);
@@ -241,7 +241,7 @@ impl StackTraceBuilder {
     /// to this stack frame lives.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_method("troublesome_function()");
@@ -257,7 +257,7 @@ impl StackTraceBuilder {
     /// is part of your own code or project.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_in_project(true);
@@ -273,8 +273,8 @@ impl StackTraceBuilder {
     /// [line](StackTrace::line_number) from which this stack trace originates.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
     /// 
     /// let mut sb = StackTrace::builder();
     /// 
@@ -297,7 +297,7 @@ impl StackTraceBuilder {
     /// frame.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_frame_address("0x4FACB426CCCCD008");
@@ -315,7 +315,7 @@ impl StackTraceBuilder {
     /// Set the [load address](StackTrace::load_address) of this stack frame.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_load_address("0x0000000200000002");
@@ -334,7 +334,7 @@ impl StackTraceBuilder {
     /// frame stored in the link register?
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_is_lr(true);
@@ -352,7 +352,7 @@ impl StackTraceBuilder {
     /// frame stored in the program counter?
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_is_pc(true);
@@ -370,7 +370,7 @@ impl StackTraceBuilder {
     /// most closely related to this stack frame.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_symbol_address("0x20ABCD088664DBAA");
@@ -388,7 +388,7 @@ impl StackTraceBuilder {
     /// Set the [macho_file](StackTrace::macho_file).
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_macho_file("/path/to/the/mach-o/binary");
@@ -406,7 +406,7 @@ impl StackTraceBuilder {
     /// Set the [macho load address](StackTrace::macho_load_address).
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_macho_load_address("0x1010101010101010");
@@ -423,7 +423,7 @@ impl StackTraceBuilder {
     /// Set the [macho UUID](StackTrace::macho_uuid).
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_macho_uuid("019475bb-2e9d-7833-a173-627d847924e2");
@@ -441,7 +441,7 @@ impl StackTraceBuilder {
     /// Set the [macho_vm_address](StackTrace::macho_vm_address).
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_macho_vm_address("0x65426542ABCDDCBA");
@@ -460,7 +460,7 @@ impl StackTraceBuilder {
     /// executable or library this stack frame relates to.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_code_identifier("019475bd-ae55-7802-87d5-adbbafad9f06");
@@ -478,7 +478,7 @@ impl StackTraceBuilder {
     /// Use this builder to generate a [StackTrace] struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut sb = StackTrace::builder();
     /// sb.set_file("/path/to/relevant/file")
@@ -524,7 +524,7 @@ impl StackTraceBuilder {
 mod tests {
     #[cfg(feature = "convenience-intos")]
     mod test_convenience_intos {
-        use crate::error::payload::events::stack_trace::StackTrace;
+        use crate::error::payload::events::StackTrace;
 
         #[test]
         fn test_stack_trace_into_vec_stack_trace() {
@@ -538,7 +538,7 @@ mod tests {
     #[cfg(feature = "optional-builders")]
     mod test_optional_builders {
         use std::collections::HashMap;
-        use crate::error::payload::events::{stack_trace::StackTrace, stack_trace_code::StackTraceCode};
+        use crate::error::payload::events::{StackTrace, StackTraceCode};
 
         #[test]
         pub fn test_stack_trace_builder() {

@@ -4,7 +4,7 @@ use serde::Serialize;
 /// Builder for creating [StackTraceCode] structs.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+/// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
 /// 
 /// let mut sb = StackTraceCode::builder();
 /// sb.add(2, "A line of code goes here.")
@@ -26,7 +26,7 @@ impl StackTraceCodeBuilder {
     /// Add an entry to the stack trace code context.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
     /// 
     /// let mut sb = StackTraceCode::builder();
     /// sb.add(262, "if true { /* Some code that caused a problem */ }");
@@ -45,7 +45,7 @@ impl StackTraceCodeBuilder {
     /// 
     /// ```
     /// use std::collections::HashMap;
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
     /// 
     /// let mut test_code_map: HashMap<usize, String> = HashMap::new();
     /// test_code_map.insert(1, "A line of code from near the site of the problem.".into());
@@ -63,7 +63,7 @@ impl StackTraceCodeBuilder {
     /// Remove a line from the stack trace code context.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
     /// 
     /// let mut sb = StackTraceCode::builder();
     /// sb.add(2, "This line stays.")
@@ -84,7 +84,7 @@ impl StackTraceCodeBuilder {
     /// Retrieve a line of code previously pushed onto the context stack.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
     /// 
     /// let mut sb = StackTraceCode::builder();
     /// sb.add(2, "Nothing to see, here.")
@@ -104,7 +104,7 @@ impl StackTraceCodeBuilder {
     /// Retrieves the current map of line_number:code pairs.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
     /// 
     /// let mut sb = StackTraceCode::builder();
     /// sb.add(2, "A line of code goes here.")
@@ -120,7 +120,7 @@ impl StackTraceCodeBuilder {
     /// Creates a [StackTraceCode] struct from the builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
     /// 
     /// let mut sb = StackTraceCode::builder();
     /// sb.add(2, "A line of code goes here.")
@@ -141,7 +141,7 @@ impl StackTraceCodeBuilder {
 /// 
 /// ```
 /// use std::collections::HashMap;
-/// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+/// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
 /// 
 /// let stack_trace_code = StackTraceCode {
 ///     code: HashMap::new()
@@ -162,7 +162,7 @@ impl StackTraceCode {
     /// building a [StackTraceCode] struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace_code::StackTraceCode;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTraceCode;
     /// 
     /// let mut sb = StackTraceCode::builder();
     /// ```
@@ -198,7 +198,7 @@ where
 #[cfg(test)]
 mod tests {
     mod error_payload {
-        use crate::error::payload::events::stack_trace_code::StackTraceCode;
+        use crate::error::payload::events::StackTraceCode;
 
         #[test]
         pub fn test_stack_trace_code_builder() {

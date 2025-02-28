@@ -1,11 +1,11 @@
 use serde::Serialize;
 
-use super::runtime_version::RuntimeVersion;
+use super::RuntimeVersion;
 
 /// Defines the struture of the device key in the error payload.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::device::Device;
+/// use lemon_bugsnag_rs::error::payload::events::Device;
 /// 
 /// let device = Device::default();
 /// ```
@@ -58,7 +58,7 @@ impl Device {
     /// Returns a builder used to create [Device]s.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -76,7 +76,7 @@ impl Device {
 /// Builder used to generate [Device] structs.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::device::Device;
+/// use lemon_bugsnag_rs::error::payload::events::Device;
 /// 
 /// let mut db = Device::builder();
 /// let device = db.set_hostname("mysite.dev")
@@ -97,7 +97,7 @@ impl DeviceBuilder {
     /// Set the [hostname](Device::hostname) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -118,7 +118,7 @@ impl DeviceBuilder {
     /// Set the [id](Device::id) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -139,7 +139,7 @@ impl DeviceBuilder {
     /// Set the [manufacturer](Device::manufacturer) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -162,7 +162,7 @@ impl DeviceBuilder {
     /// Set the [model](Device::model) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -183,7 +183,7 @@ impl DeviceBuilder {
     /// Set the [model_number](Device::model_number) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -206,7 +206,7 @@ impl DeviceBuilder {
     /// Set the [os_name](Device::os_name) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -227,7 +227,7 @@ impl DeviceBuilder {
     /// Set the [os_version](Device::os_version) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -250,7 +250,7 @@ impl DeviceBuilder {
     /// Set the [free_memory](Device::free_memory) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -271,7 +271,7 @@ impl DeviceBuilder {
     /// Set the [total_memory](Device::total_memory) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -292,7 +292,7 @@ impl DeviceBuilder {
     /// Set the [free_disk](Device::free_disk) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -313,7 +313,7 @@ impl DeviceBuilder {
     /// Set the [browser_name](Device::browser_name) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -336,7 +336,7 @@ impl DeviceBuilder {
     /// Set the [browser_version](Device::browser_version) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -359,7 +359,7 @@ impl DeviceBuilder {
     /// Set the [jailbroken](Device::jailbroken) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -380,7 +380,7 @@ impl DeviceBuilder {
     /// Set the [orientation](Device::orientation) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -403,7 +403,7 @@ impl DeviceBuilder {
     /// Set the [time](Device::time) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -424,7 +424,7 @@ impl DeviceBuilder {
     /// Set the [cpu_abi](Device::cpu_abi) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -447,8 +447,8 @@ impl DeviceBuilder {
     /// Set the [runtime_versions](Device::runtime_versions) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
-    /// use lemon_bugsnag_rs::error::payload::events::runtime_version::RuntimeVersion;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::RuntimeVersion;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -475,7 +475,7 @@ impl DeviceBuilder {
     /// Set the [manufacturer](Device::manufacturer) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -498,7 +498,7 @@ impl DeviceBuilder {
     /// Set the [manufacturer](Device::manufacturer) of the device.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::device::Device;
+    /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// 
     /// let mut builder = Device::builder();
     /// 
@@ -517,8 +517,8 @@ mod test {
     #[cfg(feature = "optional-builders")]
     #[test]
     pub fn test_error_payload_events_device_builder() {
-        use crate::error::payload::events::device::Device;
-        use crate::error::payload::events::runtime_version::RuntimeVersion;
+        use crate::error::payload::events::Device;
+        use crate::error::payload::events::RuntimeVersion;
 
         let runtime_version = RuntimeVersion {
             android_api_level: "android_api_level".to_string().into(),

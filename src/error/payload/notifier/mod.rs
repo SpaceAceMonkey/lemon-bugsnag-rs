@@ -1,5 +1,5 @@
-/// Contains [crate::error::payload::notifier::dependency::Dependency]
-/// and [crate::error::payload::notifier::dependency::DependencyBuilder],
+/// Contains [crate::error::payload::notifier::Dependency]
+/// and [crate::error::payload::notifier::DependencyBuilder],
 /// which are used for building the error payload.
 /// 
 /// ```
@@ -9,8 +9,9 @@
 /// };
 /// ```
 pub mod dependency;
-/// Contains [crate::error::payload::notifier::notifier::Notifier] and 
-/// [crate::error::payload::notifier::notifier::NotifierBuilder], which 
+pub use dependency::{Dependency, DependencyBuilder};
+/// Contains [crate::error::payload::notifier::Notifier] and 
+/// [crate::error::payload::notifier::NotifierBuilder], which 
 /// are used for building the error payload.
 /// 
 /// ```
@@ -20,3 +21,4 @@ pub mod dependency;
 /// };
 /// ```
 pub mod notifier;
+pub use notifier::{Notifier, NotifierBuilder};

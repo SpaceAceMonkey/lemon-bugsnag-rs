@@ -12,7 +12,7 @@ use super::enums::BreadcrumbType;
 /// ```
 /// use std::collections::HashMap;
 /// use lemon_bugsnag_rs::error::payload::events::{
-///     breadcrumb::Breadcrumb,
+///     Breadcrumb,
 ///     enums::BreadcrumbType
 /// };
 /// 
@@ -139,7 +139,7 @@ impl BreadcrumbBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
-    ///     breadcrumb::Breadcrumb,
+    ///     Breadcrumb,
     ///     enums::BreadcrumbType
     /// };
     /// 
@@ -192,7 +192,7 @@ impl BreadcrumbBuilder {
     /// ```
     /// use std::collections::HashMap;
     /// use lemon_bugsnag_rs::error::payload::events::{
-    ///     breadcrumb::Breadcrumb
+    ///     Breadcrumb
     ///     , enums::BreadcrumbType
     /// };
     /// 

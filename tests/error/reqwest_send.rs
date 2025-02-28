@@ -6,7 +6,7 @@ mod reqwest_error_send_sync {
         common::{builder::client_builder::ClientBuilder, traits::{
             backend_builder_trait_sync::BackendBuilderTraitSync, client_trait_sync::ClientTraitSync, decider_trait_sync::DeciderTraitSync
         }},
-        error::payload::events::session::Session,
+        error::payload::events::Session,
     };
 
     use crate::utility::{extract_event_at_index, get_error_client_builder};

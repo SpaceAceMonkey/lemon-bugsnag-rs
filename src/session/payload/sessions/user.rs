@@ -3,7 +3,7 @@ use serde::Serialize;
 /// A struct which contains [User] data that can be attached to a session.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::session::payload::sessions::user::User;
+/// use lemon_bugsnag_rs::session::payload::sessions::User;
 /// 
 /// let user = User {
 ///     id: Some("a_user_id".to_string())
@@ -28,7 +28,7 @@ impl User {
     /// structs.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::sessions::user::User;
+    /// use lemon_bugsnag_rs::session::payload::sessions::User;
     /// 
     /// let mut ub = User::builder();
     /// ```
@@ -46,7 +46,7 @@ impl User {
 /// A builder struct used to configure and build [User] structs.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::session::payload::sessions::user::User;
+/// use lemon_bugsnag_rs::session::payload::sessions::User;
 /// 
 /// let mut ub = User::builder();
 /// 
@@ -68,7 +68,7 @@ impl UserBuilder {
     /// Set a value to identify the user.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::sessions::user::User;
+    /// use lemon_bugsnag_rs::session::payload::sessions::User;
     ///
     /// let mut ub = User::builder();
     ///
@@ -83,7 +83,7 @@ impl UserBuilder {
     /// Set the user's name.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::sessions::user::User;
+    /// use lemon_bugsnag_rs::session::payload::sessions::User;
     ///
     /// let mut ub = User::builder();
     ///
@@ -98,7 +98,7 @@ impl UserBuilder {
     /// Set the user's email address.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::sessions::user::User;
+    /// use lemon_bugsnag_rs::session::payload::sessions::User;
     ///
     /// let mut ub = User::builder();
     ///
@@ -113,7 +113,7 @@ impl UserBuilder {
     /// Build and return a [User] struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::session::payload::sessions::user::User;
+    /// use lemon_bugsnag_rs::session::payload::sessions::User;
     ///
     /// let mut ub = User::builder();
     /// 

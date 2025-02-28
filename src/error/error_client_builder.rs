@@ -5,9 +5,10 @@ use ureq::AgentBuilder;
 use crate::common::builder::client_builder::ClientBuilderInternal;
 use super::payload::events::App;
 use super::payload::events::enums::Severity;
-use super::payload::events::exception::Exception;
-use super::payload::events::stack_trace::StackTrace;
-use super::payload::{Event, Notifier};
+use super::payload::events::Exception;
+use super::payload::events::StackTrace;
+use super::payload::events::Event;
+use super::payload::notifier::Notifier;
 
 #[cfg(feature = "reqwest")]
 use super::reqwest::builder::decider::ReqwestErrorDecider;
@@ -18,7 +19,7 @@ use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 /// 
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-/// use lemon_bugsnag_rs::error::payload::Notifier;
+/// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
 /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
 /// 
 /// // Obtain an ErrorClientBuilder
@@ -92,7 +93,7 @@ impl ErrorClientBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// use lemon_bugsnag_rs::error::payload::Notifier;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
     /// 
     /// let notifier: Notifier = Notifier {
     ///     name: "Notifier name".to_string()
@@ -135,7 +136,7 @@ impl ErrorClientBuilder {
     /// 
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// use lemon_bugsnag_rs::error::payload::Event;
+    /// use lemon_bugsnag_rs::error::payload::events::Event;
     /// 
     /// let events = vec![
     ///     Event::default()   // Configuration of Events omitted for brevity.

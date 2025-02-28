@@ -9,7 +9,7 @@ use crate::common::builder::error::BuilderError;
 /// additional notifiers can be specified
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::notifier::dependency::Dependency;
+/// use lemon_bugsnag_rs::error::payload::notifier::Dependency;
 /// 
 /// let dependency = Dependency::default();
 /// ```
@@ -29,7 +29,7 @@ impl Dependency {
     /// Retrieve a [DependencyBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::dependency::Dependency;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Dependency;
     /// 
     /// let db = Dependency::builder();
     /// ```
@@ -57,7 +57,7 @@ impl Into<Option<Vec<Dependency>>> for Dependency {
 /// Builder used to generate a [Dependency] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::notifier::dependency::Dependency;
+/// use lemon_bugsnag_rs::error::payload::notifier::Dependency;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // DependencyBuilder struct manually.
@@ -83,7 +83,7 @@ impl DependencyBuilder {
     /// Set the name field of the Dependency struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::dependency::Dependency;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Dependency;
     /// 
     /// let mut db = Dependency::builder();
     /// 
@@ -102,7 +102,7 @@ impl DependencyBuilder {
     /// Set the version field of the Dependency struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::dependency::Dependency;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Dependency;
     /// 
     /// let mut db = Dependency::builder();
     /// 
@@ -121,7 +121,7 @@ impl DependencyBuilder {
     /// Set the url field of the Dependency struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::dependency::Dependency;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Dependency;
     /// 
     /// let mut db = Dependency::builder();
     /// 
@@ -141,7 +141,7 @@ impl DependencyBuilder {
     /// builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::notifier::dependency::Dependency;
+    /// use lemon_bugsnag_rs::error::payload::notifier::Dependency;
     /// 
     /// let mut db = Dependency::builder();
     ///
@@ -182,7 +182,7 @@ impl DependencyBuilder {
 #[cfg(feature = "optional-builders")]
 #[cfg(test)]
 mod tests {
-    use crate::error::payload::notifier::dependency::Dependency;
+    use crate::error::payload::notifier::Dependency;
 
     #[test]
     pub fn test_dependency_builder() {

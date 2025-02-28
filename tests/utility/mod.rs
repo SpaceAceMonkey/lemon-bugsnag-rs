@@ -21,16 +21,16 @@ use lemon_bugsnag_rs::error::{
     payload::{
         events::{
             App as EventsApp,
-            breadcrumb::Breadcrumb,
+            Breadcrumb,
             enums::{
                 BreadcrumbType, RuntimeType, Severity,
             },
-            exception::Exception,
-            stack_trace::StackTrace,
-            stack_trace_code::StackTraceCode,
+            Exception,
+            StackTrace,
+            StackTraceCode,
         },
-        notifier::dependency::Dependency,
-        Event, Notifier as ErrorNotifier,
+        notifier::Dependency,
+        events::Event, notifier::Notifier as ErrorNotifier,
     },
 };
 
@@ -284,7 +284,7 @@ pub fn get_session_client_builder() -> SessionClientBuilder {
 
 #[cfg(feature = "optional-builders")]
 #[cfg(feature = "error-client")]
-use lemon_bugsnag_rs::error::payload::events::event::EventBuilder;
+use lemon_bugsnag_rs::error::payload::events::EventBuilder;
 #[cfg(all(feature = "error-client", feature = "optional-builders"))]
 #[allow(dead_code)]
 pub fn get_event_builder() -> EventBuilder {

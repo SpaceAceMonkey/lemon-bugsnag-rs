@@ -1,13 +1,13 @@
 use serde::Serialize;
 
-use super::{stack_trace::StackTrace, enums::RuntimeType};
+use super::{StackTrace, enums::RuntimeType};
 
 /// Struct corresponding to the `events -> threads` key in the BugSnag 
 /// error-reporting API payload. A list of background threads. Recommendeded
 /// field to be added for apps that heavily rely on threading
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::thread::Thread;
+/// use lemon_bugsnag_rs::error::payload::events::Thread;
 /// 
 /// let thread = Thread::default();
 /// ```
@@ -37,7 +37,7 @@ impl Thread {
     /// Retrieve a [ThreadBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::thread::Thread;
+    /// use lemon_bugsnag_rs::error::payload::events::Thread;
     /// 
     /// let tb = Thread::builder();
     /// ```
@@ -65,7 +65,7 @@ impl Into<Option<Vec<Thread>>> for Thread {
 /// Builder used to generate a [Thread] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::thread::Thread;
+/// use lemon_bugsnag_rs::error::payload::events::Thread;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // ThreadBuilder struct manually.
@@ -85,7 +85,7 @@ impl ThreadBuilder {
         /// Set the id field of the Thread struct.
         /// 
         /// ```
-        /// use lemon_bugsnag_rs::error::payload::events::thread::Thread;
+        /// use lemon_bugsnag_rs::error::payload::events::Thread;
         /// 
         /// let mut tb = Thread::builder();
         /// 
@@ -104,7 +104,7 @@ impl ThreadBuilder {
     /// Set the name field of the Thread struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::thread::Thread;
+    /// use lemon_bugsnag_rs::error::payload::events::Thread;
     /// 
     /// let mut tb = Thread::builder();
     /// 
@@ -126,7 +126,7 @@ impl ThreadBuilder {
     /// Set the error_reporting_thread field of the Thread struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::thread::Thread;
+    /// use lemon_bugsnag_rs::error::payload::events::Thread;
     /// 
     /// let mut tb = Thread::builder();
     /// 
@@ -152,7 +152,7 @@ impl ThreadBuilder {
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     thread::Thread,
-    ///     stack_trace::StackTrace
+    ///     StackTrace
     /// };
     /// 
     /// let mut tb = Thread::builder();
@@ -181,7 +181,7 @@ impl ThreadBuilder {
     /// Set the state field of the Thread struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::thread::Thread;
+    /// use lemon_bugsnag_rs::error::payload::events::Thread;
     /// 
     /// let mut tb = Thread::builder();
     /// 
@@ -231,7 +231,7 @@ impl ThreadBuilder {
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     thread::Thread,
-    ///     stack_trace::StackTrace,
+    ///     StackTrace,
     ///     enums::RuntimeType
     /// };
     /// 
@@ -259,8 +259,8 @@ mod test {
     #[test]
     pub fn test_error_payload_events_thread_builder() {
         use crate::error::payload::events::{
-            stack_trace::StackTrace
-            , stack_trace_code::StackTraceCode
+            StackTrace
+            , StackTraceCode
         };
         use crate::error::payload::events::enums::RuntimeType;
         use super::Thread;

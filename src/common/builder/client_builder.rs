@@ -120,7 +120,7 @@ impl ClientBuilder {
 ///  * Create an error client builder and do some basic configuration on it.
 ///  */
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-/// use lemon_bugsnag_rs::error::payload::Notifier;
+/// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
 ///
 /// // Create an ErrorClientBuilder with default configuration.
 /// let mut builder = ClientBuilder::error();
@@ -540,9 +540,8 @@ mod test {
         use crate::error::{
             error_client_builder::ErrorClientBuilder,
             payload::{
-                events::{exception::Exception, stack_trace::StackTrace}
-                , Event
-                , Notifier
+                events::{Exception, StackTrace, Event}
+                , notifier::Notifier
             },
         };
 

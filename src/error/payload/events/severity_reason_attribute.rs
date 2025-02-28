@@ -4,7 +4,7 @@ use serde::Serialize;
 /// the BugSnag error-reporting API payload
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::SeverityReasonAttribute;
+/// use lemon_bugsnag_rs::error::payload::events::SeverityReasonAttribute;
 /// 
 /// let severity_reason_attribute = SeverityReasonAttribute {
 ///     error_type: None,
@@ -44,7 +44,7 @@ impl SeverityReasonAttribute {
     /// Retrieve a [SeverityReasonAttributeBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+    /// use lemon_bugsnag_rs::error::payload::events::
     ///     SeverityReasonAttribute;
     /// 
     /// let mut sba = SeverityReasonAttribute::builder();
@@ -67,7 +67,7 @@ impl SeverityReasonAttribute {
 /// Builder used to generate a [SeverityReasonAttribute] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+/// use lemon_bugsnag_rs::error::payload::events::
 ///     SeverityReasonAttribute;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
@@ -87,7 +87,7 @@ impl SeverityReasonAttributeBuilder {
     /// Set the error_type field of the SeverityReasonAttribute struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+    /// use lemon_bugsnag_rs::error::payload::events::
     ///     SeverityReasonAttribute;
     /// 
     /// let mut sb = SeverityReasonAttribute::builder();
@@ -111,7 +111,7 @@ impl SeverityReasonAttributeBuilder {
     /// Set the level field of the SeverityReasonAttribute struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+    /// use lemon_bugsnag_rs::error::payload::events::
     ///     SeverityReasonAttribute;
     /// 
     /// let mut sb = SeverityReasonAttribute::builder();
@@ -135,7 +135,7 @@ impl SeverityReasonAttributeBuilder {
     /// Set the signal_type field of the SeverityReasonAttribute struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+    /// use lemon_bugsnag_rs::error::payload::events::
     ///     SeverityReasonAttribute;
     /// 
     /// let mut sb = SeverityReasonAttribute::builder();
@@ -159,7 +159,7 @@ impl SeverityReasonAttributeBuilder {
     /// Set the violation_type field of the SeverityReasonAttribute struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+    /// use lemon_bugsnag_rs::error::payload::events::
     ///     SeverityReasonAttribute;
     /// 
     /// let mut sb = SeverityReasonAttribute::builder();
@@ -183,7 +183,7 @@ impl SeverityReasonAttributeBuilder {
     /// Set the error_class field of the SeverityReasonAttribute struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+    /// use lemon_bugsnag_rs::error::payload::events::
     ///     SeverityReasonAttribute;
     /// 
     /// let mut sb = SeverityReasonAttribute::builder();
@@ -207,7 +207,7 @@ impl SeverityReasonAttributeBuilder {
     /// Set the framework field of the SeverityReasonAttribute struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+    /// use lemon_bugsnag_rs::error::payload::events::
     ///     SeverityReasonAttribute;
     /// 
     /// let mut sb = SeverityReasonAttribute::builder();
@@ -231,7 +231,7 @@ impl SeverityReasonAttributeBuilder {
     /// Set the exception_class field of the SeverityReasonAttribute struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::severity_reason_attribute::
+    /// use lemon_bugsnag_rs::error::payload::events::
     ///     SeverityReasonAttribute;
     /// 
     /// let mut sb = SeverityReasonAttribute::builder();
@@ -256,8 +256,7 @@ impl SeverityReasonAttributeBuilder {
     /// using the builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::
-    ///     severity_reason_attribute::SeverityReasonAttribute;
+    /// use lemon_bugsnag_rs::error::payload::events::SeverityReasonAttribute;
     /// 
     /// let mut sb = SeverityReasonAttribute::builder();
 
@@ -282,7 +281,7 @@ mod test {
     #[cfg(feature = "optional-builders")]
     #[test]
     pub fn test_error_payload_events_severity_reason_attribute_builder() {
-        use crate::error::payload::events::severity_reason_attribute::SeverityReasonAttribute;
+        use crate::error::payload::events::SeverityReasonAttribute;
 
         let test_severity_reason_attribute = SeverityReasonAttribute {
             error_class: "Car".to_string().into(),

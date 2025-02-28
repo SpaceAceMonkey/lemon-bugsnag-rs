@@ -11,7 +11,7 @@ use crate::{
         traits::backend_builder_trait_async::BackendBuilderTraitAsync,
     },
     error::{
-        payload::{Event, Notifier, Payload},
+        payload::{events::Event, notifier::Notifier, Payload},
         reqwest::client::non_blocking::ReqwestErrorAsync,
     },
 };

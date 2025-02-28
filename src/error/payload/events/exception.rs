@@ -3,13 +3,13 @@ use serde::Serialize;
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
 
-use super::{enums::RuntimeType, stack_trace::StackTrace};
+use super::{enums::RuntimeType, StackTrace};
 
 /// Struct corresponding to the `events -> exceptions` key in the BugSnag
 /// error-reporting API payload.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
+/// use lemon_bugsnag_rs::error::payload::events::Exception;
 /// 
 /// let exception = Exception::default();
 /// ```
@@ -34,7 +34,7 @@ impl Exception {
     /// Retrieve an [ExceptionBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
+    /// use lemon_bugsnag_rs::error::payload::events::Exception;
     /// 
     /// let mut eb = Exception::builder();
     /// ```
@@ -62,7 +62,7 @@ impl Into<Option<Vec<Exception>>> for Exception {
 /// Builder used to generate an [Exception] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
+/// use lemon_bugsnag_rs::error::payload::events::Exception;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // ExceptionBuilder struct manually.
@@ -83,7 +83,7 @@ impl ExceptionBuilder {
     /// Set the error_class field of the Exception struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
+    /// use lemon_bugsnag_rs::error::payload::events::Exception;
     /// 
     /// let mut eb = Exception::builder();
     /// 
@@ -102,7 +102,7 @@ impl ExceptionBuilder {
     /// Set the message field of the Exception struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
+    /// use lemon_bugsnag_rs::error::payload::events::Exception;
     /// 
     /// let mut eb = Exception::builder();
     /// 
@@ -121,8 +121,8 @@ impl ExceptionBuilder {
     /// Set the stack_trace field of the Exception struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::Exception;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut eb = Exception::builder();
     /// let stack_trace = StackTrace::default();
@@ -146,8 +146,8 @@ impl ExceptionBuilder {
     /// StackTraces.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::Exception;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut eb = Exception::builder();
     /// let stack_trace = StackTrace::default();
@@ -186,7 +186,7 @@ impl ExceptionBuilder {
     /// Set the runtime_type field of the Exception struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
+    /// use lemon_bugsnag_rs::error::payload::events::Exception;
     /// use lemon_bugsnag_rs::error::payload::events::enums::RuntimeType;
     /// 
     /// let mut eb = Exception::builder();
@@ -207,9 +207,9 @@ impl ExceptionBuilder {
     /// builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::exception::Exception;
+    /// use lemon_bugsnag_rs::error::payload::events::Exception;
     /// use lemon_bugsnag_rs::error::payload::events::enums::RuntimeType;
-    /// use lemon_bugsnag_rs::error::payload::events::stack_trace::StackTrace;
+    /// use lemon_bugsnag_rs::error::payload::events::StackTrace;
     /// 
     /// let mut eb = Exception::builder();
     /// let stack_trace = StackTrace::default();
@@ -250,7 +250,7 @@ impl ExceptionBuilder {
 mod test {
     #[cfg(feature = "convenience-intos")]
     mod test_convenience_intos {
-        use crate::error::payload::events::exception::Exception;
+        use crate::error::payload::events::Exception;
         
         #[test]
         pub fn test_exception_into_vec_exception() {
@@ -270,7 +270,7 @@ mod test {
     #[cfg(feature = "optional-builders")]
     mod test_optional_builders {
         use std::collections::HashMap;
-        use crate::error::payload::events::{enums::RuntimeType, exception::Exception, stack_trace::StackTrace, stack_trace_code::StackTraceCode};
+        use crate::error::payload::events::{enums::RuntimeType, Exception, StackTrace, StackTraceCode};
 
         #[test]
         pub fn test_event_exceptions() {

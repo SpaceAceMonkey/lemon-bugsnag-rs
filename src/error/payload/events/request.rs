@@ -7,7 +7,7 @@ use serde::Serialize;
 /// experiencing the error
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::request::Request;
+/// use lemon_bugsnag_rs::error::payload::events::Request;
 /// 
 /// let request = Request::default();
 /// ```
@@ -32,7 +32,7 @@ impl Request {
     /// Retrieve an [RequestBuilder].
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::request::Request;
+    /// use lemon_bugsnag_rs::error::payload::events::Request;
     /// 
     /// let mut rb = Request::builder();
     /// ```
@@ -44,7 +44,7 @@ impl Request {
 /// Builder used to generate an [Request] struct.
 /// 
 /// ```
-/// use lemon_bugsnag_rs::error::payload::events::request::Request;
+/// use lemon_bugsnag_rs::error::payload::events::Request;
 /// 
 /// // Generally, you get the builder this way, rather than creating an
 /// // ExceptionBuilder struct manually.
@@ -63,7 +63,7 @@ impl RequestBuilder {
     /// Set the client_ip field of the Request struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::request::Request;
+    /// use lemon_bugsnag_rs::error::payload::events::Request;
     /// let mut rb = Request::builder();
     /// 
     /// // Give the client_ip a value.
@@ -84,7 +84,7 @@ impl RequestBuilder {
     /// Set the headers field of the Request struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::request::Request;
+    /// use lemon_bugsnag_rs::error::payload::events::Request;
     /// use std::collections::HashMap;
     /// let mut rb = Request::builder();
     ///
@@ -111,7 +111,7 @@ impl RequestBuilder {
     /// Set the http_method field of the Request struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::request::Request;
+    /// use lemon_bugsnag_rs::error::payload::events::Request;
     /// let mut rb = Request::builder();
     /// 
     /// // Give the http_method a value.
@@ -132,7 +132,7 @@ impl RequestBuilder {
     /// Set the url field of the Request struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::request::Request;
+    /// use lemon_bugsnag_rs::error::payload::events::Request;
     /// let mut rb = Request::builder();
     /// 
     /// // Give the url a value.
@@ -153,7 +153,7 @@ impl RequestBuilder {
     /// Set the referer field of the Request struct.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::request::Request;
+    /// use lemon_bugsnag_rs::error::payload::events::Request;
     /// let mut rb = Request::builder();
     /// 
     /// // Give the referer a value.
@@ -175,7 +175,7 @@ impl RequestBuilder {
     /// builder.
     /// 
     /// ```
-    /// use lemon_bugsnag_rs::error::payload::events::request::Request;
+    /// use lemon_bugsnag_rs::error::payload::events::Request;
     /// use std::collections::HashMap;
     /// 
     /// let test_headers: HashMap<String, String> = [(
@@ -204,7 +204,7 @@ mod test {
     #[test]
     pub fn test_error_payload_events_request_builder() {            
         use std::collections::HashMap;
-        use crate::error::payload::events::request::Request;
+        use crate::error::payload::events::Request;
     
         let test_headers: HashMap<String, String> = [(
             "Header-name".to_string(),
