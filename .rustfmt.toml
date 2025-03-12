@@ -1,0 +1,33 @@
+array_width = 60 # If any single element in the array exceeds max_with,
+                 # the array will not be formatted.
+attr_fn_like_width = 10
+brace_style = "SameLineWhere"
+chain_width = 60
+force_multiline_blocks = false
+format_code_in_doc_comments = false
+fn_call_width = 60
+fn_params_layout = "Tall"
+fn_single_line = false
+imports_indent = "Block"
+imports_layout = "Mixed"
+indent_style = "Block"
+max_width = 80
+reorer_impl_items = true
+reorder_imports = true
+reorder_modules = true
+short_array_element_width_threshold = 20
+single_line_if_else_max_width = 60
+single_line_let_else_max_width = 60
+space_after_colon = true
+space_before_colon = false
+spaces_around_ranges = false
+# Apparently, all struct variants will be wrapped if a single variant
+# exceeds this width. Is this intentional?
+struct_variant_width = 40
+struct_lit_single_line = true
+struct_lit_width = 40
+style_edition = "2021"
+tab_spaces = 4
+use_small_heuristics = "Default"
+wrap_comments = true
+

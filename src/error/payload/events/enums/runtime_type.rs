@@ -2,14 +2,14 @@ use std::fmt::{Display, Formatter, Result};
 
 use serde::Serialize;
 
-/// Struct corresponding to the `events -> exception -> runtime_type` key 
+/// Struct corresponding to the `events -> exception -> runtime_type` key
 /// in the BugSnag error-reporting API payload. Represents the runtime where
 /// the error originates from
-/// 
-/// 
+///
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::enums::RuntimeType;
-/// 
+///
 /// let runtime_type_variant = RuntimeType::NodeJs;
 ///
 /// match runtime_type_variant {
@@ -50,7 +50,7 @@ pub enum RuntimeType {
     /// Represents the ReactNativeJs Runtime Type
     ReactNativeJs,
     /// Represents the Ruby Runtime Type
-    Ruby
+    Ruby,
 }
 
 impl Display for RuntimeType {
@@ -62,9 +62,12 @@ impl Display for RuntimeType {
 }
 
 impl Serialize for RuntimeType {
-    fn serialize<S>(&self, serializer: S) -> std::prelude::v1::Result<S::Ok, S::Error>
+    fn serialize<S>(
+        &self,
+        serializer: S,
+    ) -> std::prelude::v1::Result<S::Ok, S::Error>
     where
-        S: serde::Serializer
+        S: serde::Serializer,
     {
         let output = format!("{:?}", self).to_lowercase();
         serializer.serialize_str(&output)
