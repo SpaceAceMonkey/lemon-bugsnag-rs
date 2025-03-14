@@ -23,5 +23,5 @@ pub enum ClientType {
     /// Reports to the BugSnag error-reporting Api.
     Error,
     /// Reports to the BugSnag sessions API.
-    Session
+    Session,
 }
