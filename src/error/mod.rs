@@ -25,10 +25,7 @@ pub mod payload;
 ///     client
 /// };
 /// ```
-#[cfg_attr(
-    docsrs,
-    doc(cfg(feature = "reqwest"))
-)]
+#[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
 #[cfg(feature = "reqwest")]
 pub mod reqwest;
 /// Contains builders and clients for the Ureq networking back-end.
@@ -41,9 +38,6 @@ pub mod reqwest;
 ///     client
 /// };
 /// ```
-#[cfg_attr(
-    docsrs,
-    doc(cfg(feature = "ureq"))
-)]
+#[cfg_attr(docsrs, doc(cfg(feature = "ureq")))]
 #[cfg(feature = "ureq")]
 pub mod ureq;

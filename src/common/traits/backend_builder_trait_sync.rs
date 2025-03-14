@@ -1,5 +1,5 @@
-use std::error::Error;
 use super::client_trait_sync::ClientTraitSync;
+use std::error::Error;
 
 /// Trait to be implemented by builders specific to various backend providers,
 /// such as Reqwest and Ureq. See
@@ -12,7 +12,7 @@ use super::client_trait_sync::ClientTraitSync;
 /// [ClientBuilderReqwestSessionSync](
 ///     crate::session::reqwest::builder::blocking::ClientBuilderReqwestSessionSync
 /// ).
-/// 
+///
 /// # Example
 /// ```
 /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
@@ -20,7 +20,7 @@ use super::client_trait_sync::ClientTraitSync;
 /// use lemon_bugsnag_rs::common::error::Error as NabBugsnagRsError;
 /// use lemon_bugsnag_rs::session::ureq::client::blocking::UreqSessionSync;
 /// use ureq::Error as UreqError;
-/// 
+///
 /// struct MySyncSessionClientBuilder {}
 /// struct MySyncSessionClient {}
 /// impl ClientTraitSync for MySyncSessionClient {
@@ -29,7 +29,7 @@ use super::client_trait_sync::ClientTraitSync;
 ///   // be ureq::Response;
 ///   type Response = ();
 ///   type Error = UreqError;
-/// 
+///
 ///   fn send(&mut self) -> Result<Self::Response, Self::Error> {
 ///     // In real code, this would be the successful response type
 ///     // returned by your back-end library, as specified when you
@@ -37,7 +37,7 @@ use super::client_trait_sync::ClientTraitSync;
 ///     Ok(())
 ///   }
 /// }
-/// 
+///
 /// impl BackendBuilderTraitSync<
 ///   MySyncSessionClient
 ///   , NabBugsnagRsError
@@ -52,7 +52,7 @@ use super::client_trait_sync::ClientTraitSync;
 pub trait BackendBuilderTraitSync<T, E>
 where
     E: Error,
-    T: ClientTraitSync
+    T: ClientTraitSync,
 {
     /// Returns T on success, E on error, where T is a fully configured and
     /// functional [ClientTraitSync]
@@ -62,14 +62,14 @@ where
     /// # Example
     /// ```
     /// // This example requires the optional-builders feature.
-    /// 
+    ///
     /// use lemon_bugsnag_rs::common::error::ErrorStack;
     /// # #[cfg(norun)]
     /// use lemon_bugsnag_rs::session::payload::{Payload, App, notifier::Notifier, device::Device};
     /// # use lemon_bugsnag_rs::session::payload::{App, notifier::Notifier, device::Device};
     /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
     /// use ureq::{AgentBuilder, Response};
-    /// 
+    ///
     /// # use lemon_bugsnag_rs::session::payload::{
     /// #     sessions::Session,
     /// #     session_counts::session_count::SessionCount
@@ -82,7 +82,7 @@ where
     /// #     pub sessions: Option<Vec<Session>>,
     /// #     pub session_counts: Option<Vec<SessionCount>>,
     /// # }
-    /// 
+    ///
     /// # use lemon_bugsnag_rs::common::error::Error;
     /// # use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
     /// # use ureq::Request;
@@ -92,7 +92,7 @@ where
     /// #     pub request: Request,
     /// #     pub (crate) payload: Payload        
     /// # }
-    /// # 
+    /// #
     /// impl ClientTraitSync for MyClient {
     /// #   #[cfg(norun)]
     ///     type Response = Response;
@@ -110,7 +110,7 @@ where
     /// #         Ok(())
     /// #     }
     /// }
-    /// 
+    ///
     /// impl BackendBuilderTraitSync<MyClient, ErrorStack> for MyClientBuilder {
     ///     fn build(self) -> Result<MyClient, ErrorStack> {
     ///       let request = AgentBuilder::new()
@@ -143,7 +143,7 @@ where
     ///     build() function might generate more than one type of error in a
     ///     single call, as shown in the example below. In other cases, this
     ///     crate's Error struct is generally the correct choice.
-    /// 
+    ///
     ///     let mut error_stack = ErrorStack::default();
     ///     let mut missing_fields: Vec<String> = Vec::new();
     ///     let mut conflicting_fields: Vec<String> = Vec::new();
@@ -166,7 +166,7 @@ where
     ///         .into(),
     ///     );
     ///     */
-    /// 
+    ///
     ///       Ok(MyClient {
     ///           url,
     ///           request,
@@ -174,14 +174,13 @@ where
     ///       })
     ///    }
     /// }
-    /// ``` 
-   fn build(self) -> Result<T, E>;
+    /// ```
+    fn build(self) -> Result<T, E>;
 }
 
 #[cfg(test)]
 mod test {
 
     #[test]
-    fn test_blah() {
-    }
+    fn test_blah() {}
 }

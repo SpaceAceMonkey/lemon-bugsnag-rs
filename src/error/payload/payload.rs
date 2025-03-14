@@ -8,11 +8,8 @@ pub(crate) struct Payload {
     pub api_key: Option<String>,
     pub payload_version: String,
     pub notifier: Notifier,
-    pub events: Vec<Event>
+    pub events: Vec<Event>,
 }
-
-
-
 
 #[cfg(test)]
 mod error_payload {
@@ -35,7 +32,7 @@ mod error_payload {
     #[test]
     pub fn api_key() {
         let mut client_builder = get_error_client_builder();
-        
+
         let test_api_key = "b2d4f6h8".to_string();
         client_builder.set_api_key(test_api_key.as_str());
 

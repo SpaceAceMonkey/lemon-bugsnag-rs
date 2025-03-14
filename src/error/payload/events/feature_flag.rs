@@ -1,12 +1,12 @@
 use serde::Serialize;
 
 /// Struct corresponding to the `events -> feature_flag` key in the BugSnag
-/// error-reporting API payload. Contains details about active feature flag 
+/// error-reporting API payload. Contains details about active feature flag
 /// and variants when the error occured.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::FeatureFlag;
-/// 
+///
 /// let feature_flag = FeatureFlag {
 ///     feature_flag: "Feature Flag Test".into(),
 ///     variant: Some("Feature Flag Variant Test".into())
@@ -18,7 +18,7 @@ pub struct FeatureFlag {
     /// Name of active feature flag when the error occured
     pub feature_flag: String,
     /// Name of active variant when the error occured
-    pub variant: Option<String>
+    pub variant: Option<String>,
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]

@@ -1,6 +1,6 @@
 /// Contains the [Session] and
 /// [SessionBuilder](crate::session::payload::sessions::SessionBuilder) structs.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::session::payload::sessions::session::{
 ///     Session,
@@ -11,7 +11,7 @@ pub mod session;
 pub use session::Session;
 /// Container the [User] and
 /// [UserBuilder](crate::session::payload::sessions::User) structs.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::session::payload::sessions::user::{
 ///     User,

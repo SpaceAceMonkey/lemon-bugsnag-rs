@@ -2,7 +2,7 @@
 
 //! The lemon-bugsnag-rs crate offers developers a low-friction way to interface
 //! with the BugSnag error-reporting and sessions APIs.
-//! 
+//!
 //! Goals:
 //! - Low friction and ease of use.
 //!     - This crate should offer little resistance to implementation for users
@@ -49,7 +49,7 @@
 //!     seemless as possible. The APIs for all variations of API, backend,
 //!     and blocking/non-blocking should differ only where absolutely
 //!     necessary.
-//! 
+//!
 //! Things that still need doing:
 //!     - Develop a style guide for ourselves and for contributers. Currently,
 //!     we have a mix of trailing commas, leading commas, lines that are too
@@ -62,13 +62,13 @@
 //!     `blocking()` and `non_blocking()` names. We need to either come up
 //!     with a third solution we like better, or consider standardizing
 //!     everything to use the blocking/non_blocking nomenclature.
-//! 
+//!
 //! # Examples
-//! 
+//!
 //! *The quickest starts.*
-//! 
+//!
 //! Error API, asynchronous client.
-//! 
+//!
 //! ```
 //! // The ClientBuilder is the basis for most operations in this library.
 //! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
@@ -85,13 +85,13 @@
 //! use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
 //! // Provides the `send()` function for asynchronous backend clients.
 //! use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
-//! 
+//!
 //! // To use the bundle rather than import each item separately:
 //! // use lemon_bugsnag_rs::common::bundle::*;
 //!
 //! // Start by retrieving a builder for BugSnag error-reporting API clients.
 //! let mut cb = ClientBuilder::error();
-//! 
+//!
 //! cb.configure(
 //!     "Your API key goes here",
 //!     // An arbitrary string declaring an error class for this payload.
@@ -108,13 +108,13 @@
 //!     // Release stage of application reporting the error.
 //!     "dev"
 //! );
-//! 
+//!
 //! // Choose the `Reqwest` backend, which is the only currently-implemented
 //! // networking backend that supports asynchronous operations. If additional
 //! // asynchronous backends are implemented in the future, you would select
 //! // one of them by replacing reqwest() with the appropriate backend name.
 //! let mut client = cb.reqwest().non_blocking().build().unwrap();
-//! 
+//!
 //! // Send your payload. This must be done from an async context, such as
 //! // an async function, or using `block_on()` or the equivalent from an
 //! // async runtime.
@@ -128,15 +128,15 @@
 //!     },
 //! }
 //! ```
-//! 
+//!
 //! Error API, synchronous Reqwest client.
-//! 
+//!
 //! ```
 //! use lemon_bugsnag_rs::common::bundle::*;
-//! 
+//!
 //! // Start by retrieving a builder for BugSnag error-reporting API clients.
 //! let mut cb = ClientBuilder::error();
-//! 
+//!
 //! cb.configure(
 //!     "Your API key goes here",
 //!     // An arbitrary string declaring an error class for this payload.
@@ -153,10 +153,10 @@
 //!     // Release stage of application reporting the error.
 //!     "dev"
 //! );
-//! 
+//!
 //! // Choose the `Reqwest` non-blocking backend.
 //! let mut client = cb.reqwest().blocking().build().unwrap();
-//! 
+//!
 //! // Send your payload.
 //! # #[cfg(norun)]
 //! tokio::runtime::Builder::new_current_thread()
@@ -176,15 +176,15 @@
 //!     }
 //! );
 //! ```
-//! 
+//!
 //! Sessions API, asynchronous client
-//! 
+//!
 //! ```
 //! use lemon_bugsnag_rs::common::bundle::*;
-//! 
+//!
 //! // Start by retrieving a builder for BugSnag error-reporting API clients.
 //! let mut cb = ClientBuilder::session();
-//! 
+//!
 //! cb.configure(
 //!     "Your API key goes here",
 //!     // A string to identify the source of the error report. For example,
@@ -196,7 +196,7 @@
 //!     "dev",
 //!     "Application version",
 //! );
-//! 
+//!
 //! // Choose the `Reqwest` backend, which supports asynchronous operations. If
 //! // additional asynchronous backends are implemented in the future, you could
 //! // select one of them by replacing reqwest() with the appropriate backend
@@ -212,19 +212,19 @@
 //!     },
 //! }
 //! ```
-//! 
+//!
 //! Sessions API, synchronous client using the
 //! [Ureq](crate::session::ureq::client::blocking) backend.
-//! 
+//!
 //! ```
 //! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 //! use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
 //! // Provides the `send()` function for synchronous backend clients.
 //! use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
-//! 
+//!
 //! // Start by retrieving a builder for BugSnag error-reporting API clients.
 //! let mut cb = ClientBuilder::session();
-//! 
+//!
 //! cb.configure(
 //!     "Your API key goes here",
 //!     // A string to identify the source of the error report. For example,
@@ -236,10 +236,10 @@
 //!     "dev",
 //!     "Application version",
 //! );
-//! 
+//!
 //! // Choose the `Ureq` backend.
 //! let mut client = cb.ureq().build().unwrap();
-//! 
+//!
 //! # #[cfg(norun)]
 //! let result = client.send();
 //! # #[cfg(norun)]
@@ -264,9 +264,9 @@
 /// use lemon_bugsnag_rs::common::{
 ///     builder,
 ///     client,
-/// #    // // Cobbler is relevant for development within the crate, however 
+/// #    // // Cobbler is relevant for development within the crate, however
 /// #    // // users of the library do not need to directly use cobbler.
-/// #    // cobbler, 
+/// #    // cobbler,
 ///     error,
 ///     traits
 /// };
@@ -276,7 +276,7 @@ pub mod common;
 #[cfg(feature = "error-client")]
 /// Contains structs and enums used for BugSnag error-reporting API
 /// builders, clients, and payloads.
-/// 
+///
 /// # Example Imports
 /// ```
 /// use lemon_bugsnag_rs::error::{
@@ -291,7 +291,7 @@ pub mod error;
 #[cfg(feature = "session-client")]
 /// Contains structs and enums used for BugSnag sessions API builders,
 /// clients, and payloads.
-///  
+///
 /// # Example Imports
 /// ```
 /// use lemon_bugsnag_rs::session::{
@@ -307,28 +307,23 @@ pub mod session;
 mod test {
     #[cfg(feature = "error-client")]
     pub mod test_error_utility {
-        use crate::{common::builder::client_builder::ClientBuilder, error::payload::events::App};
-        use crate::error::{
-            error_client_builder::ErrorClientBuilder
-            , payload::{
-                events::{
-                    Breadcrumb
-                    , enums::{
-                        BreadcrumbType
-                        , RuntimeType
-                        , Severity
-                    }
-                    , Exception
-                    , StackTrace
-                    , StackTraceCode
-                    , Event
-                }
-                , notifier::Dependency
-                , notifier::Notifier as ErrorNotifier
-            }
-        };
         #[cfg(feature = "optional-builders")]
         use crate::error::payload::events::event::EventBuilder;
+        use crate::error::{
+            error_client_builder::ErrorClientBuilder,
+            payload::{
+                events::{
+                    enums::{BreadcrumbType, RuntimeType, Severity},
+                    Breadcrumb, Event, Exception, StackTrace, StackTraceCode,
+                },
+                notifier::Dependency,
+                notifier::Notifier as ErrorNotifier,
+            },
+        };
+        use crate::{
+            common::builder::client_builder::ClientBuilder,
+            error::payload::events::App,
+        };
         pub fn get_error_client_builder() -> ErrorClientBuilder {
             /*
              * API keys
@@ -382,7 +377,7 @@ mod test {
                             , in_foreground: None
                             , is_launching: None
                             , binary_arch: None
-                            , running_on_rosetta: None 
+                            , running_on_rosetta: None
                         })
                         , breadcrumbs: Some([Breadcrumb {
                             timestamp: "Right now".to_string()
@@ -405,7 +400,7 @@ mod test {
                             , column_number: Some(128)
                             , method: "method_name()".to_string()
                             , in_project: Some(true)
-                            , code: Some(StackTraceCode { 
+                            , code: Some(StackTraceCode {
                                 code: [
                                     (10, "This is the code on line 2".to_string())
                                     , (2, "This is the code on line 2".to_string())
@@ -456,28 +451,28 @@ mod test {
             let mut event_builder = EventBuilder::default();
             let mut exception_builder = Exception::builder();
             exception_builder.set_error_class("get_event_builder exception");
-        
+
             let mut stack_trace_builder = StackTrace::builder();
             stack_trace_builder.set_file("File");
             stack_trace_builder.set_line_number(2);
             stack_trace_builder.set_method("get_event_builder()");
-            exception_builder.set_stack_trace(stack_trace_builder.build().unwrap());
-        
-            event_builder.set_exceptions([
-                exception_builder.build().unwrap()
-            ].to_vec());
-            
+            exception_builder
+                .set_stack_trace(stack_trace_builder.build().unwrap());
+
+            event_builder
+                .set_exceptions([exception_builder.build().unwrap()].to_vec());
+
             event_builder
         }
-        
+
         #[allow(dead_code)]
         pub fn extract_event_at_index(
             client_builder: &ErrorClientBuilder,
-            index: usize
+            index: usize,
         ) -> Event {
             let events = client_builder.events().unwrap();
             let event = events.get(index).unwrap().to_owned();
-            
+
             event
         }
     }

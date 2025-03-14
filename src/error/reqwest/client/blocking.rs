@@ -1,10 +1,13 @@
 use reqwest::blocking::Client;
 use url::Url;
 
-use crate::{common::{error::Error, traits::client_trait_sync::ClientTraitSync}, error::payload::Payload};
+use crate::{
+    common::{error::Error, traits::client_trait_sync::ClientTraitSync},
+    error::payload::Payload,
+};
 
 /// Synchronous Reqwest client for the BugSnag error-reporting API.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
@@ -20,7 +23,7 @@ use crate::{common::{error::Error, traits::client_trait_sync::ClientTraitSync}, 
 ///     "Doctest app type",
 ///     "Production, of course"
 /// );
-/// 
+///
 /// // Retrieve a ReqwestErrorSync.
 /// let client = configured_builder.reqwest().blocking();
 /// ```
@@ -29,7 +32,7 @@ pub struct ReqwestErrorSync {
     pub url: Url,
     ///  A blocking Reqwest client.
     pub client: Client,
-    pub (crate) payload: Payload
+    pub(crate) payload: Payload,
 }
 
 impl ClientTraitSync for ReqwestErrorSync {
@@ -53,13 +56,17 @@ impl ClientTraitSync for ReqwestErrorSync {
     ///     "Doctest app type",
     ///     "Production, of course"
     /// );
-    /// 
+    ///
     /// let client = configured_builder.reqwest().blocking().build().unwrap();
-    /// 
+    ///
     /// # #[cfg(norun)]
     /// client.send();
     /// ```
     fn send(&mut self) -> Result<Self::Response, Self::Error> {
-        Ok(self.client.post(self.url.clone()).json(&self.payload).send()?)
+        Ok(self
+            .client
+            .post(self.url.clone())
+            .json(&self.payload)
+            .send()?)
     }
 }

@@ -1,5 +1,5 @@
-use std::collections::HashMap;
 use serde::Serialize;
+use std::collections::HashMap;
 
 #[cfg(feature = "optional-builders")]
 use crate::common::builder::error::BuilderError;
@@ -8,14 +8,14 @@ use super::enums::BreadcrumbType;
 
 /// Struct corresponding to the `events -> breadcrumb` key in the BugSnag
 /// error-reporting API payload.
-/// 
+///
 /// ```
 /// use std::collections::HashMap;
 /// use lemon_bugsnag_rs::error::payload::events::{
 ///     Breadcrumb,
 ///     enums::BreadcrumbType
 /// };
-/// 
+///
 /// let test_metadata: HashMap<String, String> = [(
 ///     "Metadata key 1".to_string(),
 ///     "Metadata value 1".to_string()
@@ -24,7 +24,7 @@ use super::enums::BreadcrumbType;
 ///     "Metadata key 2".to_string(),
 ///     "Metadata value 2".to_string()
 /// )].into();
-/// 
+///
 /// let breadcrumb = Breadcrumb {
 ///     timestamp: "01:02:03".to_string(),
 ///     name: "Breadcrumb".to_string(),
@@ -35,7 +35,7 @@ use super::enums::BreadcrumbType;
 #[derive(Clone, Debug, Serialize, Eq, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct Breadcrumb {
-    /// The time which the error event occured 
+    /// The time which the error event occured
     pub timestamp: String,
     /// A short description describing the error event
     pub name: String,
@@ -43,7 +43,7 @@ pub struct Breadcrumb {
     #[serde(rename(serialize = "type"))]
     pub breadcrumb_type: BreadcrumbType,
     /// Additional information about the error in key/value context
-    pub meta_data: Option<HashMap<String, String>>
+    pub meta_data: Option<HashMap<String, String>>,
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "convenience-intos")))]
@@ -66,10 +66,10 @@ impl Into<Option<Vec<Breadcrumb>>> for Breadcrumb {
 #[cfg(feature = "optional-builders")]
 impl Breadcrumb {
     /// Retrieve a [BreadcrumbBuilder].
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
-    /// 
+    ///
     /// let mut ab = Breadcrumb::builder();
     /// ```
     pub fn builder() -> BreadcrumbBuilder {
@@ -78,10 +78,10 @@ impl Breadcrumb {
 }
 
 /// Builder used to generate a [Breadcrumb] struct.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
-/// 
+///
 /// // Generally, you get the builder this way, rather than creating an
 /// // BreadcrumbBuilder struct manually.
 /// let ab = Breadcrumb::builder();
@@ -93,24 +93,25 @@ pub struct BreadcrumbBuilder {
     timestamp: String,
     name: String,
     breadcrumb_type: Option<BreadcrumbType>,
-    meta_data: Option<HashMap<String, String>>
+    meta_data: Option<HashMap<String, String>>,
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl BreadcrumbBuilder {
     /// Set the timestamp field of the Breadcrumb struct.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
-    /// 
+    ///
     /// let mut breadcrumb_builder = Breadcrumb::builder();
-    /// 
+    ///
     /// // Give the timestamp a value.
     /// breadcrumb_builder.set_timestamp("01:02:03");
     /// ```
     pub fn set_timestamp<'a>(
-        &mut self, timestamp: impl Into<Option<&'a str>>
+        &mut self,
+        timestamp: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.timestamp = timestamp.into().map(|item| item.into()).unwrap();
 
@@ -118,17 +119,18 @@ impl BreadcrumbBuilder {
     }
 
     /// Set the name field of the Breadcrumb struct.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
-    /// 
+    ///
     /// let mut breadcrumb_builder = Breadcrumb::builder();
-    /// 
+    ///
     /// // Give the name a value.
     /// breadcrumb_builder.set_name("SyntaxError");
     /// ```
     pub fn set_name<'a>(
-        &mut self, name: impl Into<Option<&'a str>>
+        &mut self,
+        name: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.name = name.into().map(|item| item.into()).unwrap();
 
@@ -136,20 +138,21 @@ impl BreadcrumbBuilder {
     }
 
     /// Set the breadcrumb_type field of the Breadcrumb struct.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     Breadcrumb,
     ///     enums::BreadcrumbType
     /// };
-    /// 
+    ///
     /// let mut breadcrumb_builder = Breadcrumb::builder();
-    /// 
+    ///
     /// // Give the breadcrumb_type a value.
     /// breadcrumb_builder.set_breadcrumb_type(BreadcrumbType::Log);
     /// ```
     pub fn set_breadcrumb_type(
-        &mut self, breadcrumb_type: BreadcrumbType
+        &mut self,
+        breadcrumb_type: BreadcrumbType,
     ) -> &mut Self {
         self.breadcrumb_type = Some(breadcrumb_type);
 
@@ -157,13 +160,13 @@ impl BreadcrumbBuilder {
     }
 
     /// Set the metadata field of the Breadcrumb struct.
-    /// 
+    ///
     /// ```
     /// use std::collections::HashMap;
     /// use lemon_bugsnag_rs::error::payload::events::Breadcrumb;
-    /// 
+    ///
     /// let mut breadcrumb_builder = Breadcrumb::builder();
-    /// 
+    ///
     /// let test_metadata: HashMap<String, String> = [(
     ///     "Metadata key 1".to_string(),
     ///     "Metadata value 1".to_string()
@@ -172,7 +175,7 @@ impl BreadcrumbBuilder {
     ///     "Metadata key 2".to_string(),
     ///     "Metadata value 2".to_string()
     /// )].into();
-    /// 
+    ///
     /// // Give the metadata a value.
     /// breadcrumb_builder.set_metadata(test_metadata.into());
     ///
@@ -180,7 +183,8 @@ impl BreadcrumbBuilder {
     /// breadcrumb_builder.set_metadata(None);
     /// ```
     pub fn set_metadata(
-        &mut self, metadata: Option<HashMap<String, String>>
+        &mut self,
+        metadata: Option<HashMap<String, String>>,
     ) -> &mut Self {
         self.meta_data = metadata;
 
@@ -188,16 +192,16 @@ impl BreadcrumbBuilder {
     }
 
     /// Generate an [Breadcrumb] struct using the options you set using the builder.
-    /// 
+    ///
     /// ```
     /// use std::collections::HashMap;
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     Breadcrumb
     ///     , enums::BreadcrumbType
     /// };
-    /// 
+    ///
     /// let mut breadcrumb_builder = Breadcrumb::builder();
-    /// 
+    ///
     /// let test_metadata: HashMap<String, String> = [(
     ///     "Metadata key 1".to_string(),
     ///     "Metadata value 1".to_string()
@@ -206,13 +210,13 @@ impl BreadcrumbBuilder {
     ///     "Metadata key 2".to_string(),
     ///     "Metadata value 2".to_string()
     /// )].into();
-    /// 
+    ///
     /// breadcrumb_builder
     ///     .set_timestamp("My doctest example Breadcrumb")
     ///     .set_name("SyntaxError")
     ///     .set_breadcrumb_type(BreadcrumbType::Log)
     ///     .set_metadata(test_metadata.into());
-    /// 
+    ///
     /// let breadcrumb = breadcrumb_builder.build();
     /// ```
     pub fn build(&self) -> Result<Breadcrumb, BuilderError> {
@@ -229,43 +233,36 @@ impl BreadcrumbBuilder {
         }
 
         if missing_fields.len() > 0 {
-            Err(BuilderError::MissingField { 
-                    context: "BreadcrumbBuilder".to_string(), 
-                    fields: missing_fields
+            Err(BuilderError::MissingField {
+                context: "BreadcrumbBuilder".to_string(),
+                fields: missing_fields,
             })
         } else {
-            Ok(
-                Breadcrumb {
-                    timestamp: self.timestamp.clone(),
-                    name: self.name.clone(),
-                    breadcrumb_type: self.breadcrumb_type.clone().unwrap(),
-                    meta_data: self.meta_data.clone(),
-                }
-            )
+            Ok(Breadcrumb {
+                timestamp: self.timestamp.clone(),
+                name: self.name.clone(),
+                breadcrumb_type: self.breadcrumb_type.clone().unwrap(),
+                meta_data: self.meta_data.clone(),
+            })
         }
     }
 }
-
 
 #[cfg(test)]
 mod test {
     #[cfg(feature = "optional-builders")]
     #[test]
     pub fn test_error_payload_events_breadcrumb_builder() {
-        use std::collections::HashMap;
         use crate::error::payload::events::{
-            Breadcrumb
-            , enums::BreadcrumbType
+            enums::BreadcrumbType, Breadcrumb,
         };
+        use std::collections::HashMap;
 
-        let test_metadata: HashMap<String, String> = [(
-            "Metadata key 1".to_string(),
-            "Metadata value 1".to_string()
-        ),
-        (
-            "Metadata key 2".to_string(),
-            "Metadata value 2".to_string()
-        )].into();
+        let test_metadata: HashMap<String, String> = [
+            ("Metadata key 1".to_string(), "Metadata value 1".to_string()),
+            ("Metadata key 2".to_string(), "Metadata value 2".to_string()),
+        ]
+        .into();
 
         let test_breadcrumb = Breadcrumb {
             timestamp: "01:02:03".to_string(),

@@ -1,6 +1,6 @@
+use super::builder::error::BuilderError;
 use serde_json::Error as JsonError;
 use std::{error::Error as StdError, fmt::Display};
-use super::builder::error::BuilderError;
 
 #[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
 #[cfg(feature = "reqwest")]
@@ -8,17 +8,17 @@ use reqwest::Error as ReqwestError;
 
 /// Distinguishes between different types of errors carried by the [Error] struct.
 /// For a non-exhaustive example, see [BuilderError].
-/// 
+///
 /// # Example
 /// ```
 /// // This example requires the sync feature.
-/// 
+///
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 /// use lemon_bugsnag_rs::common::error::ErrorType;
 /// use lemon_bugsnag_rs::common::builder::error::BuilderError;
 /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
 /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
-/// 
+///
 /// match ClientBuilder::error().reqwest().blocking().build() {
 ///     Ok(_) => {
 ///         // Do stuff
@@ -63,7 +63,6 @@ pub enum ErrorType {
     Unknown,
 }
 
-
 mod test {
     #[test]
     fn test_create_error() {
@@ -73,15 +72,15 @@ mod test {
         // Generate a Rust error to serve as the source error for
         // this example.
         let std_error = "invalid".parse::<i32>().unwrap_err();
-        
+
         // Create a lemon_bugsnag_rs error with a SerializeError type and
         // std_error as the source error.
         let error_message = "This is an error";
-        let error_type =  ErrorType::SerializeError;
+        let error_type = ErrorType::SerializeError;
         let error = Error::new(
             error_message,
             error_type.clone(),
-            Some(Box::new(std_error))
+            Some(Box::new(std_error)),
         );
 
         assert_eq!(error.error(), error_message);
@@ -148,32 +147,28 @@ impl Error {
         error_type: ErrorType,
         source: Option<Box<dyn StdError>>,
     ) -> Error {
-        Error {
-            error_type: error_type,
-            error: error.into(),
-            source: source,
-        }
+        Error { error_type, error: error.into(), source }
     }
 
     /// Retrieve the error message for this Error.
-    /// 
+    ///
     /// #Example    
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
     /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
     /// use lemon_bugsnag_rs::common::error::Error;
-    /// 
+    ///
     /// fn causes_error() -> Result<(), Error> {
     ///     ClientBuilder::error()
     ///         .reqwest().blocking().build()?;
-    /// 
+    ///
     ///     Ok(())
     /// }
-    /// 
+    ///
     /// let error = causes_error();
     /// # assert!(error.is_err());
-    /// 
+    ///
     /// println!("{}", error.unwrap_err().error())
     /// ```
     pub fn error(&self) -> String {
@@ -182,7 +177,7 @@ impl Error {
 
     /// Retrieve the error type for this Error. See the [ErrorType#example]
     /// example for more information.
-    /// 
+    ///
     /// #Example
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
@@ -191,14 +186,14 @@ impl Error {
     /// use lemon_bugsnag_rs::common::builder::error::BuilderError;
     /// use lemon_bugsnag_rs::common::error::ErrorType;
     /// use lemon_bugsnag_rs::common::error::Error;
-    /// 
+    ///
     /// fn causes_error() -> Result<(), Error> {
     ///     ClientBuilder::error()
     ///         .reqwest().blocking().build()?;
-    /// 
+    ///
     ///     Ok(())
     /// }
-    /// 
+    ///
     /// let error = causes_error().unwrap_err();
     /// match error.error_type() {
     ///     ErrorType::ClientBuildError(builder_error) => {
@@ -218,20 +213,26 @@ impl Error {
 }
 
 impl StdError for Error {
-    fn source(&self) -> Option<&(dyn StdError + 'static)>{
-    self.source.as_ref().map(|e| &**e)
+    fn source(&self) -> Option<&(dyn StdError + 'static)> {
+        self.source.as_ref().map(|e| &**e)
     }
 }
 
 impl Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let (error_type, error, source) = match self.error_type {
-            ErrorType::ClientBuildError(_) => ("ClientBuilderError", &self.error, &self.source),
+            ErrorType::ClientBuildError(_) => {
+                ("ClientBuilderError", &self.error, &self.source)
+            }
             ErrorType::ClientBuildErrorForeign => {
                 ("ClientBuilderErrorForeign", &self.error, &self.source)
             }
-            ErrorType::ClientRequestError => ("ClientRequestError", &self.error, &self.source),
-            ErrorType::SerializeError => ("SerializeError", &self.error, &self.source),
+            ErrorType::ClientRequestError => {
+                ("ClientRequestError", &self.error, &self.source)
+            }
+            ErrorType::SerializeError => {
+                ("SerializeError", &self.error, &self.source)
+            }
             ErrorType::Unknown => ("Unknown", &self.error, &self.source),
         };
 
@@ -263,22 +264,19 @@ impl From<ureq::Error> for Error {
             // essentially unreachable.
             //
             // ToDo: Possibly restructure this to use unreachable/assert(false).
-            ureq::Error::Status(_, _) => {
-                Error::new(
-                    error.to_string()
-                    , ErrorType::ClientRequestError
-                    , Some(Box::new(error))
-                )
-            },
-            ureq::Error::Transport(transport_error) => {
-                Error::new(
-                    transport_error.message()
-                        .unwrap_or("Unknown Ureq Transport Error")
-                        .to_string(),
-                    ErrorType::ClientRequestError,
-                    Some(Box::new(transport_error))
-                )
-            }
+            ureq::Error::Status(_, _) => Error::new(
+                error.to_string(),
+                ErrorType::ClientRequestError,
+                Some(Box::new(error)),
+            ),
+            ureq::Error::Transport(transport_error) => Error::new(
+                transport_error
+                    .message()
+                    .unwrap_or("Unknown Ureq Transport Error")
+                    .to_string(),
+                ErrorType::ClientRequestError,
+                Some(Box::new(transport_error)),
+            ),
         }
     }
 }
@@ -311,7 +309,11 @@ impl From<ReqwestError> for Error {
                 Some(Box::new(error)),
             )
         } else {
-            Error::new(error.to_string(), ErrorType::Unknown, Some(Box::new(error)))
+            Error::new(
+                error.to_string(),
+                ErrorType::Unknown,
+                Some(Box::new(error)),
+            )
         }
     }
 }
@@ -354,7 +356,7 @@ impl From<url::ParseError> for Error {
 /// // This example requires the optional-builders feature.
 /// // This example requires the convenience-intos feature.
 /// // This example requires the session-client feature.
-/// 
+///
 /// use chrono::DateTime;
 ///
 /// use lemon_bugsnag_rs::{
@@ -372,13 +374,13 @@ impl From<url::ParseError> for Error {
 /// let timestamp = chrono::Utc::now();
 ///
 /// let mut client_builder = ClientBuilder::session();
-/// 
+///
 /// let session = Session {
 ///     id: "0123".to_string()
 ///     , started_at: timestamp
 ///     , user: None
 /// };
-/// 
+///
 /// let mut session_count_builder = SessionCount::builder();
 /// let session_count = session_count_builder
 ///     .set_started_at(timestamp)
@@ -410,7 +412,7 @@ impl From<url::ParseError> for Error {
 ///                             // In this example, we encounter this error
 ///                             // because we did not configure all required
 ///                             // fields on the SessionBuilder.
-/// 
+///
 ///                             // Handle MissingField error, here.
 ///                         },
 ///                         lemon_bugsnag_rs::common::builder::error::BuilderError::ConflictingField { context, fields } => {
@@ -418,12 +420,12 @@ impl From<url::ParseError> for Error {
 ///                             // because we configured both the session
 ///                             // and session_counts keys, which are
 ///                             // mutually exclusive.
-/// 
+///
 ///                             // Handle ConflictingField error, here.
 ///                         },
 ///                     }
 ///                 },
-/// 
+///
 ///                 // These are other possible errors that are not relevant
 ///                 // to the error stack example.
 ///                 lemon_bugsnag_rs::common::error::ErrorType::ClientBuildErrorForeign => {},

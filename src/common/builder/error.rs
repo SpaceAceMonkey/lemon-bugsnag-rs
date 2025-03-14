@@ -1,7 +1,5 @@
 use std::fmt::Display;
 
-
-
 /// Enum describing errors that can be returned from struct builders.
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
@@ -34,7 +32,7 @@ use std::fmt::Display;
 ///                     }
 ///                 }
 ///             },
-///             _ => { 
+///             _ => {
 ///                 // There are other error types, but none relevant to
 ///                 // this example.
 ///             }
@@ -46,30 +44,35 @@ use std::fmt::Display;
 pub enum BuilderError {
     /// Returned when one or more required fields are missing from a
     /// builder's configuration when build() is called.
-    MissingField{
+    MissingField {
         /// Context describing the place where the error happened. This could
         /// be a file name or function name, for example.
         context: String,
         /// A list of the missing fields.
-        fields: Vec<String>
+        fields: Vec<String>,
     },
     /// Returned when the user has configured incompatible options on a builder.
-    ConflictingField{
+    ConflictingField {
         /// Context describing the place where the error happened. This could
         /// be a file name or function name, for example.
-        context: String, 
+        context: String,
         /// The pair of mutually exclusive fields that triggered this error.
-        fields: Vec<String>
-    }
+        fields: Vec<String>,
+    },
 }
 
 impl Display for BuilderError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            BuilderError::MissingField{context, fields} => {
-                write!(f, "Struct {} is missing required field(s) {}.", context, fields.join(", "))
-            },
-            BuilderError::ConflictingField{context, fields} => {
+            BuilderError::MissingField { context, fields } => {
+                write!(
+                    f,
+                    "Struct {} is missing required field(s) {}.",
+                    context,
+                    fields.join(", ")
+                )
+            }
+            BuilderError::ConflictingField { context, fields } => {
                 write!(f, "Struct {} has conflicting fields. You may only specify one of {}.", context, fields.join(", "))
             }
         }

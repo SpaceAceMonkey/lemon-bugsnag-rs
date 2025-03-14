@@ -5,13 +5,23 @@ use serde::Serialize;
 enum Lorem {
     Ipsum,
     Dolor(bool),
-    Sit { amet: String, adipiscing: String },
-    Amet { a: String, b: String, c: String, d: String, z: bool, y: bool }
+    Sit {
+        amet: String,
+        adipiscing: String,
+    },
+    Amet {
+        a: String,
+        b: String,
+        c: String,
+        d: String,
+        z: bool,
+        y: bool,
+    },
 }
- struct L {
+struct L {
     ipsum: String,
-    sit: String
- }
+    sit: String,
+}
 
 impl L {
     pub fn n(&self) -> &Self {
@@ -21,34 +31,126 @@ impl L {
 
 fn main() {
     fn lorem(a: &str, b: &str, c: &str, d: &str, e: &str, f: &str, g: &str) {}
-    fn loremb(z: &str, y: &str, a: &str, b: &str, c: &str, d: &str, e: &str, f: &str, g: &str) {}
+    fn loremb(
+        z: &str,
+        y: &str,
+        a: &str,
+        b: &str,
+        c: &str,
+        d: &str,
+        e: &str,
+        f: &str,
+        g: &str,
+    ) {
+    }
 
     let blah = ["field", "value", "another field value another field value another field value another field value another field value another field value", "one more for the road"];
-    lorem(        "lorem","ipsum","dolor", "sit","amet","consectetur","adipiscing",);
+    lorem(
+        "lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing",
+    );
 
-    let lorem = L { ipsum: "dolor".to_string(), sit: "amet".to_string()};
-    lorem.n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n().n();
+    let lorem = L {
+        ipsum: "dolor".to_string(),
+        sit: "amet".to_string(),
+    };
+    lorem
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n()
+        .n();
 
-    let lorem = L { ipsum: "dolor".to_string(), sit: "amet".to_string() };
+    let lorem = L {
+        ipsum: "dolor".to_string(),
+        sit: "amet".to_string(),
+    };
 
     let lorem = if true { true } else { false };
 
     let some_very_very_very_very_long_name = Some(32);
-    let Some(z) = some_very_very_very_very_long_name else { return };
+    let Some(z) = some_very_very_very_very_long_name else {
+        return;
+    };
 }
 
-fn single_line() -> usize { 42 }
+fn single_line() -> usize {
+    42
+}
 
 fn blah() {
-    let blah = ["field", "value", "another field value another field value another field", "one more for the road"];
+    let blah = [
+        "field",
+        "value",
+        "another field value another field value another field",
+        "one more for the road",
+    ];
     let bleh = vec![
-        "asdf"
-        , "asdf"
-        , "asdf"
-        , "asdf"
-        , "asdf"
-        , "asdf"
-        , "asdf", "asdf", "asdf", "asdf", "asdf", "asdf asdf asdf asdf asdf asdf asdf asdf"];
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf",
+        "asdf asdf asdf asdf asdf asdf asdf asdf",
+    ];
 }
 
 struct Foo {

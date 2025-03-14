@@ -1,17 +1,20 @@
 use url::Url;
 
-use super::{builder::builder_options::BuilderOptions, error::{Error, ErrorType}};
+use super::{
+    builder::builder_options::BuilderOptions,
+    error::{Error, ErrorType},
+};
 
 /// Provides a default implementation for combining BuilderOptions with an
 /// existing URL. With this implementation, if both the url field and
 /// individual URL pieces, such as the host, port, etc, have been set, the
 /// individual pieces are applied on top of the existing URL.
-/// 
+///
 /// It is recommended that you use this cobble() function when implementing
 /// additional backends unless you have specific requirements that make doing
 /// so impossible. That way, all backends generate the same URL given the same
 /// options.
-/// 
+///
 /// See the `build()` function on [ClientBuilderReqwestErrorSync](crate::error::reqwest::builder::blocking::ClientBuilderReqwestErrorSync)
 /// for an example of usage.
 pub(crate) struct Cobbler {}
@@ -20,12 +23,15 @@ impl Cobbler {
         let url = if options.url.is_some() {
             let mut url = options.url.clone().unwrap();
             if options.scheme.is_some() {
-                if url.set_scheme(options.scheme.clone().unwrap().as_str()).is_err() {
+                if url
+                    .set_scheme(options.scheme.clone().unwrap().as_str())
+                    .is_err()
+                {
                     return Err(Error::new(
                         "Error setting URL scheme".to_string(),
                         ErrorType::Unknown,
-                        None
-                    ))
+                        None,
+                    ));
                 }
             }
 
@@ -38,8 +44,8 @@ impl Cobbler {
                     return Err(Error::new(
                         "Error setting URL port".to_string(),
                         ErrorType::Unknown,
-                        None
-                    ))
+                        None,
+                    ));
                 }
             }
 
@@ -53,11 +59,11 @@ impl Cobbler {
             match &options.scheme {
                 Some(scheme) => {
                     cobbled.push_str(&scheme);
-    
+
                     if !scheme.ends_with("://") {
                         cobbled.push_str(&"://");
                     }
-                },
+                }
                 None => (),
             }
 
@@ -65,20 +71,20 @@ impl Cobbler {
                 Some(host) => cobbled.push_str(&host),
                 None => (),
             }
-    
+
             match options.port {
                 Some(port) => cobbled.push_str(&format!(":{}", port)),
                 None => (),
             }
-    
+
             match &options.endpoint {
                 Some(endpoint) => {
                     if !endpoint.starts_with("/") {
                         cobbled.push_str(&"/".to_string());
                     }
-    
+
                     cobbled.push_str(&endpoint);
-                },
+                }
                 None => (),
             }
 

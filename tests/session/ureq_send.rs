@@ -1,9 +1,13 @@
 #[cfg(all(feature = "ureq", feature = "sync", feature = "session-client"))]
 mod ureq_session_send {
     use lemon_bugsnag_rs::{
-        common::{builder::client_builder::ClientBuilder, traits::{
-            backend_builder_trait_sync::BackendBuilderTraitSync, client_trait_sync::ClientTraitSync
-        }},
+        common::{
+            builder::client_builder::ClientBuilder,
+            traits::{
+                backend_builder_trait_sync::BackendBuilderTraitSync,
+                client_trait_sync::ClientTraitSync,
+            },
+        },
         session::payload::session_counts::session_count::SessionCount,
     };
 
@@ -19,20 +23,17 @@ mod ureq_session_send {
                 started_at: chrono::Utc::now(),
                 sessions_started: 1,
             };
-        
+
             cb.add_session_count(session_count);
         }
 
         match cb.ureq().build().unwrap().send() {
-            Ok(res) => 
-            if res.status() == 202 {
-                assert!(true)
-            } else {
-                assert!(
-                    false, 
-                    "unexpected response code: {}",
-                    res.status()
-                )
+            Ok(res) => {
+                if res.status() == 202 {
+                    assert!(true)
+                } else {
+                    assert!(false, "unexpected response code: {}", res.status())
+                }
             }
             Err(error) => {
                 assert!(
@@ -41,7 +42,7 @@ mod ureq_session_send {
                     error.error_type(),
                     error.error()
                 )
-            },
+            }
         }
     }
 
@@ -60,33 +61,30 @@ mod ureq_session_send {
             test_notifier_name,
             test_notifier_version,
             "development",
-            "1.0.1"
+            "1.0.1",
         );
 
         cb.set_sessions(Some(vec![
-            Session { 
+            Session {
                 id: "1".to_string(),
                 started_at: chrono::Utc::now(),
-                user: None
+                user: None,
             },
-            Session { 
+            Session {
                 id: "2".to_string(),
                 started_at: chrono::Utc::now(),
-                user: None
-            }
+                user: None,
+            },
         ]));
 
         match cb.ureq().build().unwrap().send() {
-            Ok(res) => 
+            Ok(res) => {
                 if res.status() == 202 {
                     assert!(true)
                 } else {
-                    assert!(
-                        false, 
-                        "unexpected response code: {}",
-                        res.status()
-                    )
+                    assert!(false, "unexpected response code: {}", res.status())
                 }
+            }
             Err(error) => {
                 assert!(
                     false,
@@ -94,7 +92,7 @@ mod ureq_session_send {
                     error.error_type(),
                     error.error()
                 )
-            },
+            }
         }
     }
 }

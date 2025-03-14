@@ -9,5 +9,5 @@ pub(crate) struct BuilderOptions {
     pub(crate) host: Option<String>,
     pub(crate) port: Option<u16>,
     pub(crate) endpoint: Option<String>,
-    pub(crate) headers: Option<std::collections::HashMap<String, String>>
+    pub(crate) headers: Option<std::collections::HashMap<String, String>>,
 }

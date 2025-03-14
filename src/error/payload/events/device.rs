@@ -3,10 +3,10 @@ use serde::Serialize;
 use super::RuntimeVersion;
 
 /// Defines the struture of the device key in the error payload.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::Device;
-/// 
+///
 /// let device = Device::default();
 /// ```
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
@@ -49,35 +49,33 @@ pub struct Device {
     /// on the device. Appropriate values vary by platform.
     pub runtime_versions: Option<RuntimeVersion>,
     /// The device's Mac catalyst iOS version.
-    pub mac_catalyst_ios_version: Option<String>
+    pub mac_catalyst_ios_version: Option<String>,
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Device {
     /// Returns a builder used to create [Device]s.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// // ... configure builder.
-    /// 
+    ///
     /// let device = builder.build();
     /// ```
     pub fn builder() -> DeviceBuilder {
-        DeviceBuilder {
-            device: Device::default()
-        }
+        DeviceBuilder { device: Device::default() }
     }
 }
 
 /// Builder used to generate [Device] structs.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::Device;
-/// 
+///
 /// let mut db = Device::builder();
 /// let device = db.set_hostname("mysite.dev")
 ///     .set_model("Claudia Schiffer")
@@ -88,27 +86,27 @@ impl Device {
 #[cfg(feature = "optional-builders")]
 pub struct DeviceBuilder {
     /// The [Device] struct being built by this builder.
-    device: Device
+    device: Device,
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl DeviceBuilder {
     /// Set the [hostname](Device::hostname) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_hostname("mydev.site");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("mydev.site", device.hostname.unwrap());
     /// ```
     pub fn set_hostname<'a>(
         &mut self,
-        hostname: impl Into<Option<&'a str>>
+        hostname: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.device.hostname = hostname.into().map(|hostname| hostname.into());
 
@@ -116,64 +114,60 @@ impl DeviceBuilder {
     }
 
     /// Set the [id](Device::id) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_id("5054P8292AINQKVMIGSQGUVLFVDNVRNQYFILAPVC");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("5054P8292AINQKVMIGSQGUVLFVDNVRNQYFILAPVC", device.id.unwrap());
     /// ```
-    pub fn set_id<'a>(
-        &mut self,
-        id: impl Into<Option<&'a str>>
-    ) -> &mut Self {
+    pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {
         self.device.id = id.into().map(|id| id.into());
 
         self
     }
 
     /// Set the [manufacturer](Device::manufacturer) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_manufacturer("Big Tech, INC.");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("Big Tech, INC.", device.manufacturer.unwrap());
     /// ```
     pub fn set_manufacturer<'a>(
         &mut self,
-        manufacturer: impl Into<Option<&'a str>>
+        manufacturer: impl Into<Option<&'a str>>,
     ) -> &mut Self {
-        self.device.manufacturer = manufacturer.into().map(
-            |manufacturer| manufacturer.into()
-        );
+        self.device.manufacturer =
+            manufacturer.into().map(|manufacturer| manufacturer.into());
 
         self
     }
 
     /// Set the [model](Device::model) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_model("Finger Poker 2000");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("Finger Poker 2000", device.model.unwrap());
     /// ```
     pub fn set_model<'a>(
         &mut self,
-        model: impl Into<Option<&'a str>>
+        model: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.device.model = model.into().map(|model| model.into());
 
@@ -181,43 +175,42 @@ impl DeviceBuilder {
     }
 
     /// Set the [model_number](Device::model_number) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_model_number("222b");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("222b", device.model_number.unwrap());
     /// ```
     pub fn set_model_number<'a>(
         &mut self,
-        model_number: impl Into<Option<&'a str>>
+        model_number: impl Into<Option<&'a str>>,
     ) -> &mut Self {
-        self.device.model_number = model_number.into().map(
-            |model_number| model_number.into()
-        );
+        self.device.model_number =
+            model_number.into().map(|model_number| model_number.into());
 
         self
     }
 
     /// Set the [os_name](Device::os_name) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_os_name("Linux.");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("Linux.", device.os_name.unwrap());
     /// ```
     pub fn set_os_name<'a>(
         &mut self,
-        os_name: impl Into<Option<&'a str>>
+        os_name: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.device.os_name = os_name.into().map(|os_name| os_name.into());
 
@@ -225,43 +218,42 @@ impl DeviceBuilder {
     }
 
     /// Set the [os_version](Device::os_version) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_os_version("2024-12-01");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("2024-12-01", device.os_version.unwrap());
     /// ```
     pub fn set_os_version<'a>(
         &mut self,
-        os_version: impl Into<Option<&'a str>>
+        os_version: impl Into<Option<&'a str>>,
     ) -> &mut Self {
-        self.device.os_version = os_version.into().map(
-            |os_version| os_version.into()
-        );
+        self.device.os_version =
+            os_version.into().map(|os_version| os_version.into());
 
         self
     }
 
     /// Set the [free_memory](Device::free_memory) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_free_memory(4294967296);
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!(4294967296, device.free_memory.unwrap());
     /// ```
     pub fn set_free_memory(
         &mut self,
-        free_memory: impl Into<Option<i64>>
+        free_memory: impl Into<Option<i64>>,
     ) -> &mut Self {
         self.device.free_memory = free_memory.into();
 
@@ -269,20 +261,20 @@ impl DeviceBuilder {
     }
 
     /// Set the [total_memory](Device::total_memory) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_total_memory(34359738368);
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!(34359738368, device.total_memory.unwrap());
     /// ```
     pub fn set_total_memory(
         &mut self,
-        total_memory: impl Into<Option<i64>>
+        total_memory: impl Into<Option<i64>>,
     ) -> &mut Self {
         self.device.total_memory = total_memory.into();
 
@@ -290,87 +282,86 @@ impl DeviceBuilder {
     }
 
     /// Set the [free_disk](Device::free_disk) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_free_disk(17179869184);
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!(17179869184, device.free_disk.unwrap());
     /// ```
     pub fn set_free_disk(
         &mut self,
-        free_disk: impl Into<Option<i64>>
+        free_disk: impl Into<Option<i64>>,
     ) -> &mut Self {
-         self.device.free_disk = free_disk.into();
+        self.device.free_disk = free_disk.into();
 
         self
     }
 
     /// Set the [browser_name](Device::browser_name) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_browser_name("Brave Browser");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("Brave Browser", device.browser_name.unwrap());
     /// ```
     pub fn set_browser_name<'a>(
         &mut self,
-        browser_name: impl Into<Option<&'a str>>
+        browser_name: impl Into<Option<&'a str>>,
     ) -> &mut Self {
-        self.device.browser_name = browser_name.into().map(
-            |browser_name| browser_name.into()
-        );
+        self.device.browser_name =
+            browser_name.into().map(|browser_name| browser_name.into());
 
         self
     }
 
     /// Set the [browser_version](Device::browser_version) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_browser_version("1.74.100");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("1.74.100", device.browser_version.unwrap());
     /// ```
     pub fn set_browser_version<'a>(
         &mut self,
-        browser_version: impl Into<Option<&'a str>>
+        browser_version: impl Into<Option<&'a str>>,
     ) -> &mut Self {
-        self.device.browser_version = browser_version.into().map(
-            |browser_version| browser_version.into()
-        );
+        self.device.browser_version = browser_version
+            .into()
+            .map(|browser_version| browser_version.into());
 
         self
     }
 
     /// Set the [jailbroken](Device::jailbroken) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_jailbroken(true);
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!(true, device.jailbroken.unwrap());
     /// ```
     pub fn set_jailbroken(
         &mut self,
-        jailbroken: impl Into<Option<bool>>
+        jailbroken: impl Into<Option<bool>>,
     ) -> &mut Self {
         self.device.jailbroken = jailbroken.into();
 
@@ -378,43 +369,42 @@ impl DeviceBuilder {
     }
 
     /// Set the [orientation](Device::orientation) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_orientation("Vertical");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("Vertical", device.orientation.unwrap());
     /// ```
     pub fn set_orientation<'a>(
         &mut self,
-        orientation: impl Into<Option<&'a str>>
+        orientation: impl Into<Option<&'a str>>,
     ) -> &mut Self {
-        self.device.orientation = orientation.into().map(
-            |orientation| orientation.into()
-        );
+        self.device.orientation =
+            orientation.into().map(|orientation| orientation.into());
 
         self
     }
 
     /// Set the [time](Device::time) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_time("2025-01-02T18:32:32Z");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("2025-01-02T18:32:32Z", device.time.unwrap());
     /// ```
     pub fn set_time<'a>(
         &mut self,
-        time: impl Into<Option<&'a str>>
+        time: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.device.time = time.into().map(|time| time.into());
 
@@ -422,50 +412,50 @@ impl DeviceBuilder {
     }
 
     /// Set the [cpu_abi](Device::cpu_abi) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_cpu_abi(["x86"].to_vec());
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!(["x86"].to_vec(), device.cpu_abi.unwrap());
     /// ```
     pub fn set_cpu_abi<'a>(
         &mut self,
-        cpu_abi: impl Into<Option<Vec<&'a str>>>
+        cpu_abi: impl Into<Option<Vec<&'a str>>>,
     ) -> &mut Self {
-        self.device.cpu_abi = cpu_abi.into().map(|vec| {
-            vec.into_iter().map(|item| item.into()).collect()
-        });
+        self.device.cpu_abi = cpu_abi
+            .into()
+            .map(|vec| vec.into_iter().map(|item| item.into()).collect());
 
         self
     }
 
     /// Set the [runtime_versions](Device::runtime_versions) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
     /// use lemon_bugsnag_rs::error::payload::events::RuntimeVersion;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_runtime_versions(
     ///     RuntimeVersion::builder()
     ///         .set_go("Home")
     ///         .set_mailman("Knocks")
     ///         .build()
     /// );
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("Home", device.runtime_versions.as_ref().unwrap().go.as_ref().unwrap());
     /// # assert_eq!("Knocks", device.runtime_versions.as_ref().unwrap().mailman.as_ref().unwrap());
     /// ```
     pub fn set_runtime_versions(
         &mut self,
-        runtime_versions: impl Into<Option<RuntimeVersion>>
+        runtime_versions: impl Into<Option<RuntimeVersion>>,
     ) -> &mut Self {
         self.device.runtime_versions = runtime_versions.into();
 
@@ -473,37 +463,37 @@ impl DeviceBuilder {
     }
 
     /// Set the [manufacturer](Device::manufacturer) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_manufacturer("abcd");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("abcd", device.manufacturer.unwrap());
     /// ```
     pub fn set_mac_catalyst_ios_version<'a>(
         &mut self,
-        mac_catalyst_ios_version: impl Into<Option<&'a str>>
+        mac_catalyst_ios_version: impl Into<Option<&'a str>>,
     ) -> &mut Self {
-        self.device.mac_catalyst_ios_version
-            = mac_catalyst_ios_version.into().map(
-                |mac_catalyst_ios_version| mac_catalyst_ios_version.into());
+        self.device.mac_catalyst_ios_version = mac_catalyst_ios_version
+            .into()
+            .map(|mac_catalyst_ios_version| mac_catalyst_ios_version.into());
 
         self
     }
 
     /// Set the [manufacturer](Device::manufacturer) of the device.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Device;
-    /// 
+    ///
     /// let mut builder = Device::builder();
-    /// 
+    ///
     /// builder.set_manufacturer("abcd");
-    /// 
+    ///
     /// # let device = builder.build();
     /// # assert_eq!("abcd", device.manufacturer.unwrap());
     /// ```
@@ -530,10 +520,12 @@ mod test {
             django: "django".to_string().into(),
             dotnet: "dotnet".to_string().into(),
             dotnet_api_compatibility: "dotnet_api_compatability"
-                .to_string().into(),
+                .to_string()
+                .into(),
             dotnet_clr: "dotnet_clr".to_string().into(),
             dotnet_scripting_runtime: "dotnet_scripting_runtime"
-                .to_string().into(),
+                .to_string()
+                .into(),
             electron: "electron".to_string().into(),
             event_machine: "event_machine".to_string().into(),
             expo_app: "expo_app".to_string().into(),
@@ -559,8 +551,7 @@ mod test {
             rails: "rails".to_string().into(),
             rake: "rake".to_string().into(),
             react_native: "react_native".to_string().into(),
-            react_native_js_engine: "react_native_js_engine"
-                .to_string().into(),
+            react_native_js_engine: "react_native_js_engine".to_string().into(),
             resque: "resque".to_string().into(),
             revel: "revel".to_string().into(),
             ruby: "ruby".to_string().into(),
@@ -575,7 +566,8 @@ mod test {
             tornado: "tornado".to_string().into(),
             unity: "unity".to_string().into(),
             unity_scripting_backend: "unity_scripting_backend"
-                .to_string().into(),
+                .to_string()
+                .into(),
             wordpress: "wordpress".to_string().into(),
         };
 
@@ -599,7 +591,7 @@ mod test {
             runtime_versions: runtime_version.into(),
             mac_catalyst_ios_version: Some("ios version".into()),
         };
-    
+
         let mut device_builder = Device::builder();
         let device = device_builder
             .set_hostname(test_device.hostname.as_deref())
@@ -617,11 +609,16 @@ mod test {
             .set_jailbroken(test_device.jailbroken.clone())
             .set_orientation(test_device.orientation.as_deref())
             .set_time(test_device.time.as_deref())
-            .set_cpu_abi(test_device.cpu_abi.as_ref().map(
-                |vec| vec.iter().map(|item| item.as_str()).collect()
-            ))
+            .set_cpu_abi(
+                test_device
+                    .cpu_abi
+                    .as_ref()
+                    .map(|vec| vec.iter().map(|item| item.as_str()).collect()),
+            )
             .set_runtime_versions(test_device.runtime_versions.clone())
-            .set_mac_catalyst_ios_version(test_device.mac_catalyst_ios_version.as_deref())
+            .set_mac_catalyst_ios_version(
+                test_device.mac_catalyst_ios_version.as_deref(),
+            )
             .build();
 
         assert_eq!(test_device, device);

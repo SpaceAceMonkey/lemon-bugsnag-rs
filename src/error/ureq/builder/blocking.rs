@@ -58,7 +58,9 @@ pub struct ClientBuilderUreqErrorSync {
     pub(crate) events: Option<Vec<Event>>,
 }
 
-impl BackendBuilderTraitSync<UreqErrorSync, Error> for ClientBuilderUreqErrorSync {
+impl BackendBuilderTraitSync<UreqErrorSync, Error>
+    for ClientBuilderUreqErrorSync
+{
     /// Builds the ureq client that sends synchronous requests after checking
     /// for missing fields needed to properly send the requests.
     ///
@@ -112,14 +114,11 @@ impl BackendBuilderTraitSync<UreqErrorSync, Error> for ClientBuilderUreqErrorSyn
                 events: self.events.unwrap(),
             };
 
-            Ok(UreqErrorSync {
-                url,
-                request,
-                payload,
-            })
+            Ok(UreqErrorSync { url, request, payload })
         } else {
             Err(BuilderError::MissingField {
-                context: "BackendBuilderTrait<UreqErrorSync, Error>".to_string(),
+                context: "BackendBuilderTrait<UreqErrorSync, Error>"
+                    .to_string(),
                 fields: missing_fields,
             }
             .into())

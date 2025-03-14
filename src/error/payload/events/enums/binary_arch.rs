@@ -5,11 +5,11 @@ use serde::Serialize;
 /// Enum corresponding to the `events -> app -> binary_arch` key in the BugSnag
 /// error-reporting API payload. Represents the architecture of the running
 /// binary
-/// 
-/// 
+///
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::enums::BinaryArch;
-/// 
+///
 /// let binary_arch_variant = BinaryArch::Amd64;
 ///
 /// match binary_arch_variant {
@@ -48,7 +48,7 @@ pub enum BinaryArch {
     /// Represents Armv8 platforms
     Armv8,
     /// Represents Amd64 platforms
-    Amd64
+    Amd64,
 }
 
 impl Display for BinaryArch {
@@ -60,9 +60,12 @@ impl Display for BinaryArch {
 }
 
 impl Serialize for BinaryArch {
-    fn serialize<S>(&self, serializer: S) -> std::prelude::v1::Result<S::Ok, S::Error>
+    fn serialize<S>(
+        &self,
+        serializer: S,
+    ) -> std::prelude::v1::Result<S::Ok, S::Error>
     where
-        S: serde::Serializer
+        S: serde::Serializer,
     {
         let output = format!("{:?}", self).to_lowercase();
 

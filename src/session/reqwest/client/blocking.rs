@@ -2,10 +2,13 @@ use chrono::Timelike;
 use reqwest::blocking::Client;
 use url::Url;
 
-use crate::{common::{error::Error, traits::client_trait_sync::ClientTraitSync}, session::payload::Payload};
+use crate::{
+    common::{error::Error, traits::client_trait_sync::ClientTraitSync},
+    session::payload::Payload,
+};
 
 /// Synchronous Reqwest client for the BugSnag Session API.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
@@ -22,7 +25,7 @@ use crate::{common::{error::Error, traits::client_trait_sync::ClientTraitSync}, 
 ///     "Production",
 ///     "1.0.0"
 /// );
-/// 
+///
 /// let built_client = configured_builder.reqwest().blocking().build();
 /// assert!(built_client.is_ok());
 ///
@@ -34,9 +37,8 @@ pub struct ReqwestSessionSync {
     pub url: Url,
     ///  A blocking Reqwest client.
     pub client: Client,
-    pub (crate) payload: Payload
+    pub(crate) payload: Payload,
 }
-
 
 impl ClientTraitSync for ReqwestSessionSync {
     type Response = reqwest::blocking::Response;
@@ -59,9 +61,9 @@ impl ClientTraitSync for ReqwestSessionSync {
     ///     "Production",
     ///     "1.0.0"
     /// );
-    /// 
+    ///
     /// let client = configured_builder.reqwest().blocking().build().unwrap();
-    /// 
+    ///
     /// # #[cfg(norun)]
     /// client.send();
     /// ```
@@ -71,10 +73,10 @@ impl ClientTraitSync for ReqwestSessionSync {
         time = time.with_nanosecond(0).unwrap_or(time);
 
         let mut request_builder = self.client.post(self.url.clone());
-        request_builder = request_builder.header("Bugsnag-Sent-At", time.to_rfc3339_opts(
-            chrono::SecondsFormat::Millis,
-            true
-        ));
+        request_builder = request_builder.header(
+            "Bugsnag-Sent-At",
+            time.to_rfc3339_opts(chrono::SecondsFormat::Millis, true),
+        );
 
         Ok(request_builder.json(&self.payload).send()?)
     }

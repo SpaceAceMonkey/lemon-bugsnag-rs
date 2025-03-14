@@ -1,4 +1,4 @@
-/// Enum which holds the possible combinations of the architecture of the 
+/// Enum which holds the possible combinations of the architecture of the
 /// running binaries.
 ///
 /// ```
@@ -14,7 +14,7 @@ pub use binary_arch::BinaryArch;
 /// ```
 pub mod breadcrumb_type;
 pub use breadcrumb_type::BreadcrumbType;
-/// Enum which holds the possible combinations of runtime types used to 
+/// Enum which holds the possible combinations of runtime types used to
 /// represent the runtime where the error originates from.
 ///
 /// ```
@@ -22,7 +22,7 @@ pub use breadcrumb_type::BreadcrumbType;
 /// ```
 pub mod runtime_type;
 pub use runtime_type::RuntimeType;
-/// Enum which holds the possible combinations of severity reason types used to 
+/// Enum which holds the possible combinations of severity reason types used to
 /// determine the severity reason of an error.
 ///
 /// ```

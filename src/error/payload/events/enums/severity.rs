@@ -4,10 +4,10 @@ use serde::Serialize;
 
 /// Enum corresponding to the `events -> severity` key in the BugSnag
 /// error-reporting API payload. Represents the severity of the error
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::enums::Severity;
-/// 
+///
 /// let severity_variant = Severity::Error;
 ///
 /// match severity_variant {
@@ -27,7 +27,7 @@ pub enum Severity {
     /// Represents the Warning Severity
     Warning,
     /// Represents the Error Severity
-    Error
+    Error,
 }
 
 impl fmt::Display for Severity {
@@ -39,9 +39,12 @@ impl fmt::Display for Severity {
 }
 
 impl Serialize for Severity {
-    fn serialize<S>(&self, serializer: S) -> std::prelude::v1::Result<S::Ok, S::Error>
+    fn serialize<S>(
+        &self,
+        serializer: S,
+    ) -> std::prelude::v1::Result<S::Ok, S::Error>
     where
-        S: serde::Serializer
+        S: serde::Serializer,
     {
         let output = format!("{:?}", self).to_lowercase();
 

@@ -58,7 +58,9 @@ pub struct ClientBuilderReqwestErrorSync {
     pub(crate) events: Option<Vec<Event>>,
 }
 
-impl BackendBuilderTraitSync<ReqwestErrorSync, Error> for ClientBuilderReqwestErrorSync {
+impl BackendBuilderTraitSync<ReqwestErrorSync, Error>
+    for ClientBuilderReqwestErrorSync
+{
     /// Builds the reqwest client that sends synchronous requests to the Bugsnag
     /// Error-Reporting API validating fields needed to send the requests.
     ///
@@ -90,7 +92,10 @@ impl BackendBuilderTraitSync<ReqwestErrorSync, Error> for ClientBuilderReqwestEr
 
         let headers = self.options.headers.as_mut().unwrap();
         if self.api_key.is_some() {
-            headers.insert("Bugsnag-Api-Key".to_string(), self.api_key.clone().unwrap());
+            headers.insert(
+                "Bugsnag-Api-Key".to_string(),
+                self.api_key.clone().unwrap(),
+            );
         }
 
         headers.insert(
@@ -125,7 +130,8 @@ impl BackendBuilderTraitSync<ReqwestErrorSync, Error> for ClientBuilderReqwestEr
                         .into_iter()
                         .map(|(header_name, header_value)| {
                             (
-                                HeaderName::from_bytes(header_name.as_bytes()).unwrap(),
+                                HeaderName::from_bytes(header_name.as_bytes())
+                                    .unwrap(),
                                 HeaderValue::from_str(&header_value).unwrap(),
                             )
                         })
@@ -142,14 +148,11 @@ impl BackendBuilderTraitSync<ReqwestErrorSync, Error> for ClientBuilderReqwestEr
 
             let url = Cobbler::cobble(self.options)?;
 
-            Ok(ReqwestErrorSync {
-                url,
-                client,
-                payload,
-            })
+            Ok(ReqwestErrorSync { url, client, payload })
         } else {
             Err(BuilderError::MissingField {
-                context: "BackendBuilderTrait<ReqwestErrorSync, Error>".to_string(),
+                context: "BackendBuilderTrait<ReqwestErrorSync, Error>"
+                    .to_string(),
                 fields: missing_fields,
             }
             .into())

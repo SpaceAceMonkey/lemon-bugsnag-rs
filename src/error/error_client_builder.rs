@@ -2,13 +2,13 @@ use std::ops::{Deref, DerefMut};
 #[cfg(feature = "ureq")]
 use ureq::AgentBuilder;
 
-use crate::common::builder::client_builder::ClientBuilderInternal;
-use super::payload::events::App;
 use super::payload::events::enums::Severity;
+use super::payload::events::App;
+use super::payload::events::Event;
 use super::payload::events::Exception;
 use super::payload::events::StackTrace;
-use super::payload::events::Event;
 use super::payload::notifier::Notifier;
+use crate::common::builder::client_builder::ClientBuilderInternal;
 
 #[cfg(feature = "reqwest")]
 use super::reqwest::builder::decider::ReqwestErrorDecider;
@@ -16,15 +16,15 @@ use super::reqwest::builder::decider::ReqwestErrorDecider;
 use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 
 /// Builder specific to the BugSnag error-reporting API
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 /// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
 /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
-/// 
+///
 /// // Obtain an ErrorClientBuilder
 /// let mut cb = ClientBuilder::error();
-/// 
+///
 /// // Configure the builder.
 /// cb.set_api_key(
 ///   "This is a fake API key"
@@ -39,7 +39,7 @@ use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 ///     }
 /// );  // This function is specific to the ErrorClientBuilder, and exists on
 ///     // that struct, and not on ClientBuilderInternal.
-/// 
+///
 /// // Continue configuring the builder to suit your needs.
 /// // ...
 /// # cb.configure(
@@ -51,7 +51,7 @@ use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 /// # "Doctest app type",
 /// # "Production, of course"
 /// # );
-/// 
+///
 /// // Now that you've set your options, fetch a client for making requests to
 /// // the BugSnag API.
 /// // Note that `unwrap()` needs to be handled gracefully in real-life usage.
@@ -67,18 +67,18 @@ use super::ureq::builder::blocking::ClientBuilderUreqErrorSync;
 pub struct ErrorClientBuilder {
     pub(crate) builder_internal: ClientBuilderInternal,
     pub(crate) notifier: Option<Notifier>,
-    pub(crate) events: Option<Vec<Event>>
+    pub(crate) events: Option<Vec<Event>>,
 }
 
 impl ErrorClientBuilder {
     /// Retrieve the [Notifier] currently set for this [ErrorClientBuilder].
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut cb = ClientBuilder::error();
     /// // Let's assume you've thoroughly configured the ErrorClientBuilder.
-    /// 
+    ///
     /// if let Some(notifier) = cb.notifier() {
     ///     // Do things with the notifier
     /// } else {
@@ -90,24 +90,27 @@ impl ErrorClientBuilder {
     }
 
     /// Set a [Notifier] on the [ErrorClientBuilder].
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::error::payload::notifier::Notifier;
-    /// 
+    ///
     /// let notifier: Notifier = Notifier {
     ///     name: "Notifier name".to_string()
     ///     , version: "Notifier version".to_string()
     ///     , url: "https://some.notifier.url/".to_string()
     ///     , dependencies: None
     /// };
-    /// 
+    ///
     /// let mut cb = ClientBuilder::error();
-    /// 
+    ///
     /// cb.set_notifier(notifier);
-    /// 
+    ///
     /// ```
-    pub fn set_notifier(&mut self, notifier: impl Into<Option<Notifier>>) -> &mut Self {
+    pub fn set_notifier(
+        &mut self,
+        notifier: impl Into<Option<Notifier>>,
+    ) -> &mut Self {
         self.notifier = notifier.into();
 
         self
@@ -115,13 +118,13 @@ impl ErrorClientBuilder {
 
     /// Retrieve the vector of [Event]s currently set for this
     /// [ErrorClientBuilder].
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut cb = ClientBuilder::error();
     /// // Let's assume you've thoroughly configured the ErrorClientBuilder.
-    /// 
+    ///
     /// if let Some(notifier) = cb.events() {
     ///     // Do things with the events
     /// } else {
@@ -133,22 +136,25 @@ impl ErrorClientBuilder {
     }
 
     /// Set a vector of [Event]s on the [ErrorClientBuilder].
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::error::payload::events::Event;
-    /// 
+    ///
     /// let events = vec![
     ///     Event::default()   // Configuration of Events omitted for brevity.
     ///     , Event::default()
     /// ];
-    /// 
+    ///
     /// let mut cb = ClientBuilder::error();
-    /// 
+    ///
     /// cb.set_events(events);
-    /// 
+    ///
     /// ```
-    pub fn set_events(&mut self, events: impl Into<Option<Vec<Event>>>) -> &mut Self {
+    pub fn set_events(
+        &mut self,
+        events: impl Into<Option<Vec<Event>>>,
+    ) -> &mut Self {
         self.events = events.into();
 
         self
@@ -156,13 +162,13 @@ impl ErrorClientBuilder {
 
     /// Creates a valid error payload with backtrace from a minimal
     /// configuration.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
-    /// 
+    ///
     /// let mut cb = ClientBuilder::error();
-    /// 
+    ///
     /// cb.configure(
     ///   "Fake API Key",
     ///   "Doctest configure example error class",
@@ -186,38 +192,36 @@ impl ErrorClientBuilder {
         app_type: impl Into<Option<&'a str>>,
         release_stage: impl Into<Option<&'a str>>,
     ) -> &mut Self {
-        let (notifier_name, notifier_version): (String, String)
-            = (notifier_name.into(), notifier_version.into());
+        let (notifier_name, notifier_version): (String, String) =
+            (notifier_name.into(), notifier_version.into());
 
         let app_type_option = app_type.into().map(|item| item.to_string());
-        let release_stage_option = release_stage.into().map(|item| item.to_string());
+        let release_stage_option =
+            release_stage.into().map(|item| item.to_string());
 
         self.api_key = Some(api_key.into());
 
-        self.notifier = Some(
-            Notifier {
-                name: notifier_name.clone(),
-                version: notifier_version.clone(),
-                // BugSnag API doumentation shows this field as "required," yet
-                // it does not seem to show up in the BugSnag error-reporting
-                // interface, and passing an empty string does not stop BugSnag
-                // from accepting the payload and recording the error.
-                url: "".into(),
-                dependencies: None
-            }
-        );
+        self.notifier = Some(Notifier {
+            name: notifier_name.clone(),
+            version: notifier_version.clone(),
+            // BugSnag API doumentation shows this field as "required," yet
+            // it does not seem to show up in the BugSnag error-reporting
+            // interface, and passing an empty string does not stop BugSnag
+            // from accepting the payload and recording the error.
+            url: "".into(),
+            dependencies: None,
+        });
 
         let app_name = notifier_name;
         let app_version = notifier_version;
         let events: Vec<Event> = [Event {
-            exceptions: [
-                Exception {
-                    error_class: error_class.into(),
-                    message: Some(error_message.into()),
-                    stack_trace: StackTrace::grab(),
-                    runtime_type: None,
-                }
-            ].into(),
+            exceptions: [Exception {
+                error_class: error_class.into(),
+                message: Some(error_message.into()),
+                stack_trace: StackTrace::grab(),
+                runtime_type: None,
+            }]
+            .into(),
             breadcrumbs: None,
             request: None,
             threads: None,
@@ -255,13 +259,12 @@ impl ErrorClientBuilder {
             session: None,
             feature_flags: None,
             meta_data: None,
-        }].into();
+        }]
+        .into();
 
         match self.events.as_mut() {
             Some(current_events) => current_events.extend(events),
-            None => {
-                self.events = Some(events.into())
-            },
+            None => self.events = Some(events.into()),
         }
 
         self
@@ -275,14 +278,14 @@ impl ErrorClientBuilder {
     /// and [DeciderTraitAsync](crate::common::traits::decider_trait_async::DeciderTraitAsync)
     /// traits, allows you to retrieve a blocking or non-blocking client based
     /// on Reqwest.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
-    /// 
+    ///
     /// let mut cb = ClientBuilder::error();
     /// // Configuration of builder ommitted for brevity.
-    /// 
+    ///
     /// // Select the Reqwest back-end. With the proper traits in scope, you
     /// // can now call decider.blocking() or decider.non_blocking(), depending
     /// // on your needs.
@@ -291,20 +294,18 @@ impl ErrorClientBuilder {
     #[cfg_attr(docsrs, doc(cfg(feature = "reqwest")))]
     #[cfg(feature = "reqwest")]
     pub fn reqwest(&self) -> ReqwestErrorDecider {
-        ReqwestErrorDecider {
-            builder: self.clone(),
-        }
+        ReqwestErrorDecider { builder: self.clone() }
     }
 
     /// Retrieve a [ClientBuilderUreqErrorSync] based on the Reqwest networking library.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::decider_trait_sync::DeciderTraitSync;
-    /// 
+    ///
     /// let mut cb = ClientBuilder::error();
     /// // Configuration of builder ommitted for brevity.
-    /// 
+    ///
     /// // Select the Ureq back-end. With the proper traits in scope, you
     /// // can now call decider.blocking() or decider.non_blocking(), depending
     /// // on your needs. In the case of `Ureq`, only the `blocking` back-end
@@ -318,11 +319,12 @@ impl ErrorClientBuilder {
             client_builder: AgentBuilder::new(),
             options: self.options.clone(),
             api_key: self.api_key.clone(),
-            payload_version: self.payload_version_override.clone().unwrap_or(
-                self.payload_version.clone()
-            ),
+            payload_version: self
+                .payload_version_override
+                .clone()
+                .unwrap_or(self.payload_version.clone()),
             notifier: self.notifier.clone(),
-            events: self.events.clone()
+            events: self.events.clone(),
         }
     }
 }

@@ -28,14 +28,14 @@
 /// ```
 pub trait ClientTraitSync {
     /// The response type returned by the backend client.
-    /// 
+    ///
     /// ```
     /// // This example requires the sync feature.
     /// // This example requires the ureq feature.
-    /// 
+    ///
     /// use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
     /// use ureq::Response;
-    /// 
+    ///
     /// struct MyClient {}
     /// # #[cfg(feature = "ureq")]
     /// # {
@@ -43,7 +43,7 @@ pub trait ClientTraitSync {
     /// impl ClientTraitAsync for MyClient {
     ///     type Response = Response;
     /// #    type Error = lemon_bugsnag_rs::common::error::Error;
-    /// 
+    ///
     ///     // ... implement send()
     /// }
     /// # }
@@ -57,14 +57,14 @@ pub trait ClientTraitSync {
     /// implementations in [Error](crate::common::error::Error#trait-implementations)
     /// for examples of this being done with the Ureq and Reqwest networking
     /// libraries.
-    /// 
+    ///
     /// ```
     /// // This example requires the sync feature.
     /// // This example requires the ureq feature.
-    /// 
+    ///
     /// use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
     /// use ureq::Response;
-    /// 
+    ///
     /// struct MyClient {}
     /// # #[cfg(feature = "ureq")]
     /// # {
@@ -72,7 +72,7 @@ pub trait ClientTraitSync {
     /// impl ClientTraitSync for MyClient {
     /// #    type Response = Response;
     ///     type Error = lemon_bugsnag_rs::common::error::Error;
-    /// 
+    ///
     ///     // ... implement send()
     /// }
     /// # }
@@ -84,7 +84,7 @@ pub trait ClientTraitSync {
     /// // This test requires the sync feature.
     /// // This test requires the reqwest feature.
     /// // This test requires the error-client feature.
-    /// 
+    ///
     /// use lemon_bugsnag_rs::common::{
     ///     builder::client_builder::ClientBuilder,
     ///     traits::{
@@ -107,10 +107,9 @@ pub trait ClientTraitSync {
     /// );
     ///
     /// let result = cb.reqwest().blocking().build().unwrap().send();
-    /// 
+    ///
     /// // Handle your result
     /// // ...
     /// ```
     fn send(&mut self) -> Result<Self::Response, Self::Error>;
 }
-

@@ -1,5 +1,5 @@
-use std::error::Error;
 use super::client_trait_async::ClientTraitAsync;
+use std::error::Error;
 
 /// Trait to be implemented by builders specific to various backend providers,
 /// such as Reqwest and Ureq. See
@@ -9,16 +9,16 @@ use super::client_trait_async::ClientTraitAsync;
 /// [ClientBuilderReqwestSessionAsync](
 ///     crate::session::reqwest::builder::non_blocking::ClientBuilderReqwestSessionAsync
 /// ).
-/// 
+///
 /// # Example
 /// ```
 /// // This example requires the session-client feature.
-/// 
+///
 /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
 /// use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
 /// use lemon_bugsnag_rs::common::error::Error as NabBugsnagRsError;
 /// use lemon_bugsnag_rs::session::reqwest::client::non_blocking::ReqwestSessionAsync;
-/// 
+///
 /// struct MyAsyncSessionClientBuilder {}
 /// struct MyAsyncSessionClient {}
 /// #[async_trait::async_trait]
@@ -28,7 +28,7 @@ use super::client_trait_async::ClientTraitAsync;
 ///   // be ureq::Response;
 ///   type Response = ();
 ///   type Error = NabBugsnagRsError;
-/// 
+///
 ///   async fn send(&mut self) -> Result<Self::Response, Self::Error> {
 ///     // In real code, this would be the successful response type
 ///     // returned by your back-end library, as specified when you
@@ -36,7 +36,7 @@ use super::client_trait_async::ClientTraitAsync;
 ///     Ok(())
 ///   }
 /// }
-/// 
+///
 /// impl BackendBuilderTraitAsync<
 ///   MyAsyncSessionClient
 ///   , NabBugsnagRsError
@@ -51,7 +51,7 @@ use super::client_trait_async::ClientTraitAsync;
 pub trait BackendBuilderTraitAsync<T, E>
 where
     E: Error,
-    T: ClientTraitAsync
+    T: ClientTraitAsync,
 {
     /// Returns T on success, E on error, where T is a fully configured and
     /// functional client ready to send its payload.
@@ -60,14 +60,14 @@ where
     /// ```
     /// // This example requires the ureq feature.
     /// // This example requires the optional-builders feature.
-    /// 
+    ///
     /// use lemon_bugsnag_rs::common::error::ErrorStack;
     /// # #[cfg(norun)]
     /// use lemon_bugsnag_rs::session::payload::{Payload, App, notifier::Notifier, device::Device};
     /// # use lemon_bugsnag_rs::session::payload::{App, notifier::Notifier, device::Device};
     /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
     /// use ureq::{AgentBuilder, Response};
-    /// 
+    ///
     /// # use lemon_bugsnag_rs::session::payload::{
     /// #     
     /// #     sessions::Session,
@@ -81,7 +81,7 @@ where
     /// #     pub sessions: Option<Vec<Session>>,
     /// #     pub session_counts: Option<Vec<SessionCount>>,
     /// # }
-    /// 
+    ///
     /// # use lemon_bugsnag_rs::common::error::Error;
     /// # use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
     /// # use ureq::Request;
@@ -91,7 +91,7 @@ where
     /// #     pub request: Request,
     /// #     pub (crate) payload: Payload        
     /// # }
-    /// # 
+    /// #
     /// #[async_trait::async_trait]
     /// impl ClientTraitAsync for MyClient {
     /// #   #[cfg(norun)]
@@ -110,7 +110,7 @@ where
     /// #         Ok(())
     /// #     }
     /// }
-    /// 
+    ///
     /// impl BackendBuilderTraitAsync<MyClient, ErrorStack> for MyClientBuilder {
     ///     fn build(self) -> Result<MyClient, ErrorStack> {
     ///       let request = AgentBuilder::new()
@@ -143,7 +143,7 @@ where
     ///     build() function might generate more than one type of error in a
     ///     single call, as shown in the example below. In other cases, this
     ///     crate's Error struct is generally the correct choice.
-    /// 
+    ///
     ///     let mut error_stack = ErrorStack::default();
     ///     let mut missing_fields: Vec<String> = Vec::new();
     ///     let mut conflicting_fields: Vec<String> = Vec::new();
@@ -166,7 +166,7 @@ where
     ///         .into(),
     ///     );
     ///     */
-    /// 
+    ///
     ///       Ok(MyClient {
     ///           url,
     ///           request,
@@ -174,6 +174,6 @@ where
     ///       })
     ///    }
     /// }
-    /// ``` 
+    /// ```
     fn build(self) -> Result<T, E>;
 }

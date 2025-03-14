@@ -1,14 +1,14 @@
-/// Struct which holds the data required to populate the `device` key of the 
+/// Struct which holds the data required to populate the `device` key of the
 /// BugSnag session API payload.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::session::payload::device::{Device, DeviceBuilder};
 /// ```
 pub mod device;
 pub use device::{Device, DeviceBuilder};
-/// Struct which holds the data required to populate the `device -> 
+/// Struct which holds the data required to populate the `device ->
 /// runtime_version` key of the BugSnag session API payload.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::session::payload::device::{
 ///   RuntimeVersion, RuntimeVersionBuilder

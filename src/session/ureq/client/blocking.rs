@@ -95,15 +95,9 @@ impl ClientTraitSync for UreqSessionSync {
 
         match request.send_json(self.payload.clone()) {
             Ok(resp) => Ok(resp),
-            Err(err) => {
-                match err {
-                    ureq::Error::Status(_, resp) => {
-                        Ok(resp)
-                    }
-                    ureq::Error::Transport(_) => {
-                        Err(err.into())
-                    },
-                }
+            Err(err) => match err {
+                ureq::Error::Status(_, resp) => Ok(resp),
+                ureq::Error::Transport(_) => Err(err.into()),
             },
         }
     }

@@ -1,6 +1,6 @@
 /// This module exports structs and traits that are shared by Error and Session
 /// clients.
-/// 
+///
 /// # Example imports
 /// ```
 /// use lemon_bugsnag_rs::common::builder::{
@@ -10,7 +10,7 @@
 /// ```
 pub mod builder;
 /// Structs and Enums common to multiple types of client.
-/// 
+///
 /// # Example imports
 /// ```
 /// use lemon_bugsnag_rs::common::client::{
@@ -22,7 +22,7 @@ pub(crate) mod cobbler;
 /// Structs and code related to error-handling, with a focus on being able to
 /// consolidate mutiple types of errors from multiple sources into a single,
 /// consistent error type.
-/// 
+///
 /// # Example imports
 /// ```
 /// use lemon_bugsnag_rs::common::error::{
@@ -46,7 +46,7 @@ pub mod error;
 pub mod traits;
 
 /// Convenient bundle of traits necessary for building API clients.
-/// 
+///
 /// ```
 /// // This will import all of the traits and structs you need to get started
 /// // building and sending a payload.
@@ -68,16 +68,16 @@ pub mod bundle {
     pub use crate::common::builder::client_builder::ClientBuilder;
 
     #[cfg(feature = "async")]
-    pub use crate::common::traits::decider_trait_async::DeciderTraitAsync;
+    pub use crate::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
     #[cfg(feature = "async")]
     pub use crate::common::traits::client_trait_async::ClientTraitAsync;
     #[cfg(feature = "async")]
-    pub use crate::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
+    pub use crate::common::traits::decider_trait_async::DeciderTraitAsync;
 
     #[cfg(feature = "sync")]
-    pub use crate::common::traits::decider_trait_sync::DeciderTraitSync;
+    pub use crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
     #[cfg(feature = "sync")]
     pub use crate::common::traits::client_trait_sync::ClientTraitSync;
     #[cfg(feature = "sync")]
-    pub use crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
+    pub use crate::common::traits::decider_trait_sync::DeciderTraitSync;
 }

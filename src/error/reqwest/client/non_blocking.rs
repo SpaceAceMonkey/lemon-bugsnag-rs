@@ -1,12 +1,14 @@
 use reqwest::{Client, Response};
 use url::Url;
 
-use crate::{common::{error::Error, traits::client_trait_async::ClientTraitAsync}, error::payload::Payload};
-
+use crate::{
+    common::{error::Error, traits::client_trait_async::ClientTraitAsync},
+    error::payload::Payload,
+};
 
 #[derive(Debug)]
 /// Asynchronous Reqwest client for the BugSnag error API.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::common::bundle::*;
 ///
@@ -21,7 +23,7 @@ use crate::{common::{error::Error, traits::client_trait_async::ClientTraitAsync}
 ///     "Doctest app type",
 ///     "Production, of course"
 /// );
-/// 
+///
 /// // Retrieve a ReqwestErrorAsync.
 /// let client = configured_builder.reqwest().non_blocking().build().unwrap();
 /// ```
@@ -30,7 +32,7 @@ pub struct ReqwestErrorAsync {
     pub url: Url,
     /// A Non blocking Reqwest client
     pub client: Client,
-    pub (crate) payload: Payload
+    pub(crate) payload: Payload,
 }
 
 #[async_trait::async_trait]
@@ -38,9 +40,9 @@ impl ClientTraitAsync for ReqwestErrorAsync {
     type Response = Response;
     type Error = Error;
 
-    /// Sends the asychronous request to Bugsnag's Error Reporting API using the 
+    /// Sends the asychronous request to Bugsnag's Error Reporting API using the
     /// reqwest client
-    /// 
+    ///
     /// ```
     /// // Import the ClientBuilder and traits necessary for creating
     /// // an error-reporting client.
@@ -63,7 +65,7 @@ impl ClientTraitAsync for ReqwestErrorAsync {
     ///     "Doctest app type",
     ///     "Production, of course"
     /// );
-    /// 
+    ///
     /// // Retrieve a ReqwestErrorAsync.
     /// let client = configured_builder.reqwest().non_blocking().build().unwrap();
     /// # #[cfg(feature = "norun")]
@@ -71,10 +73,11 @@ impl ClientTraitAsync for ReqwestErrorAsync {
     /// # });
     /// ```
     async fn send(&mut self) -> Result<Self::Response, Self::Error> {
-        Ok(
-            self.client.post(self.url.clone())
-                .json(&self.payload).send().await?
-        )
+        Ok(self
+            .client
+            .post(self.url.clone())
+            .json(&self.payload)
+            .send()
+            .await?)
     }
 }
-

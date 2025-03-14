@@ -1,5 +1,5 @@
 /// Contains structs for ureq sync session client builder.
-/// 
+///
 /// # Example imports
 /// ```
 /// use lemon_bugsnag_rs::session::ureq::builder::{
@@ -10,7 +10,7 @@
 #[cfg(feature = "sync")]
 pub mod builder;
 /// Contains structs for ureq sync session client.
-/// 
+///
 /// # Example imports
 /// ```
 /// use lemon_bugsnag_rs::session::ureq::client::{

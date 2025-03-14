@@ -9,10 +9,9 @@ use crate::{
     },
     session::{
         payload::{
-            App, device::Device, notifier::Notifier
-            , session_counts::session_count::SessionCount
-            , sessions::Session
-            , Payload,
+            device::Device, notifier::Notifier,
+            session_counts::session_count::SessionCount, sessions::Session,
+            App, Payload,
         },
         ureq::client::blocking::UreqSessionSync,
     },
@@ -22,10 +21,10 @@ use crate::{
 /// struct is not created directly by you, the user, but rather is returned
 /// by the `ureq()` function on
 /// [ErrorClientBuilder](crate::error::error_client_builder::ErrorClientBuilder).
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-/// 
+///
 /// let mut cb = ClientBuilder::session();
 /// cb.configure(
 ///     "api_key"
@@ -52,18 +51,17 @@ pub struct ClientBuilderUreqSessionSync {
     pub(crate) session_counts: Option<Vec<SessionCount>>,
 }
 
-impl BackendBuilderTraitSync<
-    UreqSessionSync
-    , ErrorStack
-> for ClientBuilderUreqSessionSync {
+impl BackendBuilderTraitSync<UreqSessionSync, ErrorStack>
+    for ClientBuilderUreqSessionSync
+{
     /// Build and return a Ureq client for the BugSnag error-reporting API.
     /// Returns a [Result] with [UreqSessionSync] as the `Ok` variant, and an
     /// [ErrorStack] as the `Err` variant.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
-    /// 
+    ///
     /// // Start by retreiving the builder for the BugSnag session API.
     /// let mut cb = ClientBuilder::session();
     /// // Configure the builder to suit your needs. For this example, we will
@@ -75,19 +73,18 @@ impl BackendBuilderTraitSync<
     ///     "dev",
     ///     "Application version",
     /// );
-    /// 
+    ///
     /// let client = cb.ureq().build();
     /// ```
     fn build(mut self) -> Result<UreqSessionSync, ErrorStack> {
         let mut error_stack = ErrorStack::default();
         let mut missing_fields: Vec<String> = Vec::new();
 
-        let headers =
-            self.options.headers.as_mut().unwrap();
+        let headers = self.options.headers.as_mut().unwrap();
         if self.api_key.is_some() {
             headers.insert(
-                "Bugsnag-Api-Key".to_string()
-                , self.api_key.clone().unwrap()
+                "Bugsnag-Api-Key".to_string(),
+                self.api_key.clone().unwrap(),
             );
         }
 
@@ -109,11 +106,13 @@ impl BackendBuilderTraitSync<
 
         if missing_fields.len() > 0 {
             error_stack.errors.push(
-                BuilderError::MissingField{
-                    context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                BuilderError::MissingField {
+                    context:
+                        "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>"
+                            .to_string(),
                     fields: missing_fields,
                 }
-                .into()
+                .into(),
             );
         }
 
@@ -122,8 +121,10 @@ impl BackendBuilderTraitSync<
             conflicting_fields.push("sessions".to_string());
             conflicting_fields.push("session_counts".to_string());
             error_stack.errors.push(
-                BuilderError::ConflictingField{
-                    context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                BuilderError::ConflictingField {
+                    context:
+                        "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>"
+                            .to_string(),
                     fields: conflicting_fields,
                 }
                 .into(),
@@ -168,13 +169,9 @@ impl BackendBuilderTraitSync<
                 session_counts: self.session_counts,
             };
 
-            Ok(UreqSessionSync {
-                url,
-                request,
-                payload,
-            })
+            Ok(UreqSessionSync { url, request, payload })
         } else {
-          Err(error_stack)
+            Err(error_stack)
         }
     }
 }

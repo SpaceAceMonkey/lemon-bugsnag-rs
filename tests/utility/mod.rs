@@ -5,34 +5,30 @@ use chrono::Timelike;
 #[cfg(feature = "session-client")]
 use lemon_bugsnag_rs::session::{
     payload::{
-        App as SessionApp,
         device::{Device, RuntimeVersion},
         notifier::Notifier as SessionNotifier,
         session_counts::session_count::SessionCount,
+        App as SessionApp,
     },
     session_client_builder::SessionClientBuilder,
 };
 
 #[cfg(feature = "error-client")]
-use std::collections::HashMap;
-#[cfg(feature = "error-client")]
 use lemon_bugsnag_rs::error::{
     error_client_builder::ErrorClientBuilder,
     payload::{
+        events::Event,
         events::{
-            App as EventsApp,
-            Breadcrumb,
-            enums::{
-                BreadcrumbType, RuntimeType, Severity,
-            },
-            Exception,
-            StackTrace,
+            enums::{BreadcrumbType, RuntimeType, Severity},
+            App as EventsApp, Breadcrumb, Exception, StackTrace,
             StackTraceCode,
         },
         notifier::Dependency,
-        events::Event, notifier::Notifier as ErrorNotifier,
+        notifier::Notifier as ErrorNotifier,
     },
 };
+#[cfg(feature = "error-client")]
+use std::collections::HashMap;
 
 #[cfg(feature = "error-client")]
 #[allow(dead_code)]
@@ -46,9 +42,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilder {
 
     cb.set_host("notify.bugsnag.com")
         .set_scheme("https")
-        .set_api_key(std::env::var(
-            "NAB_BUGSNAG_RS_API_KEY"
-        ).unwrap().as_str());
+        .set_api_key(std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap().as_str());
     cb.set_notifier(
         // TODO: Verify the assert_eq test is good for session/payload/notifier/. It's not picked up by compiler unless optional builder flag is turned on
         ErrorNotifier {
@@ -87,7 +81,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilder {
                     , in_foreground: None
                     , is_launching: None
                     , binary_arch: None
-                    , running_on_rosetta: None 
+                    , running_on_rosetta: None
                 })
                 , breadcrumbs: Some([Breadcrumb {
                     timestamp: "Right now".to_string()
@@ -110,7 +104,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilder {
                     , column_number: Some(128)
                     , method: "method_name()".to_string()
                     , in_project: Some(true)
-                    , code: Some(StackTraceCode { 
+                    , code: Some(StackTraceCode {
                         code: [
                             (10, "This is the code on line 2".to_string())
                             , (2, "This is the code on line 2".to_string())
@@ -159,15 +153,13 @@ pub fn get_error_client_builder() -> ErrorClientBuilder {
 #[allow(dead_code)]
 pub fn get_session_client_builder() -> SessionClientBuilder {
     use url::Url;
-    
+
     let mut cb = ClientBuilder::session();
 
     // TODO: Using the same API key as error API here, but are keys for both API the same?
     cb.set_host("sessions.bugsnag.com")
         .set_scheme("https")
-        .set_api_key(std::env::var(
-            "NAB_BUGSNAG_RS_API_KEY"
-        ).unwrap().as_str());
+        .set_api_key(std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap().as_str());
     cb.set_notifier(
         SessionNotifier {
             name: "Session Notifier Test".to_string(),
@@ -311,7 +303,10 @@ pub fn get_event_builder() -> EventBuilder {
 
 #[cfg(feature = "error-client")]
 #[allow(dead_code)]
-pub fn extract_event_at_index(client_builder: &ErrorClientBuilder, index: usize) -> Event {
+pub fn extract_event_at_index(
+    client_builder: &ErrorClientBuilder,
+    index: usize,
+) -> Event {
     let events = client_builder.events().unwrap();
     let event = events.get(index).unwrap().to_owned();
 

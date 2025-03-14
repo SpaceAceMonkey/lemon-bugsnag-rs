@@ -1,15 +1,15 @@
 use std::collections::HashMap;
 use url::Url;
 
-#[cfg_attr(docsrs, doc(cfg(feature = "session-client")))]
-#[cfg(feature = "session-client")]
-use crate::session::session_client_builder::SessionClientBuilder;
 #[cfg_attr(docsrs, doc(cfg(feature = "error-client")))]
 #[cfg(feature = "error-client")]
 use crate::error::error_client_builder::ErrorClientBuilder;
+#[cfg_attr(docsrs, doc(cfg(feature = "session-client")))]
+#[cfg(feature = "session-client")]
+use crate::session::session_client_builder::SessionClientBuilder;
 
-use crate::common::client::client_type::ClientType;
 use super::builder_options::BuilderOptions;
+use crate::common::client::client_type::ClientType;
 
 /// The top-level client builder, primarily used to stub out and return an
 /// API-specific client builder. For example, [ClientBuilder::error()] and
@@ -32,7 +32,7 @@ pub struct ClientBuilder;
 impl ClientBuilder {
     /// Return a client builder for the BugSnag error-reporting API using sane
     /// defaults.
-    /// 
+    ///
     /// # Example
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
@@ -47,9 +47,9 @@ impl ClientBuilder {
                 options: BuilderOptions {
                     client_type: ClientType::Error,
                     scheme: None,
-                    url: Some(Url::parse(
-                        "https://notify.bugsnag.com/"
-                    ).unwrap()),
+                    url: Some(
+                        Url::parse("https://notify.bugsnag.com/").unwrap(),
+                    ),
                     host: None,
                     port: None,
                     endpoint: None,
@@ -79,9 +79,9 @@ impl ClientBuilder {
                 options: BuilderOptions {
                     client_type: ClientType::Session,
                     scheme: None,
-                    url: Some(Url::parse(
-                        "https://sessions.bugsnag.com/"
-                    ).unwrap()),
+                    url: Some(
+                        Url::parse("https://sessions.bugsnag.com/").unwrap(),
+                    ),
                     host: None,
                     port: None,
                     endpoint: None,
@@ -165,15 +165,15 @@ impl ClientBuilderInternal {
     /// Set the API key to be used for calls to the BugSnag API.
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::error();
     /// // Same for Session
-    /// // let mut builder = ClientBuilder::session(); 
+    /// // let mut builder = ClientBuilder::session();
     /// builder.set_api_key("fake api key");
     /// ```
     pub fn set_api_key<'a>(
-        &mut self
-        , key: impl Into<Option<&'a str>>
+        &mut self,
+        key: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.api_key = key.into().map(|s| s.to_string());
 
@@ -184,7 +184,7 @@ impl ClientBuilderInternal {
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
     /// use lemon_bugsnag_rs::common::client::client_type::ClientType;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::session();
     /// let client_type = builder.client_type();
     /// match client_type {
@@ -206,7 +206,7 @@ impl ClientBuilderInternal {
     /// Returns the endpoint, or None if one is not set.
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::error();
     /// let endpoint = builder.endpoint().unwrap_or("/endpoint".to_string());
     /// ```
@@ -217,12 +217,13 @@ impl ClientBuilderInternal {
     /// Sets the endpoint for API calls.
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::error();
     /// builder.set_endpoint("/endpoint");
     /// ```
     pub fn set_endpoint<'a>(
-        &mut self, endpoint: impl Into<Option<&'a str>>
+        &mut self,
+        endpoint: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.options.endpoint = endpoint.into().map(|s| s.to_string());
 
@@ -232,7 +233,7 @@ impl ClientBuilderInternal {
     /// Returns all headers. Returns None if none are set
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let builder = ClientBuilder::session();
     /// match builder.headers() {
     ///     Some(headers) => {
@@ -250,7 +251,7 @@ impl ClientBuilderInternal {
     /// Adds a single request header.
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::error();
     /// builder.add_header("Accept".to_string(), "application/json".to_string());
     /// builder
@@ -280,10 +281,10 @@ impl ClientBuilderInternal {
     /// Returns the host, or None if one is not set.
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::error();
     /// let host = builder.host();
-    /// 
+    ///
     /// if host.is_some() {
     ///   // Do the things.
     /// } else {
@@ -297,12 +298,13 @@ impl ClientBuilderInternal {
     /// Sets the host for API calls.
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::error();
     /// builder.set_host("notify.bugsnag.com");
     /// ```
     pub fn set_host<'a>(
-        &mut self, host: impl Into<Option<&'a str>>
+        &mut self,
+        host: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.options.host = host.into().map(|s| s.to_string());
 
@@ -362,7 +364,7 @@ impl ClientBuilderInternal {
     /// Set the port for the API endpoint.
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::session();
     /// builder.set_port(8800);
     /// ```
@@ -378,7 +380,7 @@ impl ClientBuilderInternal {
     ///
     /// let mut builder = ClientBuilder::error();
     /// let maybe_scheme = builder.scheme();
-    /// 
+    ///
     /// if maybe_scheme.is_none() {
     ///   // I dunno, maybe throw an error or something.
     /// } else {
@@ -393,12 +395,13 @@ impl ClientBuilderInternal {
     /// Set the scheme for the API call.
     /// ```
     /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-    /// 
+    ///
     /// let mut builder = ClientBuilder::session();
     /// builder.set_scheme("https");
     /// ```
     pub fn set_scheme<'a>(
-        &mut self, scheme: impl Into<Option<&'a str>>
+        &mut self,
+        scheme: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.options.scheme = scheme.into().map(|s| s.to_string());
 
@@ -444,16 +447,16 @@ impl ClientBuilderInternal {
 #[cfg(test)]
 mod test {
     pub mod client_builder_internal_build {
+        use crate::common::builder::client_builder::ClientBuilder;
         use crate::common::{
-                builder::{
-                    builder_options::BuilderOptions
-                    , client_builder::ClientBuilderInternal
-                },
-                client::client_type::ClientType,
-            };
+            builder::{
+                builder_options::BuilderOptions,
+                client_builder::ClientBuilderInternal,
+            },
+            client::client_type::ClientType,
+        };
         use std::collections::HashMap;
         use url::Url;
-        use crate::common::builder::client_builder::ClientBuilder;
 
         #[cfg(feature = "error-client")]
         use crate::error::error_client_builder::ErrorClientBuilder;
@@ -472,9 +475,10 @@ mod test {
                         options: BuilderOptions {
                             client_type: ClientType::Error,
                             scheme: None,
-                            url: Some(Url::parse(
-                                "https://notify.bugsnag.com/"
-                            ).unwrap()),
+                            url: Some(
+                                Url::parse("https://notify.bugsnag.com/")
+                                    .unwrap()
+                            ),
                             host: None,
                             port: None,
                             endpoint: None,
@@ -501,9 +505,10 @@ mod test {
                         options: BuilderOptions {
                             client_type: ClientType::Session,
                             scheme: None,
-                            url: Some(Url::parse(
-                                "https://sessions.bugsnag.com/"
-                            ).unwrap()),
+                            url: Some(
+                                Url::parse("https://sessions.bugsnag.com/")
+                                    .unwrap()
+                            ),
                             host: None,
                             port: None,
                             endpoint: None,
@@ -528,8 +533,8 @@ mod test {
         use super::super::{ClientBuilder, ClientBuilderInternal};
         #[cfg(feature = "error-client")]
         use crate::common::{
-                builder::builder_options::BuilderOptions
-                , client::client_type::ClientType
+            builder::builder_options::BuilderOptions,
+            client::client_type::ClientType,
         };
         #[cfg(feature = "error-client")]
         use std::collections::HashMap;
@@ -540,8 +545,8 @@ mod test {
         use crate::error::{
             error_client_builder::ErrorClientBuilder,
             payload::{
-                events::{Exception, StackTrace, Event}
-                , notifier::Notifier
+                events::{Event, Exception, StackTrace},
+                notifier::Notifier,
             },
         };
 
@@ -567,7 +572,9 @@ mod test {
                     },
                     api_key: Some("FakeApiKey0123".to_string()),
                     payload_version: "5".to_string(),
-                    payload_version_override: Some(payload_version_override.to_string()),
+                    payload_version_override: Some(
+                        payload_version_override.to_string(),
+                    ),
                 },
                 notifier: Some(Notifier {
                     name: "Fake Notifier".to_string(),
@@ -601,9 +608,11 @@ mod test {
                                 macho_uuid: None,
                                 macho_vm_address: None,
                                 code_identifier: None,
-                            }].into(),
+                            }]
+                            .into(),
                             runtime_type: None,
-                        }].into(),
+                        }]
+                        .into(),
                         feature_flags: None,
                         grouping_hash: None,
                         meta_data: None,
@@ -615,7 +624,8 @@ mod test {
                         threads: None,
                         unhandled: None,
                         user: None,
-                    }].into(),
+                    }]
+                    .into(),
                 ),
             };
             assert_ne!(
@@ -629,8 +639,12 @@ mod test {
             let mut test_error_builder = ClientBuilder::error();
 
             test_error_builder
-                .set_api_key(reference_error_builder.api_key().unwrap().as_str())
-                .set_endpoint(reference_error_builder.endpoint().unwrap().as_str())
+                .set_api_key(
+                    reference_error_builder.api_key().unwrap().as_str(),
+                )
+                .set_endpoint(
+                    reference_error_builder.endpoint().unwrap().as_str(),
+                )
                 .add_header(
                     header_name.clone(),
                     reference_error_builder
@@ -652,7 +666,9 @@ mod test {
                 .set_url(reference_error_builder.url().unwrap());
 
             test_error_builder
-                .set_notifier(reference_error_builder.notifier().unwrap().clone())
+                .set_notifier(
+                    reference_error_builder.notifier().unwrap().clone(),
+                )
                 .set_events(reference_error_builder.events().clone());
 
             assert_eq!(test_error_builder, reference_error_builder)
@@ -663,16 +679,14 @@ mod test {
         pub fn session_client_builder() {
             use crate::session::{
                 payload::{
-                    App
-                    , device::Device
-                    , session_counts::session_count::SessionCount
-                    , sessions::Session
-                    , notifier::Notifier as SessionNotifier
+                    device::Device, notifier::Notifier as SessionNotifier,
+                    session_counts::session_count::SessionCount,
+                    sessions::Session, App,
                 },
-                session_client_builder::SessionClientBuilder
+                session_client_builder::SessionClientBuilder,
             };
             use chrono::Timelike;
-            
+
             let mut headers = HashMap::new();
             let header_name = "fake header name".to_string();
             let header_value = "fake header value".to_string();
@@ -692,7 +706,9 @@ mod test {
                     },
                     api_key: Some("FakeApiKey0123".to_string()),
                     payload_version: "1.0".to_string(),
-                    payload_version_override: Some(payload_version_override.to_string()),
+                    payload_version_override: Some(
+                        payload_version_override.to_string(),
+                    ),
                 },
                 notifier: Some(SessionNotifier {
                     name: "Fake Name".to_string(),
@@ -727,15 +743,13 @@ mod test {
                 session_counts: Some((|| {
                     let time = chrono::Utc::now();
                     let mut session_counts = HashMap::new();
-                    let session_count = SessionCount {
-                        started_at: time,
-                        sessions_started: 2,
-                    };
+                    let session_count =
+                        SessionCount { started_at: time, sessions_started: 2 };
 
                     session_counts.insert(time.to_string(), session_count);
 
                     session_counts
-                })())
+                })()),
             };
 
             assert_ne!(
@@ -749,8 +763,12 @@ mod test {
             let mut test_session_builder = ClientBuilder::session();
 
             test_session_builder
-                .set_api_key(reference_session_builder.api_key().unwrap().as_str())
-                .set_endpoint(reference_session_builder.endpoint().unwrap().as_str())
+                .set_api_key(
+                    reference_session_builder.api_key().unwrap().as_str(),
+                )
+                .set_endpoint(
+                    reference_session_builder.endpoint().unwrap().as_str(),
+                )
                 .add_header(
                     header_name.clone(),
                     reference_session_builder
@@ -768,15 +786,23 @@ mod test {
                         .as_str(),
                 )
                 .set_port(reference_session_builder.port().unwrap())
-                .set_scheme(reference_session_builder.scheme().unwrap().as_str())
+                .set_scheme(
+                    reference_session_builder.scheme().unwrap().as_str(),
+                )
                 .set_url(reference_session_builder.url().unwrap());
 
             test_session_builder
-                .set_notifier(reference_session_builder.notifier().unwrap().clone())
+                .set_notifier(
+                    reference_session_builder.notifier().unwrap().clone(),
+                )
                 .set_app(reference_session_builder.app().unwrap().clone())
                 .set_device(reference_session_builder.device().unwrap().clone())
-                .set_sessions(reference_session_builder.sessions().unwrap().clone())
-                .set_session_counts(reference_session_builder.session_counts().unwrap().clone());
+                .set_sessions(
+                    reference_session_builder.sessions().unwrap().clone(),
+                )
+                .set_session_counts(
+                    reference_session_builder.session_counts().unwrap().clone(),
+                );
 
             assert_eq!(reference_session_builder, test_session_builder);
 
@@ -792,7 +818,8 @@ mod test {
                 },
             );
 
-            reference_session_builder.session_counts = Some(session_count.clone());
+            reference_session_builder.session_counts =
+                Some(session_count.clone());
             test_session_builder.set_session_counts(session_count);
         }
     }

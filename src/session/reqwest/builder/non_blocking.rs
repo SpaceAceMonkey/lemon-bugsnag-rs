@@ -7,18 +7,20 @@ use crate::{
     common::{
         builder::{builder_options::BuilderOptions, error::BuilderError},
         cobbler::Cobbler,
-        error::ErrorStack, traits::backend_builder_trait_async::BackendBuilderTraitAsync
+        error::ErrorStack,
+        traits::backend_builder_trait_async::BackendBuilderTraitAsync,
     },
     session::{
         payload::{
-            App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
-            sessions::Session, Payload,
+            device::Device, notifier::Notifier,
+            session_counts::session_count::SessionCount, sessions::Session,
+            App, Payload,
         },
         reqwest::client::non_blocking::ReqwestSessionAsync,
     },
 };
 
-/// The client builder for reqwest containing information needed to build the 
+/// The client builder for reqwest containing information needed to build the
 /// [ReqwestSessionAsync] struct which sends asynchronous requests to Bugsnag's
 /// sessions API
 ///
@@ -41,32 +43,32 @@ use crate::{
 /// let client_builder = configured_builder.reqwest().non_blocking();
 /// ```
 pub struct ClientBuilderReqwestSessionAsync {
-    /// Reqwest backend client builder that builds the client which sends 
+    /// Reqwest backend client builder that builds the client which sends
     /// asynchronous requests to Bugsnag Session API
     pub client_builder: ClientBuilder,
     /// Options struct common to all BugSnag client builders in this library.
     pub(crate) options: BuilderOptions,
-    /// The API Key associated with the project. Informs Bugsnag which project 
+    /// The API Key associated with the project. Informs Bugsnag which project
     /// has generated this error.
     pub(crate) api_key: Option<String>,
-    /// The version number of the payload. The Bugsnag-Payload-Version header 
+    /// The version number of the payload. The Bugsnag-Payload-Version header
     /// should be included as well, for compatibility reasons.
     pub(crate) payload_version: String,
     /// Information about the notifier used to send the session information
     pub(crate) notifier: Option<Notifier>,
     /// Information about the running app that the session started on
     pub(crate) app: Option<App>,
-    /// Information about the host device running the application that the 
+    /// Information about the host device running the application that the
     /// session started on
     pub(crate) device: Option<Device>,
     /// Details of the sessions that have started. Multiple sessions on the same
-    /// app and device can be batched together to minimize network traffic. 
-    /// 
+    /// app and device can be batched together to minimize network traffic.
+    ///
     /// This field is required unless sessionsCounts are being used.
     pub(crate) sessions: Option<Vec<Session>>,
     /// Summary counts of the number of sessions started in a minute.
-    /// 
-    /// This can be used instead of sessions for server side applications to 
+    ///
+    /// This can be used instead of sessions for server side applications to
     /// provide a session count summary and reduce the payload's size being sent
     pub(crate) session_counts: Option<Vec<SessionCount>>,
 }
@@ -74,7 +76,9 @@ pub struct ClientBuilderReqwestSessionAsync {
 // #[cfg(all(feature = "reqwest", feature = "async"))]
 // impl BackendBuilderTrait<ReqwestSessionDecider, Error> for ClientBuilderReqwestSessionAsync {}
 
-impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilderReqwestSessionAsync {
+impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack>
+    for ClientBuilderReqwestSessionAsync
+{
     /// Builds the reqwest client that sends synchronous requests to the Bugsnag
     /// Session API validating fields needed to send the requests.
     ///
@@ -96,7 +100,7 @@ impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilder
     ///     "Production",
     ///     "1.0.0"
     /// );
-    /// 
+    ///
     /// let client_builder = configured_builder.reqwest().non_blocking().build()
     ///     .unwrap();
     /// ```
@@ -106,7 +110,10 @@ impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilder
 
         let headers = self.options.headers.as_mut().unwrap();
         if self.api_key.is_some() {
-            headers.insert("Bugsnag-Api-Key".to_string(), self.api_key.clone().unwrap());
+            headers.insert(
+                "Bugsnag-Api-Key".to_string(),
+                self.api_key.clone().unwrap(),
+            );
         }
 
         headers.insert(
@@ -128,7 +135,9 @@ impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilder
         if missing_fields.len() > 0 {
             error_stack.errors.push(
                 BuilderError::MissingField {
-                    context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                    context:
+                        "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>"
+                            .to_string(),
                     fields: missing_fields,
                 }
                 .into(),
@@ -141,7 +150,9 @@ impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilder
             conflicting_fields.push("session_counts".to_string());
             error_stack.errors.push(
                 BuilderError::ConflictingField {
-                    context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                    context:
+                        "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>"
+                            .to_string(),
                     fields: conflicting_fields,
                 }
                 .into(),
@@ -177,7 +188,8 @@ impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilder
                         .into_iter()
                         .map(|(header_name, header_value)| {
                             (
-                                HeaderName::from_bytes(header_name.as_bytes()).unwrap(),
+                                HeaderName::from_bytes(header_name.as_bytes())
+                                    .unwrap(),
                                 HeaderValue::from_str(&header_value).unwrap(),
                             )
                         })
@@ -195,11 +207,7 @@ impl BackendBuilderTraitAsync<ReqwestSessionAsync, ErrorStack> for ClientBuilder
 
             let url = Cobbler::cobble(self.options)?;
 
-            Ok(ReqwestSessionAsync {
-                url,
-                client,
-                payload,
-            })
+            Ok(ReqwestSessionAsync { url, client, payload })
         } else {
             Err(error_stack)
         }

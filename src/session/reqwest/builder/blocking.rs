@@ -7,19 +7,21 @@ use crate::{
     common::{
         builder::{builder_options::BuilderOptions, error::BuilderError},
         cobbler::Cobbler,
-        error::ErrorStack, traits::backend_builder_trait_sync::BackendBuilderTraitSync
+        error::ErrorStack,
+        traits::backend_builder_trait_sync::BackendBuilderTraitSync,
     },
     session::{
         payload::{
-            App, device::Device, notifier::Notifier, session_counts::session_count::SessionCount,
-            sessions::Session, Payload,
+            device::Device, notifier::Notifier,
+            session_counts::session_count::SessionCount, sessions::Session,
+            App, Payload,
         },
         reqwest::client::blocking::ReqwestSessionSync,
     },
 };
 
-/// The client builder for reqwest containing information needed to build the 
-/// [ClientBuilderSync] which sends the synchronous request to Bugsnag's session 
+/// The client builder for reqwest containing information needed to build the
+/// [ClientBuilderSync] which sends the synchronous request to Bugsnag's session
 /// API
 ///
 /// ```
@@ -41,37 +43,39 @@ use crate::{
 /// let client_builder = configured_builder.reqwest().blocking();
 /// ```
 pub struct ClientBuilderReqwestSessionSync {
-    /// Reqwest backend client builder that builds the client which sends 
+    /// Reqwest backend client builder that builds the client which sends
     /// synchronous requests to Bugsnag Session API
     pub client_builder: ClientBuilderSync,
     /// Options struct common to all BugSnag client builders in this library.
     pub(crate) options: BuilderOptions,
-    /// The API Key associated with the project. Informs Bugsnag which project 
+    /// The API Key associated with the project. Informs Bugsnag which project
     /// has generated this error.
     pub(crate) api_key: Option<String>,
-    /// The version number of the payload. The Bugsnag-Payload-Version header 
+    /// The version number of the payload. The Bugsnag-Payload-Version header
     /// should be included as well, for compatibility reasons.
     pub(crate) payload_version: String,
     /// Information about the notifier used to send the session information
     pub(crate) notifier: Option<Notifier>,
     /// Information about the running app that the session started on
     pub(crate) app: Option<App>,
-    /// Information about the host device running the application that the 
+    /// Information about the host device running the application that the
     /// session started on
     pub(crate) device: Option<Device>,
     /// Details of the sessions that have started. Multiple sessions on the same
-    /// app and device can be batched together to minimize network traffic. 
-    /// 
+    /// app and device can be batched together to minimize network traffic.
+    ///
     /// This field is required unless sessionsCounts are being used.
     pub(crate) sessions: Option<Vec<Session>>,
     /// Summary counts of the number of sessions started in a minute.
-    /// 
-    /// This can be used instead of sessions for server side applications to 
+    ///
+    /// This can be used instead of sessions for server side applications to
     /// provide a session count summary and reduce the payload's size being sent
     pub(crate) session_counts: Option<Vec<SessionCount>>,
 }
 
-impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack> for ClientBuilderReqwestSessionSync {
+impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack>
+    for ClientBuilderReqwestSessionSync
+{
     /// Builds the reqwest client that sends synchronous requests to the Bugsnag
     /// Session API validating fields needed to send the requests.
     ///
@@ -93,7 +97,7 @@ impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack> for ClientBuilderRe
     ///     "Production",
     ///     "1.0.0"
     /// );
-    /// 
+    ///
     /// let client_builder = configured_builder.reqwest().blocking().build()
     ///     .unwrap();
     /// ```
@@ -103,7 +107,10 @@ impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack> for ClientBuilderRe
 
         let headers = self.options.headers.as_mut().unwrap();
         if self.api_key.is_some() {
-            headers.insert("Bugsnag-Api-Key".to_string(), self.api_key.clone().unwrap());
+            headers.insert(
+                "Bugsnag-Api-Key".to_string(),
+                self.api_key.clone().unwrap(),
+            );
         }
 
         headers.insert(
@@ -125,7 +132,9 @@ impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack> for ClientBuilderRe
         if missing_fields.len() > 0 {
             error_stack.errors.push(
                 BuilderError::MissingField {
-                    context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                    context:
+                        "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>"
+                            .to_string(),
                     fields: missing_fields,
                 }
                 .into(),
@@ -138,7 +147,9 @@ impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack> for ClientBuilderRe
             conflicting_fields.push("session_counts".to_string());
             error_stack.errors.push(
                 BuilderError::ConflictingField {
-                    context: "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>".to_string(),
+                    context:
+                        "BackendBuilderTrait<ReqwestSessionAsync, ErrorStack>"
+                            .to_string(),
                     fields: conflicting_fields,
                 }
                 .into(),
@@ -174,7 +185,8 @@ impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack> for ClientBuilderRe
                         .into_iter()
                         .map(|(header_name, header_value)| {
                             (
-                                HeaderName::from_bytes(header_name.as_bytes()).unwrap(),
+                                HeaderName::from_bytes(header_name.as_bytes())
+                                    .unwrap(),
                                 HeaderValue::from_str(&header_value).unwrap(),
                             )
                         })
@@ -192,11 +204,7 @@ impl BackendBuilderTraitSync<ReqwestSessionSync, ErrorStack> for ClientBuilderRe
 
             let url = Cobbler::cobble(self.options)?;
 
-            Ok(ReqwestSessionSync {
-                url,
-                client,
-                payload,
-            })
+            Ok(ReqwestSessionSync { url, client, payload })
         } else {
             Err(error_stack)
         }

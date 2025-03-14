@@ -1,14 +1,14 @@
 use serde::Serialize;
 
-use super::{StackTrace, enums::RuntimeType};
+use super::{enums::RuntimeType, StackTrace};
 
-/// Struct corresponding to the `events -> threads` key in the BugSnag 
+/// Struct corresponding to the `events -> threads` key in the BugSnag
 /// error-reporting API payload. A list of background threads. Recommendeded
 /// field to be added for apps that heavily rely on threading
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::Thread;
-/// 
+///
 /// let thread = Thread::default();
 /// ```
 #[derive(Clone, Debug, Default, Serialize, Eq, PartialEq)]
@@ -18,7 +18,7 @@ pub struct Thread {
     pub id: Option<String>,
     /// Name of thread
     pub name: Option<String>,
-    /// If error was reported from this thread (either from an unhandled error 
+    /// If error was reported from this thread (either from an unhandled error
     /// or a call to bugsnag.notify), set this to true.
     pub error_reporting_thread: Option<bool>,
     /// An array of stacktrace objects. Each object represents one line in the
@@ -28,17 +28,17 @@ pub struct Thread {
     pub state: Option<String>,
     /// The runtime the thread was running on
     #[serde(rename(serialize = "type"))]
-    pub runtime_type: Option<RuntimeType>
+    pub runtime_type: Option<RuntimeType>,
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl Thread {
     /// Retrieve a [ThreadBuilder].
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Thread;
-    /// 
+    ///
     /// let tb = Thread::builder();
     /// ```
     pub fn builder() -> ThreadBuilder {
@@ -63,10 +63,10 @@ impl Into<Option<Vec<Thread>>> for Thread {
 }
 
 /// Builder used to generate a [Thread] struct.
-/// 
+///
 /// ```
 /// use lemon_bugsnag_rs::error::payload::events::Thread;
-/// 
+///
 /// // Generally, you get the builder this way, rather than creating an
 /// // ThreadBuilder struct manually.
 /// let mut sb = Thread::builder();
@@ -76,25 +76,25 @@ impl Into<Option<Vec<Thread>>> for Thread {
 #[derive(Default)]
 pub struct ThreadBuilder {
     /// The thread
-    thread: Thread
+    thread: Thread,
 }
 
 #[cfg_attr(docsrs, doc(cfg(feature = "optional-builders")))]
 #[cfg(feature = "optional-builders")]
 impl ThreadBuilder {
-        /// Set the id field of the Thread struct.
-        /// 
-        /// ```
-        /// use lemon_bugsnag_rs::error::payload::events::Thread;
-        /// 
-        /// let mut tb = Thread::builder();
-        /// 
-        /// // Give the id a value.
-        /// tb.set_id("12");
-        /// 
-        /// // Unset the id.
-        /// tb.set_id(None);
-        /// ```
+    /// Set the id field of the Thread struct.
+    ///
+    /// ```
+    /// use lemon_bugsnag_rs::error::payload::events::Thread;
+    ///
+    /// let mut tb = Thread::builder();
+    ///
+    /// // Give the id a value.
+    /// tb.set_id("12");
+    ///
+    /// // Unset the id.
+    /// tb.set_id(None);
+    /// ```
     pub fn set_id<'a>(&mut self, id: impl Into<Option<&'a str>>) -> &mut Self {
         self.thread.id = id.into().map(|item| item.into());
 
@@ -102,21 +102,21 @@ impl ThreadBuilder {
     }
 
     /// Set the name field of the Thread struct.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Thread;
-    /// 
+    ///
     /// let mut tb = Thread::builder();
-    /// 
+    ///
     /// // Give the name a value.
     /// tb.set_name("2nd thread");
-    /// 
+    ///
     /// // Unset the name.
     /// tb.set_name(None);
     /// ```
     pub fn set_name<'a>(
-        &mut self
-        , name: impl Into<Option<&'a str>>
+        &mut self,
+        name: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.thread.name = name.into().map(|item| item.into());
 
@@ -124,76 +124,73 @@ impl ThreadBuilder {
     }
 
     /// Set the error_reporting_thread field of the Thread struct.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Thread;
-    /// 
+    ///
     /// let mut tb = Thread::builder();
-    /// 
+    ///
     /// // Give the error_reporting_thread a value.
     /// tb.set_error_reporting_thread(false);
-    /// 
+    ///
     /// // Unset the error_reporting_thread.
     /// tb.set_error_reporting_thread(None);
     /// ```
     pub fn set_error_reporting_thread(
         &mut self,
-        error_reporting_thread: impl Into<Option<bool>>
+        error_reporting_thread: impl Into<Option<bool>>,
     ) -> &mut Self {
-        self.thread.error_reporting_thread = error_reporting_thread.into().map(
-            |item| item.into()
-        );
+        self.thread.error_reporting_thread =
+            error_reporting_thread.into().map(|item| item.into());
 
         self
     }
 
     /// Set the stack_trace field of the Thread struct.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     thread::Thread,
     ///     StackTrace
     /// };
-    /// 
+    ///
     /// let mut tb = Thread::builder();
     /// let stack_trace = StackTrace::default();
-    /// 
+    ///
     /// // Give the stack_trace a value.
     /// tb.set_stack_trace(stack_trace);
-    /// 
+    ///
     /// // With the convenience-intos feature disabled
     /// // tb.set_stack_trace([stack_trace].to_vec());
-    /// 
+    ///
     /// // Unset the stack_trace.
     /// tb.set_stack_trace(None);
     /// ```
     pub fn set_stack_trace(
         &mut self,
-        stack_trace: impl Into<Option<Vec<StackTrace>>>
+        stack_trace: impl Into<Option<Vec<StackTrace>>>,
     ) -> &mut Self {
-        self.thread.stack_trace = stack_trace.into().map(|item| {
-            item.into()
-        });
+        self.thread.stack_trace = stack_trace.into().map(|item| item.into());
 
         self
     }
 
     /// Set the state field of the Thread struct.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::Thread;
-    /// 
+    ///
     /// let mut tb = Thread::builder();
-    /// 
+    ///
     /// // Give the state a value.
     /// tb.set_state("WARN");
-    /// 
+    ///
     /// // Unset the state.
     /// tb.set_state(None);
     /// ```
     pub fn set_state<'a>(
-        &mut self
-        , state: impl Into<Option<&'a str>>
+        &mut self,
+        state: impl Into<Option<&'a str>>,
     ) -> &mut Self {
         self.thread.state = state.into().map(|item| item.into());
 
@@ -201,50 +198,50 @@ impl ThreadBuilder {
     }
 
     /// Set the runtime_type field of the Thread struct.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     thread::Thread,
     ///     enums::RuntimeType
     /// };
-    /// 
+    ///
     /// let mut tb = Thread::builder();
-    /// 
+    ///
     /// // Give the runtime_type a value.
     /// tb.set_runtime_type(RuntimeType::Go);
-    /// 
+    ///
     /// // Unset the runtime_type.
     /// tb.set_runtime_type(None);
     /// ```
     pub fn set_runtime_type(
         &mut self,
-        runtime_type: impl Into<Option<RuntimeType>>
+        runtime_type: impl Into<Option<RuntimeType>>,
     ) -> &mut Self {
         self.thread.runtime_type = runtime_type.into();
 
         self
     }
 
-    /// Generate an [Thread] struct using the options you set using the 
+    /// Generate an [Thread] struct using the options you set using the
     /// builder.
-    /// 
+    ///
     /// ```
     /// use lemon_bugsnag_rs::error::payload::events::{
     ///     thread::Thread,
     ///     StackTrace,
     ///     enums::RuntimeType
     /// };
-    /// 
+    ///
     /// let mut tb = Thread::builder();
     /// let stack_trace = StackTrace::default();
     ///
     /// tb.set_id("12")
     ///     .set_name("Thread #1")
     ///     .set_error_reporting_thread(true)
-    ///     .set_stack_trace(stack_trace) 
+    ///     .set_stack_trace(stack_trace)
     ///     .set_state("ERR")
     ///     .set_runtime_type(RuntimeType::Go);
-    /// 
+    ///
     /// let thread = tb.build();
     /// ```
     pub fn build(&self) -> Thread {
@@ -252,25 +249,20 @@ impl ThreadBuilder {
     }
 }
 
-
 #[cfg(test)]
 mod test {
     #[cfg(feature = "optional-builders")]
     #[test]
     pub fn test_error_payload_events_thread_builder() {
-        use crate::error::payload::events::{
-            StackTrace
-            , StackTraceCode
-        };
-        use crate::error::payload::events::enums::RuntimeType;
         use super::Thread;
-                
-        let stack_trace_code: StackTraceCode = (
-            &[
-                (10 as usize, "PRINT \"HELLO WORLD\""),
-                (20 as usize, "PRINT GOTO 10")
-            ][..])
-        .into();
+        use crate::error::payload::events::enums::RuntimeType;
+        use crate::error::payload::events::{StackTrace, StackTraceCode};
+
+        let stack_trace_code: StackTraceCode = (&[
+            (10 as usize, "PRINT \"HELLO WORLD\""),
+            (20 as usize, "PRINT GOTO 10"),
+        ][..])
+            .into();
 
         let stack_trace = StackTrace {
             file: "Filename".to_string(),
@@ -290,7 +282,7 @@ mod test {
             macho_vm_address: "Macho VM Adress".to_string().into(),
             code_identifier: "Code Identifier".to_string().into(),
         };
-            
+
         let test_thread = Thread {
             id: "2".to_string().into(),
             name: "Thread name".to_string().into(),
@@ -303,7 +295,9 @@ mod test {
         let thread = Thread::builder()
             .set_id(test_thread.id.as_deref())
             .set_name(test_thread.name.as_deref())
-            .set_error_reporting_thread(test_thread.error_reporting_thread.clone())
+            .set_error_reporting_thread(
+                test_thread.error_reporting_thread.clone(),
+            )
             .set_stack_trace(test_thread.stack_trace.clone())
             .set_state(test_thread.state.as_deref())
             .set_runtime_type(test_thread.runtime_type.clone())
