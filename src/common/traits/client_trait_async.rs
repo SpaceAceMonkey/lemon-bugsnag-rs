@@ -107,10 +107,9 @@ pub trait ClientTraitAsync {
     /// # .block_on(async {
     /// let mut cb = ClientBuilder::error();
     ///
+    /// # #[cfg(norun)]
     /// cb.configure(
-    ///     std::env::var(
-    ///       "NAB_BUGSNAG_RS_API_KEY"
-    ///     ).unwrap().as_str()
+    ///     std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap().as_str()
     ///     , "NAB BugSnag RS Doctest Error Class"
     ///     , "Some generic error message"
     ///     , "NAB BugSnag RS Doctest Notifier"
@@ -118,6 +117,16 @@ pub trait ClientTraitAsync {
     ///     , "Fake App Stage"
     ///     , "Fake Release Stage"
     /// );
+    ///
+    /// # cb.configure(
+    /// #   "fake API key"
+    /// #   , "NAB BugSnag RS Doctest Error Class"
+    /// #   , "Some generic error message"
+    /// #   , "NAB BugSnag RS Doctest Notifier"
+    /// #   , "0.0.2"
+    /// #   , "Fake App Stage"
+    /// #   , "Fake Release Stage"
+    /// # );
     ///
     /// # #[cfg(doctest_send)]
     /// let result = cb.reqwest().non_blocking().build().unwrap().send().await;

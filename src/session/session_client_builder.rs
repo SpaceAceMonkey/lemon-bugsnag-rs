@@ -18,7 +18,7 @@ use super::ureq::builder::blocking::ClientBuilderUreqSessionSync;
 use ureq::AgentBuilder;
 
 /// Builder specific to the sessions API.
-/// /// ```
+/// ```
 /// use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 ///
 /// // Obtain a SessionClientBuilder

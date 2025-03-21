@@ -96,6 +96,7 @@ pub trait ClientTraitSync {
     ///
     /// let mut cb = ClientBuilder::error();
     ///
+    /// # #[cfg(norun)]
     /// cb.configure(
     ///     std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap().as_str(),
     ///     "NAB BugSnag RS Doctest Error Class",
@@ -105,6 +106,17 @@ pub trait ClientTraitSync {
     ///     "Fake App Stage",
     ///     "Fake Release Stage",
     /// );
+    ///
+    /// # cb.configure(
+    /// #   "fake API key",
+    /// #   "NAB BugSnag RS Doctest Error Class",
+    /// #   "Some generic error message",
+    /// #   "NAB BugSnag RS Doctest Notifier",
+    /// #   "0.0.2",
+    /// #   "Fake App Stage",
+    /// #   "Fake Release Stage",
+    /// # );
+    ///
     ///
     /// let result = cb.reqwest().blocking().build().unwrap().send();
     ///
