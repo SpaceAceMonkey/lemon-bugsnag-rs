@@ -3,7 +3,7 @@
 //! The lemon-bugsnag-rs crate offers developers a low-friction way to interface
 //! with the BugSnag error-reporting and sessions APIs.
 //!
-//! Goals:
+//! # Goals
 //! - Low friction and ease of use.
 //!     - This crate should offer little resistance to implementation for users
 //!     at all skill and experience levels.
@@ -63,12 +63,27 @@
 //!     with a third solution we like better, or consider standardizing
 //!     everything to use the blocking/non_blocking nomenclature.
 //!
+//! # Features
+#![cfg_attr(
+feature = "document-features",
+cfg_attr(doc, doc = ::document_features::document_features!(
+    feature_label =
+        r#"<span class="stab portability"><code>{feature}</code></span>"#
+    )
+)
+)]
 //! # Examples
 //!
 //! *The quickest starts.*
 //!
 //! Error API, asynchronous client.
-//!
+//! 
+//! This example requires the
+//! <span class="stab portability"><code>dep:tokio</code></span>,
+//! <span class="stab portability"><code>async</code></span>,
+//! <span class="stab portability"><code>error-client</code></span>, and
+//! <span class="stab portability"><code>reqwest</code></span> features.
+//! 
 //! ```
 //! // The ClientBuilder is the basis for most operations in this library.
 //! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
@@ -131,6 +146,11 @@
 //!
 //! Error API, synchronous Reqwest client.
 //!
+//! This example requires the
+//! <span class="stab portability"><code>error-client</code></span>,
+//! <span class="stab portability"><code>reqwest</code></span>, and
+//! <span class="stab portability"><code>sync</code></span> features.
+//!
 //! ```
 //! use lemon_bugsnag_rs::common::bundle::*;
 //!
@@ -159,25 +179,23 @@
 //!
 //! // Send your payload.
 //! # #[cfg(norun)]
-//! tokio::runtime::Builder::new_current_thread()
-//!     .enable_all()
-//!     .build()
-//!     .expect("Failed to build current-thread runtime")
-//!     .block_on(async {
-//!         client.send().await;
-//!         match client.send().await {
-//!             Ok(response) => {
-//!                 // Looks good. Do stuff.
-//!             },
-//!             Err(error) => {
-//!                 // A bummer has happened. Handle it.
-//!             }
-//!         }
+//! match client.send() {
+//!     Ok(response) => {
+//!         // Looks good. Do stuff.
+//!     },
+//!     Err(error) => {
+//!         // A bummer has happened. Handle it.
 //!     }
-//! );
+//! }
 //! ```
 //!
 //! Sessions API, asynchronous client
+//!
+//! This example requires the
+//! <span class="stab portability"><code>dep:tokio</code></span>,
+//! <span class="stab portability"><code>session-client</code></span>,
+//! <span class="stab portability"><code>reqwest</code></span>, and
+//! <span class="stab portability"><code>async</code></span> features.
 //!
 //! ```
 //! use lemon_bugsnag_rs::common::bundle::*;
@@ -216,11 +234,19 @@
 //! Sessions API, synchronous client using the
 //! [Ureq](crate::session::ureq::client::blocking) backend.
 //!
+//! This example requires the
+//! <span class="stab portability"><code>session-client</code></span>,
+//! <span class="stab portability"><code>ureq</code></span>, and
+//! <span class="stab portability"><code>sync</code></span> features.
+//!
 //! ```
 //! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
 //! use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
 //! // Provides the `send()` function for synchronous backend clients.
 //! use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
+//!
+//! // To use the bundle rather than import each item separately:
+//! // use lemon_bugsnag_rs::common::bundle::*;
 //!
 //! // Start by retrieving a builder for BugSnag error-reporting API clients.
 //! let mut cb = ClientBuilder::session();
@@ -256,6 +282,8 @@
 //!     // A bummer has happened. Handle it.
 //! }
 //! ```
+//! **Features**
+//! 
 
 /// Includes structs and trait common to all builders and clients.
 ///
@@ -476,4 +504,44 @@ mod test {
             event
         }
     }
+
+
+    #[tokio::test]
+    pub async fn test_weird_async() {
+ use crate::common::bundle::*;
+ // Provides the `send()` function for synchronous backend clients.
+ use crate::common::traits::client_trait_sync::ClientTraitSync;
+
+ // Start by retrieving a builder for BugSnag error-reporting API clients.
+ let mut cb = ClientBuilder::session();
+
+ cb.configure(
+     "Your API key goes here",
+     // A string to identify the source of the error report. For example,
+     // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
+     // on how you want to track errors.
+     "A name to identify your application",
+     "Notifier version",
+     // Release stage of application reporting the error.
+     "dev",
+     "Application version",
+ );
+
+ // Choose the `Ureq` backend.
+ let mut client = cb.ureq().build().unwrap();
+
+ let result = client.send();
+ if result.is_ok() {
+     let response = result.unwrap();
+     // Due to the way the Ureq clients are implemented, you will want to
+     // check the HTTP response code to ensure you received the expected result.
+     if response.status() != 200 {
+         // Looks good. Do stuff.
+     } else {
+         // Possible 40x or 50x. Process as appropriate.
+     }
+ } else {
+     // A bummer has happened. Handle it.
+}
+    }    
 }

@@ -8,18 +8,66 @@ edition = "2021"
 notifier-name = ""
 
 [features]
-async = ["dep:tokio", "dep:async-trait"]
-convenience-intos = []
+#! Default features [
+#!   <span class="stab portability"><code>error-client</code></span>,
+#!   <span class="stab portability"><code>reqwest</code></span>,
+#!   <span class="stab portability"><code>sync</code></span>
+#! ]
+## The default feature set enables synchronous requests to the BugSnag
+## error-reporting API using the Reqwest networking library. Many of the
+## examples spread throughout this documentation make use of features not
+## included in the default feature set. Please see comments in the example
+## code as well as the rest of the features documentation for more information.
+#default = [
+#    "async", "sync", "error-client", "dep:tokio"
+#    , "optional-builders", "reqwest", "ureq", "convenience-intos"
+#]
+#default = [
+#    "sync", "error-client"
+#    , "reqwest"
+#]
+
 default = [
     "async", "sync", "error-client", "session-client", "dep:tokio"
     , "optional-builders", "reqwest", "ureq", "convenience-intos"
 ]
+
+#! API client types
+## Supports communication with the BugSnag error-reporting API.
 error-client = []
-optional-builders = []
-reqwest = ["dep:reqwest"]
+## Supports communication with the BugSnag session-reporting API.
 session-client = []
-sync = []
+
+#! Networking back-end clients
+## Enables the Reqwest networking client.
+reqwest = ["dep:reqwest"]
+## Enables the Ureq networking client.
 ureq = ["dep:ureq"]
+
+#! Network back-end types
+## Enables the optional tokio and async-trait dependencies, allowing for
+## asynchronous network operations when using clients, such as Reqwest,
+## which support them.
+async = ["dep:tokio", "dep:async-trait"]
+## Enables blocking network operations for clients that support them.
+sync = []
+
+#! Helpers and convenience features
+## Enables `From` and `To` implementations that are intended to reduce
+## friction when constructing builders and clients. For instance,
+## when this feature is enabled, a single Breadcrumb struct will be
+## automatically converted into a `Vec<Breadcrumb>` when used in contexts
+## that expect a vector of Breadcrumbs. Likewise, a Breadcrumb will be
+## turned into an `Option<Vec<Breadcrumb>>` when appropriate assuming this
+## feature is enabled.
+## 
+## All builders and structures in this library benefit from convenience-intos
+## in this manner.
+convenience-intos = []
+## Enables builders for all structs at all levels of the payload structues
+optional-builders = []
+
+document-features = ["dep:document-features"]
 
 [dependencies]
 async-trait = { version = "0.1.74", optional = true }
@@ -32,10 +80,11 @@ serde_json = "1.0"
 tokio = { version = "1", features = ["full"], optional = true }
 ureq = { version = "2.9.7", features = ["json"], optional = true }
 url = "2.4.1"
+document-features = { version = "0.2.11", optional = true }
 
 [package.metadata.docs.rs]
 all-features = true
-rustdoc-args = ["--cfg", "docsrs"]
+rustdoc-args = ["--cfg", "docsrs", "--cfg", "document-features"]
 default-target = "x86_64-unknown-linux-gnu"
 
 [lints.rust]
