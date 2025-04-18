@@ -504,44 +504,4 @@ mod test {
             event
         }
     }
-
-
-    #[tokio::test]
-    pub async fn test_weird_async() {
- use crate::common::bundle::*;
- // Provides the `send()` function for synchronous backend clients.
- use crate::common::traits::client_trait_sync::ClientTraitSync;
-
- // Start by retrieving a builder for BugSnag error-reporting API clients.
- let mut cb = ClientBuilder::session();
-
- cb.configure(
-     "Your API key goes here",
-     // A string to identify the source of the error report. For example,
-     // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
-     // on how you want to track errors.
-     "A name to identify your application",
-     "Notifier version",
-     // Release stage of application reporting the error.
-     "dev",
-     "Application version",
- );
-
- // Choose the `Ureq` backend.
- let mut client = cb.ureq().build().unwrap();
-
- let result = client.send();
- if result.is_ok() {
-     let response = result.unwrap();
-     // Due to the way the Ureq clients are implemented, you will want to
-     // check the HTTP response code to ensure you received the expected result.
-     if response.status() != 200 {
-         // Looks good. Do stuff.
-     } else {
-         // Possible 40x or 50x. Process as appropriate.
-     }
- } else {
-     // A bummer has happened. Handle it.
-}
-    }    
 }

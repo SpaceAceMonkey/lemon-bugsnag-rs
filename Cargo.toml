@@ -7,6 +7,12 @@ edition = "2021"
 [package.metadata]
 notifier-name = ""
 
+[package.metadata.docs.rs]
+all-features = true
+features = ["optional-builders"]
+rustdoc-args = ["--cfg", "docsrs", "--cfg", "document-features"]
+default-target = "x86_64-unknown-linux-gnu"
+
 [features]
 #! Default features [
 #!   <span class="stab portability"><code>error-client</code></span>,
@@ -18,19 +24,19 @@ notifier-name = ""
 ## examples spread throughout this documentation make use of features not
 ## included in the default feature set. Please see comments in the example
 ## code as well as the rest of the features documentation for more information.
+default = [
+    "sync", "error-client"
+    , "reqwest"
+]
+
 #default = [
-#    "async", "sync", "error-client", "dep:tokio"
+#    "async", "sync", "error-client", "session-client", "dep:tokio"
 #    , "optional-builders", "reqwest", "ureq", "convenience-intos"
 #]
-#default = [
-#    "sync", "error-client"
-#    , "reqwest"
-#]
 
-default = [
-    "async", "sync", "error-client", "session-client", "dep:tokio"
-    , "optional-builders", "reqwest", "ureq", "convenience-intos"
-]
+#! Runtimes
+## Enables the Tokio asynchronous runtime.
+tokio = ["dep:tokio"]
 
 #! API client types
 ## Supports communication with the BugSnag error-reporting API.
@@ -48,7 +54,7 @@ ureq = ["dep:ureq"]
 ## Enables the optional tokio and async-trait dependencies, allowing for
 ## asynchronous network operations when using clients, such as Reqwest,
 ## which support them.
-async = ["dep:tokio", "dep:async-trait"]
+async = ["dep:async-trait"]
 ## Enables blocking network operations for clients that support them.
 sync = []
 
@@ -81,11 +87,6 @@ tokio = { version = "1", features = ["full"], optional = true }
 ureq = { version = "2.9.7", features = ["json"], optional = true }
 url = "2.4.1"
 document-features = { version = "0.2.11", optional = true }
-
-[package.metadata.docs.rs]
-all-features = true
-rustdoc-args = ["--cfg", "docsrs", "--cfg", "document-features"]
-default-target = "x86_64-unknown-linux-gnu"
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(norun)', 'cfg(doctest_send)'] }
