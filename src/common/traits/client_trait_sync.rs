@@ -1,5 +1,5 @@
 /// Trait to be implemented for synchronous backend clients. For example, a
-/// client built using [ureq::Request] as the backend. See
+/// client built using [ureq::Request](https://docs.rs/ureq/2.12.1/ureq/struct.Request.html) as the backend. See
 /// [UreqErrorSync](crate::error::ureq::client::blocking::UreqErrorSync).
 /// See [Implementors](ClientTraitSync#implementors)
 ///

@@ -68,7 +68,7 @@ pub fn get_error_client_builder() -> ErrorClientBuilder {
             Event {
                 app: Some(EventsApp {
                     id: None
-                    , version: Some("Test Event Version 2".to_string())
+                    , version: Some("1.0.2".to_string())
                     , version_code: Some(1)
                     , bundle_version: None
                     , code_bundle_id: None
@@ -171,7 +171,7 @@ pub fn get_session_client_builder() -> SessionClientBuilder {
         SessionApp {
             app_type: Some("Test App Type".into()),
             release_stage: Some("development".into()),
-            version: Some("1.0.1".into()),
+            version: Some("1.0.2".into()),
             version_code: None,
             bundle_version: Some("1.0.2".into()),
             code_bundle_id: Some("1.0.3".into())

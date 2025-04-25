@@ -29,6 +29,10 @@ mod reqwest_error_send_sync {
             unhandled: 0,
         };
 
+        let mut app = event.app.unwrap();
+        app.release_stage = Some("rust_dev".to_string());
+        event.app = Some(app);
+
         event.session = Some(session);
         rq.set_events([event].to_vec());
         let mut rq = rq.reqwest().blocking().build().unwrap();
@@ -58,7 +62,7 @@ mod reqwest_error_send_sync {
             , "notifier_name"
             , "notifier_version"
             , "app_type"
-            , "release_stage"
+            , "rust_dev"
         );
 
         match cb.reqwest().blocking().build().unwrap().send() {
@@ -93,6 +97,10 @@ mod reqwest_error_send_async {
                 exception.error_class =
                     "Updated error class for test_reqwest_error_async()".into();
             }
+
+            let mut app = event.app.clone().unwrap();
+            app.release_stage = Some("rust_dev".to_string());
+            event.app = Some(app);    
         }
 
         builder.set_events(events);
@@ -111,7 +119,7 @@ mod reqwest_error_send_async {
     }
 
     #[tokio::test]
-    pub async fn test_reqwest_threaded_builder_send() {
+    pub async fn test_reqwest_threaded_builder() {
         let mut builder = get_error_client_builder();
         let port = 80;
         let iterations = 8;
@@ -146,7 +154,7 @@ mod reqwest_error_send_async {
         let test_notifier_name = "NAB BugSnag Rust";
         let test_notifier_version = "0.0.1";
         let test_app_type = "Rust library";
-        let test_app_release_stage = "development";
+        let test_app_release_stage = "rust_dev";
 
         cb.configure(
             test_api_key,

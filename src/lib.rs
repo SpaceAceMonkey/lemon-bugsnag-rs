@@ -1,5 +1,9 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
 
+#![doc = include_str!("../README.md")]
+
+//!
+//! blah
 //! The lemon-bugsnag-rs crate offers developers a low-friction way to interface
 //! with the BugSnag error-reporting and sessions APIs.
 //!
@@ -72,6 +76,8 @@ cfg_attr(doc, doc = ::document_features::document_features!(
     )
 )
 )]
+
+
 //! # Examples
 //!
 //! *The quickest starts.*
@@ -282,8 +288,6 @@ cfg_attr(doc, doc = ::document_features::document_features!(
 //!     // A bummer has happened. Handle it.
 //! }
 //! ```
-//! **Features**
-//! 
 
 /// Includes structs and trait common to all builders and clients.
 ///
@@ -330,6 +334,8 @@ pub mod error;
 /// };
 /// ```
 pub mod session;
+
+#[doc = include_str!("../README.md")]
 
 #[cfg(test)]
 mod test {
@@ -392,7 +398,7 @@ mod test {
                     Event {
                         app: Some(App {
                             id: None
-                            , version: Some("Test Event Version 2".to_string())
+                            , version: Some("1.0.2".to_string())
                             , version_code: Some(1)
                             , bundle_version: None
                             , code_bundle_id: None

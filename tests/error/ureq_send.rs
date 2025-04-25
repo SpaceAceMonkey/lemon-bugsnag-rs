@@ -18,12 +18,15 @@ mod ureq_error_send {
         for event in events.iter_mut() {
             for exception in event.exceptions.iter_mut() {
                 exception.error_class =
-                    "Updated error class for test_ureq_error_async()".into();
+                    "Updated error class for test_ureq_error_sync()".into();
             }
+            
+            let mut app = event.app.clone().unwrap();
+            app.release_stage = Some("rust_dev".to_string());
+            event.app = Some(app);
         }
 
         cb.set_events(events);
-
         let mut rq = cb.ureq().build().unwrap();
 
         match rq.send() {
@@ -46,7 +49,7 @@ mod ureq_error_send {
     }
 
     #[test]
-    fn test_ureq_error_configure_send() {
+    fn test_ureq_error_configure_send_sync() {
         let mut cb = ClientBuilder::error();
 
         let test_api_key = std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap();
@@ -56,7 +59,7 @@ mod ureq_error_send {
         let test_notifier_name = "NAB BugSnag Rust";
         let test_notifier_version = "0.0.1";
         let test_app_type = "Rust library";
-        let test_app_release_stage = "development";
+        let test_app_release_stage = "rust_dev";
 
         cb.configure(
             test_api_key,

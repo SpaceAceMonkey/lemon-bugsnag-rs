@@ -223,7 +223,7 @@ mod test {
         let reference_app = App {
             app_type: Some("Test App Type".into()),
             release_stage: Some("development".into()),
-            version: Some("1.0.1".into()),
+            version: Some("1.0.2".into()),
             version_code: Some(1),
             bundle_version: Some("1.0.2".into()),
             code_bundle_id: Some("1.0.3".into()),

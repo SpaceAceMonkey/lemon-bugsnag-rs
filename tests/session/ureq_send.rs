@@ -60,8 +60,8 @@ mod ureq_session_send {
             test_api_key,
             test_notifier_name,
             test_notifier_version,
-            "development",
-            "1.0.1",
+            "rust_dev",
+            "1.0.2",
         );
 
         cb.set_sessions(Some(vec![

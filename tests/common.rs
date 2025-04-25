@@ -57,7 +57,7 @@ pub fn test_session_configure() {
     let test_name = "Session Notifier";
     let test_version = "0.0.1";
     cb.configure(
-        test_api_key, test_name, test_version, "development", "1.0.1",
+        test_api_key, test_name, test_version, "development", "1.0.2",
     );
 
     assert_eq!(cb.api_key().unwrap(), test_api_key);

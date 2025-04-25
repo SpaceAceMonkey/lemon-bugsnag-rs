@@ -9,8 +9,8 @@ notifier-name = ""
 
 [package.metadata.docs.rs]
 all-features = true
-features = ["optional-builders"]
-rustdoc-args = ["--cfg", "docsrs", "--cfg", "document-features"]
+cargo-args = ["--all-features", "-p", "lemon_bugsnag_rs", "--no-deps"]
+rustdoc-args = ["--cfg", "docsrs"]
 default-target = "x86_64-unknown-linux-gnu"
 
 [features]
@@ -29,10 +29,10 @@ default = [
     , "reqwest"
 ]
 
-#default = [
-#    "async", "sync", "error-client", "session-client", "dep:tokio"
-#    , "optional-builders", "reqwest", "ureq", "convenience-intos"
-#]
+    #default = [
+    #    "async", "sync", "error-client", "session-client", "dep:tokio"
+    #    , "optional-builders", "reqwest", "ureq", "convenience-intos"
+    #]
 
 #! Runtimes
 ## Enables the Tokio asynchronous runtime.
@@ -51,9 +51,10 @@ reqwest = ["dep:reqwest"]
 ureq = ["dep:ureq"]
 
 #! Network back-end types
-## Enables the optional tokio and async-trait dependencies, allowing for
-## asynchronous network operations when using clients, such as Reqwest,
-## which support them.
+## Enables the optional asynchronous network operations when using
+## clients, such as Reqwest, which support them. Also enables the
+## async-trait dependency, which allows for the easy creation of
+## asynchronous traits in 
 async = ["dep:async-trait"]
 ## Enables blocking network operations for clients that support them.
 sync = []
@@ -84,7 +85,7 @@ rustls = "0.21"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 tokio = { version = "1", features = ["full"], optional = true }
-ureq = { version = "2.9.7", features = ["json"], optional = true }
+ureq = { version = "2.12.1", features = ["json"], optional = true }
 url = "2.4.1"
 document-features = { version = "0.2.11", optional = true }
 

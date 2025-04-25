@@ -31,7 +31,7 @@ mod reqwest_session_sync {
             "Session Notifier",
             "0.0.1",
             "developement",
-            "1.0.1",
+            "1.0.2",
         );
 
         let result = cb.reqwest().blocking().build().unwrap().send();
@@ -70,18 +70,13 @@ mod reqwest_session_async {
             std::env::var("NAB_BUGSNAG_RS_API_KEY").unwrap(),
             "Session Notifier",
             "0.0.1",
-            "development",
-            "1.0.1",
+            "rust_dev",
+            "1.0.2",
         )
         .add()
         .add()
         .add()
-        .add()
-        .set_app(lemon_bugsnag_rs::session::payload::App {
-            release_stage: Some("development".into()),
-            version: Some("1.0.1".into()),
-            ..Default::default()
-        });
+        .add();
 
         let result = cb.reqwest().non_blocking().build().unwrap().send().await;
 
