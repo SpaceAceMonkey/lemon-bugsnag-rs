@@ -1,5 +1,4 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
-
 #![doc = include_str!("../README.md")]
 
 //! The lemon-bugsnag-rs crate offers developers a low-friction way to interface
@@ -75,19 +74,18 @@ cfg_attr(doc, doc = ::document_features::document_features!(
 )
 )]
 
-
 //! # Examples
 //!
 //! *The quickest starts.*
 //!
 //! Error API, asynchronous client.
-//! 
+//!
 //! This example requires the
 //! <span class="stab portability"><code>dep:tokio</code></span>,
 //! <span class="stab portability"><code>async</code></span>,
 //! <span class="stab portability"><code>error-client</code></span>, and
 //! <span class="stab portability"><code>reqwest</code></span> features.
-//! 
+//!
 //! ```
 //! // The ClientBuilder is the basis for most operations in this library.
 //! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
