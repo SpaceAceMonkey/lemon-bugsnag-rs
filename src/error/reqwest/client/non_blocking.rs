@@ -67,8 +67,8 @@ impl ClientTraitAsync for ReqwestErrorAsync {
     /// );
     ///
     /// // Retrieve a ReqwestErrorAsync.
-    /// let client = configured_builder.reqwest().non_blocking().build().unwrap();
-    /// # #[cfg("norun")]
+    /// let mut client = configured_builder.reqwest().non_blocking().build().unwrap();
+    /// # #[cfg(norun)]
     /// let response = client.send().await;
     /// # });
     /// ```

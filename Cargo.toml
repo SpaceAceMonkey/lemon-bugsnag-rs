@@ -9,7 +9,7 @@ notifier-name = ""
 
 [package.metadata.docs.rs]
 all-features = true
-cargo-args = ["--all-features", "-p", "lemon_bugsnag_rs", "--no-deps"]
+cargo-args = ["-p", "lemon_bugsnag_rs", "--no-deps"]
 rustdoc-args = ["--cfg", "docsrs"]
 default-target = "x86_64-unknown-linux-gnu"
 

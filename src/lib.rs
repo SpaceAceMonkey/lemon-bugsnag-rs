@@ -2,8 +2,6 @@
 
 #![doc = include_str!("../README.md")]
 
-//!
-//! blah
 //! The lemon-bugsnag-rs crate offers developers a low-friction way to interface
 //! with the BugSnag error-reporting and sessions APIs.
 //!
@@ -334,8 +332,6 @@ pub mod error;
 /// };
 /// ```
 pub mod session;
-
-#[doc = include_str!("../README.md")]
 
 #[cfg(test)]
 mod test {
