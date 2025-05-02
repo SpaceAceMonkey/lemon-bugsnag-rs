@@ -1,5 +1,4 @@
 #![cfg_attr(docsrs, feature(doc_cfg))]
-#![doc = include_str!("../README.md")]
 
 //! The lemon-bugsnag-rs crate offers developers a low-friction way to interface
 //! with the BugSnag error-reporting and sessions APIs.
@@ -13,7 +12,7 @@
 //!     World Rust application and skim the BugSnag documentation should be able
 //!     to have this crate working and delivering payloads in a matter of
 //!     minutes. We've even tried to reduce that second burden as much as possible.
-//!     - As part of this goal, we have created builders that allow the user
+//!     - As part of the above goal, we have created builders that allow the user
 //!     to elide the burden of turning their Strings into &strs, explicitly
 //!     wrapping arguments in [Option]s, manually creating vectors for single
 //!     items, and so on.
@@ -29,10 +28,7 @@
 //!     - We tested and documented setters and getters. Big whoop. Wanna fight
 //!     about it?
 //!     - We set a goal of 100% documentation and 100% test coverage, and we
-//!     stuck to it. This means we had to write some pretty awkward code, and
-//!     there is a lot of repetition, but we feel good knowing that we've done
-//!     all we can to help developers dive in and get started using this
-//!     library.
+//!     stuck to it.
 //! - Code organization tightly coupled with usage.
 //!     - We completely restructured the code three or four times. Frankly,
 //!     we're still not 100% satisfied with this. We built the structures to
@@ -41,9 +37,8 @@
 //!     heavily segmented. We tried to alleviate this somewhat by flattening
 //!     the larger payload structs, but I personally find this to be
 //!     unsatisfying, as it breaks the 1:1 relationship between the file
-//!     structure and the payload structure. This can be considered a work
-//!     in progress, with some chance of the file structure changing at some
-//!     point in this library's lifetime.
+//!     structure and the payload structure. We will consider changing this
+//!     if the Rust community has strong feelings about it.
 //! - Consistency.
 //!     - Switching from synchronous to asynchronous, or from sessions to
 //!     error-reporting, or from Reqwest to Ureq, should be as close to
@@ -51,11 +46,9 @@
 //!     and blocking/non-blocking should differ only where absolutely
 //!     necessary.
 //!
-//! Things that still need doing:
-//!     - Develop a style guide for ourselves and for contributers. Currently,
-//!     we have a mix of trailing commas, leading commas, lines that are too
-//!     long, and other styling issues.
+//! - Things that still need doing:
 //!     - Develop a guide for contributors.
+//!     - Audit the contraints on trait inputs.
 //!     - We're not entirely thrilled with the `blocking` and `non_blocking`
 //!     idioms we used since we can't use `async` as a function name. This is
 //!     currently in an in-between state, where the traits and structs have
@@ -74,216 +67,7 @@ cfg_attr(doc, doc = ::document_features::document_features!(
 )
 )]
 
-//! # Examples
-//!
-//! *The quickest starts.*
-//!
-//! Error API, asynchronous client.
-//!
-//! This example requires the
-//! <span class="stab portability"><code>dep:tokio</code></span>,
-//! <span class="stab portability"><code>async</code></span>,
-//! <span class="stab portability"><code>error-client</code></span>, and
-//! <span class="stab portability"><code>reqwest</code></span> features.
-//!
-//! ```
-//! // The ClientBuilder is the basis for most operations in this library.
-//! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-//! // This brings the `non_blocking()` function  of DeciderTraitAsync into
-//! // scope. DeciderTraitSync and DeciderTraitAsync are the functions that
-//! // allow you to choose whether you want a blocking or non-blocking client.
-//! // This is required even if your chosen networking backend only offers one
-//! // or the other.
-//! use lemon_bugsnag_rs::common::traits::decider_trait_async::DeciderTraitAsync;
-//! // This brings into scope the `build()` function of
-//! // `BackendBuilderTraitAsync,` which is implemented by the builders that
-//! // create and configure the asynchronous networking client you will use to
-//! // send your BugSnag payload.
-//! use lemon_bugsnag_rs::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
-//! // Provides the `send()` function for asynchronous backend clients.
-//! use lemon_bugsnag_rs::common::traits::client_trait_async::ClientTraitAsync;
-//!
-//! // To use the bundle rather than import each item separately:
-//! // use lemon_bugsnag_rs::common::bundle::*;
-//!
-//! // Start by retrieving a builder for BugSnag error-reporting API clients.
-//! let mut cb = ClientBuilder::error();
-//!
-//! cb.configure(
-//!     "Your API key goes here",
-//!     // An arbitrary string declaring an error class for this payload.
-//!     "An error class for your message",
-//!     "The error message you wish to record",
-//!     // A string to identify the source of the error report. For example,
-//!     // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
-//!     // on how you want to track errors.
-//!     "Notifier name",
-//!     "Notifier version",
-//!     // Optional. Used to provide information about the language, libraries,
-//!     // and frameworks used by the application reporting the error.
-//!     "Rust 1.82.0 with lemon-bugsnag-rs",
-//!     // Release stage of application reporting the error.
-//!     "dev"
-//! );
-//!
-//! // Choose the `Reqwest` backend, which is the only currently-implemented
-//! // networking backend that supports asynchronous operations. If additional
-//! // asynchronous backends are implemented in the future, you would select
-//! // one of them by replacing reqwest() with the appropriate backend name.
-//! let mut client = cb.reqwest().non_blocking().build().unwrap();
-//!
-//! // Send your payload. This must be done from an async context, such as
-//! // an async function, or using `block_on()` or the equivalent from an
-//! // async runtime.
-//! # #[cfg(norun)]
-//! match client.send().await {
-//!     Ok(response) => {
-//!         // Looks good. Do stuff.
-//!     },
-//!     Err(error) => {
-//!         // A bummer has happened. Handle it.
-//!     },
-//! }
-//! ```
-//!
-//! Error API, synchronous Reqwest client.
-//!
-//! This example requires the
-//! <span class="stab portability"><code>error-client</code></span>,
-//! <span class="stab portability"><code>reqwest</code></span>, and
-//! <span class="stab portability"><code>sync</code></span> features.
-//!
-//! ```
-//! use lemon_bugsnag_rs::common::bundle::*;
-//!
-//! // Start by retrieving a builder for BugSnag error-reporting API clients.
-//! let mut cb = ClientBuilder::error();
-//!
-//! cb.configure(
-//!     "Your API key goes here",
-//!     // An arbitrary string declaring an error class for this payload.
-//!     "An error class for your message",
-//!     "The error message you wish to record",
-//!     // A string to identify the source of the error report. For example,
-//!     // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
-//!     // on how you want to track errors.
-//!     "Notifier name",
-//!     "Notifier version",
-//!     // Optional. Used to provide information about the language, libraries,
-//!     // and frameworks used by the application reporting the error.
-//!     "Rust 1.82.0 with lemon-bugsnag-rs",
-//!     // Release stage of application reporting the error.
-//!     "dev"
-//! );
-//!
-//! // Choose the `Reqwest` non-blocking backend.
-//! let mut client = cb.reqwest().blocking().build().unwrap();
-//!
-//! // Send your payload.
-//! # #[cfg(norun)]
-//! match client.send() {
-//!     Ok(response) => {
-//!         // Looks good. Do stuff.
-//!     },
-//!     Err(error) => {
-//!         // A bummer has happened. Handle it.
-//!     }
-//! }
-//! ```
-//!
-//! Sessions API, asynchronous client
-//!
-//! This example requires the
-//! <span class="stab portability"><code>dep:tokio</code></span>,
-//! <span class="stab portability"><code>session-client</code></span>,
-//! <span class="stab portability"><code>reqwest</code></span>, and
-//! <span class="stab portability"><code>async</code></span> features.
-//!
-//! ```
-//! use lemon_bugsnag_rs::common::bundle::*;
-//!
-//! // Start by retrieving a builder for BugSnag error-reporting API clients.
-//! let mut cb = ClientBuilder::session();
-//!
-//! cb.configure(
-//!     "Your API key goes here",
-//!     // A string to identify the source of the error report. For example,
-//!     // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
-//!     // on how you want to track errors.
-//!     "A name to identify your application",
-//!     "Notifier version",
-//!     // Release stage of application reporting the error.
-//!     "dev",
-//!     "Application version",
-//! );
-//!
-//! // Choose the `Reqwest` backend, which supports asynchronous operations. If
-//! // additional asynchronous backends are implemented in the future, you could
-//! // select one of them by replacing reqwest() with the appropriate backend
-//! // name.
-//! let mut client = cb.reqwest().non_blocking().build().unwrap();
-//! # #[cfg(norun)]
-//! match client.send().await {
-//!     Ok(response) => {
-//!         // Looks good. Do stuff.
-//!     },
-//!     Err(error) => {
-//!         // A bummer has happened. Handle it.
-//!     },
-//! }
-//! ```
-//!
-//! Sessions API, synchronous client using the
-//! [Ureq](crate::session::ureq::client::blocking) backend.
-//!
-//! This example requires the
-//! <span class="stab portability"><code>session-client</code></span>,
-//! <span class="stab portability"><code>ureq</code></span>, and
-//! <span class="stab portability"><code>sync</code></span> features.
-//!
-//! ```
-//! use lemon_bugsnag_rs::common::builder::client_builder::ClientBuilder;
-//! use lemon_bugsnag_rs::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
-//! // Provides the `send()` function for synchronous backend clients.
-//! use lemon_bugsnag_rs::common::traits::client_trait_sync::ClientTraitSync;
-//!
-//! // To use the bundle rather than import each item separately:
-//! // use lemon_bugsnag_rs::common::bundle::*;
-//!
-//! // Start by retrieving a builder for BugSnag error-reporting API clients.
-//! let mut cb = ClientBuilder::session();
-//!
-//! cb.configure(
-//!     "Your API key goes here",
-//!     // A string to identify the source of the error report. For example,
-//!     // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
-//!     // on how you want to track errors.
-//!     "A name to identify your application",
-//!     "Notifier version",
-//!     // Release stage of application reporting the error.
-//!     "dev",
-//!     "Application version",
-//! );
-//!
-//! // Choose the `Ureq` backend.
-//! let mut client = cb.ureq().build().unwrap();
-//!
-//! # #[cfg(norun)]
-//! let result = client.send();
-//! # #[cfg(norun)]
-//! if result.is_ok() {
-//!     let response = result.unwrap();
-//!     // Due to the way the Ureq clients are implemented, you will want to
-//!     // check the HTTP response code to ensure you received the expected result.
-//!     if response.status() != 200 {
-//!         // Looks good. Do stuff.
-//!     } else {
-//!         // Possible 40x or 50x. Process as appropriate.
-//!     }
-//! } else {
-//!     // A bummer has happened. Handle it.
-//! }
-//! ```
+#![doc = include_str!("../README.md")]
 
 /// Includes structs and trait common to all builders and clients.
 ///
@@ -333,6 +117,187 @@ pub mod session;
 
 #[cfg(test)]
 mod test {
+    pub mod doctest_support {
+        #[test]
+        #[allow(unused)]
+        #[cfg(all(feature = "session-client", feature = "ureq", feature = "sync"))]
+        pub fn sessions_synchrous_ureq() {
+            use crate::common::builder::client_builder::ClientBuilder;
+            use crate::common::traits::backend_builder_trait_sync::BackendBuilderTraitSync;
+            // Exposes the `ClientTraitSync::send()` function for synchronous backend clients.
+            use crate::common::traits::client_trait_sync::ClientTraitSync;
+            // To use the bundle rather than import each item separately:
+            // use lemon_bugsnag_rs::common::bundle::*;
+            // Start by retrieving a builder for BugSnag error-reporting API clients.
+            let mut cb = ClientBuilder::session();
+            cb.configure(
+                "Your API key goes here",
+                // A string to identify the source of the error report. For example,
+                // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
+                // on how you want to track errors.
+                "A name to identify your application",
+                "Notifier version",
+                // Release stage of application reporting the error.
+                "dev",
+                "Application version",
+            );
+            // Choose the `Ureq` backend.
+            let mut client = cb.ureq().build().unwrap();
+            #[cfg(norun)]
+            let result = client.send();
+            #[cfg(norun)]
+            if result.is_ok() {
+                let response = result.unwrap();
+                // Due to the way the Ureq clients are implemented, you will want to
+                // check the HTTP response code to ensure you received the expected result.
+                if response.status() != 200 {
+                    // Looks good. Do stuff.
+                } else {
+                    // Possible 40x or 50x. Process as appropriate.
+                }
+            } else {
+                // A bummer has happened. Handle it.
+            }
+        }
+
+        #[test]
+        #[allow(unused)]
+        #[cfg(all(feature = "session-client", feature = "reqwest", feature = "async"))]
+        pub fn sessions_asynchronous_reqwest() {
+            use crate::common::bundle::*;
+            // Start by retrieving a builder for BugSnag error-reporting API clients.
+            let mut cb = ClientBuilder::session();
+            cb.configure(
+                "Your API key goes here",
+                // A string to identify the source of the error report. For example,
+                // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
+                // on how you want to track errors.
+                "A name to identify your application",
+                "Notifier version",
+                // Release stage of application reporting the error.
+                "dev",
+                "Application version",
+            );
+            // Choose the `Reqwest` backend, which supports asynchronous operations. If
+            // additional asynchronous backends are implemented in the future, you could
+            // select one of them by replacing reqwest() with the appropriate backend
+            // name.
+            let mut client = cb.reqwest().non_blocking().build().unwrap();
+            #[cfg(norun)]
+            match client.send().await {
+                Ok(response) => {
+                    // Looks good. Do stuff.
+                },
+                Err(error) => {
+                    // A bummer has happened. Handle it.
+                },
+            }
+        }
+    }
+
+    #[test]
+    #[allow(unused)]
+    #[cfg(all(feature = "error-client", feature = "reqwest", feature = "async"))]
+    pub fn error_asynchronous_reqwest() {
+        // The ClientBuilder is the basis for most operations in this library.
+        use crate::common::builder::client_builder::ClientBuilder;
+        // This brings the `non_blocking()` function  of DeciderTraitAsync into
+        // scope. DeciderTraitSync and DeciderTraitAsync are the functions that
+        // allow you to choose whether you want a blocking or non-blocking client.
+        // This is required even if your chosen networking backend only offers one
+        // or the other.
+        use crate::common::traits::decider_trait_async::DeciderTraitAsync;
+        // This brings into scope the `build()` function of
+        // `BackendBuilderTraitAsync,` which is implemented by the builders that
+        // create and configure the asynchronous networking client you will use to
+        // send your BugSnag payload.
+        use crate::common::traits::backend_builder_trait_async::BackendBuilderTraitAsync;
+        // Provides the `send()` function for asynchronous backend clients.
+        use crate::common::traits::client_trait_async::ClientTraitAsync;
+        
+        // To use the bundle rather than import each item separately:
+        // use crate::common::bundle::*;
+        
+        // Start by retrieving a builder for BugSnag error-reporting API clients.
+        let mut cb = ClientBuilder::error();
+        
+        cb.configure(
+            "Your API key goes here",
+            // An arbitrary string declaring an error class for this payload.
+            "An error class for your message",
+            "The error message you wish to record",
+            // A string to identify the source of the error report. For example,
+            // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
+            // on how you want to track errors.
+            "Notifier name",
+            "Notifier version",
+            // Optional. Used to provide information about the language, libraries,
+            // and frameworks used by the application reporting the error.
+            "Rust 1.82.0 with lemon-bugsnag-rs",
+            // Release stage of application reporting the error.
+            "dev"
+        );
+        
+        // Choose the `Reqwest` backend, which is the only currently-implemented
+        // networking backend that supports asynchronous operations. If additional
+        // asynchronous backends are implemented in the future, you would select
+        // one of them by replacing reqwest() with the appropriate backend name.
+        let mut client = cb.reqwest().non_blocking().build().unwrap();
+        
+        // Send your payload. This must be done from an async context, such as
+        // an async function, or using `block_on()` or the equivalent from an
+        // async runtime.
+        #[cfg(norun)]
+        match client.send().await {
+            Ok(response) => {
+                // Looks good. Do stuff.
+            },
+            Err(error) => {
+                // A bummer has happened. Handle it.
+            },
+        }
+    }
+
+    #[test]
+    #[allow(unused)]
+    #[cfg(all(feature = "error-client", feature = "reqwest", feature = "sync"))]
+    pub fn error_synchronous_reqwest() {
+        use crate::common::bundle::*;
+
+        // Start by retrieving a builder for BugSnag error-reporting API clients.
+        let mut cb = ClientBuilder::error();
+
+        cb.configure(
+            "Your API key goes here",
+            // An arbitrary string declaring an error class for this payload.
+            "An error class for your message",
+            "The error message you wish to record",
+            // A string to identify the source of the error report. For example,
+            // "Company Name mobile app," "web API," or, "lemon-bugsnag-rs," depending
+            // on how you want to track errors.
+            "Notifier name",
+            "Notifier version",
+            // Optional. Used to provide information about the language, libraries,
+            // and frameworks used by the application reporting the error.
+            "Rust 1.82.0 with lemon-bugsnag-rs",
+            // Release stage of application reporting the error.
+            "dev"
+        );
+
+        // Choose the `Reqwest` non-blocking backend.
+        let mut client = cb.reqwest().blocking().build().unwrap();
+
+        // Send your payload.
+        #[cfg(norun)]
+        match client.send() {
+            Ok(response) => {
+                // Looks good. Do stuff.
+            },
+            Err(error) => {
+                // A bummer has happened. Handle it.
+            }
+        }
+    }
     #[cfg(feature = "error-client")]
     pub mod test_error_utility {
         #[cfg(feature = "optional-builders")]

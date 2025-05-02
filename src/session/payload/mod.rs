@@ -5,7 +5,9 @@
 /// use lemon_bugsnag_rs::session::payload::{App, AppBuilder};
 /// ```
 pub mod app;
-pub use app::{App, AppBuilder};
+pub use app::App;
+#[cfg(feature = "optional-builders")]
+pub use app::AppBuilder;
 /// Struct which holds the data required to populate the `device` key of the
 /// BugSnag session API payload.
 ///

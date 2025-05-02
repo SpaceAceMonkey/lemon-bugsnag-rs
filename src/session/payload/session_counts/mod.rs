@@ -8,4 +8,6 @@
 /// };
 /// ```
 pub mod session_count;
-pub use session_count::{SessionCount, SessionCountBuilder};
+pub use session_count::SessionCount;
+#[cfg(feature = "optional-builders")]
+pub use session_count::SessionCountBuilder;

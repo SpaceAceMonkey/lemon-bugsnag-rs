@@ -529,16 +529,16 @@ mod test {
     }
 
     pub mod client_builder_setters {
-        #[cfg(feature = "error-client")]
+        #[cfg(any(feature = "error-client", feature = "session-client"))]
         use super::super::{ClientBuilder, ClientBuilderInternal};
-        #[cfg(feature = "error-client")]
+        #[cfg(any(feature = "error-client", feature = "session-client"))]
         use crate::common::{
             builder::builder_options::BuilderOptions,
             client::client_type::ClientType,
         };
-        #[cfg(feature = "error-client")]
+        #[cfg(any(feature = "error-client", feature = "session-client"))]
         use std::collections::HashMap;
-        #[cfg(feature = "error-client")]
+        #[cfg(any(feature = "error-client", feature = "session-client"))]
         use url::Url;
 
         #[cfg(feature = "error-client")]
@@ -674,7 +674,7 @@ mod test {
             assert_eq!(test_error_builder, reference_error_builder)
         }
 
-        #[cfg(all(feature = "session-client", feature = "optional-builders"))]
+        #[cfg(feature = "session-client")]
         #[test]
         pub fn session_client_builder() {
             use crate::session::{

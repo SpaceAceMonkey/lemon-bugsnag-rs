@@ -8,7 +8,9 @@
 /// };
 /// ```
 pub mod session;
-pub use session::{Session, SessionBuilder};
+pub use session::Session;
+#[cfg(feature = "optional-builders")]
+pub use session::SessionBuilder;
 /// Container the [User] and
 /// [UserBuilder](crate::session::payload::sessions::User) structs.
 ///
@@ -20,3 +22,5 @@ pub use session::{Session, SessionBuilder};
 /// ```
 pub mod user;
 pub use user::User;
+#[cfg(feature = "optional-builders")]
+pub use user::UserBuilder;

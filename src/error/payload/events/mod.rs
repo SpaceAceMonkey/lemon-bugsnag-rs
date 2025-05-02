@@ -5,7 +5,9 @@
 /// use lemon_bugsnag_rs::error::payload::events::{App, AppBuilder};
 /// ```
 pub mod app;
-pub use app::{App, AppBuilder};
+pub use app::App;
+#[cfg(feature = "optional-builders")]
+pub use app::AppBuilder;
 /// Struct which holds the data required to populate the `events -> breadcrumb`
 /// key of the BugSnag error-reporting API payload.
 ///
@@ -16,7 +18,9 @@ pub use app::{App, AppBuilder};
 /// };
 /// ```
 pub mod breadcrumb;
-pub use breadcrumb::{Breadcrumb, BreadcrumbBuilder};
+pub use breadcrumb::Breadcrumb;
+#[cfg(feature = "optional-builders")]
+pub use breadcrumb::BreadcrumbBuilder;
 /// Struct which holds the data required to populate the `events -> device`
 /// key of the BugSnag error-reporting API payload.
 ///
@@ -24,7 +28,9 @@ pub use breadcrumb::{Breadcrumb, BreadcrumbBuilder};
 /// use lemon_bugsnag_rs::error::payload::events::{Device, DeviceBuilder};
 /// ```
 pub mod device;
-pub use device::{Device, DeviceBuilder};
+pub use device::Device;
+#[cfg(feature = "optional-builders")]
+pub use device::DeviceBuilder;
 /// Struct which holds the enums required for various fields for the BugSnag
 /// error-reporting API payload.
 ///
@@ -47,7 +53,9 @@ pub use enums::{
 /// use lemon_bugsnag_rs::error::payload::events::{Event, EventBuilder};
 /// ```
 pub mod event;
-pub use event::{Event, EventBuilder};
+pub use event::Event;
+#[cfg(feature = "optional-builders")]
+pub use event::EventBuilder;
 /// Struct which holds the data required to populate the `events -> exceptions`
 /// key of the BugSnag error-reporting API payload.
 ///
@@ -55,7 +63,9 @@ pub use event::{Event, EventBuilder};
 /// use lemon_bugsnag_rs::error::payload::events::{Exception, ExceptionBuilder};
 /// ```
 pub mod exception;
-pub use exception::{Exception, ExceptionBuilder};
+pub use exception::Exception;
+#[cfg(feature = "optional-builders")]
+pub use exception::ExceptionBuilder;
 /// Struct which holds the data required to populate the `events ->
 /// feature_flag` key of the BugSnag error-reporting API payload.
 ///
@@ -71,7 +81,9 @@ pub use feature_flag::FeatureFlag;
 /// use lemon_bugsnag_rs::error::payload::events::{Request, RequestBuilder};
 /// ```
 pub mod request;
-pub use request::{Request, RequestBuilder};
+pub use request::Request;
+#[cfg(feature = "optional-builders")]
+pub use request::RequestBuilder;
 /// Struct which holds the data required to populate the `events -> device ->
 /// runtime_version` key of the BugSnag error-reporting API payload.
 ///
@@ -79,7 +91,9 @@ pub use request::{Request, RequestBuilder};
 /// use lemon_bugsnag_rs::error::payload::events::{RuntimeVersion, RuntimeVersionBuilder};
 /// ```
 pub mod runtime_version;
-pub use runtime_version::{RuntimeVersion, RuntimeVersionBuilder};
+pub use runtime_version::RuntimeVersion;
+#[cfg(feature = "optional-builders")]
+pub use runtime_version::RuntimeVersionBuilder;
 /// Struct which holds the data required to populate the `events -> session` key
 /// of the BugSnag error-reporting API payload.
 ///
@@ -87,7 +101,9 @@ pub use runtime_version::{RuntimeVersion, RuntimeVersionBuilder};
 /// use lemon_bugsnag_rs::error::payload::events::{Session, SessionBuilder};
 /// ```
 pub mod session;
-pub use session::{Session, SessionBuilder};
+pub use session::Session;
+#[cfg(feature = "optional-builders")]
+pub use session::SessionBuilder;
 /// Struct which holds the data required to populate the `events ->
 /// severity_reason` key of the BugSnag error-reporting API payload.
 ///
@@ -98,7 +114,9 @@ pub use session::{Session, SessionBuilder};
 /// };
 /// ```
 pub mod severity_reason;
-pub use severity_reason::{SeverityReason, SeverityReasonBuilder};
+pub use severity_reason::SeverityReason;
+#[cfg(feature = "optional-builders")]
+pub use severity_reason::SeverityReasonBuilder;
 /// Struct which holds the data required to populate the `events ->
 /// severity_reason -> attributes` key of the BugSnag error-reporting API
 /// payload.
@@ -110,9 +128,9 @@ pub use severity_reason::{SeverityReason, SeverityReasonBuilder};
 /// };
 /// ```
 pub mod severity_reason_attribute;
-pub use severity_reason_attribute::{
-    SeverityReasonAttribute, SeverityReasonAttributeBuilder,
-};
+pub use severity_reason_attribute::SeverityReasonAttribute;
+#[cfg(feature = "optional-builders")]
+pub use severity_reason_attribute::SeverityReasonAttributeBuilder;
 /// Struct which holds the data required to populate the `events -> stack_trace`
 /// key of the BugSnag error-reporting API payload.
 ///
@@ -123,7 +141,9 @@ pub use severity_reason_attribute::{
 /// };
 /// ```
 pub mod stack_trace;
-pub use stack_trace::{StackTrace, StackTraceBuilder};
+pub use stack_trace::StackTrace;
+#[cfg(feature = "optional-builders")]
+pub use stack_trace::StackTraceBuilder;
 /// Struct which holds the data required to populate the `events -> stack_trace
 /// -> code` key of the BugSnag error-reporting API payload.
 ///
@@ -134,7 +154,9 @@ pub use stack_trace::{StackTrace, StackTraceBuilder};
 /// };
 /// ```
 pub mod stack_trace_code;
-pub use stack_trace_code::{StackTraceCode, StackTraceCodeBuilder};
+pub use stack_trace_code::StackTraceCode;
+#[cfg(feature = "optional-builders")]
+pub use stack_trace_code::StackTraceCodeBuilder;
 /// Struct which holds the data required to populate the `events -> threads`
 /// key of the BugSnag error-reporting API payload.
 ///
@@ -145,7 +167,9 @@ pub use stack_trace_code::{StackTraceCode, StackTraceCodeBuilder};
 /// };
 /// ```
 pub mod thread;
-pub use thread::{Thread, ThreadBuilder};
+pub use thread::Thread;
+#[cfg(feature = "optional-builders")]
+pub use thread::ThreadBuilder;
 /// Struct which holds the data required to populate the `events -> user`
 /// key of the BugSnag error-reporting API payload.
 ///
@@ -156,4 +180,6 @@ pub use thread::{Thread, ThreadBuilder};
 /// };
 /// ```
 pub mod user;
-pub use user::{User, UserBuilder};
+pub use user::User;
+#[cfg(feature = "optional-builders")]
+pub use user::UserBuilder;
