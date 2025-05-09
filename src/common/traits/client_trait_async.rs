@@ -128,7 +128,7 @@ pub trait ClientTraitAsync {
     /// #   , "Fake Release Stage"
     /// # );
     ///
-    /// # #[cfg(doctest_send)]
+    /// # #[cfg(norun)]
     /// let result = cb.reqwest().non_blocking().build().unwrap().send().await;
     ///
     /// // Handle result

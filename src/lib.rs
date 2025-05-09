@@ -27,20 +27,20 @@
 //! - Thorough documentation. Thoooorough.
 //!     - We tested and documented setters and getters. Big whoop. Wanna fight
 //!     about it?
-//!     - We set a goal of 100% documentation and 100% test coverage, and we
-//!     stuck to it.
+//!     - We set a goal of 100% documentation and 100% test coverage. Probably a
+//!     bit excessive, but it gave us a quantifiable goal, and we stuck to it.
 //! - Code organization tightly coupled with usage.
 //!     - We completely restructured the code three or four times. Frankly,
 //!     we're still not 100% satisfied with this. We built the structures to
-//!     reflect the BugSnag API payload 1:1, but that led to the user have to
+//!     reflect the BugSnag API payload 1:1, but that led to the user having to
 //!     write an awful lot of `use` statements, since everything was so
 //!     heavily segmented. We tried to alleviate this somewhat by flattening
 //!     the larger payload structs, but I personally find this to be
-//!     unsatisfying, as it breaks the 1:1 relationship between the file
+//!     unsatisfying as it breaks the 1:1 relationship between the file
 //!     structure and the payload structure. We will consider changing this
 //!     if the Rust community has strong feelings about it.
 //! - Consistency.
-//!     - Switching from synchronous to asynchronous, or from sessions to
+//!     - Switching from synchronous to asynchronous, from sessions to
 //!     error-reporting, or from Reqwest to Ureq, should be as close to
 //!     seemless as possible. The APIs for all variations of API, backend,
 //!     and blocking/non-blocking should differ only where absolutely
@@ -48,11 +48,11 @@
 //!
 //! - Things that still need doing:
 //!     - Develop a guide for contributors.
-//!     - Audit the contraints on trait inputs.
+//!     - Audit the constraints on trait inputs.
 //!     - We're not entirely thrilled with the `blocking` and `non_blocking`
-//!     idioms we used since we can't use `async` as a function name. This is
-//!     currently in an in-between state, where the traits and structs have
-//!     `Sync` and `Async` in their name, but the functions are use the
+//!     idioms we used since `async` is a reserved word in Rust. This is
+//!     currently in a mixed state, where the traits and structs have
+//!     `Sync` and `Async` in their names, but the functions are using the
 //!     `blocking()` and `non_blocking()` names. We need to either come up
 //!     with a third solution we like better, or consider standardizing
 //!     everything to use the blocking/non_blocking nomenclature.

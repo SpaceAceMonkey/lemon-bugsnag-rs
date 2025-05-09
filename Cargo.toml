@@ -1,11 +1,15 @@
 [package]
 name = "lemon_bugsnag_rs"
 version = "0.1.0"
-edition = "2021"
-
-# Used as the notifier name for the client builder .configure() functions.
-[package.metadata]
-notifier-name = ""
+authors = ["SpaceAceMonkey <14025892+SpaceAceMonkey@users.noreply.github.com>", "Mahogany-Table <162598006+Mahogany-Table@users.noreply.github.com"]
+description = "A library for interacting with the BugSnag error-reporting and sessions APIs."
+keywords = ["bugsnag", "logging", "async", "lemon bugsnag"]
+license = "Apache 2.0"
+documentation = "https://dpc.github.io/lemon-bugsnag-rs/"
+homepage = "https://github.com/SpaceAceMonkey/lemon-bugsnag-rs"
+repository = "https://github.com/SpaceAceMonkey/lemon-bugsnag-rs"
+readme = "README.md"
+edition = "2018"
 
 [package.metadata.docs.rs]
 all-features = true
@@ -29,11 +33,6 @@ default = [
     , "reqwest"
 ]
 
-    #default = [
-    #    "async", "sync", "error-client", "session-client", "dep:tokio"
-    #    , "optional-builders", "reqwest", "ureq", "convenience-intos"
-    #]
-
 #! Runtimes
 ## Enables the Tokio asynchronous runtime.
 tokio = ["dep:tokio"]
@@ -53,8 +52,8 @@ ureq = ["dep:ureq"]
 #! Network back-end types
 ## Enables the optional asynchronous network operations when using
 ## clients, such as Reqwest, which support them. Also enables the
-## async-trait dependency, which allows for the easy creation of
-## asynchronous traits in 
+## `async-trait` dependency, which allows for the easy creation of
+## asynchronous functions in traits. 
 async = ["dep:async-trait"]
 ## Enables blocking network operations for clients that support them.
 sync = []
@@ -64,14 +63,15 @@ sync = []
 ## friction when constructing builders and clients. For instance,
 ## when this feature is enabled, a single Breadcrumb struct will be
 ## automatically converted into a `Vec<Breadcrumb>` when used in contexts
-## that expect a vector of Breadcrumbs. Likewise, a Breadcrumb will be
-## turned into an `Option<Vec<Breadcrumb>>` when appropriate assuming this
-## feature is enabled.
+## that expect a vector of Breadcrumbs, such as in some of the struct builders
+## used in the library. Likewise, a Breadcrumb will be turned into an
+## `Option<Vec<Breadcrumb>>` when appropriate assuming this feature is
+## enabled.
 ## 
 ## All builders and structures in this library benefit from convenience-intos
 ## in this manner.
 convenience-intos = []
-## Enables builders for all structs at all levels of the payload structues
+## Enables builders for all structs at all levels of the payload structure.
 optional-builders = []
 
 document-features = ["dep:document-features"]
@@ -90,4 +90,4 @@ url = "2.4.1"
 document-features = { version = "0.2.11", optional = true }
 
 [lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(norun)', 'cfg(doctest_send)'] }
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(norun)'] }
