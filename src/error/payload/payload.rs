@@ -17,6 +17,7 @@ mod error_payload {
 
     #[test]
     pub fn payload_version() {
+        std::env::set_var("NAB_BUGSNAG_RS_API_KEY", "");
         let mut client_builder = get_error_client_builder();
 
         let default_payload_version = "5".to_string();
@@ -31,6 +32,7 @@ mod error_payload {
 
     #[test]
     pub fn api_key() {
+        std::env::set_var("NAB_BUGSNAG_RS_API_KEY", "");
         let mut client_builder = get_error_client_builder();
 
         let test_api_key = "b2d4f6h8".to_string();
